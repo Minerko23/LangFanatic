@@ -13,3 +13,9 @@ window.T = (level, id, icon, title, text) => LF.vocab.push({
   level, id, icon, title,
   words: text.trim().split('\n').map(l => { const [de, pl, cz, ex] = l.split('|').map(s => (s || '').trim()); return { de, pl, cz, ex }; })
 });
+/* S({ level, id, icon, title, summary, roles:{X:'role'}, dialog:`X|německy|česky`, phrases:`německy|česky`, tip, exercises }) */
+LF.situations = [];
+const _lines = t => t.trim().split('\n').map(l => l.split('|').map(s => s.trim()));
+window.S = o => LF.situations.push({ ...o,
+  dialog: _lines(o.dialog).map(([who, de, cz]) => ({ who, de, cz })),
+  phrases: _lines(o.phrases).map(([de, cz]) => ({ de, cz })) });

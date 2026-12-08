@@ -15,11 +15,12 @@ const LEVEL_INFO = {
   B2: { name: 'Pokročilý', desc: 'Nepřímá řeč, složité pasivní a participiální konstrukce, odborná a abstraktní slovní zásoba.' }
 };
 const { grammar: GRAMMAR, vocab: VOCAB, verbs: VERBS } = window.LF;
+const SITU = window.LF.situations || [];
 const app = $('#app');
 
 /* ---------- úložiště pokroku ---------- */
 const KEY = 'langfanatic-v1';
-const defaults = () => ({ level: 'A1', grammar: {}, vocab: {}, known: {}, xp: 0, days: [], answered: 0, correct: 0 });
+const defaults = () => ({ level: 'A1', grammar: {}, vocab: {}, known: {}, xp: 0, days: [], answered: 0, correct: 0, situ: {} });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = defaults(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -296,6 +297,7 @@ function pageHome() {
     <a class="tile" href="#/gramatika"><div class="icon">${icon('book')}</div><h3>Gramatika</h3><p>Jasný výklad v češtině, tabulky, příklady a cvičení ke každému tématu.</p></a>
     <a class="tile" href="#/slovicka"><div class="icon">${icon('cards')}</div><h3>Slovíčka</h3><p>Tematické seznamy se členy v barvách, kartičky, kvízy a psaní.</p></a>
     <a class="tile" href="#/cviceni"><div class="icon">${icon('target')}</div><h3>Trenažéry</h3><p>der/die/das, časování sloves, nepravidelná slovesa a souhrnné testy.</p></a>
+    <a class="tile" href="#/situace"><div class="icon">${icon('message')}</div><h3>Situace ze života</h3><p>Restaurace, banka, lékař, úřad: dialogy s překladem, užitečné fráze a cvičení.</p></a>
     <a class="tile" href="#/slovesa"><div class="icon">${icon('table')}</div><h3>Tabulka sloves</h3><p>Přehled nejdůležitějších sloves: přítomný čas, préteritum, perfektum.</p></a>
   </div>
   <h2>Doporučujeme teď (${S.level})</h2>
@@ -482,6 +484,53 @@ function pageVerbs() {
   $('.search').oninput = draw; draw();
 }
 
+/* ---------- situace ze života ---------- */
+function pageSituationsList() {
+  app.innerHTML = `<h1>Situace ze života</h1><p class="muted">Jak to skutečně proběhne v kavárně, v bance, u lékaře nebo na úřadě. Každá situace má dialog s výslovností a překladem, užitečné fráze a krátké cvičení.</p>`;
+  app.append(levelTabs(S.level, l => { S.level = l; save(); renderLevelSwitch(); pageSituationsList(); }));
+  const list = SITU.filter(t => t.level === S.level);
+  app.append(h(`<div class="grid">${list.map(t => `<a class="tile" href="#/situace/${t.id}">${pill(S.situ[t.id])}<div class="icon">${icon(t.icon)}</div><span class="badge ${t.level}">${t.level}</span><h3 style="margin-top:6px">${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`).join('')}</div>`));
+}
+function pageSituation(id) {
+  const t = SITU.find(x => x.id === id); if (!t) return notFound();
+  const list = SITU.filter(x => x.level === t.level), idx = list.indexOf(t), next = list[idx + 1];
+  const roleKeys = Object.keys(t.roles);
+  const side = who => roleKeys.indexOf(who) === roleKeys.length - 1 ? 'me' : 'them';
+  app.innerHTML = `<div class="crumbs"><a href="#/situace">Situace</a> › ${t.level}</div>
+  <div class="lesson">
+    <div><span class="badge ${t.level}">${t.level}</span><h1 class="h-ic">${icon(t.icon)} ${esc(t.title)}</h1><p class="muted">${esc(t.summary)}</p></div>
+    <section class="card situ-dialog">
+      <div class="situ-head"><div class="situ-roles">${roleKeys.map(k => `<span class="role ${side(k)}">${esc(t.roles[k])}</span>`).join('')}</div>
+        <div class="btn-row"><button class="btn" id="playall">${icon('play')} Přehrát dialog</button><button class="btn" id="tr">${icon('eye')} <span>Skrýt překlad</span></button></div></div>
+      <div class="dialog">${t.dialog.map((l, i) => `<div class="bubble ${side(l.who)}" data-i="${i}">
+        <div class="who">${esc(t.roles[l.who] || l.who)}</div>
+        <div class="de">${esc(l.de)} ${speakBtn(l.de)}</div><div class="cz">${esc(l.cz)}</div></div>`).join('')}</div>
+    </section>
+    <section><h2 class="h-ic">${icon('bookmark')} Užitečné fráze</h2>
+      <table class="vtable"><tbody>${t.phrases.map(p => `<tr><td>${speakBtn(p.de)} <span class="de">${esc(p.de)}</span></td><td>${esc(p.cz)}</td></tr>`).join('')}</tbody></table></section>
+    ${t.tip ? `<div class="card situ-tip">${icon('bulb')}<p>${esc(t.tip)}</p></div>` : ''}
+    <section><h2 class="h-ic">${icon('target')} Procvič si to (${t.exercises.length} úloh)</h2><div id="quiz"></div></section>
+    <div class="btn-row">${idx > 0 ? `<a class="btn" href="#/situace/${list[idx - 1].id}">← ${esc(list[idx - 1].title)}</a>` : ''}${next ? `<a class="btn" href="#/situace/${next.id}">${esc(next.title)} →</a>` : ''}</div>
+  </div>`;
+  const dlg = $('.dialog');
+  $('#tr').onclick = e => { dlg.classList.toggle('hide-cz'); $('span', e.currentTarget).textContent = dlg.classList.contains('hide-cz') ? 'Zobrazit překlad' : 'Skrýt překlad'; };
+  $('#playall').onclick = () => {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const bubbles = $$('.bubble', dlg);
+    t.dialog.forEach((l, i) => {
+      const u = new SpeechSynthesisUtterance(l.de); u.lang = 'de-DE'; u.rate = .9; if (deVoice) u.voice = deVoice;
+      u.onstart = () => { bubbles.forEach(b => b.classList.remove('playing')); bubbles[i].classList.add('playing'); };
+      if (i === t.dialog.length - 1) u.onend = () => bubbles[i].classList.remove('playing');
+      speechSynthesis.speak(u);
+    });
+  };
+  runQuiz($('#quiz'), t.exercises.slice(), {
+    onFinish: pct => { S.situ[t.id] = Math.max(S.situ[t.id] || 0, pct); save(); },
+    nextHref: next ? '#/situace/' + next.id : null, nextLabel: 'Další situace'
+  });
+}
+
 function pageProgress() {
   app.innerHTML = `<h1>Můj pokrok</h1>
   <div class="stats" style="margin-bottom:20px">${[['flame', streak(), 'dní v řadě'], ['star', S.xp, 'XP'], ['quiz', S.correct + ' / ' + S.answered, 'správných odpovědí'], ['bookmark', Object.keys(S.known).length, 'naučených slovíček']].map(([i, b, s]) => `<div class="card pstat">${icon(i)}<div><b>${b}</b><div class="muted">${s}</div></div></div>`).join('')}</div>
@@ -489,6 +538,7 @@ function pageProgress() {
   <table class="vtable" style="margin-top:12px"><tbody>
   ${GRAMMAR.filter(t => t.level === l).map(t => `<tr><td class="td-ic">${icon('book')} <a href="#/gramatika/${t.id}">${esc(t.title)}</a></td><td>${S.grammar[t.id] != null ? S.grammar[t.id] + ' %' : '<span class="muted">–</span>'}</td></tr>`).join('')}
   ${VOCAB.filter(t => t.level === l).map(t => `<tr><td class="td-ic">${icon(t.icon)} <a href="#/slovicka/${t.id}">${esc(t.title)}</a></td><td>${S.vocab[t.id] != null ? S.vocab[t.id] + ' %' : '<span class="muted">–</span>'}</td></tr>`).join('')}
+  ${SITU.filter(t => t.level === l).map(t => `<tr><td class="td-ic">${icon(t.icon)} <a href="#/situace/${t.id}">Situace: ${esc(t.title)}</a></td><td>${S.situ[t.id] != null ? S.situ[t.id] + ' %' : '<span class="muted">–</span>'}</td></tr>`).join('')}
   </tbody></table>`).join('')}
   <h2>Záloha</h2><p class="muted">Pokrok je uložený jen v tomto prohlížeči. Můžeš si ho stáhnout a nahrát jinde.</p>
   <div class="btn-row"><button class="btn" id="exp">${icon('download')} Stáhnout zálohu</button><label class="btn">${icon('upload')} Nahrát zálohu<input type="file" id="imp" accept=".json" hidden></label><button class="btn" id="rst">${icon('trash')} Smazat pokrok</button></div>`;
@@ -584,6 +634,7 @@ function route() {
     case 'gramatika': a ? pageGrammar(a) : pageGrammarList(); break;
     case 'slovicka': a ? pageVocab(a, b) : pageVocabList(); break;
     case 'cviceni': pageTrainers(a); break;
+    case 'situace': a ? pageSituation(a) : pageSituationsList(); break;
     case 'slovesa': pageVerbs(); break;
     case 'pokrok': pageProgress(); break;
     case 'znacka': pageBrand(); break;
