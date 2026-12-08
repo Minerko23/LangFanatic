@@ -6,8 +6,11 @@
  *           POST   /api/admin/slots  {starts:["2026-12-10T16:00", …], duration:60}
  *           DELETE /api/admin/slots/:id           smaže termín
  *           POST   /api/admin/slots/:id/release   zruší rezervaci (termín je zase volný)
+ * Účty a přihlášení: viz src/auth.js
  * Časy se ukládají jako místní čas (Praha) ve tvaru YYYY-MM-DDTHH:MM.
  */
+import { AUTH_SCHEMA, handleAuth, currentUser } from './auth.js';
+
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS slots (
      id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -19,7 +22,12 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS slots_start ON slots(start)`
 ];
 let ready = null;
-const ensureSchema = env => ready ??= env.DB.batch(SCHEMA.map(s => env.DB.prepare(s))).catch(e => { ready = null; throw e; });
+async function migrate(env) {
+  await env.DB.batch([...SCHEMA, ...AUTH_SCHEMA].map(s => env.DB.prepare(s)));
+  const cols = (await env.DB.prepare('PRAGMA table_info(slots)').all()).results.map(c => c.name);
+  if (!cols.includes('user_id')) await env.DB.prepare('ALTER TABLE slots ADD COLUMN user_id INTEGER').run();
+}
+const ensureSchema = env => ready ??= migrate(env).catch(e => { ready = null; throw e; });
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
@@ -62,6 +70,9 @@ async function handleApi(req, env, url) {
   const path = url.pathname.replace(/\/+$/, '');
   const m = req.method;
 
+  const authRes = await handleAuth(req, env, url);
+  if (authRes) return authRes;
+
   if (path === '/api/slots' && m === 'GET') {
     const r = range(url); if (!r) return err('Chybí rozsah from/to.');
     const now = pragueNow();
@@ -81,10 +92,11 @@ async function handleApi(req, env, url) {
     const note = String(b.note || '').trim().slice(0, 500);
     if (!id || name.length < 2) return err('Vyplň prosím jméno.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('Zadej prosím platný e-mail.');
+    const user = await currentUser(req, env);
     const res = await env.DB.prepare(
-      `UPDATE slots SET status='booked', name=?1, email=?2, level=?3, note=?4, booked_at=datetime('now')
+      `UPDATE slots SET status='booked', name=?1, email=?2, level=?3, note=?4, booked_at=datetime('now'), user_id=?7
        WHERE id=?5 AND status='free' AND start > ?6`
-    ).bind(name, email, level, note, id, pragueNow()).run();
+    ).bind(name, email, level, note, id, pragueNow(), user ? user.id : null).run();
     if (!res.meta.changes) return err('Tento termín už bohužel někdo zabral. Vyber si prosím jiný.', 409);
     const slot = await env.DB.prepare('SELECT id, start, duration FROM slots WHERE id=?1').bind(id).first();
     return json({ ok: true, slot });
@@ -113,7 +125,7 @@ async function handleApi(req, env, url) {
       return json({ ok: true });
     }
     if (mm && m === 'POST' && mm[2]) {
-      await env.DB.prepare(`UPDATE slots SET status='free', name=NULL, email=NULL, level=NULL, note=NULL, booked_at=NULL WHERE id=?1`).bind(Number(mm[1])).run();
+      await env.DB.prepare(`UPDATE slots SET status='free', name=NULL, email=NULL, level=NULL, note=NULL, booked_at=NULL, user_id=NULL WHERE id=?1`).bind(Number(mm[1])).run();
       return json({ ok: true });
     }
   }

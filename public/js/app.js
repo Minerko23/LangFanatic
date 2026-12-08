@@ -23,7 +23,8 @@ const KEY = 'langfanatic-v1';
 const defaults = () => ({ level: 'A1', grammar: {}, vocab: {}, known: {}, xp: 0, days: [], answered: 0, correct: 0, situ: {} });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = defaults(); }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} afterSave(); };
+function afterSave() { pushProgress(); renderAccountBtn(); }
 const today = () => new Date().toISOString().slice(0, 10);
 function touchDay() { const d = today(); if (!S.days.includes(d)) { S.days.push(d); S.days = S.days.slice(-400); } }
 function streak() {
@@ -720,12 +721,13 @@ function bookForm(slot) {
   box.innerHTML = `<form class="card book-form" novalidate>
     <h3>${icon('calendar')} ${esc(fmtStart(slot.start))} – ${endTime(slot.start, slot.duration)}</h3>
     <div class="form-grid">
-      <label>Jméno a příjmení<input name="name" required maxlength="80" autocomplete="name"></label>
-      <label>E-mail<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label>Jméno a příjmení<input name="name" required maxlength="80" autocomplete="name" value="${ME ? esc(ME.name) : ''}"></label>
+      <label>E-mail<input name="email" type="email" required maxlength="120" autocomplete="email" value="${ME ? esc(ME.email) : ''}"></label>
       <label>Tvoje úroveň<select name="level"><option>nevím</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></label>
       <label class="wide">Co chceš probrat? <span class="muted">(nepovinné)</span><textarea name="note" rows="3" maxlength="500" placeholder="Např. příprava na maturitu, perfektum, konverzace…"></textarea></label>
       <label class="hp" aria-hidden="true">Web<input name="website" tabindex="-1" autocomplete="off"></label>
     </div>
+    ${ME ? '' : `<p class="muted small">${icon('users')} Tip: <a href="#/ucet">přihlas se</a> a rezervace uvidíš ve svém účtu.</p>`}
     <p class="muted small">Odesláním souhlasíš, že jméno a e-mail použijeme jen k domluvě doučování.</p>
     <div class="btn-row"><button class="btn primary" type="submit">${icon('check')} Zarezervovat termín</button><button class="btn" type="button" id="cancel">Zrušit</button></div>
     <div class="form-msg"></div></form>`;
@@ -816,13 +818,139 @@ async function pageAdmin() {
   }
 }
 
+/* ---------- účty a synchronizace pokroku ---------- */
+let ME = null, authReady = false, authOnline = false, googleOn = false, syncTimer = null;
+async function jfetch(path, opt = {}) {
+  let r;
+  try { r = await fetch(path, { credentials: 'same-origin', ...opt, headers: { 'content-type': 'application/json', ...(opt.headers || {}) } }); }
+  catch { return { offline: true }; }
+  if (!(r.headers.get('content-type') || '').includes('application/json')) return { offline: true };
+  const data = await r.json();
+  if (!r.ok) { const e = new Error(data.error || 'Něco se pokazilo.'); e.status = r.status; throw e; }
+  return data;
+}
+function mergeProgress(a, b) {
+  if (!b) return a;
+  const out = Object.assign(defaults(), a);
+  out.xp = Math.max(a.xp || 0, b.xp || 0);
+  out.answered = Math.max(a.answered || 0, b.answered || 0);
+  out.correct = Math.max(a.correct || 0, b.correct || 0);
+  out.days = [...new Set([...(a.days || []), ...(b.days || [])])].sort().slice(-400);
+  out.known = { ...(b.known || {}), ...(a.known || {}) };
+  for (const k of ['grammar', 'vocab', 'situ']) {
+    out[k] = { ...(b[k] || {}) };
+    for (const [id, v] of Object.entries(a[k] || {})) out[k][id] = Math.max(v, out[k][id] ?? 0);
+  }
+  return out;
+}
+function pushProgress(now) {
+  if (!ME) return;
+  clearTimeout(syncTimer);
+  const go = () => jfetch('/api/me/progress', { method: 'PUT', body: JSON.stringify({ progress: S }) }).catch(() => {});
+  if (now) return go();
+  syncTimer = setTimeout(go, 1500);
+}
+function renderAccountBtn() {
+  const b = $('.account-btn'); if (!b) return;
+  if (ME) b.innerHTML = `${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="av">${esc(ME.name[0] || '?').toUpperCase()}</span>`}<span class="ab-t"><b>${esc(ME.name.split(' ')[0])}</b><small>${S.xp} XP</small></span>`;
+  else b.innerHTML = `${icon('users')}<span class="ab-t"><b>Přihlásit</b></span>`;
+}
+async function initAuth() {
+  try {
+    const [me, cfg] = await Promise.all([jfetch('/api/auth/me'), jfetch('/api/auth/config')]);
+    authOnline = !me.offline; googleOn = !!cfg.google;
+    if (me.user) {
+      ME = me.user;
+      S = mergeProgress(S, me.progress); save(); pushProgress(true);
+    }
+  } catch { authOnline = false; }
+  authReady = true; renderAccountBtn();
+  if (location.hash.startsWith('#/ucet') || location.hash.startsWith('#/kalendar')) route();
+}
+async function afterLogin() {
+  const me = await jfetch('/api/auth/me');
+  ME = me.user; S = mergeProgress(S, me.progress); save(); await pushProgress(true);
+  renderAccountBtn(); renderLevelSwitch(); if (location.hash === '#/ucet') route(); else location.hash = '#/ucet';
+}
+
+function pageAccount() {
+  const q = new URLSearchParams(location.hash.split('?')[1] || '');
+  if (!authReady) { app.innerHTML = '<p class="muted">Načítám…</p>'; return; }
+  if (ME) return pageProfile(q.get('vitej'));
+  const errMsg = { google: 'Přihlášení přes Google se nepovedlo. Zkus to prosím znovu.', 'google-neni-nastaven': 'Přihlášení přes Google zatím není zapnuté. Použij prosím e-mail.' }[q.get('chyba')];
+  const mode = q.get('rezim') === 'registrace' ? 'reg' : 'login';
+  app.innerHTML = `<section class="auth-wrap">
+    <div class="auth-side">
+      <h1>${mode === 'reg' ? 'Vytvoř si účet' : 'Přihlas se'}</h1>
+      <p class="muted">S účtem máš XP, sérii dní a pokrok v gramatice i slovíčkách uložené bezpečně a vidíš je na mobilu i na počítači. Uvidíš taky své rezervace doučování.</p>
+      <ul class="auth-perks"><li>${icon('star')} XP a série dní na všech zařízeních</li><li>${icon('chart')} Přehled pokroku od A1 do B2</li><li>${icon('trophy')} Žebříček nejpilnějších studentů</li><li>${icon('calendar')} Rychlejší rezervace doučování</li></ul>
+    </div>
+    <div class="card auth-card">
+      ${!authOnline ? `<div class="cal-demo">${icon('eye')} Účty fungují jen na živém webu, v tomto náhledu se přihlásit nedá.</div>` : ''}
+      ${errMsg ? `<div class="feedback bad">${icon('x')} ${esc(errMsg)}</div>` : ''}
+      <div class="tabs auth-tabs"><button data-m="login" class="${mode === 'login' ? 'active' : ''}">Přihlášení</button><button data-m="reg" class="${mode === 'reg' ? 'active' : ''}">Registrace</button></div>
+      <a class="btn google-btn ${authOnline && googleOn ? '' : 'disabled'}" href="/api/auth/google">
+        <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
+        Pokračovat přes Google</a>
+      <div class="or"><span>nebo e-mailem</span></div>
+      <form class="auth-form" novalidate>
+        ${mode === 'reg' ? '<label>Jméno<input name="name" autocomplete="name" maxlength="60" required></label>' : ''}
+        <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+        <label>Heslo<input name="password" type="password" autocomplete="${mode === 'reg' ? 'new-password' : 'current-password'}" minlength="8" required>${mode === 'reg' ? '<small class="muted">Aspoň 8 znaků.</small>' : ''}</label>
+        ${mode === 'reg' ? '<p class="muted small">Registrací souhlasíš, že e-mail použijeme jen pro tvůj účet a doučování. Tvůj dosavadní pokrok z tohoto prohlížeče se k účtu přidá.</p>' : ''}
+        <button class="btn primary" type="submit" ${authOnline ? '' : 'disabled'}>${mode === 'reg' ? icon('check') + ' Vytvořit účet' : icon('right') + ' Přihlásit se'}</button>
+        <div class="form-msg"></div>
+      </form>
+    </div></section>`;
+  $$('.auth-tabs button').forEach(b => b.onclick = () => { location.hash = '#/ucet' + (b.dataset.m === 'reg' ? '?rezim=registrace' : ''); });
+  if (!(authOnline && googleOn)) $('.google-btn').onclick = e => { e.preventDefault(); $('.form-msg').innerHTML = `<div class="feedback bad">${icon('x')} ${authOnline ? 'Přihlášení přes Google zatím není zapnuté. Použij prosím e-mail.' : 'V náhledu se přihlásit nedá.'}</div>`; };
+  const f = $('.auth-form');
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f)), msg = $('.form-msg', f), btn = $('button[type=submit]', f);
+    btn.disabled = true; msg.innerHTML = '';
+    try {
+      const r = await jfetch(mode === 'reg' ? '/api/auth/register' : '/api/auth/login', { method: 'POST', body: JSON.stringify(mode === 'reg' ? { ...v, progress: S } : v) });
+      if (r.offline) throw new Error('V náhledu se přihlásit nedá.');
+      await afterLogin();
+    } catch (err) { msg.innerHTML = `<div class="feedback bad">${icon('x')} ${esc(err.message)}</div>`; btn.disabled = false; }
+  };
+}
+async function pageProfile(welcome) {
+  const knownN = Object.keys(S.known).length;
+  app.innerHTML = `${welcome ? `<div class="feedback ok">${icon('check')} Vítej, ${esc(ME.name.split(' ')[0])}! Jsi přihlášený a tvůj pokrok se teď ukládá k účtu.</div>` : ''}
+  <section class="profile-head card">
+    ${ME.avatar ? `<img class="pf-av" src="${esc(ME.avatar)}" alt="" referrerpolicy="no-referrer">` : `<div class="pf-av">${esc((ME.name[0] || '?').toUpperCase())}</div>`}
+    <div><h1>${esc(ME.name)}</h1><p class="muted">${esc(ME.email)} · ${ME.google ? 'přihlášení přes Google' : 'přihlášení e-mailem'}</p></div>
+    <button class="btn" id="logout">${icon('left')} Odhlásit se</button>
+  </section>
+  <div class="stats" style="margin:18px 0">${[['star', S.xp, 'XP'], ['flame', streak(), 'dní v řadě'], ['bookmark', knownN, 'naučených slovíček'], ['target', (S.answered ? Math.round(S.correct / S.answered * 100) : 0) + ' %', 'úspěšnost']].map(([i, b, s]) => `<div class="card pstat">${icon(i)}<div><b>${b}</b><div class="muted">${s}</div></div></div>`).join('')}</div>
+  <h2>Pokrok podle úrovní</h2>
+  <div class="levels">${LEVELS.map(l => `<a class="card level-card" href="#/pokrok"><span class="badge ${l}">${l}</span> <b>${LEVEL_INFO[l].name}</b><div class="muted" style="font-size:.85rem;margin-top:6px">${levelProgress(l)} % splněno</div><div class="progress"><div style="width:${levelProgress(l)}%"></div></div></a>`).join('')}</div>
+  <div class="profile-cols">
+    <section><h2 class="h-ic">${icon('calendar')} Moje doučování</h2><div id="mybook" class="card"><p class="muted">Načítám…</p></div></section>
+    <section><h2 class="h-ic">${icon('trophy')} Žebříček</h2><div id="board" class="card"><p class="muted">Načítám…</p></div></section>
+  </div>`;
+  $('#logout').onclick = async () => {
+    await jfetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+    ME = null; S = defaults(); save(); renderAccountBtn(); renderLevelSwitch(); if (location.hash === '#/ucet') route(); else location.hash = '#/ucet';
+  };
+  try {
+    const [bk, lb] = await Promise.all([jfetch('/api/me/bookings'), jfetch('/api/leaderboard')]);
+    const now = nowLocal(), up = (bk.bookings || []).filter(b => b.start > now), past = (bk.bookings || []).filter(b => b.start <= now);
+    $('#mybook').innerHTML = (up.length ? `<ul class="mybook">${up.map(b => `<li><b>${esc(fmtStart(b.start))}</b><span class="muted">${b.duration} min${b.note ? ' · ' + esc(b.note) : ''}</span></li>`).join('')}</ul>` : '<p class="muted">Nemáš žádný nadcházející termín.</p>')
+      + (past.length ? `<p class="muted small">Proběhlo: ${past.length}</p>` : '') + `<a class="btn primary" href="#/kalendar">${icon('calendar')} Rezervovat termín</a>`;
+    $('#board').innerHTML = lb.top && lb.top.length ? `<ol class="board">${lb.top.map((r, i) => `<li class="${r.name.startsWith(ME.name.split(' ')[0]) ? 'me' : ''}"><span class="pos">${i + 1}</span><span>${esc(r.name)}</span><b>${r.xp} XP</b></li>`).join('')}</ol>` : '<p class="muted">Zatím tu nikdo není. Buď první!</p>';
+  } catch { $('#mybook').innerHTML = '<p class="muted">Nepodařilo se načíst.</p>'; }
+}
+
 function notFound() { app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="#/">Zpět na úvod</a></p>`; }
 
 /* ---------- router ---------- */
 function route() {
-  const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
+  const parts = (location.hash.replace(/^#\/?/, '').split('?')[0] || '').split('/').filter(Boolean);
   const [page, a, b] = parts;
-  $$('.nav a').forEach(x => x.classList.toggle('active', x.dataset.nav === (page || 'home')));
+  $$('.nav a, .account-btn').forEach(x => x.classList.toggle('active', x.dataset.nav === (page || 'home')));
   $('.nav').classList.remove('open');
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   switch (page) {
@@ -832,6 +960,7 @@ function route() {
     case 'cviceni': pageTrainers(a); break;
     case 'situace': a ? pageSituation(a) : pageSituationsList(); break;
     case 'kalendar': a === 'sprava' ? pageAdmin() : pageCalendar(); break;
+    case 'ucet': pageAccount(); break;
     case 'slovesa': pageVerbs(); break;
     case 'pokrok': pageProgress(); break;
     case 'znacka': pageBrand(); break;
@@ -841,5 +970,5 @@ function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
-renderLevelSwitch(); route();
+renderLevelSwitch(); renderAccountBtn(); route(); initAuth();
 })();

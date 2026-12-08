@@ -1,0 +1,193 @@
+/* LangFanatic – uživatelské účty: registrace e-mailem, přihlášení přes Google, relace, ukládání pokroku
+ *   GET  /api/auth/config               {google: true/false}
+ *   GET  /api/auth/me                   přihlášený uživatel + uložený pokrok
+ *   POST /api/auth/register             {name, email, password}
+ *   POST /api/auth/login                {email, password}
+ *   POST /api/auth/logout
+ *   GET  /api/auth/google               přesměrování na Google
+ *   GET  /api/auth/google/callback      návrat z Googlu
+ *   PUT  /api/me/progress               {progress}
+ *   GET  /api/me/bookings               moje rezervace doučování
+ *   GET  /api/leaderboard               žebříček podle XP
+ * Tajné proměnné na Cloudflare: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+ */
+export const AUTH_SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS users (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     email TEXT NOT NULL UNIQUE,
+     name TEXT NOT NULL,
+     pass_hash TEXT, pass_salt TEXT,
+     google_sub TEXT UNIQUE,
+     avatar TEXT,
+     progress TEXT,
+     xp INTEGER NOT NULL DEFAULT 0,
+     created_at TEXT NOT NULL DEFAULT (datetime('now')))`,
+  `CREATE TABLE IF NOT EXISTS sessions (
+     token_hash TEXT PRIMARY KEY,
+     user_id INTEGER NOT NULL,
+     expires_at TEXT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id)`
+];
+
+const COOKIE = 'lf_session';
+const SESSION_DAYS = 60;
+const enc = new TextEncoder();
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const randomHex = n => hex(crypto.getRandomValues(new Uint8Array(n)));
+const sha256 = async s => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+
+const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
+  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers }
+});
+const err = (msg, status = 400) => json({ error: msg }, status);
+
+async function hashPassword(password, saltHex) {
+  const salt = saltHex ? Uint8Array.from(saltHex.match(/../g), h => parseInt(h, 16)) : crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 100000 }, key, 256);
+  return { hash: hex(bits), salt: hex(salt) };
+}
+function sameHex(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+function getCookie(req, name) {
+  const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
+  return m ? decodeURIComponent(m[1]) : null;
+}
+const cookie = (name, value, maxAge) => `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+
+async function createSession(env, userId) {
+  const token = randomHex(32);
+  const expires = new Date(Date.now() + SESSION_DAYS * 864e5).toISOString();
+  await env.DB.prepare('INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?1, ?2, ?3)').bind(await sha256(token), userId, expires).run();
+  return cookie(COOKIE, token, SESSION_DAYS * 86400);
+}
+
+export async function currentUser(req, env) {
+  const token = getCookie(req, COOKIE);
+  if (!token) return null;
+  return await env.DB.prepare(
+    `SELECT u.id, u.email, u.name, u.avatar, u.progress, u.xp, u.google_sub, u.pass_hash IS NOT NULL AS has_password
+     FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?1 AND s.expires_at > ?2`
+  ).bind(await sha256(token), new Date().toISOString()).first();
+}
+const publicUser = u => ({ id: u.id, name: u.name, email: u.email, avatar: u.avatar || null, google: !!u.google_sub, password: !!u.has_password || !!u.pass_hash });
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const cleanName = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+const cleanEmail = s => String(s || '').trim().toLowerCase().slice(0, 120);
+
+function xpOf(progressJson) {
+  try { const p = JSON.parse(progressJson); return Math.max(0, Math.min(1e9, Number(p.xp) || 0)); } catch { return 0; }
+}
+
+export async function handleAuth(req, env, url) {
+  const path = url.pathname.replace(/\/+$/, ''), m = req.method;
+
+  if (path === '/api/auth/config') return json({ google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
+
+  if (path === '/api/auth/me' && m === 'GET') {
+    const u = await currentUser(req, env);
+    if (!u) return json({ user: null });
+    let progress = null; try { progress = u.progress ? JSON.parse(u.progress) : null; } catch {}
+    return json({ user: publicUser(u), progress });
+  }
+
+  if (path === '/api/auth/register' && m === 'POST') {
+    let b; try { b = await req.json(); } catch { return err('Neplatný požadavek.'); }
+    const name = cleanName(b.name), email = cleanEmail(b.email), password = String(b.password || '');
+    if (name.length < 2) return err('Vyplň prosím jméno.');
+    if (!EMAIL_RE.test(email)) return err('Zadej prosím platný e-mail.');
+    if (password.length < 8) return err('Heslo musí mít aspoň 8 znaků.');
+    const exists = await env.DB.prepare('SELECT id, pass_hash FROM users WHERE email = ?1').bind(email).first();
+    if (exists) return err(exists.pass_hash ? 'Účet s tímto e-mailem už existuje. Přihlas se.' : 'Tento e-mail už je registrovaný přes Google. Přihlas se tlačítkem Google.', 409);
+    const { hash, salt } = await hashPassword(password);
+    const progress = b.progress ? JSON.stringify(b.progress).slice(0, 200000) : null;
+    const r = await env.DB.prepare('INSERT INTO users (email, name, pass_hash, pass_salt, progress, xp) VALUES (?1, ?2, ?3, ?4, ?5, ?6)')
+      .bind(email, name, hash, salt, progress, progress ? xpOf(progress) : 0).run();
+    const setCookie = await createSession(env, r.meta.last_row_id);
+    return json({ ok: true }, 200, { 'set-cookie': setCookie });
+  }
+
+  if (path === '/api/auth/login' && m === 'POST') {
+    let b; try { b = await req.json(); } catch { return err('Neplatný požadavek.'); }
+    const email = cleanEmail(b.email), password = String(b.password || '');
+    const u = await env.DB.prepare('SELECT id, pass_hash, pass_salt FROM users WHERE email = ?1').bind(email).first();
+    if (!u || !u.pass_hash) {
+      await hashPassword(password); // stejná doba odpovědi
+      return err(u ? 'Tento účet používá přihlášení přes Google.' : 'Špatný e-mail nebo heslo.', 401);
+    }
+    const { hash } = await hashPassword(password, u.pass_salt);
+    if (!sameHex(hash, u.pass_hash)) return err('Špatný e-mail nebo heslo.', 401);
+    return json({ ok: true }, 200, { 'set-cookie': await createSession(env, u.id) });
+  }
+
+  if (path === '/api/auth/logout' && m === 'POST') {
+    const token = getCookie(req, COOKIE);
+    if (token) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?1').bind(await sha256(token)).run();
+    return json({ ok: true }, 200, { 'set-cookie': cookie(COOKIE, '', 0) });
+  }
+
+  /* ---- Google OAuth ---- */
+  const redirectUri = `${url.origin}/api/auth/google/callback`;
+  if (path === '/api/auth/google' && m === 'GET') {
+    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return Response.redirect(`${url.origin}/#/ucet?chyba=google-neni-nastaven`, 302);
+    const state = randomHex(16);
+    const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: redirectUri, response_type: 'code', scope: 'openid email profile', state, prompt: 'select_account' });
+    return new Response(null, { status: 302, headers: { location: 'https://accounts.google.com/o/oauth2/v2/auth?' + q, 'set-cookie': cookie('lf_oauth', state, 600) } });
+  }
+  if (path === '/api/auth/google/callback' && m === 'GET') {
+    const fail = reason => new Response(null, { status: 302, headers: { location: `${url.origin}/#/ucet?chyba=${reason}`, 'set-cookie': cookie('lf_oauth', '', 0) } });
+    const code = url.searchParams.get('code'), state = url.searchParams.get('state');
+    if (!code || !state || state !== getCookie(req, 'lf_oauth')) return fail('google');
+    const tr = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: redirectUri, grant_type: 'authorization_code' })
+    });
+    if (!tr.ok) return fail('google');
+    const tok = await tr.json();
+    const ur = await fetch('https://openidconnect.googleapis.com/v1/userinfo', { headers: { authorization: 'Bearer ' + tok.access_token } });
+    if (!ur.ok) return fail('google');
+    const g = await ur.json();
+    if (!g.sub || !g.email || g.email_verified === false) return fail('google');
+    const email = cleanEmail(g.email), name = cleanName(g.name || email.split('@')[0]), avatar = String(g.picture || '').slice(0, 500) || null;
+    let u = await env.DB.prepare('SELECT id FROM users WHERE google_sub = ?1').bind(g.sub).first()
+      || await env.DB.prepare('SELECT id FROM users WHERE email = ?1').bind(email).first();
+    if (u) await env.DB.prepare('UPDATE users SET google_sub = ?1, avatar = COALESCE(avatar, ?2) WHERE id = ?3').bind(g.sub, avatar, u.id).run();
+    else {
+      const r = await env.DB.prepare('INSERT INTO users (email, name, google_sub, avatar) VALUES (?1, ?2, ?3, ?4)').bind(email, name, g.sub, avatar).run();
+      u = { id: r.meta.last_row_id };
+    }
+    const headers = new Headers({ location: `${url.origin}/#/ucet?vitej=1` });
+    headers.append('set-cookie', await createSession(env, u.id));
+    headers.append('set-cookie', cookie('lf_oauth', '', 0));
+    return new Response(null, { status: 302, headers });
+  }
+
+  /* ---- data přihlášeného uživatele ---- */
+  if (path === '/api/leaderboard' && m === 'GET') {
+    const { results } = await env.DB.prepare('SELECT name, xp FROM users WHERE xp > 0 ORDER BY xp DESC LIMIT 10').all();
+    return json({ top: results.map(r => ({ name: r.name.split(' ')[0] + (r.name.split(' ')[1] ? ' ' + r.name.split(' ')[1][0] + '.' : ''), xp: r.xp })) });
+  }
+  if (path.startsWith('/api/me/')) {
+    const u = await currentUser(req, env);
+    if (!u) return err('Nejsi přihlášený.', 401);
+    if (path === '/api/me/progress' && m === 'PUT') {
+      const body = await req.text();
+      if (body.length > 200000) return err('Pokrok je příliš velký.', 413);
+      let p; try { p = JSON.parse(body).progress; } catch { return err('Neplatný požadavek.'); }
+      if (!p || typeof p !== 'object') return err('Chybí pokrok.');
+      const s = JSON.stringify(p);
+      await env.DB.prepare('UPDATE users SET progress = ?1, xp = ?2 WHERE id = ?3').bind(s, xpOf(s), u.id).run();
+      return json({ ok: true });
+    }
+    if (path === '/api/me/bookings' && m === 'GET') {
+      const { results } = await env.DB.prepare(`SELECT id, start, duration, note FROM slots WHERE user_id = ?1 ORDER BY start DESC LIMIT 50`).bind(u.id).all();
+      return json({ bookings: results });
+    }
+  }
+  return null;
+}

@@ -32,7 +32,7 @@ p{margin:.5em 0 .9em}
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .nav{display:flex;gap:2px;flex:1;flex-wrap:wrap}
-.nav a{padding:7px 12px;border-radius:9px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.nav a{padding:7px 9px;border-radius:9px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;white-space:nowrap}
 .nav a:hover{color:var(--ink);background:var(--bg)}
 .nav a.active{color:var(--brand);background:var(--brand-soft)}
 .menu-btn{display:none;margin-left:auto;background:none;border:0;color:var(--ink);cursor:pointer;width:44px;height:44px;padding:10px}
@@ -44,6 +44,7 @@ p{margin:.5em 0 .9em}
   .nav{display:none;flex-basis:100%;flex-direction:column}
   .nav.open{display:flex}
   .level-switch{order:2}
+  .account-btn{order:2;margin-left:auto}
 }
 .footer{border-top:1px solid var(--line);background:var(--card);color:var(--muted);font-size:.9rem}
 .footer-in{max-width:1120px;margin:0 auto;padding:26px 20px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
@@ -297,3 +298,46 @@ p{margin:.5em 0 .9em}
   .admin-grid{grid-template-columns:44px repeat(7,minmax(44px,1fr))}
   .cal-nav .dur{margin-left:0}
 }
+
+/* ---------- účet ---------- */
+.account-btn{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);padding:4px 10px 4px 4px;border:1px solid var(--line);border-radius:99px;background:var(--card);min-height:38px}
+.account-btn:hover,.account-btn.active{border-color:var(--brand)}
+.account-btn .ic{width:20px;height:20px;margin-left:6px;color:var(--brand)}
+.account-btn img,.account-btn .av{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.account-btn .av{display:grid;place-items:center;background:var(--brand);color:#fff;font-weight:800;font-size:.9rem}
+.ab-t{display:flex;flex-direction:column;line-height:1.1}.ab-t b{font-size:.88rem}.ab-t small{font-size:.72rem;color:var(--muted);font-weight:600}
+.auth-wrap{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:start;margin-top:12px}
+.auth-perks{list-style:none;padding:0;display:grid;gap:12px;margin-top:22px}
+.auth-perks li{display:flex;gap:10px;align-items:center;font-weight:600}.auth-perks .ic{color:var(--brand)}
+.auth-card{padding:24px;display:grid;gap:16px}
+.auth-tabs{margin:0}
+.google-btn{justify-content:center;gap:10px;width:100%;font-weight:700}
+.google-btn.disabled{opacity:.55}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.auth-form{display:grid;gap:14px}
+.auth-form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+.auth-form input{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.auth-form input:focus{outline:2px solid var(--brand);border-color:transparent}
+.auth-form small{font-weight:500}
+.profile-head{display:flex;align-items:center;gap:18px;padding:22px;margin-top:6px}
+.profile-head h1{margin:0}.profile-head p{margin:4px 0 0}.profile-head .btn{margin-left:auto}
+.pf-av{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;background:var(--brand);color:#fff;font-size:1.6rem;font-weight:800}
+.profile-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.profile-cols .card{padding:18px}
+.mybook{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px}
+.mybook li{display:flex;flex-direction:column;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.board{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.board li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px}
+.board li.me{background:var(--brand-soft)}
+.board .pos{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:800;font-size:.85rem}
+.board li:nth-child(1) .pos{background:var(--brand);color:#fff}
+.board b{margin-left:auto}
+.feedback.ok{display:flex;gap:8px;align-items:center}
+@media (max-width:860px){
+  .auth-wrap,.profile-cols{grid-template-columns:1fr}
+  .profile-head{flex-wrap:wrap}.profile-head .btn{margin-left:0}
+  .ab-t small{display:none}
+}
+a.level-card{text-decoration:none;color:inherit}
+@media (min-width:861px) and (max-width:1280px){.topbar{gap:14px}.nav a[data-nav=home]{display:none}}
