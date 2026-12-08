@@ -208,3 +208,25 @@ p{margin:.5em 0 .9em}
 .icon-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
 .icon-grid div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.72rem;color:var(--muted)}
 .icon-grid .ic{width:24px;height:24px;color:var(--ink)}
+/* about */
+.about-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,48px);box-shadow:var(--shadow)}
+.about-hero h1{margin-top:0}
+.about-lead{font-size:1.12rem;color:var(--muted);max-width:560px}
+.about-figure{background:var(--brand);border-radius:18px;padding:36px 26px;display:flex;flex-direction:column;gap:18px;justify-content:center;min-height:260px}
+.af-row{display:flex;flex-wrap:wrap;gap:8px}
+.af-chip{background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:800;font-size:1.2rem}
+.af-chip.v{background:var(--ink);color:#fff}
+.af-note{background:rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:12px 14px;font-weight:600;display:flex;gap:10px;align-items:flex-start}
+@media (max-width:760px){.about-hero{grid-template-columns:1fr}}
+.about-text{font-size:1.05rem;max-width:820px}
+.about-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.about-nums div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.about-nums b{display:block;font-size:2.2rem;font-weight:800;color:var(--brand);letter-spacing:-.03em;line-height:1.1}
+.about-nums span{color:var(--muted);font-size:.92rem}
+.about-cta{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.about-cta>div{flex:1 1 380px}.about-cta h3{margin-top:0}
+.home-about{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.home-about>div:nth-child(2){flex:1 1 320px}.home-about h3{margin:0 0 2px}.home-about p{margin:0}
+.tile-icon{width:48px;height:48px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.tile-icon .ic{width:24px;height:24px}
+@media (min-width:900px){.about-values{grid-template-columns:repeat(3,1fr)}}

@@ -286,6 +286,11 @@ function pageHome() {
       <div class="muted" style="font-size:.85rem">${GRAMMAR.filter(t => t.level === l).length} témat gramatiky · ${VOCAB.filter(t => t.level === l).reduce((a, t) => a + t.words.length, 0)} slovíček</div>
       <div class="progress"><div style="width:${levelProgress(l)}%"></div></div>
     </button>`).join('')}</div>
+  <section class="card home-about">
+    <div class="tile-icon">${icon('heart')}</div>
+    <div><h3>Proč LangFanatic?</h3><p class="muted">Vznikl, aby studentům pomohl s němčinou a zjednodušil jim studium. Nejde nám o biflování, ale o to, abys němčině opravdu porozuměl jako celku.</p></div>
+    <a class="btn" href="#/o-projektu">Více o projektu ${icon('right')}</a>
+  </section>
   <h2>Co tu najdeš</h2>
   <div class="grid">
     <a class="tile" href="#/gramatika"><div class="icon">${icon('book')}</div><h3>Gramatika</h3><p>Jasný výklad v češtině, tabulky, příklady a cvičení ke každému tématu.</p></a>
@@ -523,6 +528,48 @@ function pageBrand() {
     <div class="card"><h3>${icon('flame')} Motivujeme, nestresujeme</h3><p class="muted">Chyba je součást učení. Chválíme pokrok, ne dokonalost.</p></div>
   </div>`;
 }
+
+function pageAbout() {
+  const g = GRAMMAR.length, ex = GRAMMAR.reduce((a, t) => a + t.exercises.length, 0), w = allWords().length;
+  app.innerHTML = `
+  <section class="about-hero">
+    <div>
+      <h1>Němčinu chceme pochopit, ne se ji jen nazpaměť učit</h1>
+      <p class="about-lead">LangFanatic vznikl, aby pomohl studentům s němčinou. Chceme studium zjednodušit tak, aby každý pochopil, jak němčina funguje jako celek, a nejen si zapamatoval pár pravidel před písemkou.</p>
+      <div class="btn-row"><a class="btn primary" href="#/gramatika">${icon('book')} Začít s gramatikou</a><a class="btn" href="#/slovicka">${icon('cards')} Slovíčka</a></div>
+    </div>
+    <div class="about-figure" aria-hidden="true">
+      <div class="af-row"><span class="af-chip">Ich</span><span class="af-chip v">habe</span><span class="af-chip">gestern</span><span class="af-chip v">gelernt</span></div>
+      <div class="af-note">${icon('bulb')} Sloveso na 2. místě, příčestí na konci. Jedno pravidlo, stovky vět.</div>
+    </div>
+  </section>
+  <h2>Proč LangFanatic vznikl</h2>
+  <div class="about-text card">
+    <p>Spousta studentů zná ten pocit: učebnice je plná tabulek, pravidel a výjimek, ale chybí jim souvislosti. Člověk se naučí koncovky na test a za týden je zapomene. Němčina pak působí jako sbírka náhodných pravidel.</p>
+    <p>LangFanatic vznikl, aby to změnil. Každé téma vysvětlujeme česky, jednoduše a na příkladech z běžného života. Ukazujeme, <b>proč</b> se věci dějí a jak spolu souvisejí: že slovosled s vedlejší větou, perfektum i modální slovesa stojí na stejném principu větného rámce, nebo že akuzativ a dativ mají logiku, kterou se dá pochopit.</p>
+    <p>Cílem je, aby student němčině <b>rozuměl</b>. Když pochopíš systém, každé nové téma na něj jen navazuje a učení jde mnohem rychleji.</p>
+  </div>
+  <h2>Na čem stavíme</h2>
+  <div class="brand-grid about-values">
+    <div class="card"><h3>${icon('message')} Srozumitelně a česky</h3><p class="muted">Bez zbytečných odborných pojmů. Gramatiku vysvětlujeme tak, jak by ji vysvětlil kamarád, který jí rozumí.</p></div>
+    <div class="card"><h3>${icon('layers2')} Souvislosti, ne izolovaná pravidla</h3><p class="muted">Témata na sebe navazují od A1 do B2. Vidíš, jak nové učivo zapadá do toho, co už znáš.</p></div>
+    <div class="card"><h3>${icon('target')} Hned si to vyzkoušíš</h3><p class="muted">Každé téma končí interaktivním cvičením. Okamžitě vidíš, co umíš, a chyby si můžeš procvičit znovu.</p></div>
+    <div class="card"><h3>${icon('volume')} Slyšíš, jak se to říká</h3><p class="muted">Příklady a slovíčka mají výslovnost, takže se učíš i poslouchat a mluvit.</p></div>
+    <div class="card"><h3>${icon('tag')} Barvy, které pomáhají</h3><p class="muted">Členy der, die, das mají vlastní barvy. Rod si zapamatuješ očima, ne jen biflováním.</p></div>
+    <div class="card"><h3>${icon('heart')} Zdarma a bez registrace</h3><p class="muted">Stačí otevřít web a začít. Pokrok se ukládá ve tvém prohlížeči.</p></div>
+  </div>
+  <h2>Co tu teď najdeš</h2>
+  <div class="about-nums">
+    <div><b>${g}</b><span>témat gramatiky</span></div>
+    <div><b>${ex}</b><span>interaktivních cvičení</span></div>
+    <div><b>${w}</b><span>slovíček s příklady</span></div>
+    <div><b>${VERBS.length}</b><span>sloves v přehledu</span></div>
+  </div>
+  <div class="card about-cta">
+    <div><h3>Pro koho je LangFanatic</h3><p class="muted">Pro studenty středních a vysokých škol, pro ty, kdo se chystají na maturitu nebo zkoušku Goethe-Zertifikat, a pro každého, kdo chce němčině konečně porozumět. Projekt dál roste a přibývat budou další témata a cvičení.</p></div>
+    <a class="btn primary" href="#/">${icon('right')} Vybrat si úroveň</a>
+  </div>`;
+}
 function notFound() { app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="#/">Zpět na úvod</a></p>`; }
 
 /* ---------- router ---------- */
@@ -540,6 +587,7 @@ function route() {
     case 'slovesa': pageVerbs(); break;
     case 'pokrok': pageProgress(); break;
     case 'znacka': pageBrand(); break;
+    case 'o-projektu': pageAbout(); break;
     default: notFound();
   }
   window.scrollTo(0, 0);
