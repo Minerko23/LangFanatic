@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LangFanatic – němčina od A1 do B2</title>
+  <meta name="description" content="LangFanatic: naučte se německy od A1 do B2. Přehledy gramatiky, slovíčka, kartičky a interaktivní cvičení zdarma.">
+  <meta name="theme-color" content="#1f2a44">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='33' fill='%23111'/><rect y='33' width='100' height='34' fill='%23dd0000'/><rect y='67' width='100' height='33' fill='%23ffce00'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/"><span class="flag"></span><span>Lang<b>Fanatic</b></span></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#/" data-nav="home">Domů</a>
+      <a href="#/gramatika" data-nav="gramatika">Gramatika</a>
+      <a href="#/slovicka" data-nav="slovicka">Slovíčka</a>
+      <a href="#/cviceni" data-nav="cviceni">Cvičení</a>
+      <a href="#/slovesa" data-nav="slovesa">Slovesa</a>
+      <a href="#/pokrok" data-nav="pokrok">Můj pokrok</a>
+    </nav>
+    <div class="level-switch" role="group" aria-label="Úroveň"></div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer class="footer">
+    <p>LangFanatic · němčina pro Čechy od A1 do B2 · pokrok se ukládá jen ve vašem prohlížeči</p>
+  </footer>
+  <script src="js/data/core.js"></script>
+  <script src="js/data/grammar-a1.js"></script>
+  <script src="js/data/grammar-a2.js"></script>
+  <script src="js/data/grammar-b1.js"></script>
+  <script src="js/data/grammar-b2.js"></script>
+  <script src="js/data/vocab-a1.js"></script>
+  <script src="js/data/vocab-a2.js"></script>
+  <script src="js/data/vocab-b1.js"></script>
+  <script src="js/data/vocab-b2.js"></script>
+  <script src="js/data/verbs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

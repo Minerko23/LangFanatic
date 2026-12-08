@@ -1,0 +1,496 @@
+/* LangFanatic – aplikace (bez závislostí, bez build kroku) */
+(() => {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sample = (a, n) => shuffle(a).slice(0, n);
+const LEVELS = ['A1', 'A2', 'B1', 'B2'];
+const LEVEL_INFO = {
+  A1: { name: 'Začátečník', desc: 'Pozdravy, představení, čísla, rodina, nákup, základní věty v přítomném čase.' },
+  A2: { name: 'Mírně pokročilý', desc: 'Minulý čas, dativ, vedlejší věty, cestování, zdraví, popis lidí a věcí.' },
+  B1: { name: 'Středně pokročilý', desc: 'Préteritum, skloňování přídavných jmen, vztažné věty, konjunktiv, trpný rod.' },
+  B2: { name: 'Pokročilý', desc: 'Nepřímá řeč, složité pasivní a participiální konstrukce, odborná a abstraktní slovní zásoba.' }
+};
+const { grammar: GRAMMAR, vocab: VOCAB, verbs: VERBS } = window.LF;
+const app = $('#app');
+
+/* ---------- úložiště pokroku ---------- */
+const KEY = 'langfanatic-v1';
+const defaults = () => ({ level: 'A1', grammar: {}, vocab: {}, known: {}, xp: 0, days: [], answered: 0, correct: 0 });
+let S;
+try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = defaults(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const today = () => new Date().toISOString().slice(0, 10);
+function touchDay() { const d = today(); if (!S.days.includes(d)) { S.days.push(d); S.days = S.days.slice(-400); } }
+function streak() {
+  const set = new Set(S.days); let n = 0; const d = new Date();
+  if (!set.has(d.toISOString().slice(0, 10))) d.setDate(d.getDate() - 1);
+  while (set.has(d.toISOString().slice(0, 10))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function record(ok) { S.answered++; if (ok) { S.correct++; S.xp += 10; } touchDay(); save(); }
+
+/* ---------- výslovnost ---------- */
+let deVoice = null;
+function pickVoice() { const vs = speechSynthesis.getVoices(); deVoice = vs.find(v => v.lang === 'de-DE') || vs.find(v => v.lang && v.lang.startsWith('de')) || null; }
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/\(.*?\)/g, ''));
+  u.lang = 'de-DE'; u.rate = .9; if (deVoice) u.voice = deVoice;
+  speechSynthesis.speak(u);
+}
+const speakBtn = text => `<button class="speak" data-say="${esc(text)}" title="Přehrát výslovnost" aria-label="Přehrát">🔊</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); e.stopPropagation(); speak(b.dataset.say); } });
+
+/* ---------- pomůcky pro slovíčka ---------- */
+function gender(de) {
+  if (/^der /.test(de)) return 'm'; if (/^die /.test(de)) return 'f'; if (/^das /.test(de)) return 'n';
+  return '';
+}
+function colorWord(de) {
+  const g = gender(de);
+  if (!g) return esc(de);
+  const [art, ...rest] = de.split(' ');
+  return `<span class="${g}">${art}</span> ${esc(rest.join(' '))}`;
+}
+const allWords = (upTo) => VOCAB.filter(t => !upTo || LEVELS.indexOf(t.level) <= LEVELS.indexOf(upTo)).flatMap(t => t.words.map(w => ({ ...w, topic: t.id, level: t.level })));
+
+/* ---------- porovnání odpovědí ---------- */
+const norm = s => String(s).toLowerCase().replace(/[.,!?;:„“"()…]/g, ' ').replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+const translit = s => s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+function compare(given, answers) {
+  const g = norm(given);
+  if (!g) return { ok: false };
+  for (const a of answers) { if (norm(a) === g) return { ok: true }; }
+  for (const a of answers) { if (translit(norm(a)) === translit(g)) return { ok: true, note: 'Pozor na přehlásky a ß: správně je „' + a + '“.' }; }
+  return { ok: false };
+}
+const fmtQ = q => esc(q).replace(/_{2,}/g, '<span class="gap">…</span>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+
+/* ---------- typy cvičení ---------- */
+const TYPE_LABEL = { choice: 'Vyber správnou možnost', input: 'Doplň', order: 'Seřaď slova do věty', match: 'Spoj dvojice' };
+const TYPES = {
+  choice: {
+    render(body, ex, done) {
+      body.append(h(`<div class="quiz-q">${fmtQ(ex.q)}</div>`));
+      const opts = h('<div class="opts"></div>');
+      shuffle(ex.options).forEach(o => {
+        const b = h(`<button class="opt">${esc(o)}</button>`);
+        b.onclick = () => {
+          const ok = o === ex.answer;
+          $$('.opt', opts).forEach(x => { x.disabled = true; if (x.textContent === ex.answer) x.classList.add('ok'); });
+          if (!ok) b.classList.add('bad');
+          done(ok, ex.answer);
+        };
+        opts.append(b);
+      });
+      body.append(opts);
+      return { needsCheck: false };
+    }
+  },
+  input: {
+    render(body, ex, done) {
+      body.append(h(`<div class="quiz-q">${fmtQ(ex.q)}</div>`));
+      const inp = h('<input class="answer-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Napiš odpověď…">');
+      body.append(inp, umlautBar(inp));
+      setTimeout(() => inp.focus(), 30);
+      return {
+        needsCheck: true, input: inp,
+        check() {
+          const r = compare(inp.value, ex.answer);
+          inp.classList.add(r.ok ? 'ok' : 'bad'); inp.disabled = true;
+          done(r.ok, ex.answer[0], r.note);
+        }
+      };
+    }
+  },
+  order: {
+    render(body, ex, done) {
+      const words = ex.answer[0].replace(/[.,!?]/g, '').split(/\s+/).filter(Boolean);
+      body.append(h(`<div class="quiz-q">Sestav větu:</div>`));
+      const target = h('<div class="chips target"></div>'), pool = h('<div class="chips"></div>');
+      let order = shuffle(words.map((w, i) => ({ w, i })));
+      if (order.map(x => x.w).join(' ') === words.join(' ') && words.length > 1) order = order.reverse();
+      order.forEach(item => {
+        const c = h(`<button class="chip">${esc(item.w)}</button>`);
+        c.onclick = () => { (c.parentNode === pool ? target : pool).append(c); };
+        pool.append(c);
+      });
+      body.append(target, pool);
+      return {
+        needsCheck: true,
+        check() {
+          const given = $$('.chip', target).map(c => c.textContent).join(' ');
+          const r = compare(given, ex.answer);
+          $$('.chip', body).forEach(c => c.disabled = true);
+          target.style.borderColor = r.ok ? 'var(--ok)' : 'var(--bad)';
+          done(r.ok, ex.answer[0]);
+        }
+      };
+    }
+  },
+  match: {
+    render(body, ex, done) {
+      body.append(h(`<div class="quiz-q">Spoj, co k sobě patří:</div>`));
+      const grid = h('<div class="match"></div>');
+      const L = shuffle(ex.pairs.map((p, i) => ({ t: p[0], i }))), R = shuffle(ex.pairs.map((p, i) => ({ t: p[1], i })));
+      const colL = h('<div style="display:grid;gap:8px"></div>'), colR = h('<div style="display:grid;gap:8px"></div>');
+      let sel = null, mistakes = 0, found = 0;
+      const mk = (item, side) => {
+        const b = h(`<button class="opt">${esc(item.t)}</button>`); b.dataset.i = item.i; b.dataset.side = side;
+        b.onclick = () => {
+          if (b.classList.contains('done')) return;
+          if (side === 'L') speak(item.t);
+          if (!sel || sel.dataset.side === side) { $$('.sel', grid).forEach(x => x.classList.remove('sel')); sel = b; b.classList.add('sel'); return; }
+          if (sel.dataset.i === b.dataset.i) {
+            [sel, b].forEach(x => { x.classList.remove('sel'); x.classList.add('done'); x.disabled = true; });
+            found++; sel = null;
+            if (found === ex.pairs.length) done(mistakes === 0, null, mistakes ? `Počet chyb: ${mistakes}` : '');
+          } else {
+            mistakes++; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400);
+          }
+        };
+        return b;
+      };
+      L.forEach(x => colL.append(mk(x, 'L'))); R.forEach(x => colR.append(mk(x, 'R')));
+      grid.append(colL, colR); body.append(grid);
+      return { needsCheck: false };
+    }
+  }
+};
+function umlautBar(inp) {
+  const bar = h('<div class="umlauts"></div>');
+  ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].forEach(ch => {
+    const b = h(`<button type="button" tabindex="-1">${ch}</button>`);
+    b.onclick = () => { const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? s; inp.value = inp.value.slice(0, s) + ch + inp.value.slice(e); inp.focus(); inp.setSelectionRange(s + 1, s + 1); };
+    bar.append(b);
+  });
+  return bar;
+}
+
+/* ---------- engine kvízu ---------- */
+function runQuiz(root, items, opts = {}) {
+  let i = 0, score = 0; const wrong = [];
+  root.innerHTML = '';
+  const wrap = h('<div class="quiz"></div>'); root.append(wrap);
+  const render = () => {
+    if (i >= items.length) return finish();
+    const ex = items[i];
+    wrap.innerHTML = `
+      <div class="quiz-top"><span>${i + 1} / ${items.length}</span><div class="progress"><div style="width:${i / items.length * 100}%"></div></div><span>✓ ${score}</span></div>
+      <div class="quiz-type">${ex.label || TYPE_LABEL[ex.type]}</div>
+      <div class="quiz-body"></div>
+      <div class="feedback hidden"></div>
+      <div class="quiz-actions"><button class="btn primary check">Zkontrolovat</button><button class="btn primary next hidden">Další →</button></div>`;
+    const body = $('.quiz-body', wrap), fb = $('.feedback', wrap), checkBtn = $('.check', wrap), nextBtn = $('.next', wrap);
+    let answered = false;
+    const done = (ok, correct, note) => {
+      if (answered) return; answered = true;
+      if (ok) score++; else wrong.push({ ex, correct });
+      record(ok);
+      fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
+      fb.innerHTML = (ok ? '✓ Správně!' : '✗ Špatně.' + (correct ? ` Správně: <b>${esc(correct)}</b>` : '')) +
+        (note ? `<span class="why">${esc(note)}</span>` : '') + (ex.explain ? `<span class="why">💡 ${esc(ex.explain)}</span>` : '');
+      if (correct && /[a-zäöüß]/i.test(correct) && ex.speakAnswer !== false) fb.insertAdjacentHTML('beforeend', ' ' + speakBtn(ex.sayText || fullSentence(ex, correct)));
+      checkBtn.classList.add('hidden'); nextBtn.classList.remove('hidden'); nextBtn.focus();
+    };
+    const api = TYPES[ex.type].render(body, ex, done);
+    if (!api.needsCheck) checkBtn.classList.add('hidden');
+    checkBtn.onclick = () => api.check();
+    if (api.input) api.input.addEventListener('keydown', e => { if (e.key === 'Enter' && !answered) { e.preventDefault(); api.check(); } });
+    nextBtn.onclick = () => { i++; render(); };
+  };
+  const finish = () => {
+    const pct = Math.round(score / items.length * 100);
+    const msg = pct === 100 ? 'Perfektní! 🏆' : pct >= 80 ? 'Výborně! 🎉' : pct >= 50 ? 'Dobrá práce, ještě trochu procvičit. 💪' : 'Nevzdávej to – zopakuj si výklad a zkus to znovu. 📚';
+    wrap.innerHTML = `<div class="result"><div class="big">${pct} %</div><p>${score} z ${items.length} správně · ${msg}</p>
+      <div class="btn-row" style="justify-content:center"><button class="btn primary again">Znovu</button>${wrong.length ? '<button class="btn redo">Procvičit chyby</button>' : ''}${opts.nextHref ? `<a class="btn gold" href="${opts.nextHref}">${opts.nextLabel || 'Pokračovat'} →</a>` : ''}</div>
+      ${wrong.length ? `<div class="mistakes"><h3>Tvoje chyby</h3><ul>${wrong.map(w => `<li>${fmtQ(w.ex.q || (w.ex.type === 'match' ? 'Spojování dvojic' : 'Seřazení věty'))}${w.correct ? ` → <b>${esc(w.correct)}</b>` : ''}</li>`).join('')}</ul></div>` : ''}</div>`;
+    $('.again', wrap).onclick = () => runQuiz(root, opts.regenerate ? opts.regenerate() : shuffleKeepMatch(items), opts);
+    const redo = $('.redo', wrap); if (redo) redo.onclick = () => runQuiz(root, wrong.map(w => w.ex), { ...opts, onFinish: null });
+    if (opts.onFinish) opts.onFinish(pct);
+  };
+  render();
+}
+const shuffleKeepMatch = items => shuffle(items);
+function fullSentence(ex, correct) {
+  if (ex.type === 'order') return correct;
+  if (!ex.q || !/_{2,}/.test(ex.q) || /[:=→]/.test(ex.q)) return correct;
+  const parts = correct.split(' … ');
+  let i = 0;
+  return ex.q.replace(/\s*\(.*?\)/g, '').replace(/_{2,}/g, () => parts[i++] ?? '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+}
+
+/* ---------- hlavička ---------- */
+function renderLevelSwitch() {
+  const el = $('.level-switch'); el.innerHTML = '';
+  LEVELS.forEach(l => {
+    const b = h(`<button class="${S.level === l ? 'active' : ''}" title="Úroveň ${l}">${l}</button>`);
+    b.onclick = () => { S.level = l; save(); renderLevelSwitch(); route(); };
+    el.append(b);
+  });
+}
+$('.menu-btn').onclick = e => { const n = $('.nav'); n.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', n.classList.contains('open')); };
+
+/* ---------- stránky ---------- */
+function levelTabs(current, onPick) {
+  const t = h('<div class="tabs"></div>');
+  LEVELS.forEach(l => { const b = h(`<button class="${l === current ? 'active' : ''}">${l} · ${LEVEL_INFO[l].name}</button>`); b.onclick = () => onPick(l); t.append(b); });
+  return t;
+}
+const pill = v => v == null ? '' : `<span class="score-pill ${v < 60 ? 'low' : ''}">${v} %</span>`;
+function levelProgress(l) {
+  const g = GRAMMAR.filter(t => t.level === l), v = VOCAB.filter(t => t.level === l);
+  const total = g.length + v.length; if (!total) return 0;
+  const done = g.filter(t => (S.grammar[t.id] || 0) >= 70).length + v.filter(t => (S.vocab[t.id] || 0) >= 70).length;
+  return Math.round(done / total * 100);
+}
+
+function pageHome() {
+  const words = allWords().length, knownN = Object.keys(S.known).length;
+  app.innerHTML = `
+  <section class="hero">
+    <h1>Němčina od A1 do B2 – srozumitelně a česky</h1>
+    <p>Přehledy gramatiky s tabulkami a příklady, ${words} slovíček s výslovností, kartičky a stovky interaktivních cvičení. Vše zdarma, bez registrace – pokrok se ukládá ve tvém prohlížeči.</p>
+    <div class="btn-row"><a class="btn gold" href="#/gramatika">Začít s gramatikou</a><a class="btn" href="#/slovicka">Procvičit slovíčka</a></div>
+    <div class="stats">
+      <div class="stat"><b>${streak()}</b><span>dní v řadě 🔥</span></div>
+      <div class="stat"><b>${S.xp}</b><span>body XP</span></div>
+      <div class="stat"><b>${knownN}</b><span>naučená slovíčka</span></div>
+      <div class="stat"><b>${S.answered ? Math.round(S.correct / S.answered * 100) : 0} %</b><span>úspěšnost</span></div>
+    </div>
+  </section>
+  <h2>Vyber si úroveň</h2>
+  <div class="levels">${LEVELS.map(l => `
+    <button class="card level-card ${S.level === l ? 'active' : ''}" data-l="${l}">
+      <span class="badge ${l}">${l}</span> <b>${LEVEL_INFO[l].name}</b>
+      <p class="muted" style="font-size:.92rem">${LEVEL_INFO[l].desc}</p>
+      <div class="muted" style="font-size:.85rem">${GRAMMAR.filter(t => t.level === l).length} témat gramatiky · ${VOCAB.filter(t => t.level === l).reduce((a, t) => a + t.words.length, 0)} slovíček</div>
+      <div class="progress"><div style="width:${levelProgress(l)}%"></div></div>
+    </button>`).join('')}</div>
+  <h2>Co tu najdeš</h2>
+  <div class="grid">
+    <a class="tile" href="#/gramatika"><div class="icon">📘</div><h3>Gramatika</h3><p>Jasný výklad v češtině, tabulky, příklady a cvičení ke každému tématu.</p></a>
+    <a class="tile" href="#/slovicka"><div class="icon">🗂️</div><h3>Slovíčka</h3><p>Tematické seznamy se členy v barvách, kartičky, kvízy a psaní.</p></a>
+    <a class="tile" href="#/cviceni"><div class="icon">🎯</div><h3>Trenažéry</h3><p>der/die/das, časování sloves, nepravidelná slovesa a souhrnné testy.</p></a>
+    <a class="tile" href="#/slovesa"><div class="icon">📋</div><h3>Tabulka sloves</h3><p>Přehled nejdůležitějších sloves: přítomný čas, préteritum, perfektum.</p></a>
+  </div>
+  <h2>Doporučujeme teď (${S.level})</h2>
+  <div class="grid">${recommend().map(tile).join('')}</div>`;
+  $$('.level-card').forEach(b => b.onclick = () => { S.level = b.dataset.l; save(); renderLevelSwitch(); pageHome(); });
+}
+function recommend() {
+  const g = GRAMMAR.filter(t => t.level === S.level), v = VOCAB.filter(t => t.level === S.level);
+  const ng = g.filter(t => S.grammar[t.id] == null).slice(0, 2), nv = v.filter(t => S.vocab[t.id] == null).slice(0, 2);
+  const out = [...ng.map(t => ({ kind: 'g', t })), ...nv.map(t => ({ kind: 'v', t }))];
+  if (!out.length) return [...g.slice(0, 2).map(t => ({ kind: 'g', t })), ...v.slice(0, 2).map(t => ({ kind: 'v', t }))];
+  return out;
+}
+function tile({ kind, t }) {
+  if (kind === 'g') return `<a class="tile" href="#/gramatika/${t.id}">${pill(S.grammar[t.id])}<span class="badge ${t.level}">${t.level}</span><h3 style="margin-top:6px">${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`;
+  const known = t.words.filter(w => S.known[w.de]).length;
+  return `<a class="tile" href="#/slovicka/${t.id}">${pill(S.vocab[t.id])}<div class="icon">${t.icon}</div><span class="badge ${t.level}">${t.level}</span><h3 style="margin-top:6px">${esc(t.title)}</h3><p>${t.words.length} slovíček · umíš ${known}</p></a>`;
+}
+
+function pageGrammarList() {
+  app.innerHTML = `<h1>Gramatika</h1><p class="muted">Každé téma má výklad s tabulkami a příklady a pod ním interaktivní cvičení. Téma je splněné, když dosáhneš alespoň 70 %.</p>`;
+  app.append(levelTabs(S.level, l => { S.level = l; save(); renderLevelSwitch(); pageGrammarList(); }));
+  app.append(h(`<div class="grid">${GRAMMAR.filter(t => t.level === S.level).map(t => tile({ kind: 'g', t })).join('')}</div>`));
+}
+function pageGrammar(id) {
+  const t = GRAMMAR.find(x => x.id === id); if (!t) return notFound();
+  const list = GRAMMAR.filter(x => x.level === t.level), idx = list.indexOf(t), next = list[idx + 1];
+  app.innerHTML = `<div class="crumbs"><a href="#/gramatika">Gramatika</a> › ${t.level}</div>
+  <div class="lesson">
+    <div><span class="badge ${t.level}">${t.level}</span><h1>${esc(t.title)}</h1><p class="muted">${esc(t.summary)}</p></div>
+    <article class="card explain">${t.html}</article>
+    <section><h2>🎯 Procvič si to (${t.exercises.length} úloh)</h2><div id="quiz"></div></section>
+    <div class="btn-row">${idx > 0 ? `<a class="btn" href="#/gramatika/${list[idx - 1].id}">← ${esc(list[idx - 1].title)}</a>` : ''}${next ? `<a class="btn" href="#/gramatika/${next.id}">${esc(next.title)} →</a>` : ''}</div>
+  </div>`;
+  addSpeakers($('.explain'));
+  runQuiz($('#quiz'), t.exercises.slice(), {
+    onFinish: pct => { S.grammar[t.id] = Math.max(S.grammar[t.id] || 0, pct); save(); },
+    nextHref: next ? '#/gramatika/' + next.id : null, nextLabel: 'Další téma'
+  });
+}
+function addSpeakers(root) {
+  $$('.ex p', root).forEach(p => {
+    const de = p.querySelector('.de') || p;
+    const txt = (de.dataset.say || de.textContent).split('–')[0].split('(')[0].trim();
+    if (txt) p.insertAdjacentHTML('beforeend', ' ' + speakBtn(txt));
+  });
+}
+
+function pageVocabList() {
+  app.innerHTML = `<h1>Slovíčka</h1><p class="muted">Podstatná jména mají člen v barvě: <span class="m">der</span> (mužský rod), <span class="f">die</span> (ženský), <span class="n">das</span> (střední). Kliknutím na 🔊 uslyšíš výslovnost.</p>
+  <input class="search" type="search" placeholder="🔍 Hledat slovíčko česky nebo německy…" aria-label="Hledat"><div id="sres"></div>`;
+  const tabs = levelTabs(S.level, l => { S.level = l; save(); renderLevelSwitch(); pageVocabList(); });
+  app.append(tabs);
+  app.append(h(`<div class="grid">${VOCAB.filter(t => t.level === S.level).map(t => tile({ kind: 'v', t })).join('')}</div>`));
+  const inp = $('.search'), res = $('#sres');
+  inp.oninput = () => {
+    const q = norm(inp.value); if (q.length < 2) { res.innerHTML = ''; return; }
+    const hits = allWords().filter(w => norm(w.de).includes(q) || norm(w.cz).includes(q)).slice(0, 30);
+    res.innerHTML = hits.length ? wordTable(hits, true) : '<p class="muted">Nic nenalezeno.</p>';
+  };
+}
+function wordTable(words, showTopic) {
+  return `<table class="vtable"><tbody>${words.map(w => `<tr>
+    <td>${speakBtn(w.de)} <span class="de">${colorWord(w.de)}</span>${w.pl ? `<div class="ex">mn. č.: ${esc(w.pl)}</div>` : ''}</td>
+    <td>${esc(w.cz)}${showTopic ? ` <span class="badge ${w.level}">${w.level}</span>` : ''}</td>
+    <td class="ex">${w.ex ? esc(w.ex) + ' ' + speakBtn(w.ex) : ''}</td>
+    <td class="known">${S.known[w.de] ? '✓' : ''}</td></tr>`).join('')}</tbody></table>`;
+}
+function pageVocab(id, mode = 'list') {
+  const t = VOCAB.find(x => x.id === id); if (!t) return notFound();
+  app.innerHTML = `<div class="crumbs"><a href="#/slovicka">Slovíčka</a> › ${t.level}</div>
+    <h1>${t.icon} ${esc(t.title)}</h1>
+    <div class="tabs" id="modes">
+      <button data-m="list">📋 Seznam</button><button data-m="cards">🃏 Kartičky</button>
+      <button data-m="quiz">✅ Kvíz</button><button data-m="write">✍️ Psaní</button>${t.words.some(w => gender(w.de)) ? '<button data-m="art">der/die/das</button>' : ''}
+    </div><div id="vbody"></div>`;
+  $$('#modes button').forEach(b => { b.classList.toggle('active', b.dataset.m === mode); b.onclick = () => pageVocab(id, b.dataset.m); });
+  const body = $('#vbody');
+  const fin = pct => { S.vocab[t.id] = Math.max(S.vocab[t.id] || 0, pct); save(); };
+  if (mode === 'list') body.innerHTML = wordTable(t.words);
+  if (mode === 'cards') flashcards(body, t.words);
+  if (mode === 'quiz') runQuiz(body, vocabQuiz(t.words), { onFinish: fin, regenerate: () => vocabQuiz(t.words) });
+  if (mode === 'write') runQuiz(body, writeQuiz(t.words), { onFinish: fin, regenerate: () => writeQuiz(t.words) });
+  if (mode === 'art') runQuiz(body, articleQuiz(t.words.filter(w => gender(w.de))), { regenerate: () => articleQuiz(t.words.filter(w => gender(w.de))) });
+}
+function vocabQuiz(words, n = 12) {
+  const pool = allWords();
+  return sample(words, Math.min(n, words.length)).map((w, k) => {
+    const others = sample(words.filter(x => x.de !== w.de).concat(sample(pool.filter(x => x.de !== w.de), 6)), 40);
+    if (k % 2 === 0) {
+      const d = [...new Set(others.map(x => x.cz).filter(c => c !== w.cz))].slice(0, 3);
+      return { type: 'choice', label: 'Co znamená…', q: w.de, options: [w.cz, ...d], answer: w.cz, sayText: w.de, speakAnswer: false };
+    }
+    const d = [...new Set(others.map(x => x.de).filter(c => c !== w.de))].slice(0, 3);
+    return { type: 'choice', label: 'Jak se řekne německy…', q: w.cz, options: [w.de, ...d], answer: w.de };
+  });
+}
+function writeQuiz(words, n = 10) {
+  return sample(words, Math.min(n, words.length)).map(w => ({
+    type: 'input', label: gender(w.de) ? 'Napiš německy i se členem' : 'Napiš německy', q: w.cz, answer: [w.de, ...(w.alt || [])]
+  }));
+}
+function articleQuiz(nouns, n = 15) {
+  return sample(nouns, Math.min(n, nouns.length)).map(w => {
+    const art = w.de.split(' ')[0], noun = w.de.slice(art.length + 1);
+    return { type: 'choice', label: 'Který člen?', q: `___ ${noun}  (${w.cz})`, options: ['der', 'die', 'das'], answer: art, sayText: w.de };
+  });
+}
+function flashcards(root, words) {
+  let deck = shuffle(words), i = 0, deFirst = true;
+  const draw = () => {
+    if (!deck.length) { root.innerHTML = `<div class="card result"><div class="big">🎉</div><p>Všechna slovíčka z balíčku umíš!</p><button class="btn primary">Začít znovu</button></div>`; $('button', root).onclick = () => { deck = shuffle(words); i = 0; draw(); }; return; }
+    i %= deck.length; const w = deck[i];
+    const front = deFirst ? `<div class="word">${colorWord(w.de)}</div>${w.pl ? `<div class="sub">mn. č.: ${esc(w.pl)}</div>` : ''}` : `<div class="word">${esc(w.cz)}</div>`;
+    const back = deFirst ? `<div class="word">${esc(w.cz)}</div>${w.ex ? `<div class="sub">${esc(w.ex)}</div>` : ''}` : `<div class="word">${colorWord(w.de)}</div>${w.ex ? `<div class="sub">${esc(w.ex)}</div>` : ''}`;
+    root.innerHTML = `<div class="flash-wrap">
+      <p class="muted">Zbývá ${deck.length} · klikni na kartu pro otočení · <label><input type="checkbox" id="dir" ${deFirst ? '' : 'checked'}> začínat češtinou</label></p>
+      <div class="flash"><div class="flash-inner"><div class="flash-face">${front}</div><div class="flash-face back">${back}</div></div></div>
+      <div class="btn-row">${speakBtn(w.de)}<button class="btn" id="again">🔁 Ještě neumím</button><button class="btn primary" id="know">✓ Umím</button></div></div>`;
+    const card = $('.flash', root);
+    card.onclick = () => { card.classList.toggle('flipped'); if (card.classList.contains('flipped') || deFirst) speak(w.de); };
+    $('#again', root).onclick = () => { i++; draw(); };
+    $('#know', root).onclick = () => { S.known[w.de] = 1; S.xp += 2; touchDay(); save(); deck.splice(i, 1); draw(); };
+    $('#dir', root).onchange = e => { deFirst = !e.target.checked; draw(); };
+  };
+  draw();
+}
+
+/* ---------- trenažéry ---------- */
+const PRON = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
+function pageTrainers(which) {
+  if (which) return trainer(which);
+  app.innerHTML = `<h1>Cvičení a trenažéry</h1><p class="muted">Rychlé opakování napříč tématy. Úroveň <b>${S.level}</b> zahrnuje i všechna nižší témata.</p>
+  <div class="grid">
+    <a class="tile" href="#/cviceni/test"><div class="icon">📝</div><h3>Souhrnný test ${S.level}</h3><p>20 náhodných úloh z gramatiky úrovně ${S.level}.</p></a>
+    <a class="tile" href="#/cviceni/clen"><div class="icon">🎨</div><h3>der / die / das</h3><p>Trénuj členy podstatných jmen ze všech slovíček do ${S.level}.</p></a>
+    <a class="tile" href="#/cviceni/casovani"><div class="icon">🔤</div><h3>Časování v přítomném čase</h3><p>Napiš správný tvar slovesa podle osoby.</p></a>
+    <a class="tile" href="#/cviceni/preterita"><div class="icon">⏳</div><h3>Préteritum a perfektum</h3><p>Nepravidelná slovesa: fuhr – ist gefahren.</p></a>
+    <a class="tile" href="#/cviceni/slovicka"><div class="icon">🧠</div><h3>Mix slovíček</h3><p>15 náhodných slovíček ze všech témat do ${S.level}.</p></a>
+    <a class="tile" href="#/cviceni/chyby"><div class="icon">🎲</div><h3>Náhodná gramatika</h3><p>Mix úloh ze všech úrovní A1–${S.level}.</p></a>
+  </div>`;
+}
+function trainer(which) {
+  const titles = { test: `Souhrnný test ${S.level}`, clen: 'der / die / das', casovani: 'Časování v přítomném čase', preterita: 'Préteritum a perfektum', slovicka: 'Mix slovíček', chyby: 'Náhodná gramatika' };
+  if (!titles[which]) return notFound();
+  app.innerHTML = `<div class="crumbs"><a href="#/cviceni">Cvičení</a></div><h1>${titles[which]}</h1><div id="quiz"></div>`;
+  const upto = LEVELS.slice(0, LEVELS.indexOf(S.level) + 1);
+  const gen = {
+    test: () => sample(GRAMMAR.filter(t => t.level === S.level).flatMap(t => t.exercises), 20),
+    chyby: () => sample(GRAMMAR.filter(t => upto.includes(t.level)).flatMap(t => t.exercises), 20),
+    clen: () => articleQuiz(allWords(S.level).filter(w => gender(w.de)), 20),
+    slovicka: () => vocabQuiz(allWords(S.level), 15),
+    casovani: () => sample(VERBS.filter(v => upto.includes(v.level) && !v.pres.includes('–')), 12).map(v => {
+      const k = Math.random() * 6 | 0, pr = PRON[k].split('/')[0].replace('Sie', 'sie');
+      return { type: 'input', label: 'Doplň sloveso v přítomném čase', q: `${PRON[k]} ___ (${v.inf} – ${v.cz})`, answer: [v.pres[k]], sayText: `${pr} ${v.pres[k]}` };
+    }),
+    preterita: () => sample(VERBS.filter(v => upto.includes(v.level) && v.irr), 12).map((v, k) => k % 2
+      ? { type: 'input', label: 'Préteritum (er/sie/es)', q: `${v.inf} – ${v.cz} → er ___`, answer: [v.prat], sayText: 'er ' + v.prat }
+      : { type: 'input', label: 'Perfektum (er/sie/es)', q: `${v.inf} – ${v.cz} → er ___`, answer: [v.perf], sayText: 'er ' + v.perf })
+  }[which];
+  runQuiz($('#quiz'), gen(), { regenerate: gen });
+}
+
+function pageVerbs() {
+  app.innerHTML = `<h1>Tabulka sloves</h1><p class="muted">Nejdůležitější slovesa s tvary v přítomném čase, préteritu a perfektu. <span class="irr">Červeně</span> jsou nepravidelná. Přehláska nebo změna kmene ve 2. a 3. osobě je zvýrazněná.</p>
+  <input class="search" type="search" placeholder="🔍 Hledat sloveso…"><div class="tabs" id="vf"></div><div id="vt"></div>`;
+  let lvl = 'all';
+  const draw = () => {
+    const q = norm($('.search').value);
+    const list = VERBS.filter(v => (lvl === 'all' || v.level === lvl) && (!q || norm(v.inf).includes(q) || norm(v.cz).includes(q)));
+    $('#vt').innerHTML = `<div style="overflow-x:auto"><table class="vtable verb-table"><thead><tr><th>Infinitiv</th><th>Význam</th><th>ich / du / er</th><th>wir / ihr / sie</th><th>Préteritum</th><th>Perfektum</th></tr></thead><tbody>
+    ${list.map(v => `<tr><td class="${v.irr ? 'irr' : ''}">${speakBtn(v.inf)}${esc(v.inf)}</td><td>${esc(v.cz)}</td><td>${v.pres.slice(0, 3).map(esc).join(' / ')}</td><td>${v.pres.slice(3).map(esc).join(' / ')}</td><td>${esc(v.prat)}</td><td>${esc(v.perf)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="muted">${list.length} sloves</p>`;
+  };
+  const tabs = $('#vf');
+  [['all', 'Vše'], ...LEVELS.map(l => [l, l])].forEach(([k, lab]) => { const b = h(`<button class="${k === lvl ? 'active' : ''}">${lab}</button>`); b.onclick = () => { lvl = k; $$('button', tabs).forEach(x => x.classList.remove('active')); b.classList.add('active'); draw(); }; tabs.append(b); });
+  $('.search').oninput = draw; draw();
+}
+
+function pageProgress() {
+  app.innerHTML = `<h1>Můj pokrok</h1>
+  <div class="stats" style="margin-bottom:20px">${[['🔥', streak(), 'dní v řadě'], ['⭐', S.xp, 'XP'], ['✅', S.correct + ' / ' + S.answered, 'správných odpovědí'], ['🧠', Object.keys(S.known).length, 'naučených slovíček']].map(([i, b, s]) => `<div class="card" style="min-width:150px"><div style="font-size:1.6rem">${i} <b>${b}</b></div><div class="muted">${s}</div></div>`).join('')}</div>
+  ${LEVELS.map(l => `<h2><span class="badge ${l}">${l}</span> ${LEVEL_INFO[l].name} – ${levelProgress(l)} %</h2><div class="progress"><div style="width:${levelProgress(l)}%"></div></div>
+  <table class="vtable" style="margin-top:12px"><tbody>
+  ${GRAMMAR.filter(t => t.level === l).map(t => `<tr><td>📘 <a href="#/gramatika/${t.id}">${esc(t.title)}</a></td><td>${S.grammar[t.id] != null ? S.grammar[t.id] + ' %' : '<span class="muted">–</span>'}</td></tr>`).join('')}
+  ${VOCAB.filter(t => t.level === l).map(t => `<tr><td>${t.icon} <a href="#/slovicka/${t.id}">${esc(t.title)}</a></td><td>${S.vocab[t.id] != null ? S.vocab[t.id] + ' %' : '<span class="muted">–</span>'}</td></tr>`).join('')}
+  </tbody></table>`).join('')}
+  <h2>Záloha</h2><p class="muted">Pokrok je uložený jen v tomto prohlížeči. Můžeš si ho stáhnout a nahrát jinde.</p>
+  <div class="btn-row"><button class="btn" id="exp">⬇️ Stáhnout zálohu</button><label class="btn">⬆️ Nahrát zálohu<input type="file" id="imp" accept=".json" hidden></label><button class="btn" id="rst">🗑️ Smazat pokrok</button></div>`;
+  $('#exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'langfanatic-pokrok.json'; a.click(); };
+  $('#imp').onchange = async e => { try { S = Object.assign(defaults(), JSON.parse(await e.target.files[0].text())); save(); pageProgress(); } catch { alert('Soubor se nepodařilo načíst.'); } };
+  $('#rst').onclick = () => { if (confirm('Opravdu smazat veškerý pokrok?')) { S = defaults(); save(); renderLevelSwitch(); pageProgress(); } };
+}
+function notFound() { app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="#/">Zpět na úvod</a></p>`; }
+
+/* ---------- router ---------- */
+function route() {
+  const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
+  const [page, a, b] = parts;
+  $$('.nav a').forEach(x => x.classList.toggle('active', x.dataset.nav === (page || 'home')));
+  $('.nav').classList.remove('open');
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  switch (page) {
+    case undefined: pageHome(); break;
+    case 'gramatika': a ? pageGrammar(a) : pageGrammarList(); break;
+    case 'slovicka': a ? pageVocab(a, b) : pageVocabList(); break;
+    case 'cviceni': pageTrainers(a); break;
+    case 'slovesa': pageVerbs(); break;
+    case 'pokrok': pageProgress(); break;
+    default: notFound();
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+renderLevelSwitch(); route();
+})();
