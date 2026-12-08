@@ -53,12 +53,13 @@ function gender(de) {
   if (/^der /.test(de)) return 'm'; if (/^die /.test(de)) return 'f'; if (/^das /.test(de)) return 'n';
   return '';
 }
-function colorWord(de) {
+function colorWord(de, pl) {
   const g = gender(de);
-  if (!g) return esc(de);
+  if (!g || pl === "") return esc(de);
   const [art, ...rest] = de.split(' ');
   return `<span class="${g}">${art}</span> ${esc(rest.join(' '))}`;
 }
+const isNoun = w => !!gender(w.de) && !!w.pl;
 const allWords = (upTo) => VOCAB.filter(t => !upTo || LEVELS.indexOf(t.level) <= LEVELS.indexOf(upTo)).flatMap(t => t.words.map(w => ({ ...w, topic: t.id, level: t.level })));
 
 /* ---------- porovnání odpovědí ---------- */
@@ -368,7 +369,7 @@ function pageVocabList() {
 }
 function wordTable(words, showTopic) {
   return `<table class="vtable"><tbody>${words.map(w => `<tr>
-    <td>${speakBtn(w.de)} <span class="de">${colorWord(w.de)}</span>${w.pl ? `<div class="ex">mn. č.: ${esc(w.pl)}</div>` : ''}</td>
+    <td>${speakBtn(w.de)} <span class="de">${colorWord(w.de, w.pl)}</span>${w.pl ? `<div class="ex">mn. č.: ${esc(w.pl)}</div>` : ''}</td>
     <td>${esc(w.cz)}${showTopic ? ` <span class="badge ${w.level}">${w.level}</span>` : ''}</td>
     <td class="ex">${w.ex ? esc(w.ex) + ' ' + speakBtn(w.ex) : ''}</td>
     <td class="known">${S.known[w.de] ? icon('check') : ''}</td></tr>`).join('')}</tbody></table>`;
@@ -379,7 +380,7 @@ function pageVocab(id, mode = 'list') {
     <h1 class="h-ic">${icon(t.icon)} ${esc(t.title)}</h1>
     <div class="tabs" id="modes">
       <button data-m="list">${icon('list')} Seznam</button><button data-m="cards">${icon('cards')} Kartičky</button>
-      <button data-m="quiz">${icon('quiz')} Kvíz</button><button data-m="write">${icon('pen')} Psaní</button>${t.words.some(w => gender(w.de)) ? `<button data-m="art">${icon('tag')} der/die/das</button>` : ''}
+      <button data-m="quiz">${icon('quiz')} Kvíz</button><button data-m="write">${icon('pen')} Psaní</button>${t.words.some(isNoun) ? `<button data-m="art">${icon('tag')} der/die/das</button>` : ''}
     </div><div id="vbody"></div>`;
   $$('#modes button').forEach(b => { b.classList.toggle('active', b.dataset.m === mode); b.onclick = () => pageVocab(id, b.dataset.m); });
   const body = $('#vbody');
@@ -388,7 +389,7 @@ function pageVocab(id, mode = 'list') {
   if (mode === 'cards') flashcards(body, t.words);
   if (mode === 'quiz') runQuiz(body, vocabQuiz(t.words), { onFinish: fin, regenerate: () => vocabQuiz(t.words) });
   if (mode === 'write') runQuiz(body, writeQuiz(t.words), { onFinish: fin, regenerate: () => writeQuiz(t.words) });
-  if (mode === 'art') runQuiz(body, articleQuiz(t.words.filter(w => gender(w.de))), { regenerate: () => articleQuiz(t.words.filter(w => gender(w.de))) });
+  if (mode === 'art') runQuiz(body, articleQuiz(t.words.filter(isNoun)), { regenerate: () => articleQuiz(t.words.filter(isNoun)) });
 }
 function vocabQuiz(words, n = 12) {
   const pool = allWords();
@@ -404,7 +405,7 @@ function vocabQuiz(words, n = 12) {
 }
 function writeQuiz(words, n = 10) {
   return sample(words, Math.min(n, words.length)).map(w => ({
-    type: 'input', label: gender(w.de) ? 'Napiš německy i se členem' : 'Napiš německy', q: w.cz, answer: [w.de, ...(w.alt || [])]
+    type: 'input', label: isNoun(w) ? 'Napiš německy i se členem' : 'Napiš německy', q: w.cz, answer: [w.de, ...(w.alt || [])]
   }));
 }
 function articleQuiz(nouns, n = 15) {
@@ -418,8 +419,8 @@ function flashcards(root, words) {
   const draw = () => {
     if (!deck.length) { root.innerHTML = `<div class="card result"><div class="big">${icon('trophy')}</div><p>Všechna slovíčka z balíčku umíš!</p><button class="btn primary">Začít znovu</button></div>`; $('button', root).onclick = () => { deck = shuffle(words); i = 0; draw(); }; return; }
     i %= deck.length; const w = deck[i];
-    const front = deFirst ? `<div class="word">${colorWord(w.de)}</div>${w.pl ? `<div class="sub">mn. č.: ${esc(w.pl)}</div>` : ''}` : `<div class="word">${esc(w.cz)}</div>`;
-    const back = deFirst ? `<div class="word">${esc(w.cz)}</div>${w.ex ? `<div class="sub">${esc(w.ex)}</div>` : ''}` : `<div class="word">${colorWord(w.de)}</div>${w.ex ? `<div class="sub">${esc(w.ex)}</div>` : ''}`;
+    const front = deFirst ? `<div class="word">${colorWord(w.de, w.pl)}</div>${w.pl ? `<div class="sub">mn. č.: ${esc(w.pl)}</div>` : ''}` : `<div class="word">${esc(w.cz)}</div>`;
+    const back = deFirst ? `<div class="word">${esc(w.cz)}</div>${w.ex ? `<div class="sub">${esc(w.ex)}</div>` : ''}` : `<div class="word">${colorWord(w.de, w.pl)}</div>${w.ex ? `<div class="sub">${esc(w.ex)}</div>` : ''}`;
     root.innerHTML = `<div class="flash-wrap">
       <p class="muted">Zbývá ${deck.length} · klikni na kartu pro otočení · <label><input type="checkbox" id="dir" ${deFirst ? '' : 'checked'}> začínat češtinou</label></p>
       <div class="flash"><div class="flash-inner"><div class="flash-face">${front}</div><div class="flash-face back">${back}</div></div></div>
@@ -455,7 +456,7 @@ function trainer(which) {
   const gen = {
     test: () => sample(GRAMMAR.filter(t => t.level === S.level).flatMap(t => t.exercises), 20),
     chyby: () => sample(GRAMMAR.filter(t => upto.includes(t.level)).flatMap(t => t.exercises), 20),
-    clen: () => articleQuiz(allWords(S.level).filter(w => gender(w.de)), 20),
+    clen: () => articleQuiz(allWords(S.level).filter(isNoun), 20),
     slovicka: () => vocabQuiz(allWords(S.level), 15),
     casovani: () => sample(VERBS.filter(v => upto.includes(v.level) && !v.pres.includes('–')), 12).map(v => {
       const k = Math.random() * 6 | 0, pr = PRON[k].split('/')[0].replace('Sie', 'sie');

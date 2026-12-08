@@ -19,3 +19,9 @@ const _lines = t => t.trim().split('\n').map(l => l.split('|').map(s => s.trim()
 window.S = o => LF.situations.push({ ...o,
   dialog: _lines(o.dialog).map(([who, de, cz]) => ({ who, de, cz })),
   phrases: _lines(o.phrases).map(([de, cz]) => ({ de, cz })) });
+/* X(id, `de|pl|cz|ex`) – doplní slovíčka do existujícího tématu (duplicity přeskočí) */
+window.X = (id, text) => {
+  const t = LF.vocab.find(v => v.id === id); if (!t) { console.warn('X: neznámé téma', id); return; }
+  const have = new Set(t.words.map(w => w.de.toLowerCase()));
+  text.trim().split('\n').forEach(l => { const [de, pl, cz, ex] = l.split('|').map(s => (s || '').trim()); if (de && !have.has(de.toLowerCase())) { have.add(de.toLowerCase()); t.words.push({ de, pl, cz, ex }); } });
+};
