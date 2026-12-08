@@ -1,4 +1,4 @@
-T('A1','pozdravy','👋','Pozdravy a fráze',`
+T('A1','pozdravy','message','Pozdravy a fráze',`
 Hallo||ahoj|Hallo, wie geht's?
 Guten Morgen||dobré ráno|Guten Morgen, Frau Klein!
 Guten Tag||dobrý den|Guten Tag, ich heiße Petr.
@@ -18,7 +18,7 @@ ja||ano|Ja, gern!
 nein||ne|Nein, danke.
 Ich verstehe nicht.||nerozumím|Entschuldigung, ich verstehe nicht.
 Können Sie das wiederholen?||můžete to zopakovat?|Können Sie das bitte wiederholen?`);
-T('A1','rodina','👨‍👩‍👧','Rodina',`
+T('A1','rodina','users','Rodina',`
 die Familie|die Familien|rodina|Meine Familie ist groß.
 der Vater|die Väter|otec|Mein Vater arbeitet viel.
 die Mutter|die Mütter|matka|Meine Mutter kocht gern.
@@ -38,7 +38,7 @@ das Kind|die Kinder|dítě|Das Kind spielt im Garten.
 das Baby|die Babys|miminko|Das Baby schläft.
 verheiratet||ženatý, vdaná|Ich bin verheiratet.
 ledig||svobodný|Er ist noch ledig.`);
-T('A1','jidlo','🍎','Jídlo a pití',`
+T('A1','jidlo','utensils','Jídlo a pití',`
 das Brot|die Brote|chléb|Ich kaufe ein Brot.
 das Brötchen|die Brötchen|rohlík, houska|Zum Frühstück esse ich Brötchen.
 die Butter|–|máslo|Brot mit Butter, bitte.
@@ -60,7 +60,7 @@ der Tee|–|čaj|Trinkst du Tee?
 die Milch|–|mléko|Die Milch ist im Kühlschrank.
 das Bier|die Biere|pivo|Zwei Bier, bitte!
 der Saft|die Säfte|džus|Ich möchte einen Orangensaft.`);
-T('A1','dum','🏠','Dům a byt',`
+T('A1','dum','home','Dům a byt',`
 das Haus|die Häuser|dům|Wir wohnen in einem Haus.
 die Wohnung|die Wohnungen|byt|Die Wohnung hat drei Zimmer.
 das Zimmer|die Zimmer|pokoj|Mein Zimmer ist klein.
@@ -79,7 +79,7 @@ die Tür|die Türen|dveře|Die Tür ist offen.
 der Kühlschrank|die Kühlschränke|lednice|Der Kühlschrank ist leer.
 der Garten|die Gärten|zahrada|Die Kinder spielen im Garten.
 der Balkon|die Balkone|balkon|Wir frühstücken auf dem Balkon.`);
-T('A1','cas','📅','Dny, měsíce a čas',`
+T('A1','cas','calendar','Dny, měsíce a čas',`
 der Montag|die Montage|pondělí|Am Montag arbeite ich.
 der Dienstag|die Dienstage|úterý|Am Dienstag habe ich Deutsch.
 der Mittwoch|die Mittwoche|středa|Am Mittwoch gehe ich schwimmen.
@@ -100,7 +100,7 @@ die Stunde|die Stunden|hodina|Ich warte seit einer Stunde.
 heute||dnes|Heute ist Montag.
 morgen||zítra|Bis morgen!
 gestern||včera|Gestern war ich müde.`);
-T('A1','mesto','🏙️','Ve městě',`
+T('A1','mesto','building','Ve městě',`
 die Stadt|die Städte|město|Prag ist eine schöne Stadt.
 die Straße|die Straßen|ulice|Ich wohne in der Goethestraße.
 der Bahnhof|die Bahnhöfe|nádraží|Wo ist der Bahnhof?
@@ -119,7 +119,7 @@ der Platz|die Plätze|náměstí, místo|Der Platz ist im Zentrum.
 links||vlevo|Gehen Sie links.
 rechts||vpravo|Die Post ist rechts.
 geradeaus||rovně|Gehen Sie immer geradeaus.`);
-T('A1','barvy-vlastnosti','🎨','Barvy a vlastnosti',`
+T('A1','barvy-vlastnosti','palette','Barvy a vlastnosti',`
 rot||červený|Die Tomate ist rot.
 blau||modrý|Der Himmel ist blau.
 grün||zelený|Das Gras ist grün.
@@ -138,7 +138,7 @@ gut||dobrý|Das Essen ist gut.
 schlecht||špatný|Das Wetter ist schlecht.
 teuer||drahý|Das Auto ist zu teuer.
 billig||levný|Die Schuhe sind billig.`);
-T('A1','povolani','💼','Povolání a škola',`
+T('A1','povolani','briefcase','Povolání a škola',`
 der Beruf|die Berufe|povolání|Was sind Sie von Beruf?
 der Lehrer|die Lehrer|učitel|Der Lehrer erklärt die Grammatik.
 die Lehrerin|die Lehrerinnen|učitelka|Meine Mutter ist Lehrerin.

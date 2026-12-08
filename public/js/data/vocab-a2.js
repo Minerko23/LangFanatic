@@ -1,4 +1,4 @@
-T('A2','obleceni','👕','Oblečení a nakupování',`
+T('A2','obleceni','shirt','Oblečení a nakupování',`
 die Kleidung|–|oblečení|Ich kaufe neue Kleidung.
 die Hose|die Hosen|kalhoty|Die Hose ist zu lang.
 das Hemd|die Hemden|košile|Er trägt ein weißes Hemd.
@@ -17,7 +17,7 @@ anprobieren||zkusit si (oblečení)|Kann ich das anprobieren?
 passen||padnout|Die Hose passt mir nicht.
 gefallen||líbit se|Das Kleid gefällt mir.
 bar bezahlen||platit hotově|Kann ich bar bezahlen?`);
-T('A2','telo-zdravi','🩺','Tělo a zdraví',`
+T('A2','telo-zdravi','pulse','Tělo a zdraví',`
 der Körper|die Körper|tělo|Sport ist gut für den Körper.
 der Kopf|die Köpfe|hlava|Mir tut der Kopf weh.
 das Auge|die Augen|oko|Sie hat blaue Augen.
@@ -38,7 +38,7 @@ das Medikament|die Medikamente|lék|Nehmen Sie das Medikament dreimal täglich.
 der Termin|die Termine|termín, objednání|Ich brauche einen Termin beim Arzt.
 krank||nemocný|Ich bin krank.
 gesund||zdravý|Obst ist gesund.`);
-T('A2','cestovani','✈️','Cestování a doprava',`
+T('A2','cestovani','plane','Cestování a doprava',`
 die Reise|die Reisen|cesta, výlet|Gute Reise!
 der Urlaub|die Urlaube|dovolená|Wir machen Urlaub in Kroatien.
 der Zug|die Züge|vlak|Der Zug hat Verspätung.
@@ -57,7 +57,7 @@ das Einzelzimmer|die Einzelzimmer|jednolůžkový pokoj|Ich möchte ein Einzelzi
 buchen||rezervovat|Ich habe den Flug online gebucht.
 die Sehenswürdigkeit|die Sehenswürdigkeiten|pamětihodnost|Wien hat viele Sehenswürdigkeiten.
 der Stadtplan|die Stadtpläne|plán města|Haben Sie einen Stadtplan?`);
-T('A2','pocasi','🌦️','Počasí a příroda',`
+T('A2','pocasi','cloud','Počasí a příroda',`
 das Wetter|–|počasí|Wie ist das Wetter heute?
 die Sonne|die Sonnen|slunce|Die Sonne scheint.
 der Regen|–|déšť|Morgen gibt es Regen.
@@ -77,7 +77,7 @@ der See|die Seen|jezero|Wir schwimmen im See.
 das Meer|die Meere|moře|Das Meer ist ruhig.
 der Wald|die Wälder|les|Wir gehen im Wald spazieren.
 der Fluss|die Flüsse|řeka|Die Moldau ist ein Fluss.`);
-T('A2','volny-cas','⚽','Volný čas a koníčky',`
+T('A2','volny-cas','music','Volný čas a koníčky',`
 das Hobby|die Hobbys|koníček|Was sind deine Hobbys?
 die Freizeit|–|volný čas|In der Freizeit lese ich.
 der Sport|–|sport|Ich mache gern Sport.
@@ -96,7 +96,7 @@ das Instrument|die Instrumente|nástroj|Spielst du ein Instrument?
 sich treffen||setkat se|Wir treffen uns am Samstag.
 die Lust|–|chuť|Hast du Lust auf Kino?
 die Einladung|die Einladungen|pozvánka|Danke für die Einladung!`);
-T('A2','prace-a2','🧑‍💻','Práce a kancelář',`
+T('A2','prace-a2','laptop','Práce a kancelář',`
 die Arbeit|die Arbeiten|práce|Ich fahre mit dem Rad zur Arbeit.
 der Kollege|die Kollegen|kolega|Mein Kollege ist krank.
 die Kollegin|die Kolleginnen|kolegyně|Die Kollegin hilft mir.
@@ -115,7 +115,7 @@ verdienen||vydělávat|Er verdient nicht viel.
 anrufen||zavolat|Ich rufe Sie morgen an.
 erledigen||vyřídit|Ich muss noch viel erledigen.
 Vollzeit / Teilzeit||plný / částečný úvazek|Sie arbeitet Teilzeit.`);
-T('A2','pocity','😊','Pocity a lidé',`
+T('A2','pocity','smile','Pocity a lidé',`
 glücklich||šťastný|Ich bin sehr glücklich.
 traurig||smutný|Warum bist du traurig?
 müde||unavený|Nach der Arbeit bin ich müde.

@@ -5,14 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LangFanatic – němčina od A1 do B2</title>
   <meta name="description" content="LangFanatic: naučte se německy od A1 do B2. Přehledy gramatiky, slovíčka, kartičky a interaktivní cvičení zdarma.">
-  <meta name="theme-color" content="#1f2a44">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='33' fill='%23111'/><rect y='33' width='100' height='34' fill='%23dd0000'/><rect y='67' width='100' height='33' fill='%23ffce00'/></svg>">
+  <meta name="theme-color" content="#E5383B">
+  <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
+  <link rel="apple-touch-icon" href="brand/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#/"><span class="flag"></span><span>Lang<b>Fanatic</b></span></a>
-    <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+    <a class="brand" href="#/" aria-label="LangFanatic – domů"><img src="brand/logo-mark.svg" alt="" width="34" height="34"><span class="wordmark">lang<span>fanatic</span></span></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <nav class="nav">
       <a href="#/" data-nav="home">Domů</a>
       <a href="#/gramatika" data-nav="gramatika">Gramatika</a>
@@ -25,8 +29,13 @@
   </header>
   <main id="app" tabindex="-1"></main>
   <footer class="footer">
-    <p>LangFanatic · němčina pro Čechy od A1 do B2 · pokrok se ukládá jen ve vašem prohlížeči</p>
+    <div class="footer-in">
+      <a class="brand" href="#/"><img src="brand/logo-mark.svg" alt="" width="28" height="28"><span class="wordmark">lang<span>fanatic</span></span></a>
+      <nav><a href="#/gramatika">Gramatika</a><a href="#/slovicka">Slovíčka</a><a href="#/cviceni">Cvičení</a><a href="#/slovesa">Slovesa</a><a href="#/znacka">Značka</a></nav>
+      <p>Němčina pro Čechy od A1 do B2. Pokrok se ukládá jen ve tvém prohlížeči.</p>
+    </div>
   </footer>
+  <script src="js/icons.js"></script>
   <script src="js/data/core.js"></script>
   <script src="js/data/grammar-a1.js"></script>
   <script src="js/data/grammar-a2.js"></script>

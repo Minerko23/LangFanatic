@@ -1,4 +1,4 @@
-T('B1','vzdelavani','🎓','Vzdělávání',`
+T('B1','vzdelavani','cap','Vzdělávání',`
 die Ausbildung|die Ausbildungen|odborné vzdělání, výcvik|Er macht eine Ausbildung zum Koch.
 das Studium|die Studien|studium|Nach dem Studium will ich reisen.
 die Universität|die Universitäten|univerzita|Sie studiert an der Universität Wien.
@@ -17,7 +17,7 @@ die Weiterbildung|die Weiterbildungen|další vzdělávání|Die Firma bezahlt d
 wiederholen||opakovat|Ich muss die Vokabeln wiederholen.
 sich konzentrieren||soustředit se|Ich kann mich nicht konzentrieren.
 das Wissen|–|vědění|Wissen ist Macht.`);
-T('B1','kariera','📈','Práce a kariéra',`
+T('B1','kariera','trend','Práce a kariéra',`
 der Arbeitgeber|die Arbeitgeber|zaměstnavatel|Mein Arbeitgeber ist sehr fair.
 der Arbeitnehmer|die Arbeitnehmer|zaměstnanec|Die Arbeitnehmer fordern mehr Geld.
 das Vorstellungsgespräch|die Vorstellungsgespräche|pracovní pohovor|Morgen habe ich ein Vorstellungsgespräch.
@@ -36,7 +36,7 @@ die Besprechung|die Besprechungen|jednání, porada|Die Besprechung wurde versch
 der Kunde|die Kunden|zákazník|Der Kunde ist König.
 die Gehaltserhöhung|die Gehaltserhöhungen|zvýšení platu|Ich möchte eine Gehaltserhöhung.
 sich bewerben um||ucházet se o|Ich bewerbe mich um die Stelle.`);
-T('B1','media','📱','Média a technologie',`
+T('B1','media','phone','Média a technologie',`
 das Internet|–|internet|Ich suche das im Internet.
 die Nachricht|die Nachrichten|zpráva|Hast du meine Nachricht bekommen?
 die Nachrichten|–|zprávy (TV)|Um acht kommen die Nachrichten.
@@ -55,7 +55,7 @@ die Datei|die Dateien|soubor|Ich schicke dir die Datei.
 das Gerät|die Geräte|přístroj, zařízení|Das Gerät ist kaputt.
 online||online|Ich kaufe oft online ein.
 die Quelle|die Quellen|zdroj|Ist die Quelle zuverlässig?`);
-T('B1','prostredi','🌍','Životní prostředí',`
+T('B1','prostredi','leaf','Životní prostředí',`
 die Umwelt|–|životní prostředí|Wir müssen die Umwelt schützen.
 schützen||chránit|Wie können wir das Klima schützen?
 der Klimawandel|–|klimatická změna|Der Klimawandel ist ein großes Problem.
@@ -74,7 +74,7 @@ der Verkehr|–|doprava, provoz|Der Verkehr in der Stadt ist stark.
 die Plastiktüte|die Plastiktüten|igelitová taška|Ich benutze keine Plastiktüten.
 nachhaltig||udržitelný|Wir leben nachhaltig.
 die Hitze|–|vedro|Die Hitze im Sommer ist extrem.`);
-T('B1','vztahy','❤️','Vztahy a city',`
+T('B1','vztahy','heart','Vztahy a city',`
 die Beziehung|die Beziehungen|vztah|Sie haben eine gute Beziehung.
 sich verlieben in||zamilovat se do|Er hat sich in sie verliebt.
 die Liebe|–|láska|Liebe auf den ersten Blick.
@@ -93,7 +93,7 @@ enttäuscht||zklamaný|Ich bin von ihm enttäuscht.
 sich kümmern um||starat se o|Sie kümmert sich um ihre Mutter.
 das Gefühl|die Gefühle|pocit, cit|Ich habe ein gutes Gefühl.
 vermissen||postrádat, stýskat se|Ich vermisse dich.`);
-T('B1','bydleni','🔑','Bydlení a stěhování',`
+T('B1','bydleni','key','Bydlení a stěhování',`
 die Miete|die Mieten|nájem|Die Miete ist sehr hoch.
 der Vermieter|die Vermieter|pronajímatel|Der Vermieter wohnt im Erdgeschoss.
 der Mieter|die Mieter|nájemník|Die Mieter beschweren sich.

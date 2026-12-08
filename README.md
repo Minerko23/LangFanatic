@@ -6,6 +6,7 @@ Webová aplikace pro výuku němčiny v češtině:
 - **Slovíčka** – 27 tematických okruhů (~500 slov) se členy v barvách, kartičkami, kvízem, psaním a trenažérem der/die/das
 - **Trenažéry** – souhrnné testy podle úrovně, časování, préteritum/perfektum nepravidelných sloves, mix slovíček
 - **Tabulka sloves** – ~80 nejdůležitějších sloves s tvary
+- **Značka** – logo, barvy, písmo a ikony (viz BRAND.md a stránka #/znacka)
 - **Pokrok** – XP, série dní, skóre témat (ukládá se v prohlížeči, lze zálohovat do souboru)
 
 Čistý HTML/CSS/JS bez build kroku. Vše je ve složce `public/`.

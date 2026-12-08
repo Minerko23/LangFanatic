@@ -1,4 +1,4 @@
-T('B2','politika','🏛️','Politika a společnost',`
+T('B2','politika','landmark','Politika a společnost',`
 die Regierung|die Regierungen|vláda|Die Regierung plant neue Gesetze.
 die Wahl|die Wahlen|volby|Die Wahlen finden im Herbst statt.
 wählen||volit|Ich habe die Grünen gewählt.
@@ -18,7 +18,7 @@ die Behörde|die Behörden|úřad|Wenden Sie sich an die zuständige Behörde.
 abschaffen||zrušit|Die Steuer wurde abgeschafft.
 durchsetzen||prosadit|Die Partei konnte ihre Pläne durchsetzen.
 die Auseinandersetzung|die Auseinandersetzungen|spor, konflikt|Es gab heftige Auseinandersetzungen.`);
-T('B2','ekonomika','💶','Ekonomika a finance',`
+T('B2','ekonomika','euro','Ekonomika a finance',`
 die Wirtschaft|–|hospodářství|Die Wirtschaft wächst langsam.
 das Unternehmen|die Unternehmen|podnik|Das Unternehmen hat 500 Mitarbeiter.
 der Umsatz|die Umsätze|obrat|Der Umsatz ist gestiegen.
@@ -37,7 +37,7 @@ die Konjunktur|–|konjunktura|Die Konjunktur erholt sich.
 der Haushalt|die Haushalte|rozpočet, domácnost|Der Staatshaushalt ist ausgeglichen.
 sich lohnen||vyplatit se|Die Investition hat sich gelohnt.
 der Verbraucher|die Verbraucher|spotřebitel|Die Verbraucher sparen mehr.`);
-T('B2','veda','🔬','Věda a výzkum',`
+T('B2','veda','flask','Věda a výzkum',`
 die Wissenschaft|die Wissenschaften|věda|Die Wissenschaft macht Fortschritte.
 die Forschung|die Forschungen|výzkum|Sie arbeitet in der Forschung.
 forschen||zkoumat, bádat|Er forscht über Krebs.
@@ -56,7 +56,7 @@ der Fortschritt|die Fortschritte|pokrok|Die Medizin hat große Fortschritte gema
 die künstliche Intelligenz|–|umělá inteligence|Künstliche Intelligenz verändert die Arbeitswelt.
 zuverlässig||spolehlivý|Die Daten sind zuverlässig.
 die Voraussetzung|die Voraussetzungen|předpoklad|Das ist eine wichtige Voraussetzung.`);
-T('B2','zdravotnictvi','🏥','Zdraví a medicína',`
+T('B2','zdravotnictvi','cross','Zdraví a medicína',`
 die Behandlung|die Behandlungen|léčba|Die Behandlung war erfolgreich.
 behandeln||léčit, ošetřit|Der Arzt behandelt den Patienten.
 die Krankheit|die Krankheiten|nemoc|Die Krankheit ist heilbar.
@@ -75,7 +75,7 @@ die Ernährung|–|výživa, strava|Eine gesunde Ernährung ist wichtig.
 das Übergewicht|–|nadváha|Übergewicht ist ein Risiko.
 die Psyche|–|psychika|Stress belastet die Psyche.
 verschreiben||předepsat|Der Arzt hat mir Tabletten verschrieben.`);
-T('B2','kultura','🎭','Kultura a umění',`
+T('B2','kultura','image','Kultura a umění',`
 die Kunst|die Künste|umění|Moderne Kunst verstehe ich nicht.
 der Künstler|die Künstler|umělec|Der Künstler stellt in Berlin aus.
 das Kunstwerk|die Kunstwerke|umělecké dílo|Das Kunstwerk ist sehr wertvoll.
@@ -94,7 +94,7 @@ die Vielfalt|–|rozmanitost|Kulturelle Vielfalt bereichert uns.
 beeindruckend||působivý|Die Ausstellung war beeindruckend.
 darstellen||zobrazovat|Das Bild stellt eine Landschaft dar.
 die Epoche|die Epochen|epocha|Die Romantik ist eine literarische Epoche.`);
-T('B2','abstraktni','🧩','Abstraktní pojmy a diskuse',`
+T('B2','abstraktni','scale','Abstraktní pojmy a diskuse',`
 die Ansicht|die Ansichten|názor|Meiner Ansicht nach ist das falsch.
 der Standpunkt|die Standpunkte|stanovisko|Ich verstehe deinen Standpunkt.
 das Argument|die Argumente|argument|Das ist ein überzeugendes Argument.

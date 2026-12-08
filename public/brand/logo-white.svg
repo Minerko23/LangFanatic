@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="300" height="64">
+  <title>LangFanatic</title>
+  <rect width="64" height="64" rx="16" fill="#E5383B"/>
+  <path d="M17 20h9v19h21v9H17z" fill="#fff"/>
+  <circle cx="35" cy="24" r="4.5" fill="#fff"/>
+  <circle cx="46" cy="24" r="4.5" fill="#fff"/>
+  <text x="80" y="43" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#FFFFFF">lang<tspan fill="#E5383B">fanatic</tspan></text>
+</svg>
