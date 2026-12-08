@@ -299,6 +299,7 @@ function pageHome() {
     <a class="tile" href="#/slovicka"><div class="icon">${icon('cards')}</div><h3>Slovíčka</h3><p>Tematické seznamy se členy v barvách, kartičky, kvízy a psaní.</p></a>
     <a class="tile" href="#/cviceni"><div class="icon">${icon('target')}</div><h3>Trenažéry</h3><p>der/die/das, časování sloves, nepravidelná slovesa a souhrnné testy.</p></a>
     <a class="tile" href="#/situace"><div class="icon">${icon('message')}</div><h3>Situace ze života</h3><p>Restaurace, banka, lékař, úřad: dialogy s překladem, užitečné fráze a cvičení.</p></a>
+    <a class="tile" href="#/kalendar"><div class="icon">${icon('calendar')}</div><h3>Doučování</h3><p>Chceš to probrat osobně? Vyber si volný termín v kalendáři a zarezervuj si lekci.</p></a>
     <a class="tile" href="#/slovesa"><div class="icon">${icon('table')}</div><h3>Tabulka sloves</h3><p>Přehled nejdůležitějších sloves: přítomný čas, préteritum, perfektum.</p></a>
   </div>
   <h2>Doporučujeme teď (${S.level})</h2>
@@ -621,6 +622,200 @@ function pageAbout() {
     <a class="btn primary" href="#/">${icon('right')} Vybrat si úroveň</a>
   </div>`;
 }
+/* ---------- kalendář doučování ---------- */
+const DEMO_KEY = 'langfanatic-demo-slots';
+let calDemo = false;
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const nowLocal = () => { const d = new Date(); return `${ymd(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const mondayOf = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const DAY_SHORT = ['po', 'út', 'st', 'čt', 'pá', 'so', 'ne'];
+const DAY_LONG = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
+const fmtDay = d => `${d.getDate()}. ${d.getMonth() + 1}.`;
+const fmtStart = s => { const d = new Date(s); return `${DAY_LONG[d.getDay()]} ${fmtDay(d)} ${d.getFullYear()} v ${s.slice(11)}`; };
+const endTime = (s, dur) => { const d = new Date(s); d.setMinutes(d.getMinutes() + dur); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+
+/* ukázkový režim (náhled bez serveru): termíny se ukládají jen v tomto prohlížeči */
+const demoLoad = () => { try { return JSON.parse(localStorage.getItem(DEMO_KEY)) || null; } catch { return null; } };
+const demoSave = s => localStorage.setItem(DEMO_KEY, JSON.stringify(s));
+function demoSlots() {
+  let s = demoLoad();
+  if (!s) {
+    s = []; let id = 1; const m = mondayOf(new Date());
+    for (let w = 0; w < 3; w++) [[0, 16], [0, 17], [1, 15], [2, 16], [2, 17], [3, 18], [5, 10], [5, 11]].forEach(([d, h]) => {
+      const day = addDays(m, w * 7 + d); s.push({ id: id++, start: `${ymd(day)}T${pad(h)}:00`, duration: 60, status: 'free' });
+    });
+    demoSave(s);
+  }
+  return s;
+}
+function demoApi(path, opt = {}) {
+  const s = demoSlots().sort((x, y) => x.start < y.start ? -1 : 1), u = new URL(path, location.origin), m = opt.method || 'GET', body = opt.body ? JSON.parse(opt.body) : {};
+  const inRange = x => x.start >= u.searchParams.get('from') + 'T00:00' && x.start <= u.searchParams.get('to') + 'T23:59';
+  if (u.pathname === '/api/slots') return { slots: s.filter(x => inRange(x) && x.start > nowLocal()).map(({ id, start, duration, status }) => ({ id, start, duration, status })) };
+  if (u.pathname === '/api/book') {
+    const x = s.find(x => x.id === Number(body.slot_id));
+    if (!x || x.status !== 'free') throw new Error('Tento termín už bohužel někdo zabral. Vyber si prosím jiný.');
+    Object.assign(x, { status: 'booked', name: body.name, email: body.email, level: body.level, note: body.note }); demoSave(s);
+    return { ok: true, slot: x };
+  }
+  if (u.pathname === '/api/admin/slots' && m === 'GET') return { slots: s.filter(inRange) };
+  if (u.pathname === '/api/admin/slots' && m === 'POST') {
+    let id = Math.max(0, ...s.map(x => x.id)) + 1;
+    body.starts.forEach(st => { if (!s.some(x => x.start === st)) s.push({ id: id++, start: st, duration: body.duration || 60, status: 'free' }); });
+    demoSave(s); return { ok: true };
+  }
+  const mm = u.pathname.match(/\/api\/admin\/slots\/(\d+)(\/release)?$/);
+  if (mm && m === 'DELETE') { demoSave(s.filter(x => x.id !== Number(mm[1]))); return { ok: true }; }
+  if (mm && mm[2]) { const x = s.find(x => x.id === Number(mm[1])); if (x) { x.status = 'free'; delete x.name; delete x.email; delete x.level; delete x.note; } demoSave(s); return { ok: true }; }
+  return { ok: true };
+}
+async function api(path, opt = {}) {
+  if (calDemo) return demoApi(path, opt);
+  let r;
+  try { r = await fetch(path, { ...opt, headers: { 'content-type': 'application/json', ...(opt.headers || {}) } }); }
+  catch { calDemo = true; return demoApi(path, opt); }
+  const ct = r.headers.get('content-type') || '';
+  if (!ct.includes('application/json')) { calDemo = true; return demoApi(path, opt); }
+  const data = await r.json();
+  if (!r.ok) { const e = new Error(data.error || 'Něco se pokazilo.'); e.status = r.status; throw e; }
+  return data;
+}
+const demoNote = () => calDemo ? `<div class="cal-demo">${icon('eye')} Ukázkový režim: tady v náhledu se termíny ukládají jen v tvém prohlížeči. Na webu na Cloudflare už jde o skutečné rezervace.</div>` : '';
+
+let calWeek = null;
+async function pageCalendar() {
+  calWeek = calWeek || mondayOf(new Date());
+  const mon = calWeek, sun = addDays(mon, 6);
+  app.innerHTML = `<h1 class="h-ic">${icon('calendar')} Kalendář doučování</h1>
+  <p class="muted">Vyber si volný termín a zarezervuj si individuální doučování němčiny. Lekce trvá většinou 60 minut. Po rezervaci se ti ozvu e-mailem a domluvíme se na detailech.</p>
+  <div class="cal-nav"><button class="btn" id="prev">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next">${icon('right')}</button><button class="btn" id="today">Tento týden</button></div>
+  <div id="cal"><p class="muted">Načítám termíny…</p></div><div id="book"></div>`;
+  const thisMon = mondayOf(new Date());
+  $('#prev').disabled = mon <= thisMon;
+  $('#prev').onclick = () => { calWeek = addDays(mon, -7); pageCalendar(); };
+  $('#next').onclick = () => { calWeek = addDays(mon, 7); pageCalendar(); };
+  $('#today').onclick = () => { calWeek = thisMon; pageCalendar(); };
+  let data;
+  try { data = await api(`/api/slots?from=${ymd(mon)}&to=${ymd(sun)}`); }
+  catch (e) { $('#cal').innerHTML = `<div class="feedback bad">${icon('x')} ${esc(e.message)}</div>`; return; }
+  if (location.hash.split('/')[1] !== 'kalendar' || calWeek !== mon) return;
+  const free = data.slots.filter(s => s.status === 'free').length;
+  $('#cal').innerHTML = demoNote() + `<div class="cal-week">${[0, 1, 2, 3, 4, 5, 6].map(i => {
+    const d = addDays(mon, i), list = data.slots.filter(s => s.start.slice(0, 10) === ymd(d));
+    return `<div class="cal-day ${ymd(d) === ymd(new Date()) ? 'today' : ''}"><div class="cal-dh"><span>${DAY_SHORT[i]}</span><b>${fmtDay(d)}</b></div>
+      ${list.length ? list.map(s => s.status === 'free'
+        ? `<button class="slot free" data-id="${s.id}" data-start="${s.start}" data-dur="${s.duration}">${s.start.slice(11)}<small>${s.duration} min</small></button>`
+        : `<div class="slot taken">${s.start.slice(11)}<small>obsazeno</small></div>`).join('') : '<div class="slot none">–</div>'}</div>`;
+  }).join('')}</div>
+  <p class="muted cal-sum">${free ? `Tento týden je volných termínů: <b>${free}</b>.` : 'Tento týden už nejsou volné termíny. Zkus další týden.'}</p>`;
+  $$('.slot.free').forEach(b => b.onclick = () => {
+    $$('.slot.free').forEach(x => x.classList.toggle('sel', x === b));
+    bookForm({ id: Number(b.dataset.id), start: b.dataset.start, duration: Number(b.dataset.dur) });
+  });
+}
+function bookForm(slot) {
+  const box = $('#book');
+  box.innerHTML = `<form class="card book-form" novalidate>
+    <h3>${icon('calendar')} ${esc(fmtStart(slot.start))} – ${endTime(slot.start, slot.duration)}</h3>
+    <div class="form-grid">
+      <label>Jméno a příjmení<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label>E-mail<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label>Tvoje úroveň<select name="level"><option>nevím</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></label>
+      <label class="wide">Co chceš probrat? <span class="muted">(nepovinné)</span><textarea name="note" rows="3" maxlength="500" placeholder="Např. příprava na maturitu, perfektum, konverzace…"></textarea></label>
+      <label class="hp" aria-hidden="true">Web<input name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <p class="muted small">Odesláním souhlasíš, že jméno a e-mail použijeme jen k domluvě doučování.</p>
+    <div class="btn-row"><button class="btn primary" type="submit">${icon('check')} Zarezervovat termín</button><button class="btn" type="button" id="cancel">Zrušit</button></div>
+    <div class="form-msg"></div></form>`;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const f = $('form', box);
+  $('#cancel').onclick = () => { box.innerHTML = ''; $$('.slot.sel').forEach(x => x.classList.remove('sel')); };
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f)), msg = $('.form-msg', f), btn = $('button[type=submit]', f);
+    if (v.name.trim().length < 2) { msg.innerHTML = `<div class="feedback bad">${icon('x')} Vyplň prosím jméno.</div>`; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) { msg.innerHTML = `<div class="feedback bad">${icon('x')} Zadej prosím platný e-mail.</div>`; return; }
+    btn.disabled = true;
+    try {
+      await api('/api/book', { method: 'POST', body: JSON.stringify({ ...v, slot_id: slot.id }) });
+      box.innerHTML = `<div class="card book-done"><div class="tile-icon">${icon('check')}</div><div><h3>Termín je tvůj!</h3>
+        <p>Rezervoval sis doučování <b>${esc(fmtStart(slot.start))}</b> (${slot.duration} minut). Brzy se ti ozvu na <b>${esc(v.email.trim())}</b> s dalšími informacemi.</p></div></div>`;
+      const b = box.innerHTML; await pageCalendar(); $('#book').innerHTML = b;
+    } catch (err) { msg.innerHTML = `<div class="feedback bad">${icon('x')} ${esc(err.message)}</div>`; btn.disabled = false; if (err.status === 409) setTimeout(pageCalendar, 1500); }
+  };
+}
+
+/* ---------- správa kalendáře (pro lektora) ---------- */
+const ADMIN_KEY = 'langfanatic-admin';
+const HOURS = Array.from({ length: 14 }, (_, i) => i + 7); // 7:00–20:00
+let adminWeek = null, adminDur = 60;
+function adminHeaders() { return { authorization: 'Bearer ' + (sessionStorage.getItem(ADMIN_KEY) || '') }; }
+async function pageAdmin() {
+  if (!sessionStorage.getItem(ADMIN_KEY)) {
+    app.innerHTML = `<h1 class="h-ic">${icon('key')} Správa kalendáře</h1>
+    <form class="card admin-login"><label>Heslo pro správu<input type="password" name="pw" autocomplete="current-password" required></label>
+    <button class="btn primary">${icon('right')} Přihlásit</button><div class="form-msg"></div></form>`;
+    $('form').onsubmit = async e => {
+      e.preventDefault(); sessionStorage.setItem(ADMIN_KEY, e.target.pw.value);
+      const m = mondayOf(new Date());
+      try { await api(`/api/admin/slots?from=${ymd(m)}&to=${ymd(m)}`, { headers: adminHeaders() }); pageAdmin(); }
+      catch (err) { sessionStorage.removeItem(ADMIN_KEY); $('.form-msg').innerHTML = `<div class="feedback bad">${icon('x')} ${esc(err.message)}</div>`; }
+    };
+    return;
+  }
+  adminWeek = adminWeek || mondayOf(new Date());
+  const mon = adminWeek, sun = addDays(mon, 6);
+  app.innerHTML = `<h1 class="h-ic">${icon('key')} Správa kalendáře</h1>
+  <p class="muted">Klikni na políčko a označ, kdy můžeš učit (zelená = volný termín). Dalším kliknutím termín zase zrušíš. Rezervované termíny jsou červené, kliknutím uvidíš, kdo si je zabral.</p>
+  <div class="cal-nav"><button class="btn" id="prev">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next">${icon('right')}</button>
+    <label class="dur">Délka lekce <select id="dur">${[30, 45, 60, 90].map(d => `<option ${d === adminDur ? 'selected' : ''}>${d}</option>`).join('')}</select> min</label>
+    <button class="btn" id="copy">${icon('refresh')} Zkopírovat na další týden</button><button class="btn" id="logout">Odhlásit</button></div>
+  <div id="grid"><p class="muted">Načítám…</p></div><div id="detail"></div><div id="list"></div>`;
+  $('#prev').onclick = () => { adminWeek = addDays(mon, -7); pageAdmin(); };
+  $('#next').onclick = () => { adminWeek = addDays(mon, 7); pageAdmin(); };
+  $('#dur').onchange = e => { adminDur = Number(e.target.value); };
+  $('#logout').onclick = () => { sessionStorage.removeItem(ADMIN_KEY); pageAdmin(); };
+  let data;
+  try { data = await api(`/api/admin/slots?from=${ymd(mon)}&to=${ymd(sun)}`, { headers: adminHeaders() }); }
+  catch (e) { if (e.status === 401) { sessionStorage.removeItem(ADMIN_KEY); return pageAdmin(); } $('#grid').innerHTML = `<div class="feedback bad">${icon('x')} ${esc(e.message)}</div>`; return; }
+  const byStart = Object.fromEntries(data.slots.map(s => [s.start, s])), now = nowLocal();
+  $('#grid').innerHTML = demoNote() + `<div class="admin-grid"><div></div>${[0, 1, 2, 3, 4, 5, 6].map(i => `<div class="ag-h">${DAY_SHORT[i]} <b>${fmtDay(addDays(mon, i))}</b></div>`).join('')}
+    ${HOURS.map(h => `<div class="ag-t">${pad(h)}:00</div>${[0, 1, 2, 3, 4, 5, 6].map(i => {
+      const st = `${ymd(addDays(mon, i))}T${pad(h)}:00`, s = byStart[st], past = st < now;
+      const cls = s ? (s.status === 'booked' ? 'booked' : 'free') : '';
+      return `<button class="ag-c ${cls}" data-start="${st}" ${past && !s ? 'disabled' : ''} title="${s && s.status === 'booked' ? esc(s.name) : ''}">${s ? (s.status === 'booked' ? esc(s.name.split(' ')[0]) : `${s.duration}′`) : ''}</button>`;
+    }).join('')}`).join('')}</div>`;
+  const booked = data.slots.filter(s => s.status === 'booked');
+  $('#list').innerHTML = `<h2>Rezervace v tomto týdnu (${booked.length})</h2>` + (booked.length ? `<table class="vtable"><tbody>${booked.map(s => `<tr><td><b>${esc(fmtStart(s.start))}</b></td><td>${esc(s.name)}<div class="ex"><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></div></td><td><span class="badge ${esc(s.level)}">${esc(s.level)}</span></td><td class="ex">${esc(s.note || '')}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Zatím žádné.</p>');
+  $$('.ag-c').forEach(c => c.onclick = async () => {
+    const s = byStart[c.dataset.start];
+    if (s && s.status === 'booked') return showBooking(s);
+    c.disabled = true;
+    try {
+      if (s) await api(`/api/admin/slots/${s.id}`, { method: 'DELETE', headers: adminHeaders() });
+      else await api('/api/admin/slots', { method: 'POST', headers: adminHeaders(), body: JSON.stringify({ starts: [c.dataset.start], duration: adminDur }) });
+      pageAdmin();
+    } catch (e) { c.disabled = false; alert(e.message); }
+  });
+  $('#copy').onclick = async () => {
+    const starts = data.slots.map(s => ymd(addDays(new Date(s.start), 7)) + s.start.slice(10));
+    if (!starts.length) return;
+    await api('/api/admin/slots', { method: 'POST', headers: adminHeaders(), body: JSON.stringify({ starts, duration: adminDur }) });
+    adminWeek = addDays(mon, 7); pageAdmin();
+  };
+  function showBooking(s) {
+    $('#detail').innerHTML = `<div class="card book-detail"><h3>${icon('users')} ${esc(fmtStart(s.start))}</h3>
+      <p><b>${esc(s.name)}</b> · <a href="mailto:${esc(s.email)}">${esc(s.email)}</a> · úroveň ${esc(s.level)}</p>${s.note ? `<p class="muted">${esc(s.note)}</p>` : ''}
+      <div class="btn-row"><a class="btn primary" href="mailto:${esc(s.email)}?subject=${encodeURIComponent('Doučování němčiny ' + fmtStart(s.start))}">${icon('mail')} Napsat e-mail</a>
+      <button class="btn" id="rel">Zrušit rezervaci (termín bude zase volný)</button><button class="btn" id="del">${icon('trash')} Smazat termín</button></div></div>`;
+    $('#detail').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('#rel').onclick = async () => { if (confirm('Opravdu zrušit tuto rezervaci?')) { await api(`/api/admin/slots/${s.id}/release`, { method: 'POST', headers: adminHeaders() }); pageAdmin(); } };
+    $('#del').onclick = async () => { if (confirm('Opravdu smazat termín i s rezervací?')) { await api(`/api/admin/slots/${s.id}`, { method: 'DELETE', headers: adminHeaders() }); pageAdmin(); } };
+  }
+}
+
 function notFound() { app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="#/">Zpět na úvod</a></p>`; }
 
 /* ---------- router ---------- */
@@ -636,6 +831,7 @@ function route() {
     case 'slovicka': a ? pageVocab(a, b) : pageVocabList(); break;
     case 'cviceni': pageTrainers(a); break;
     case 'situace': a ? pageSituation(a) : pageSituationsList(); break;
+    case 'kalendar': a === 'sprava' ? pageAdmin() : pageCalendar(); break;
     case 'slovesa': pageVerbs(); break;
     case 'pokrok': pageProgress(); break;
     case 'znacka': pageBrand(); break;

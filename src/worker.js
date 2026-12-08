@@ -1,0 +1,132 @@
+/* LangFanatic – API pro rezervace doučování (Cloudflare Worker + D1)
+ * Veřejné:  GET  /api/slots?from=YYYY-MM-DD&to=YYYY-MM-DD   volné a obsazené termíny (bez osobních údajů)
+ *           POST /api/book  {slot_id, name, email, level, note}
+ * Správa:   (hlavička Authorization: Bearer <ADMIN_PASSWORD>)
+ *           GET    /api/admin/slots?from=&to=   termíny včetně rezervací
+ *           POST   /api/admin/slots  {starts:["2026-12-10T16:00", …], duration:60}
+ *           DELETE /api/admin/slots/:id           smaže termín
+ *           POST   /api/admin/slots/:id/release   zruší rezervaci (termín je zase volný)
+ * Časy se ukládají jako místní čas (Praha) ve tvaru YYYY-MM-DDTHH:MM.
+ */
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS slots (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     start TEXT NOT NULL UNIQUE,
+     duration INTEGER NOT NULL DEFAULT 60,
+     status TEXT NOT NULL DEFAULT 'free',
+     name TEXT, email TEXT, level TEXT, note TEXT, booked_at TEXT,
+     created_at TEXT NOT NULL DEFAULT (datetime('now')))`,
+  `CREATE INDEX IF NOT EXISTS slots_start ON slots(start)`
+];
+let ready = null;
+const ensureSchema = env => ready ??= env.DB.batch(SCHEMA.map(s => env.DB.prepare(s))).catch(e => { ready = null; throw e; });
+
+const json = (data, status = 200) => new Response(JSON.stringify(data), {
+  status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
+});
+const err = (msg, status = 400) => json({ error: msg }, status);
+
+const START_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'nevím'];
+
+/* aktuální čas v Praze jako YYYY-MM-DDTHH:MM */
+function pragueNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Prague', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
+
+async function safeEqual(a, b) {
+  const enc = new TextEncoder();
+  const [ha, hb] = await Promise.all([crypto.subtle.digest('SHA-256', enc.encode(a)), crypto.subtle.digest('SHA-256', enc.encode(b))]);
+  const x = new Uint8Array(ha), y = new Uint8Array(hb);
+  let d = 0; for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i];
+  return d === 0;
+}
+async function isAdmin(req, env) {
+  const h = req.headers.get('authorization') || '';
+  const token = h.startsWith('Bearer ') ? h.slice(7) : '';
+  return !!token && !!env.ADMIN_PASSWORD && await safeEqual(token, env.ADMIN_PASSWORD);
+}
+
+function range(url) {
+  const from = url.searchParams.get('from'), to = url.searchParams.get('to');
+  if (!DAY_RE.test(from || '') || !DAY_RE.test(to || '')) return null;
+  return [from + 'T00:00', to + 'T23:59'];
+}
+
+async function handleApi(req, env, url) {
+  if (!env.DB) return err('Databáze není připojená.', 503);
+  await ensureSchema(env);
+  const path = url.pathname.replace(/\/+$/, '');
+  const m = req.method;
+
+  if (path === '/api/slots' && m === 'GET') {
+    const r = range(url); if (!r) return err('Chybí rozsah from/to.');
+    const now = pragueNow();
+    const { results } = await env.DB.prepare(
+      `SELECT id, start, duration, status FROM slots WHERE start BETWEEN ?1 AND ?2 AND start > ?3 ORDER BY start`
+    ).bind(r[0], r[1], now).all();
+    return json({ slots: results, now });
+  }
+
+  if (path === '/api/book' && m === 'POST') {
+    let b; try { b = await req.json(); } catch { return err('Neplatný požadavek.'); }
+    if (b.website) return json({ ok: true }); // past na roboty
+    const id = Number(b.slot_id);
+    const name = String(b.name || '').trim().slice(0, 80);
+    const email = String(b.email || '').trim().slice(0, 120);
+    const level = LEVELS.includes(b.level) ? b.level : 'nevím';
+    const note = String(b.note || '').trim().slice(0, 500);
+    if (!id || name.length < 2) return err('Vyplň prosím jméno.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('Zadej prosím platný e-mail.');
+    const res = await env.DB.prepare(
+      `UPDATE slots SET status='booked', name=?1, email=?2, level=?3, note=?4, booked_at=datetime('now')
+       WHERE id=?5 AND status='free' AND start > ?6`
+    ).bind(name, email, level, note, id, pragueNow()).run();
+    if (!res.meta.changes) return err('Tento termín už bohužel někdo zabral. Vyber si prosím jiný.', 409);
+    const slot = await env.DB.prepare('SELECT id, start, duration FROM slots WHERE id=?1').bind(id).first();
+    return json({ ok: true, slot });
+  }
+
+  if (path.startsWith('/api/admin')) {
+    if (!env.ADMIN_PASSWORD) return err('Heslo pro správu ještě není nastavené (proměnná ADMIN_PASSWORD na Cloudflare).', 503);
+    if (!await isAdmin(req, env)) return err('Špatné heslo.', 401);
+
+    if (path === '/api/admin/slots' && m === 'GET') {
+      const r = range(url); if (!r) return err('Chybí rozsah from/to.');
+      const { results } = await env.DB.prepare(`SELECT * FROM slots WHERE start BETWEEN ?1 AND ?2 ORDER BY start`).bind(r[0], r[1]).all();
+      return json({ slots: results, now: pragueNow() });
+    }
+    if (path === '/api/admin/slots' && m === 'POST') {
+      let b; try { b = await req.json(); } catch { return err('Neplatný požadavek.'); }
+      const starts = (Array.isArray(b.starts) ? b.starts : []).filter(s => START_RE.test(s)).slice(0, 200);
+      const duration = [30, 45, 60, 90, 120].includes(Number(b.duration)) ? Number(b.duration) : 60;
+      if (!starts.length) return err('Žádné platné časy.');
+      await env.DB.batch(starts.map(s => env.DB.prepare(`INSERT OR IGNORE INTO slots (start, duration) VALUES (?1, ?2)`).bind(s, duration)));
+      return json({ ok: true, added: starts.length });
+    }
+    const mm = path.match(/^\/api\/admin\/slots\/(\d+)(\/release)?$/);
+    if (mm && m === 'DELETE' && !mm[2]) {
+      await env.DB.prepare('DELETE FROM slots WHERE id=?1').bind(Number(mm[1])).run();
+      return json({ ok: true });
+    }
+    if (mm && m === 'POST' && mm[2]) {
+      await env.DB.prepare(`UPDATE slots SET status='free', name=NULL, email=NULL, level=NULL, note=NULL, booked_at=NULL WHERE id=?1`).bind(Number(mm[1])).run();
+      return json({ ok: true });
+    }
+  }
+  return err('Nenalezeno.', 404);
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (url.pathname.startsWith('/api/')) {
+      try { return await handleApi(req, env, url); }
+      catch (e) { console.error(e); return err('Chyba serveru. Zkus to prosím znovu.', 500); }
+    }
+    return env.ASSETS.fetch(req);
+  }
+};

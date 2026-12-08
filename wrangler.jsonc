@@ -1,9 +1,19 @@
 {
-  // LangFanatic – statický web nasazený na Cloudflare (Workers Static Assets)
+  // LangFanatic – web na Cloudflare Workers (statické soubory + API pro rezervace doučování)
   "name": "langfanatic",
+  "main": "src/worker.js",
   "compatibility_date": "2025-06-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Databáze termínů. Při prvním nasazení ji Cloudflare vytvoří automaticky.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "langfanatic-doucovani" }
+  ],
+  "observability": { "enabled": true }
+  // Heslo pro správu kalendáře: v Cloudflare → Workers → langfanatic → Settings →
+  // Variables and Secrets přidej Secret s názvem ADMIN_PASSWORD.
 }
