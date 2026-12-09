@@ -134,13 +134,13 @@ export async function handleAuth(req, env, url) {
   /* ---- Google OAuth ---- */
   const redirectUri = `${url.origin}/api/auth/google/callback`;
   if (path === '/api/auth/google' && m === 'GET') {
-    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return Response.redirect(`${url.origin}/#/ucet?chyba=google-neni-nastaven`, 302);
+    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return Response.redirect(`${url.origin}/ucet?chyba=google-neni-nastaven`, 302);
     const state = randomHex(16);
     const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: redirectUri, response_type: 'code', scope: 'openid email profile', state, prompt: 'select_account' });
     return new Response(null, { status: 302, headers: { location: 'https://accounts.google.com/o/oauth2/v2/auth?' + q, 'set-cookie': cookie('lf_oauth', state, 600) } });
   }
   if (path === '/api/auth/google/callback' && m === 'GET') {
-    const fail = reason => new Response(null, { status: 302, headers: { location: `${url.origin}/#/ucet?chyba=${reason}`, 'set-cookie': cookie('lf_oauth', '', 0) } });
+    const fail = reason => new Response(null, { status: 302, headers: { location: `${url.origin}/ucet?chyba=${reason}`, 'set-cookie': cookie('lf_oauth', '', 0) } });
     const code = url.searchParams.get('code'), state = url.searchParams.get('state');
     if (!code || !state || state !== getCookie(req, 'lf_oauth')) return fail('google');
     const tr = await fetch('https://oauth2.googleapis.com/token', {
@@ -161,7 +161,7 @@ export async function handleAuth(req, env, url) {
       const r = await env.DB.prepare('INSERT INTO users (email, name, google_sub, avatar) VALUES (?1, ?2, ?3, ?4)').bind(email, name, g.sub, avatar).run();
       u = { id: r.meta.last_row_id };
     }
-    const headers = new Headers({ location: `${url.origin}/#/ucet?vitej=1` });
+    const headers = new Headers({ location: `${url.origin}/ucet?vitej=1` });
     headers.append('set-cookie', await createSession(env, u.id));
     headers.append('set-cookie', cookie('lf_oauth', '', 0));
     return new Response(null, { status: 302, headers });

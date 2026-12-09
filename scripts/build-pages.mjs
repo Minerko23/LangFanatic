@@ -1,0 +1,205 @@
+/* Vygeneruje statické HTML stránky pro vyhledávače (SEO) a sitemap.xml.
+ *
+ * Každé téma (gramatika, slovíčka, situace, zeměpis) dostane vlastní adresu,
+ * např. /slovicka/jidlo, s vlastním titulkem, popisem a obsahem přímo v HTML.
+ * Po načtení stránky převezme vše interaktivní aplikace (js/app.js), takže
+ * pro návštěvníky web funguje stejně jako dřív.
+ *
+ * Spuštění:  node scripts/build-pages.mjs
+ * Spouští se taky automaticky při `npx wrangler deploy` (viz wrangler.jsonc).
+ * Po přidání obsahu do public/js/data/ stačí skript pustit znovu.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PUB = path.join(ROOT, 'public');
+const GEN_DIRS = ['gramatika', 'slovicka', 'situace', 'zemepis'];
+const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'o-projektu.html', 'kalendar.html'];
+
+/* ---------- načtení dat stejně jako v prohlížeči ---------- */
+const template = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
+const scripts = [...template.matchAll(/<script src="\/(js\/[^"?]+)/g)].map(m => m[1]).filter(s => s !== 'js/app.js');
+const ctx = { console };
+ctx.window = ctx;
+vm.createContext(ctx);
+for (const s of scripts) vm.runInContext(fs.readFileSync(path.join(PUB, s), 'utf8'), ctx, { filename: s });
+const { LF, GEO, GEO_TOPICS, LF_SEO } = ctx;
+const SITU = LF.situations;
+const LEVELS = ['A1', 'A2', 'B1', 'B2'];
+const LEVEL_TITLE = { A1: 'A1 · Začátečník', A2: 'A2 · Mírně pokročilý', B1: 'B1 · Středně pokročilý', B2: 'B2 · Pokročilý' };
+
+/* ---------- pomůcky ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const gender = de => /^der /.test(de) ? 'm' : /^die /.test(de) ? 'f' : /^das /.test(de) ? 'n' : '';
+function colorWord(de, pl) {
+  const g = gender(de);
+  if (!g || pl === '') return esc(de);
+  const [art, ...rest] = de.split(' ');
+  return `<span class="${g}">${art}</span> ${esc(rest.join(' '))}`;
+}
+const fixLinks = html => html.replace(/href="#\//g, 'href="/');
+const crumbs = (...items) => `<div class="crumbs">${items.map(([href, label]) => href ? `<a href="${href}">${esc(label)}</a>` : esc(label)).join(' › ')}</div>`;
+const linkList = (items, href, sub) => `<ul class="seo-links">${items.map(t => `<li><a href="${href(t)}">${esc(t.title)}</a>${sub ? ` <span class="muted">– ${esc(sub(t))}</span>` : ''}</li>`).join('')}</ul>`;
+const byLevel = (list, href, sub) => LEVELS.map(l => {
+  const items = list.filter(t => t.level === l);
+  return items.length ? `<h2>${LEVEL_TITLE[l]}</h2>${linkList(items, href, sub)}` : '';
+}).join('');
+const prevNext = (list, t, href) => {
+  const i = list.indexOf(t), p = list[i - 1], n = list[i + 1];
+  return `<div class="btn-row">${p ? `<a class="btn" href="${href(p)}">← ${esc(p.title || p.cz)}</a>` : ''}${n ? `<a class="btn" href="${href(n)}">${esc(n.title || n.cz)} →</a>` : ''}</div>`;
+};
+const noscript = `<p class="muted seo-note">Cvičení, kartičky a výslovnost se zobrazí po načtení stránky.</p>`;
+
+/* ---------- obsah jednotlivých stránek ---------- */
+const pages = []; // { parts, body, crumbs: [[url,name]] }
+const add = (parts, body, bc = []) => pages.push({ parts, body, bc });
+const gHref = t => `/gramatika/${t.id}`, vHref = t => `/slovicka/${t.id}`, sHref = t => `/situace/${t.id}`;
+
+// úvod
+add([], `<section class="hero"><div class="hero-text"><span class="eyebrow">Němčina A1–B2 · zdarma</span>
+  <h1>Němčina srozumitelně a česky</h1>
+  <p>Gramatika, ${LF.vocab.reduce((n, t) => n + t.words.length, 0)} slovíček a ${SITU.length} situací ze života. Krátký výklad, hned procvičení a výslovnost u všeho.</p>
+  <div class="btn-row"><a class="btn primary" href="/gramatika">Začít s gramatikou</a><a class="btn ghost" href="/slovicka">Slovíčka</a></div></div></section>
+  <section class="home-sec"><h2>Gramatika</h2>${linkList(LF.grammar, gHref, t => t.level)}</section>
+  <section class="home-sec"><h2>Slovíčka podle témat</h2>${linkList(LF.vocab, vHref, t => `${t.level}, ${t.words.length} slov`)}</section>
+  <section class="home-sec"><h2>Situace ze života</h2>${linkList(SITU, sHref, t => t.level)}</section>
+  <section class="home-sec"><h2>Zeměpis a reálie</h2>${linkList(GEO.countries.map(c => ({ ...c, title: c.cz })), c => `/zemepis/${c.id}`)}</section>
+  <p><a href="/slovesa">Tabulka sloves</a> · <a href="/cviceni">Procvičování</a> · <a href="/kalendar">Doučování 1 na 1</a> · <a href="/o-projektu">O projektu</a></p>`);
+
+// gramatika
+add(['gramatika'], `<h1>Německá gramatika A1–B2</h1><p class="muted">Každé téma má výklad v češtině s tabulkami a příklady a pod ním interaktivní cvičení.</p>${byLevel(LF.grammar, gHref, t => t.summary)}`, [['/gramatika', 'Gramatika']]);
+for (const t of LF.grammar) {
+  const list = LF.grammar.filter(x => x.level === t.level);
+  add(['gramatika', t.id], `${crumbs(['/gramatika', 'Gramatika'], [null, t.level])}
+  <div class="lesson"><div><span class="badge ${t.level}">${t.level}</span><h1>${esc(t.title)}</h1><p class="muted">${esc(t.summary)}</p></div>
+  <article class="card explain">${fixLinks(t.html)}</article>
+  <section><h2>Procvič si to (${t.exercises.length} úloh)</h2>${noscript}</section>
+  ${prevNext(list, t, gHref)}
+  <section><h2>Další gramatika ${t.level}</h2>${linkList(list.filter(x => x !== t), gHref)}</section></div>`,
+  [['/gramatika', 'Gramatika'], [gHref(t), t.title]]);
+}
+
+// slovíčka
+add(['slovicka'], `<h1>Německá slovíčka podle témat</h1><p class="muted">Podstatná jména mají člen v barvě: <span class="m">der</span> (mužský rod), <span class="f">die</span> (ženský), <span class="n">das</span> (střední). U každého slova je množné číslo, příklad a výslovnost.</p>${byLevel(LF.vocab, vHref, t => `${t.words.length} slov`)}`, [['/slovicka', 'Slovíčka']]);
+for (const t of LF.vocab) {
+  const list = LF.vocab.filter(x => x.level === t.level);
+  const nouns = t.words.filter(w => gender(w.de) && w.pl).length;
+  add(['slovicka', t.id], `${crumbs(['/slovicka', 'Slovíčka'], [null, t.level])}
+  <h1>${esc(t.title)} – německá slovíčka (${t.level})</h1>
+  <p class="muted">${t.words.length} německých slovíček k tématu ${esc(t.title.toLowerCase())} pro úroveň ${t.level}${nouns ? `, z toho ${nouns} podstatných jmen se členem a množným číslem` : ''}. U každého slova najdeš český překlad, příkladovou větu a výslovnost. Procvičit si je můžeš na kartičkách, v kvízu, psaním i v trenažéru der/die/das.</p>
+  <table class="vtable"><thead><tr><th>Německy</th><th>Česky</th><th>Příklad</th></tr></thead><tbody>${t.words.map(w => `<tr>
+    <td><span class="de">${colorWord(w.de, w.pl)}</span>${w.pl ? `<div class="ex">mn. č.: ${esc(w.pl)}</div>` : ''}</td>
+    <td>${esc(w.cz)}</td><td class="ex">${esc(w.ex)}</td></tr>`).join('')}</tbody></table>
+  ${prevNext(list, t, vHref)}
+  <section><h2>Další slovíčka ${t.level}</h2>${linkList(list.filter(x => x !== t), vHref)}</section>`,
+  [['/slovicka', 'Slovíčka'], [vHref(t), t.title]]);
+}
+
+// situace
+add(['situace'], `<h1>Situace ze života</h1><p class="muted">Jak to skutečně proběhne v kavárně, v bance, u lékaře nebo na úřadě. Každá situace má dialog s výslovností a překladem, užitečné fráze a krátké cvičení.</p>${byLevel(SITU, sHref, t => t.summary)}`, [['/situace', 'Situace']]);
+for (const t of SITU) {
+  const list = SITU.filter(x => x.level === t.level), keys = Object.keys(t.roles);
+  const side = who => keys.indexOf(who) === keys.length - 1 ? 'me' : 'them';
+  add(['situace', t.id], `${crumbs(['/situace', 'Situace'], [null, t.level])}
+  <div class="lesson"><div><span class="badge ${t.level}">${t.level}</span><h1>${esc(t.title)}</h1><p class="muted">${esc(t.summary)}</p></div>
+  <section class="card situ-dialog"><h2>Dialog</h2><div class="dialog">${t.dialog.map(l => `<div class="bubble ${side(l.who)}"><div class="who">${esc(t.roles[l.who] || l.who)}</div><div class="de">${esc(l.de)}</div><div class="cz">${esc(l.cz)}</div></div>`).join('')}</div></section>
+  <section><h2>Užitečné fráze</h2><table class="vtable"><tbody>${t.phrases.map(p => `<tr><td><span class="de">${esc(p.de)}</span></td><td>${esc(p.cz)}</td></tr>`).join('')}</tbody></table></section>
+  ${t.tip ? `<div class="card situ-tip"><p>${esc(t.tip)}</p></div>` : ''}
+  <section><h2>Procvič si to (${t.exercises.length} úloh)</h2>${noscript}</section>
+  ${prevNext(list, t, sHref)}
+  <section><h2>Další situace ${t.level}</h2>${linkList(list.filter(x => x !== t), sHref)}</section></div>`,
+  [['/situace', 'Situace'], [sHref(t), t.title]]);
+}
+
+// zeměpis
+const table = (rows, head) => `<table class="vtable">${head ? `<thead><tr>${head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<td><span class="de">${esc(c)}</span></td>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const facts = rows => `<table class="vtable geo-facts"><tbody>${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`;
+const cHref = c => `/zemepis/${c.id}`, tHref = t => `/zemepis/t/${t.id}`;
+add(['zemepis'], `<h1>Zeměpis a reálie</h1><p class="muted">Všechno důležité o zemích, kde se mluví německy: hlavní města, spolkové země, řeky, hory, svátky, historie i rozdíly v jazyce.</p>
+  <h2>Německy mluvící země</h2>${linkList(GEO.countries.map(c => ({ ...c, title: c.cz })), cHref, c => `${c.de} · ${c.capital}`)}
+  <h2>Témata</h2>${linkList(GEO_TOPICS, tHref, t => t.summary)}`, [['/zemepis', 'Zeměpis']]);
+for (const c of GEO.countries) {
+  add(['zemepis', c.id], `${crumbs(['/zemepis', 'Zeměpis'], [null, c.cz])}
+  <div class="lesson"><div><h1>${esc(c.cz)}</h1><p class="muted"><span class="de">${esc(c.official)}</span></p></div>
+  <section><h2>Základní údaje</h2>${facts(c.facts)}</section>
+  <section><h2>${esc(c.regionsTitle)}</h2>${table(c.regions, ['Německy', 'Česky', ''])}${c.regionsNote ? `<p class="muted small">${esc(c.regionsNote)}</p>` : ''}</section>
+  <section><h2>Důležitá města</h2>${table(c.cities.map(([de, cz, d]) => [de + (cz !== de ? ` (${cz})` : ''), d]))}</section>
+  <section><h2>Příroda: řeky, jezera a hory</h2>${facts(c.nature)}</section>
+  <section><h2>Zajímavosti</h2><ul class="geo-trivia">${c.trivia.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
+  ${prevNext(GEO.countries.map(x => ({ ...x, title: x.cz })), GEO.countries.map(x => ({ ...x, title: x.cz })).find(x => x.id === c.id), cHref)}</div>`,
+  [['/zemepis', 'Zeměpis'], [cHref(c), c.cz]]);
+}
+const topicBody = {
+  'nemcina-v-zemich': () => table(GEO.variants, ['Německo', 'Rakousko', 'Švýcarsko', 'Česky']),
+  'obyvatele': () => table(GEO.nations, ['Země', 'Obyvatel', 'Obyvatelka', 'Přídavné jméno', 'Jazyk']),
+  'cesko-nemecky': () => table(GEO.czech, ['Německy', 'Česky']),
+  'svatky': () => table(GEO.holidays, ['Svátek', 'Kdy', 'Co se děje']),
+  'historie': () => `<ol class="geo-time">${GEO.history.map(([y, x]) => `<li><b>${esc(y)}</b> <span>${esc(x)}</span></li>`).join('')}</ol>`,
+  'osobnosti': () => `<table class="vtable"><tbody>${GEO.people.map(([n, y, c, d]) => `<tr><td><b>${esc(n)}</b><div class="ex">${esc(y)} · ${esc(c)}</div></td><td>${esc(d)}</td></tr>`).join('')}</tbody></table>`,
+  'slovicka': () => `<h2>Slovíčka</h2>${table(GEO.geoWords)}<h2>Užitečné věty</h2>${table(GEO.phrases)}`,
+  'dalsi-oblasti': () => table(GEO.other, ['Oblast', 'Stát', 'Poznámka'])
+};
+for (const t of GEO_TOPICS) {
+  add(['zemepis', 't', t.id], `${crumbs(['/zemepis', 'Zeměpis'], [null, t.title])}
+  <div class="lesson"><div><h1>${esc(t.title)}</h1><p class="muted">${esc(t.summary)}</p></div>${(topicBody[t.id] || (() => ''))()}
+  <section><h2>Další témata</h2>${linkList(GEO_TOPICS.filter(x => x !== t), tHref)}</section></div>`,
+  [['/zemepis', 'Zeměpis'], [tHref(t), t.title]]);
+}
+
+// slovesa, cvičení, o projektu, doučování
+add(['slovesa'], `<h1>Tabulka německých sloves</h1><p class="muted">Nejdůležitější slovesa s tvary v přítomném čase, préteritu a perfektu. <span class="irr">Červeně</span> jsou nepravidelná.</p>
+  <div style="overflow-x:auto"><table class="vtable verb-table"><thead><tr><th>Infinitiv</th><th>Význam</th><th>ich / du / er</th><th>wir / ihr / sie</th><th>Préteritum</th><th>Perfektum</th></tr></thead><tbody>
+  ${LF.verbs.map(v => `<tr><td class="${v.irr ? 'irr' : ''}">${esc(v.inf)}</td><td>${esc(v.cz)}</td><td>${v.pres.slice(0, 3).map(esc).join(' / ')}</td><td>${v.pres.slice(3).map(esc).join(' / ')}</td><td>${esc(v.prat)}</td><td>${esc(v.perf)}</td></tr>`).join('')}</tbody></table></div>`, [['/slovesa', 'Tabulka sloves']]);
+add(['cviceni'], `<h1>Procvičování</h1><p class="muted">Rychlé opakování napříč tématy: souhrnné testy podle úrovně, trenažér členů der/die/das, časování sloves, préteritum a perfektum nepravidelných sloves a mix slovíček.</p>
+  <ul class="seo-links"><li><a href="/cviceni/test">Souhrnný test</a></li><li><a href="/cviceni/clen">der / die / das</a></li><li><a href="/cviceni/casovani">Časování v přítomném čase</a></li><li><a href="/cviceni/preterita">Préteritum a perfektum</a></li><li><a href="/cviceni/slovicka">Mix slovíček</a></li><li><a href="/cviceni/chyby">Náhodná gramatika</a></li><li><a href="/slovesa">Tabulka sloves</a></li></ul>`, [['/cviceni', 'Procvičování']]);
+add(['o-projektu'], `<h1>Němčinu chceme pochopit, ne se ji jen nazpaměť učit</h1>
+  <p class="about-lead">LangFanatic vznikl, aby pomohl studentům s němčinou. Chceme studium zjednodušit tak, aby každý pochopil, jak němčina funguje jako celek, a nejen si zapamatoval pár pravidel před písemkou.</p>
+  <p>Každé téma vysvětlujeme česky, jednoduše a na příkladech z běžného života. Gramatika, slovíčka, situace i cvičení jsou zdarma a bez registrace.</p>`, [['/o-projektu', 'O projektu']]);
+add(['kalendar'], `<h1>Doučování němčiny 1 na 1</h1><p class="muted">Chceš to probrat osobně? Vyber si volný termín v kalendáři. Doučování od A1 do B2: příprava na písemky, maturitu i konverzaci.</p>`, [['/kalendar', 'Doučování']]);
+
+/* ---------- zápis souborů ---------- */
+for (const d of GEN_DIRS) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
+for (const f of GEN_FILES) fs.rmSync(path.join(PUB, f), { force: true });
+
+const headStart = template.indexOf('<!--seo-->'), headEnd = template.indexOf('<!--/seo-->');
+const mainRe = /<main id="app" tabindex="-1">[\s\S]*?<\/main>/;
+if (headStart < 0 || headEnd < 0 || !mainRe.test(template)) throw new Error('V public/index.html chybí značky <!--seo--> … <!--/seo--> nebo <main id="app">.');
+
+const urls = [];
+for (const p of pages) {
+  const m = LF_SEO.meta(p.parts);
+  if (!m) throw new Error('Chybí titulek pro /' + p.parts.join('/'));
+  const ld = [];
+  if (!p.parts.length) ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'LangFanatic', alternateName: 'Lang Fanatic', url: LF_SEO.SITE + '/', inLanguage: 'cs', description: 'Němčina online zdarma pro Čechy od A1 do B2: gramatika, slovíčka, dialogy, cvičení a doučování.' });
+  if (p.bc.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['/', 'LangFanatic'], ...p.bc].map(([u, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: LF_SEO.SITE + u })) });
+  if (m.level) ld.push({ '@context': 'https://schema.org', '@type': 'LearningResource', name: m.h1, description: m.description, url: m.url, inLanguage: 'cs', educationalLevel: m.level, learningResourceType: m.kind, isAccessibleForFree: true, teaches: 'Němčina (' + m.level + ')', provider: { '@type': 'Organization', name: 'LangFanatic', url: LF_SEO.SITE + '/' } });
+  const head = `<!--seo-->
+  <title>${esc(m.title)}</title>
+  <meta name="description" content="${esc(m.description)}">
+  <link rel="canonical" href="${m.url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LangFanatic">
+  <meta property="og:title" content="${esc(m.title.replace(/ \| LangFanatic$/, ''))}">
+  <meta property="og:description" content="${esc(m.description)}">
+  <meta property="og:url" content="${m.url}">
+  <meta property="og:locale" content="cs_CZ">
+${ld.map(x => `  <script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
+  `;
+  let html = template.slice(0, headStart) + head + template.slice(headEnd);
+  html = html.replace(mainRe, () => `<main id="app" tabindex="-1">\n${p.body}\n</main>`);
+  const file = p.parts.length ? path.join(PUB, ...p.parts) + '.html' : path.join(PUB, 'index.html');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+  urls.push(m.url);
+}
+
+const prio = u => u === LF_SEO.SITE + '/' ? '1.0' : u.split('/').length <= 4 ? '0.8' : '0.6';
+fs.writeFileSync(path.join(PUB, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url><loc>${u}</loc><priority>${prio(u)}</priority></url>`).join('\n')}
+</urlset>
+`);
+console.log(`Hotovo: ${pages.length} stránek a sitemap.xml`);

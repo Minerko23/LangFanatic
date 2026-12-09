@@ -9,7 +9,7 @@ html:`<p>Préteritum je minulý čas <b>psaných textů</b> – vyprávění, zp
 <tr><td>gehen</td><td>ging</td><td>kommen</td><td>kam</td></tr><tr><td>fahren</td><td>fuhr</td><td>sehen</td><td>sah</td></tr><tr><td>geben</td><td>gab</td><td>nehmen</td><td>nahm</td></tr><tr><td>schreiben</td><td>schrieb</td><td>finden</td><td>fand</td></tr><tr><td>sprechen</td><td>sprach</td><td>stehen</td><td>stand</td></tr></table>
 <p><b>Smíšená slovesa</b> mají změnu kmene i -te: denken → <b>dachte</b>, bringen → <b>brachte</b>, kennen → <b>kannte</b>, wissen → <b>wusste</b>.</p>
 <div class="ex"><p><span class="de">Es war einmal ein König, der hatte drei Töchter.</span> <em>– Byl jednou jeden král a ten měl tři dcery.</em></p><p><span class="de">Sie öffnete die Tür und sah einen Mann.</span> <em>– Otevřela dveře a uviděla muže.</em></p></div>
-<p>Kompletní seznam najdeš v <a href="#/slovesa">tabulce sloves</a>.</p>`,
+<p>Kompletní seznam najdeš v <a href="/slovesa">tabulce sloves</a>.</p>`,
 exercises:[
  I('Er ___ die Tür. (öffnen)','öffnete'), I('Wir ___ den ganzen Tag. (arbeiten)','arbeiteten'), I('Sie ___ nach Hause. (gehen)','ging'),
  I('Ich ___ einen Brief. (schreiben)','schrieb'), I('Er ___ an seine Familie. (denken)','dachte'), I('Wir ___ mit dem Zug. (fahren)','fuhren'),

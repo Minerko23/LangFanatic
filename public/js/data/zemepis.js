@@ -486,3 +486,15 @@ window.GEO = (() => {
 
   return { countries, other, people, history, holidays, variants, nations, czech, phrases, geoWords };
 })();
+
+/* Témata zeměpisu (stránky /zemepis/t/…) */
+window.GEO_TOPICS = [
+  { id: 'nemcina-v-zemich', icon: 'message', title: 'Němčina v Rakousku a ve Švýcarsku', summary: 'Paradeiser, Grüezi, Velo: slova, která se liší podle země.' },
+  { id: 'obyvatele', icon: 'users', title: 'Země, obyvatelé a jazyky', summary: 'der Österreicher, die Französin, in die Schweiz.' },
+  { id: 'cesko-nemecky', icon: 'pin', title: 'Česko německy', summary: 'Prag, Brünn, Moldau, Riesengebirge a další.' },
+  { id: 'svatky', icon: 'gift', title: 'Svátky a tradice', summary: 'Advent, Nikolaus, Fasching, Oktoberfest, St. Martin.' },
+  { id: 'historie', icon: 'clock', title: 'Historie v kostce', summary: 'Od Karla Velikého po sjednocení Německa.' },
+  { id: 'osobnosti', icon: 'star', title: 'Slavné osobnosti', summary: 'Goethe, Mozart, Kafka, Einstein, Federer.' },
+  { id: 'slovicka', icon: 'globe', title: 'Zeměpisná slovíčka a věty', summary: 'der Fluss, die Grenze, liegen an, grenzen an.' },
+  { id: 'dalsi-oblasti', icon: 'landmark', title: 'Kde dalšího se mluví německy', summary: 'Jižní Tyrolsko, Východní Belgie, Alsasko.' }
+];

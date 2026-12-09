@@ -9,7 +9,17 @@ Webová aplikace pro výuku němčiny v češtině:
 - **Značka** – logo, barvy, písmo a ikony (viz BRAND.md a stránka #/znacka)
 - **Pokrok** – XP, série dní, skóre témat (ukládá se v prohlížeči, lze zálohovat do souboru)
 
-Čistý HTML/CSS/JS bez build kroku. Vše je ve složce `public/`.
+Čistý HTML/CSS/JS. Vše je ve složce `public/`.
+
+## Stránky pro vyhledávače (SEO)
+
+Každé téma má vlastní adresu (`/slovicka/jidlo`, `/gramatika/perfektum`, `/situace/restaurace`, `/zemepis/rakousko`…) se svým titulkem, popisem a obsahem přímo v HTML. Tyto stránky a `sitemap.xml` generuje skript:
+
+```bash
+node scripts/build-pages.mjs
+```
+
+Spouští se sám při `npx wrangler deploy` (nastavení `build` ve `wrangler.jsonc`). Po přidání obsahu do `public/js/data/` ho můžeš pustit i ručně a výsledek commitnout. Titulky a popisy se upravují v `public/js/seo.js`. Staré odkazy s mřížkou (`#/slovicka/jidlo`) dál fungují, aplikace je převede na nové adresy.
 
 ## Spuštění lokálně
 

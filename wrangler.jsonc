@@ -3,6 +3,8 @@
   "name": "langfanatic",
   "main": "src/worker.js",
   "compatibility_date": "2025-06-01",
+  // Před nasazením vygeneruje stránky pro vyhledávače (SEO) a sitemap.xml – viz scripts/build-pages.mjs
+  "build": { "command": "node scripts/build-pages.mjs", "watch_dir": "public/js/data" },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

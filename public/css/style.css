@@ -455,3 +455,7 @@ h2{font-size:1.2rem;margin:1.6em 0 .7em}
 .geo-q h3{margin:6px 0 14px}.geo-q .fb{margin-top:12px}
 .vtable thead th{white-space:nowrap}
 @media (max-width:700px){.vtable{display:block;overflow-x:auto}.geo-head{gap:12px}.flag.huge{width:60px;height:40px}}
+
+/* odkazy ve statických stránkách pro vyhledávače (než se načte aplikace) */
+.seo-links { columns: 2 260px; gap: 24px; padding-left: 1.1em; line-height: 1.9; }
+.seo-links li { break-inside: avoid; }
