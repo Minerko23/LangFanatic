@@ -42,6 +42,34 @@ function whenCz(start, duration) {
   const end = new Date(Date.UTC(2000, 0, 1, +hm.slice(0, 2), +hm.slice(3) + duration)).toISOString().slice(11, 16);
   return `${DAYS_CZ[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()]} ${d}. ${mo}. ${y}, ${hm}–${end}`;
 }
+/* Vzhled e-mailů podle BRAND.md: tabulky + inline styly, aby to vypadalo stejně v Gmailu, Outlooku i na mobilu.
+   Logo je PNG (SVG Gmail nezobrazí), servíruje se z public/brand/logo-mark-email.png. */
+const SITE = 'https://langfanatic.eu';
+const C = { brand: '#E5383B', ink: '#15171C', paper: '#FFFFFF', fog: '#F3F4F6', grey: '#6B7280', line: '#E4E6EA', soft: '#FDECEC' };
+const FONT = "Inter,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+function mailLayout({ preheader, title, intro, rows, note, button, outro }) {
+  const rowsHtml = rows.map(([k, v], i) => `<tr><td style="padding:12px 16px;${i ? `border-top:1px solid ${C.line};` : ''}font:400 14px/20px ${FONT};color:${C.grey};width:96px;vertical-align:top">${escH(k)}</td><td style="padding:12px 16px;${i ? `border-top:1px solid ${C.line};` : ''}font:600 15px/20px ${FONT};color:${C.ink};vertical-align:top">${v}</td></tr>`).join('');
+  return `<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${escH(title)}</title></head>
+<body style="margin:0;padding:0;background:${C.fog};-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.fog}">${escH(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.fog}"><tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px">
+<tr><td style="padding:0 4px 20px"><a href="${SITE}" style="text-decoration:none"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="vertical-align:middle"><img src="${SITE}/brand/logo-mark-email.png" width="36" height="36" alt="" style="display:block;border:0;border-radius:9px"></td>
+<td style="vertical-align:middle;padding-left:10px;font:800 22px/1 ${FONT};letter-spacing:-0.5px;color:${C.ink}">lang<span style="color:${C.brand}">fanatic</span></td>
+</tr></table></a></td></tr>
+<tr><td style="background:${C.paper};border-radius:14px;border-top:4px solid ${C.brand};padding:32px 28px">
+<h1 style="margin:0 0 12px;font:800 24px/30px ${FONT};letter-spacing:-0.4px;color:${C.ink}">${escH(title)}</h1>
+<p style="margin:0 0 24px;font:400 16px/24px ${FONT};color:${C.ink}">${intro}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ${C.line};border-radius:12px;border-collapse:separate">${rowsHtml}</table>
+${note ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px"><tr><td style="background:${C.soft};border-radius:12px;padding:14px 16px;font:400 15px/22px ${FONT};color:${C.ink}"><span style="font-weight:600">Poznámka:</span> ${note}</td></tr></table>` : ''}
+${button ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:28px"><tr><td style="background:${C.brand};border-radius:10px"><a href="${button.href}" style="display:inline-block;padding:13px 22px;font:600 15px/1 ${FONT};color:#FFFFFF;text-decoration:none">${escH(button.label)}</a></td></tr></table>` : ''}
+${outro ? `<p style="margin:24px 0 0;font:400 15px/22px ${FONT};color:${C.grey}">${outro}</p>` : ''}
+</td></tr>
+<tr><td style="padding:20px 4px 0;font:400 13px/20px ${FONT};color:${C.grey}">LangFanatic – němčina pro Čechy od A1 do B2<br><a href="${SITE}" style="color:${C.grey};text-decoration:underline">langfanatic.eu</a></td></tr>
+</table></td></tr></table></body></html>`;
+}
+
 async function sendBookingMails(env, b) {
   if (!env.EMAIL || typeof env.EMAIL.send !== 'function') return; // e-maily zatím nejsou zapnuté
   const from = { email: env.MAIL_FROM || 'doucovani@langfanatic.eu', name: 'LangFanatic' };
@@ -56,13 +84,27 @@ async function sendBookingMails(env, b) {
     to: admins, replyTo: { email: b.email, name: b.name },
     subject: `Nová rezervace: ${b.name}, ${when}`,
     text: `Nová rezervace doučování\n\nKdy: ${when}\nJméno: ${b.name}\nE-mail: ${b.email}\nÚroveň: ${b.level}\nPoznámka: ${b.note || '–'}\n\nVšechny rezervace: https://langfanatic.eu/ucet`,
-    html: `<h2>Nová rezervace doučování</h2><p><b>Kdy:</b> ${escH(when)}<br><b>Jméno:</b> ${escH(b.name)}<br><b>E-mail:</b> ${escH(b.email)}<br><b>Úroveň:</b> ${escH(b.level)}<br><b>Poznámka:</b> ${escH(b.note || '–')}</p><p><a href="https://langfanatic.eu/ucet">Všechny rezervace</a></p>`
+    html: mailLayout({
+      preheader: `${b.name} si zarezervoval(a) doučování – ${when}`,
+      title: 'Nová rezervace doučování',
+      intro: `<b>${escH(b.name)}</b> si právě zarezervoval(a) termín. Odpovědí na tento e-mail píšeš rovnou studentovi.`,
+      rows: [['Kdy', escH(when)], ['Jméno', escH(b.name)], ['E-mail', `<a href="mailto:${escH(b.email)}" style="color:${C.brand};text-decoration:none">${escH(b.email)}</a>`], ['Úroveň', escH(b.level)]],
+      note: b.note ? escH(b.note) : '',
+      button: { href: `${SITE}/ucet`, label: 'Všechny rezervace' }
+    })
   }));
   jobs.push(send({
     to: { email: b.email, name: b.name }, ...(admins.length ? { replyTo: admins[0] } : {}),
     subject: `Rezervace doučování potvrzena: ${when}`,
     text: `Ahoj ${b.name},\n\ntvoje doučování němčiny je zarezervované.\n\nKdy: ${when}\nÚroveň: ${b.level}\n\nPokud termín potřebuješ zrušit nebo změnit, stačí odpovědět na tento e-mail.\n\nTěším se!\nLangFanatic\nhttps://langfanatic.eu`,
-    html: `<p>Ahoj ${escH(b.name)},</p><p>tvoje doučování němčiny je zarezervované.</p><p><b>Kdy:</b> ${escH(when)}<br><b>Úroveň:</b> ${escH(b.level)}</p><p>Pokud termín potřebuješ zrušit nebo změnit, stačí odpovědět na tento e-mail.</p><p>Těším se!<br>LangFanatic<br><a href="https://langfanatic.eu">langfanatic.eu</a></p>`
+    html: mailLayout({
+      preheader: `Tvoje doučování němčiny: ${when}`,
+      title: 'Termín je tvůj!',
+      intro: `Ahoj ${escH(b.name)}, tvoje doučování němčiny je zarezervované. Těším se na tebe!`,
+      rows: [['Kdy', escH(when)], ['Délka', `${Number(b.duration) || 60} minut`], ['Úroveň', escH(b.level)]],
+      button: { href: `${SITE}/kalendar`, label: 'Otevřít kalendář' },
+      outro: 'Potřebuješ termín zrušit nebo změnit? Stačí odpovědět na tento e-mail.'
+    })
   }));
   await Promise.all(jobs);
 }
