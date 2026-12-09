@@ -1601,6 +1601,7 @@ function bindLevelChooser(root, after) {
 const GAMES = [
   { id: 'clenova-smrst', icon: 'flame', title: 'Členová smršť', desc: '60 sekund, co nejvíc slov se správným der, die, das. Série dávají bonus.', best: v => `${v} bodů` },
   { id: 'pexeso', icon: 'cards', title: 'Pexeso', desc: 'Najdi dvojice: německé slovo a jeho český význam.', best: v => `${v} s` },
+  { id: 'slovni-fotbal', icon: 'flame', title: 'Slovní fotbal', desc: 'Přihrávej si s počítačem slova: každé musí začínat na poslední písmeno toho předchozího.', best: v => `${v} bodů` },
   { id: 'presmycky', icon: 'shuffle', title: 'Přesmyčky', desc: 'Poskládej německé slovo z přeházených písmen.', best: v => `${v} bodů` },
   { id: 'pravda-lez', icon: 'check', title: 'Pravda, nebo lež?', desc: 'Sedí překlad? Rozhodni co nejrychleji, máš 45 sekund.', best: v => `${v} bodů` }
 ];
@@ -1624,7 +1625,7 @@ function pageGames(id) {
     const g = GAMES.find(x => x.id === id); if (!g) return notFound();
     app.innerHTML = `<div class="crumbs"><a href="/hry">Hry</a> › ${S.level}</div><h1 class="h-ic">${icon(g.icon)} ${g.title}</h1><p class="muted">${g.desc} Slovíčka jsou z úrovně ${S.level} a nižších. Úroveň změníš v <a href="/ucet">profilu</a> nebo <a href="/test-urovne">testem</a>.</p><div id="game"></div>`;
     const root = $('#game');
-    ({ 'clenova-smrst': gameArticles, pexeso: gameMemory, presmycky: gameAnagram, 'pravda-lez': gameTrueFalse })[id](root);
+    ({ 'clenova-smrst': gameArticles, pexeso: gameMemory, presmycky: gameAnagram, 'slovni-fotbal': gameWordChain, 'pravda-lez': gameTrueFalse })[id](root);
     return;
   }
   app.innerHTML = `<h1>Hry</h1><p class="muted">Němčina hrou: krátké hry na pár minut, u kterých se slovíčka a členy naučíš skoro mimochodem. Vybírají ze slovíček tvé úrovně (${S.level}).</p>
@@ -1978,6 +1979,157 @@ function pageMaterials() {
     <h3>Gramatika</h3>${tab(l, GRAMMAR.filter(g => g.level === l).map(g => dl(`/materialy/gramatika/${g.id}.pdf`, g.title, 'výklad + cvičení')))}
     <h3>Slovíčka</h3>${tab(l, VOCAB.filter(v => v.level === l).map(v => dl(`/materialy/slovicka/${v.id}.pdf`, v.title, `${v.words.length} slov + cvičení`)))}</details>`).join('')}`;
 }
+/* ---------- vyhledávání ---------- */
+const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
+let SEARCH_IDX = null;
+function searchIndex() {
+  if (SEARCH_IDX) return SEARCH_IDX;
+  const strip = html => html.replace(/<[^>]+>/g, ' ');
+  const idx = [];
+  VOCAB.forEach(t => idx.push({ g: 'Témata slovíček', icon: t.icon || 'cards', title: t.title, sub: `${t.level} · ${t.words.length} slov`, href: '/slovicka/' + t.id, key: fold(t.title + ' ' + t.id), body: '' }));
+  GRAMMAR.forEach(t => idx.push({ g: 'Gramatika', icon: 'book', title: t.title, sub: `${t.level} · ${t.summary}`, href: '/gramatika/' + t.id, key: fold(t.title + ' ' + t.summary), body: fold(strip(t.html)) }));
+  SITU.forEach(t => idx.push({ g: 'Situace ze života', icon: t.icon || 'message', title: t.title, sub: `${t.level} · ${t.summary || ''}`, href: '/situace/' + t.id, key: fold(t.title + ' ' + (t.summary || '')), body: fold(t.dialog.map(d => d.de + ' ' + d.cz).join(' ')) }));
+  (window.LF.tests || []).forEach(t => idx.push({ g: 'Testy', icon: 'clipboard', title: `${t.level}: ${t.title}`, sub: 'Didaktický test', href: '/testy/' + t.id, key: fold(t.title + ' test'), body: fold(t.parts.map(p => (p.text || '') + ' ' + (p.audio || '')).join(' ')) }));
+  if (window.GEO) {
+    window.GEO.countries.forEach(c => idx.push({ g: 'Zeměpis', icon: 'globe', title: c.cz, sub: c.de, href: '/zemepis/' + c.id, key: fold(c.cz + ' ' + c.de + ' ' + c.capital), body: '' }));
+    GEO_TOPICS.forEach(t => idx.push({ g: 'Zeměpis', icon: t.icon || 'globe', title: t.title, sub: t.summary || '', href: '/zemepis/t/' + t.id, key: fold(t.title), body: '' }));
+  }
+  GAMES.forEach(g => idx.push({ g: 'Hry', icon: g.icon, title: g.title, sub: g.desc, href: '/hry/' + g.id, key: fold(g.title + ' hra hry'), body: fold(g.desc) }));
+  [['/cviceni', 'Procvičování', 'target'], ['/testy', 'Didaktické testy', 'clipboard'], ['/materialy', 'Materiály ke stažení (PDF)', 'download'], ['/kalendar', 'Doučování 1 na 1', 'calendar'], ['/slovesa', 'Tabulka sloves', 'table'], ['/test-urovne', 'Rozřazovací test', 'target'], ['/o-projektu', 'O projektu', 'heart']]
+    .forEach(([href, title, ic]) => idx.push({ g: 'Stránky', icon: ic, title, sub: '', href, key: fold(title + ' pdf ucebnice pracovni listy stazeni'.repeat(href === '/materialy' ? 1 : 0)), body: '' }));
+  const seen = new Set();
+  VOCAB.forEach(t => t.words.forEach(w => { const k = w.de.toLowerCase(); if (seen.has(k)) return; seen.add(k); idx.push({ g: 'Slovíčka', word: w, topic: t, href: '/slovicka/' + t.id, key: fold(w.de.replace(/^(der|die|das) /, '') + ' | ' + w.cz), body: '' }); }));
+  return SEARCH_IDX = idx;
+}
+function searchAll(q) {
+  const f = fold(q).trim(); if (f.length < 2) return [];
+  const terms = f.split(/\s+/).filter(Boolean);
+  const res = [];
+  for (const e of searchIndex()) {
+    let sc = 0;
+    for (const t of terms) {
+      const re = new RegExp('(^|[^a-z])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      if (e.key.startsWith(t)) sc += 10; else if (re.test(e.key)) sc += 7; else if (e.key.includes(t)) sc += 4; else if (e.body && e.body.includes(t)) sc += 1; else { sc = 0; break; }
+    }
+    if (sc) res.push([sc + (e.word ? 0 : 2), e]);
+  }
+  res.sort((a, b) => b[0] - a[0]);
+  const groups = new Map();
+  for (const [, e] of res) { if (!groups.has(e.g)) groups.set(e.g, []); const l = groups.get(e.g); if (l.length < (e.g === 'Slovíčka' ? 40 : 12)) l.push(e); }
+  const best = new Map(); for (const [sc, e] of res) if (!best.has(e.g)) best.set(e.g, sc + (e.g === 'Témata slovíček' ? 3 : e.g === 'Slovíčka' ? 1 : 0));
+  return [...groups.keys()].sort((a, b) => best.get(b) - best.get(a)).map(g => [g, groups.get(g)]);
+}
+function searchResultsHtml(q) {
+  const groups = searchAll(q);
+  if (fold(q).trim().length < 2) return `<p class="muted srch-hint">Napiš aspoň dvě písmena. Hledat můžeš česky i německy, třeba <b>sport</b>, <b>Wohnung</b>, <b>perfektum</b> nebo <b>u lékaře</b>.</p>`;
+  if (!groups.length) return `<p class="muted srch-hint">Pro „${esc(q)}“ jsem nic nenašel. Zkus jiné slovo nebo kratší tvar.</p>`;
+  return groups.map(([g, list]) => `<section class="srch-g"><h3>${esc(g)} <span>${list.length}${list.length >= (g === 'Slovíčka' ? 40 : 12) ? '+' : ''}</span></h3>${g === 'Slovíčka'
+    ? `<div class="srch-words">${list.map(e => `<a href="${e.href}" class="srch-w"><span>${colorWord(e.word.de, e.word.pl)}</span><em>${esc(e.word.cz)}</em><small>${esc(e.topic.title)}</small></a>`).join('')}</div>`
+    : `<div class="srch-list">${list.map(e => `<a href="${e.href}">${icon(e.icon)}<span><b>${esc(e.title)}</b>${e.sub ? `<small>${esc(e.sub)}</small>` : ''}</span></a>`).join('')}</div>`}</section>`).join('');
+}
+function openSearch(initial = '') {
+  let ov = $('#srch');
+  if (!ov) {
+    ov = h(`<div id="srch" class="srch-ov" role="dialog" aria-modal="true" aria-label="Hledat"><div class="srch-box">
+      <div class="srch-top">${icon('search')}<input type="text" enterkeyhint="search" placeholder="Hledat slovíčka, gramatiku, témata…" autocomplete="off" spellcheck="false"><button class="srch-x" aria-label="Zavřít">${icon('x')}</button></div>
+      <div class="srch-res"></div></div></div>`);
+    document.body.append(ov);
+    const inp = $('input', ov), res = $('.srch-res', ov);
+    let tm = 0;
+    inp.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { res.innerHTML = searchResultsHtml(inp.value); }, 80); };
+    inp.onkeydown = e => { if (e.key === 'Enter') { const a = $('a', res); if (a) { e.preventDefault(); a.click(); } } };
+    ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.srch-x') || e.target.closest('a[href]')) closeSearch(); });
+  }
+  ov.classList.add('open'); document.body.classList.add('srch-lock');
+  const inp = $('input', ov); inp.value = initial; $('.srch-res', ov).innerHTML = searchResultsHtml(initial);
+  setTimeout(() => inp.focus(), 20);
+}
+function closeSearch() { const ov = $('#srch'); if (ov) ov.classList.remove('open'); document.body.classList.remove('srch-lock'); }
+document.addEventListener('click', e => { if (e.target.closest('.search-btn')) { e.preventDefault(); openSearch(); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSearch();
+  const typing = /input|textarea|select/i.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable;
+  if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); openSearch(); }
+});
+function pageSearch() {
+  const q = new URLSearchParams(location.search).get('q') || '';
+  app.innerHTML = `<h1 class="h-ic">${icon('search')} Hledání</h1><div class="srch-page"><input type="search" class="answer-input" value="${esc(q)}" placeholder="Hledat slovíčka, gramatiku, témata…"></div><div class="srch-res">${searchResultsHtml(q)}</div>`;
+  const inp = $('.srch-page input'), res = $('.srch-res', app);
+  inp.oninput = () => { res.innerHTML = searchResultsHtml(inp.value); history.replaceState(null, '', '/hledat' + (inp.value ? '?q=' + encodeURIComponent(inp.value) : '')); };
+  inp.focus();
+}
+
+/* ---------- Slovní fotbal ---------- */
+function gameWordChain(root) {
+  const base = c => ({ 'ä': 'a', 'ö': 'o', 'ü': 'u', 'ß': 's' }[c] || c);
+  const norm = de => de.replace(/^(der|die|das) /, '').replace(/\s*\(.*?\)\s*/g, '').trim();
+  const dict = new Map();
+  allWords().forEach(w => { const b = norm(w.de); if (/^[A-Za-zÄÖÜäöüß]{2,}$/.test(b) && !dict.has(b.toLowerCase())) dict.set(b.toLowerCase(), { ...w, bare: b }); });
+  const levelSet = new Set(allWords(S.level).map(w => norm(w.de).toLowerCase()));
+  const startsWith = new Map();
+  for (const [k, w] of dict) { const c = base(k[0]); if (!startsWith.has(c)) startsWith.set(c, []); startsWith.get(c).push(w); }
+  const lastLetter = word => { const s = word.toLowerCase(); for (let i = s.length - 1; i >= 0; i--) { const c = base(s[i]); if ((startsWith.get(c) || []).length > 5) return c; } return 'a'; };
+  const used = new Set(), chain = [];
+  let need = '', score = 0, hints = 3, left = 0, over = false;
+  const TURN = 25;
+  const cpuPick = letter => {
+    const opts = (startsWith.get(letter) || []).filter(w => !used.has(w.bare.toLowerCase()));
+    const easy = opts.filter(w => levelSet.has(w.bare.toLowerCase()));
+    const list = easy.length ? easy : opts;
+    return list.length ? list[Math.random() * list.length | 0] : null;
+  };
+  const chip = (w, who) => { const art = isNoun(w) ? w.de.slice(0, 3) : '', ll = lastLetter(w.bare);
+    const k = w.bare.toLowerCase().lastIndexOf(w.bare.toLowerCase().split('').reverse().find(c => base(c) === ll) || '');
+    const shown = k >= 0 ? `${esc(w.bare.slice(0, k))}<u>${esc(w.bare.slice(k, k + 1))}</u>${esc(w.bare.slice(k + 1))}` : esc(w.bare);
+    return `<div class="wf-pass ${who}"><span class="wf-who">${who === 'me' ? 'Ty' : 'Počítač'}</span><b>${art ? `<i class="${{ der: 'm', die: 'f', das: 'n' }[art]}">${art}</i> ` : ''}${shown}</b><em>${esc(w.cz)}</em></div>`; };
+  const play = (w, who) => { used.add(w.bare.toLowerCase()); chain.push([w, who]); need = lastLetter(w.bare); };
+  const draw = (msg, cls) => {
+    root.innerHTML = `<div class="game card wf">
+      <div class="g-bar"><span>${icon('clock')} <b class="wf-t">${left}</b> s</span><span class="g-score">⚽ <b>${score}</b> ${score === 1 ? 'přihrávka' : score < 5 && score ? 'přihrávky' : 'přihrávek'}</span></div>
+      <div class="wf-pitch"><div class="wf-chain">${chain.slice(-6).map(([w, who]) => chip(w, who)).join('')}</div></div>
+      <div class="wf-need">Tvoje slovo musí začínat na <span class="wf-letter">${need.toUpperCase()}</span></div>
+      <form class="wf-form"><input class="answer-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Napiš německé slovo na ${need.toUpperCase()}…"><button class="btn primary">${icon('right')} Přihrát</button></form>
+      <div class="umlauts-slot"></div>
+      <div class="feedback ${msg ? cls : 'hidden'}">${msg || ''}</div>
+      <div class="btn-row" style="justify-content:center"><button class="btn wf-hint" ${hints ? '' : 'disabled'}>${icon('bulb')} Nápověda (${hints})</button><button class="btn ghost wf-quit">Vzdávám</button></div></div>`;
+    const inp = $('input', root); $('.umlauts-slot', root).replaceWith(umlautBar(inp));
+    $('.wf-form', root).onsubmit = e => { e.preventDefault(); submit(inp.value); };
+    $('.wf-hint', root).onclick = () => { if (!hints) return; const w = cpuPick(need); if (!w) return; hints--; draw(`${icon('bulb')} Zkus slovo s významem <b>${esc(w.cz)}</b>, začíná na <b>${esc(w.bare.slice(0, 2))}…</b>`, 'ok'); };
+    $('.wf-quit', root).onclick = () => end('Vzdal(a) jsi to.');
+    setTimeout(() => inp.focus(), 20);
+  };
+  const tick = () => { left--; const t = $('.wf-t', root); if (t) { t.textContent = left; t.parentElement.classList.toggle('warn', left <= 5); } if (left <= 0) end('Vypršel čas.'); };
+  const startTurn = (msg, cls) => { clearInterval(gameTimer); left = TURN; draw(msg, cls); gameTimer = setInterval(tick, 1000); };
+  const submit = raw => {
+    if (over) return;
+    const v = raw.trim().replace(/^(der|die|das)\s+/i, '').toLowerCase();
+    if (!v) return;
+    const w = dict.get(v);
+    const fb = $('.feedback', root), bad = m => { fb.className = 'feedback bad'; fb.innerHTML = icon('x') + ' ' + m; $('input', root).select(); };
+    if (base(v[0]) !== need) return bad(`Slovo musí začínat na <b>${need.toUpperCase()}</b>.`);
+    if (used.has(v)) return bad('Tohle slovo už ve hře padlo.');
+    if (!w) return bad('Tohle slovo ve slovníku webu nemám. Zkus jiné.');
+    play(w, 'me'); score++; S.xp += 2; touchDay(); speak(w.de);
+    const cpu = cpuPick(need);
+    if (!cpu) { score += 5; return end(`Počítač nenašel slovo na ${need.toUpperCase()}. Gól! +5 bodů.`, true); }
+    play(cpu, 'cpu');
+    startTurn(`${icon('check')} Dobrá přihrávka! Počítač vrací: <b>${esc(cpu.bare)}</b>`, 'ok');
+  };
+  const end = (why, win) => {
+    if (over) return; over = true; clearInterval(gameTimer);
+    const res = gameBest('slovni-fotbal', score);
+    const words = chain.map(c => c[0]);
+    root.innerHTML = `<div class="game card result"><div class="big">${win ? '⚽ ' : ''}${score}</div><p>${esc(why)} ${score ? `Zahrál(a) jsi ${score} ${score === 1 ? 'slovo' : score < 5 ? 'slova' : 'slov'}.` : ''}</p>${fmtBest('slovni-fotbal', res)}
+      <div class="g-board" data-g="slovni-fotbal"><h3>${icon('trophy')} Nejlepší z webu</h3><div></div></div>
+      <div class="btn-row" style="justify-content:center"><button class="btn primary again">${icon('refresh')} Hrát znovu</button></div>
+      ${words.length ? `<div class="mistakes"><h3>Slova z této hry</h3>${wordTable(words)}</div>` : ''}</div>`;
+    $('.again', root).onclick = () => gameWordChain(root); addSpeakers(root);
+  };
+  gameCleanup();
+  root.innerHTML = `<div class="game card wf-intro"><p><b>Jak se hraje:</b> počítač začne slovem a ty mu „přihraješ“ německé slovo, které začíná na jeho <b>poslední písmeno</b>. Pak je na řadě zase on. Na každé slovo máš ${TURN} sekund, slovo se nesmí opakovat a u podstatných jmen nemusíš psát člen. Ä, Ö, Ü počítáme jako A, O, U.</p>
+    <p class="muted">Za každé slovo dostaneš bod. Když počítač nenajde odpověď, dáváš gól a máš +5 bodů.</p><div class="btn-row" style="justify-content:center"><button class="btn primary big wf-go">${icon('play')} Výkop!</button></div></div>`;
+  $('.wf-go', root).onclick = () => { const first = cpuPick('abdfghklmrst'[Math.random() * 12 | 0]); play(first, 'cpu'); startTurn(); };
+}
 function notFound() { app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="/">Zpět na úvod</a></p>`; }
 
 /* ---------- router ---------- */
@@ -1989,6 +2141,7 @@ function route() {
   $$('.nav a, .account-btn').forEach(x => x.classList.toggle('active', x.dataset.nav === navKey));
   $('.nav').classList.remove('open');
   if ('speechSynthesis' in window) speechSynthesis.cancel();
+  closeSearch();
   switch (page) {
     case undefined: pageHome(); break;
     case 'gramatika': a ? pageGrammar(a) : pageGrammarList(); break;
@@ -1996,6 +2149,7 @@ function route() {
     case 'cviceni': pageTrainers(a); break;
     case 'testy': a ? pageTest(a) : pageTestList(); break;
     case 'materialy': pageMaterials(); break;
+    case 'hledat': pageSearch(); break;
     case 'hry': pageGames(a); break;
     case 'test-urovne': pagePlacement(new URLSearchParams(location.search).has('vitej')); break;
     case 'situace': a ? pageSituation(a) : pageSituationsList(); break;

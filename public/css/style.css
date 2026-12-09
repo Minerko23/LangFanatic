@@ -751,3 +751,43 @@ kbd{display:inline-block;font:600 .72rem/1 Inter,sans-serif;padding:3px 6px;bord
 .about-price li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
 .about-price li b{font-size:.85rem;color:var(--muted);font-weight:600}.about-price li span{font-size:1.25rem;font-weight:800;color:var(--brand)}
 @media (max-width:760px){.about-me{grid-template-columns:1fr;gap:18px}.about-photo{max-width:260px;margin:0 auto}.about-tutor{flex-direction:column;align-items:flex-start}}
+/* vyhledávání */
+.search-btn{display:flex;align-items:center;gap:7px;font:inherit;font-weight:600;font-size:.9rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:99px;min-height:38px;padding:0 14px 0 11px;cursor:pointer;margin-left:auto}
+.search-btn svg{width:18px;height:18px}.search-btn:hover{border-color:var(--brand);color:var(--ink)}
+.search-btn + .account-btn{margin-left:8px}
+@media (max-width:1180px){.search-btn span{display:none}.search-btn{padding:0 10px}}
+@media (max-width:860px){.search-btn{order:2;margin-left:auto}.search-btn + .account-btn{margin-left:8px}}
+body.srch-lock{overflow:hidden}
+.srch-ov{position:fixed;inset:0;z-index:100;background:rgba(8,10,14,.6);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding:8vh 16px 16px}
+.srch-ov.open{display:flex}
+.srch-box{width:100%;max-width:720px;max-height:80vh;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
+.srch-top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-top>.ic{width:20px;height:20px;color:var(--brand)}
+.srch-top input{flex:1;border:0;background:none;font:inherit;font-size:1.1rem;color:var(--ink);outline:none;min-width:0}
+.srch-x{border:0;background:none;color:var(--muted);cursor:pointer;padding:4px}.srch-x .ic{width:20px;height:20px}
+.srch-res{overflow:auto;padding:6px 14px 16px}
+.srch-hint{padding:14px 4px}
+.srch-g h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px;display:flex;gap:6px}.srch-g h3 span{color:var(--brand)}
+.srch-list{display:grid;gap:2px}
+.srch-list a{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.srch-list a:hover,.srch-list a:focus{background:var(--bg)}
+.srch-list .ic{width:18px;height:18px;color:var(--brand);flex:0 0 18px}
+.srch-list small{display:block;color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:560px}
+.srch-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px}
+.srch-w{display:flex;flex-direction:column;padding:7px 10px;border-radius:10px;text-decoration:none;color:var(--ink);border:1px solid var(--line)}
+.srch-w:hover{border-color:var(--brand)}.srch-w em{font-style:normal;color:var(--muted);font-size:.9rem}.srch-w small{color:var(--muted);font-size:.72rem;opacity:.8}
+.srch-page{max-width:720px;margin-bottom:8px}
+/* slovní fotbal */
+.wf-pitch{background:repeating-linear-gradient(90deg,#1f7a3a 0 60px,#23873f 60px 120px);border-radius:14px;padding:16px;margin:10px 0 14px;position:relative;min-height:120px}
+.wf-pitch::after{content:'';position:absolute;left:50%;top:10%;bottom:10%;border-left:2px solid rgba(255,255,255,.35)}
+.wf-chain{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.wf-pass{max-width:70%;background:#fff;color:#15171C;border-radius:12px;padding:6px 12px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.wf-pass.me{align-self:flex-end;background:#FDECEC}
+.wf-pass b{display:block;font-size:1.1rem}.wf-pass b u{text-decoration:none;color:#E5383B;border-bottom:3px solid #E5383B}
+.wf-pass i{font-style:normal}.wf-pass i.m{color:#2563EB}.wf-pass i.f{color:#DB2777}.wf-pass i.n{color:#059669}
+.wf-pass em{font-style:normal;color:#6B7280;font-size:.85rem}.wf-who{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#9CA3AF}
+.wf-need{text-align:center;font-size:1.05rem;margin-bottom:10px}
+.wf-letter{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:1.5rem;vertical-align:middle;margin-left:6px}
+.wf-form{display:flex;gap:8px}.wf-form input{flex:1}
+.g-bar .warn{color:var(--bad)}
+.wf-intro p{line-height:1.7}

@@ -34,6 +34,7 @@ const GAME_RULES = {
   'clenova-smrst': { min: 1, max: 3000 },
   'pravda-lez': { min: 1, max: 3000 },
   'presmycky': { min: 1, max: 100 },
+  'slovni-fotbal': { min: 1, max: 1000 },
   'pexeso': { min: 5, max: 3600, asc: true }
 };
 const COOKIE = 'lf_session';
