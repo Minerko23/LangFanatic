@@ -1014,7 +1014,7 @@ function renderNavMenus() {
     item.append(h(`<div class="drop ${n > 8 ? 'wide' : ''}"><div class="drop-in"><div class="drop-head"><b>${m.title}</b><a href="${m.all[0]}">${m.all[1]} ${icon('right')}</a></div><div class="drop-grid">${m.body}</div></div></div>`));
   });
 }
-document.addEventListener('click', e => { const a = e.target.closest('.drop a'); if (a) { const it = a.closest('.nav-item'); it.classList.add('closed'); setTimeout(() => it.classList.remove('closed'), 400); } });
+document.addEventListener('click', e => { const a = e.target.closest('.nav-item a'); if (a) { a.blur(); const it = a.closest('.nav-item'); it.classList.add('closed'); setTimeout(() => it.classList.remove('closed'), 400); } });
 
 /* ---------- zeměpis a reálie ---------- */
 const FLAGS = {
