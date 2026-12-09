@@ -6,6 +6,7 @@
  *           POST   /api/admin/slots  {starts:["2026-12-10T16:00", …], duration:60}
  *           DELETE /api/admin/slots/:id           smaže termín
  *           POST   /api/admin/slots/:id/release   zruší rezervaci (termín je zase volný)
+ *           POST   /api/admin/test-email          pošle ukázkové e-maily o rezervaci na ADMIN_EMAILS
  * Účty a přihlášení: viz src/auth.js
  * Časy se ukládají jako místní čas (Praha) ve tvaru YYYY-MM-DDTHH:MM.
  */
@@ -72,12 +73,12 @@ ${outro ? `<p style="margin:24px 0 0;font:400 15px/22px ${FONT};color:${C.grey}"
 }
 
 async function sendBookingMails(env, b) {
-  if (!env.EMAIL || typeof env.EMAIL.send !== 'function') return; // e-maily zatím nejsou zapnuté
+  if (!env.EMAIL || typeof env.EMAIL.send !== 'function') return ['E-maily nejsou zapnuté (chybí vazba EMAIL).'];
   const from = { email: env.MAIL_FROM || 'doucovani@langfanatic.eu', name: 'LangFanatic' };
   const when = whenCz(b.start, b.duration);
   const send = async msg => {
     try { await env.EMAIL.send({ from, ...msg }); }
-    catch (e) { console.error('E-mail se nepodařilo odeslat:', e.code || '', e.message); }
+    catch (e) { console.error('E-mail se nepodařilo odeslat:', e.code || '', e.message); return `${e.code || ''} ${e.message}`.trim(); }
   };
   const admins = adminEmails(env);
   const jobs = [];
@@ -107,7 +108,7 @@ async function sendBookingMails(env, b) {
       outro: 'Potřebuješ termín zrušit nebo změnit? Stačí odpovědět na tento e&#8209;mail.'
     })
   }));
-  await Promise.all(jobs);
+  return (await Promise.all(jobs)).filter(Boolean); // seznam chyb (prázdný = vše odešlo)
 }
 
 const START_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
@@ -204,6 +205,13 @@ async function handleApi(req, env, url, ctx) {
     if (!env.ADMIN_PASSWORD && !adminEmails(env).length) return err('Správa ještě není nastavená: na Cloudflare přidej proměnnou ADMIN_EMAILS (tvůj e-mail) nebo ADMIN_PASSWORD.', 503);
     if (!await isAdmin(req, env)) return err('Nemáš oprávnění ke správě. Přihlas se účtem lektora nebo zadej heslo.', 401);
 
+    // Testovací e-mail: pošle oba e-maily o rezervaci s ukázkovými údaji jen na ADMIN_EMAILS. Nic neukládá.
+    if (path === '/api/admin/test-email' && m === 'POST') {
+      const admins = adminEmails(env);
+      if (!admins.length) return err('Chybí ADMIN_EMAILS.', 503);
+      const errors = await sendBookingMails(env, { start: pragueNow().slice(0, 11) + '16:00', duration: 60, name: 'Ukázkový student', email: admins[0], level: 'B1', note: 'Toto je testovací e-mail – žádná rezervace nevznikla.' });
+      return errors.length ? err('Odeslání selhalo: ' + errors.join('; '), 502) : json({ ok: true, to: admins });
+    }
     if (path === '/api/admin/slots' && m === 'GET') {
       const r = range(url); if (!r) return err('Chybí rozsah from/to.');
       const { results } = await env.DB.prepare(`SELECT * FROM slots WHERE start BETWEEN ?1 AND ?2 ORDER BY start`).bind(r[0], r[1]).all();
