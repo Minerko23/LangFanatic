@@ -255,19 +255,16 @@ function levelProgress(l) {
 }
 
 function pageHome() {
-  const words = allWords().length, knownN = Object.keys(S.known).length;
+  const words = allWords().length, situ = SITU.length;
+  const lvl = S.level, rec = recommend();
   app.innerHTML = `
   <section class="hero">
     <div class="hero-text">
-      <h1>Němčina od A1 do B2, srozumitelně a česky</h1>
-      <p>Přehledy gramatiky s tabulkami a příklady, ${words} slovíček s výslovností, kartičky a stovky interaktivních cvičení. Zdarma a bez registrace.</p>
-      <div class="btn-row"><a class="btn primary" href="#/gramatika">${icon('book')} Začít s gramatikou</a><a class="btn" href="#/slovicka">${icon('cards')} Procvičit slovíčka</a></div>
-      <div class="stats">
-        <div class="stat">${icon('flame')}<b>${streak()}</b><span>dní v řadě</span></div>
-        <div class="stat">${icon('star')}<b>${S.xp}</b><span>XP</span></div>
-        <div class="stat">${icon('bookmark')}<b>${knownN}</b><span>slovíček umíš</span></div>
-        <div class="stat">${icon('target')}<b>${S.answered ? Math.round(S.correct / S.answered * 100) : 0} %</b><span>úspěšnost</span></div>
-      </div>
+      <span class="eyebrow">Němčina A1–B2 · zdarma</span>
+      <h1>Němčina srozumitelně a česky</h1>
+      <p>Gramatika, ${words} slovíček a ${situ} situací ze života. Krátký výklad, hned procvičení a výslovnost u všeho.</p>
+      <div class="btn-row"><a class="btn primary" href="#/gramatika">Začít s gramatikou ${icon('right')}</a><a class="btn ghost" href="#/slovicka">Slovíčka</a></div>
+      ${S.answered ? `<a class="hero-me" href="#/ucet">${icon('flame')} ${streak()} dní v řadě <span>·</span> ${icon('star')} ${S.xp} XP</a>` : ''}
     </div>
     <div class="hero-demo" aria-label="Ukázka cvičení">
       <div class="demo-card">
@@ -275,42 +272,41 @@ function pageHome() {
         <div class="demo-word"><span class="gap">…</span> Mädchen</div>
         <div class="demo-cz">dívka</div>
         <div class="demo-opts"><button data-a="0">der</button><button data-a="0">die</button><button data-a="1">das</button></div>
-        <div class="demo-fb">Zkus to: klikni na správný člen.</div>
+        <div class="demo-fb">Klikni na správný člen.</div>
       </div>
-      <div class="demo-chip c1">${icon('volume')} [ˈmɛːtçən]</div>
-      <div class="demo-chip c2">${icon('check')} -chen = vždy <b class="n">das</b></div>
     </div>
   </section>
-  <h2>Vyber si úroveň</h2>
-  <div class="levels">${LEVELS.map(l => `
-    <button class="card level-card ${S.level === l ? 'active' : ''}" data-l="${l}">
-      <span class="badge ${l}">${l}</span> <b>${LEVEL_INFO[l].name}</b>
-      <p class="muted" style="font-size:.92rem">${LEVEL_INFO[l].desc}</p>
-      <div class="muted" style="font-size:.85rem">${GRAMMAR.filter(t => t.level === l).length} témat gramatiky · ${VOCAB.filter(t => t.level === l).reduce((a, t) => a + t.words.length, 0)} slovíček</div>
-      <div class="progress"><div style="width:${levelProgress(l)}%"></div></div>
-    </button>`).join('')}</div>
-  <section class="card home-about">
-    <div class="tile-icon">${icon('heart')}</div>
-    <div><h3>Proč LangFanatic?</h3><p class="muted">Vznikl, aby studentům pomohl s němčinou a zjednodušil jim studium. Nejde nám o biflování, ale o to, abys němčině opravdu porozuměl jako celku.</p></div>
-    <a class="btn" href="#/o-projektu">Více o projektu ${icon('right')}</a>
+
+  <section class="home-sec">
+    <div class="sec-head"><h2>Tvoje úroveň</h2><span class="muted">${esc(LEVEL_INFO[lvl].desc)}</span></div>
+    <div class="level-row">${LEVELS.map(l => `<button class="level-pill ${lvl === l ? 'active' : ''}" data-l="${l}"><b>${l}</b><span>${LEVEL_INFO[l].name}</span><i style="--p:${levelProgress(l)}%"></i></button>`).join('')}</div>
   </section>
-  <h2>Co tu najdeš</h2>
-  <div class="grid">
-    <a class="tile" href="#/gramatika"><div class="icon">${icon('book')}</div><h3>Gramatika</h3><p>Jasný výklad v češtině, tabulky, příklady a cvičení ke každému tématu.</p></a>
-    <a class="tile" href="#/slovicka"><div class="icon">${icon('cards')}</div><h3>Slovíčka</h3><p>Tematické seznamy se členy v barvách, kartičky, kvízy a psaní.</p></a>
-    <a class="tile" href="#/cviceni"><div class="icon">${icon('target')}</div><h3>Trenažéry</h3><p>der/die/das, časování sloves, nepravidelná slovesa a souhrnné testy.</p></a>
-    <a class="tile" href="#/situace"><div class="icon">${icon('message')}</div><h3>Situace ze života</h3><p>Restaurace, banka, lékař, úřad: dialogy s překladem, užitečné fráze a cvičení.</p></a>
-    <a class="tile" href="#/kalendar"><div class="icon">${icon('calendar')}</div><h3>Doučování</h3><p>Chceš to probrat osobně? Vyber si volný termín v kalendáři a zarezervuj si lekci.</p></a>
-    <a class="tile" href="#/slovesa"><div class="icon">${icon('table')}</div><h3>Tabulka sloves</h3><p>Přehled nejdůležitějších sloves: přítomný čas, préteritum, perfektum.</p></a>
-  </div>
-  <h2>Doporučujeme teď (${S.level})</h2>
-  <div class="grid">${recommend().map(tile).join('')}</div>`;
-  $$('.level-card').forEach(b => b.onclick = () => { S.level = b.dataset.l; save(); renderLevelSwitch(); pageHome(); });
+
+  <section class="home-sec">
+    <div class="sec-head"><h2>Pokračuj</h2><a class="more" href="#/gramatika">Vše pro ${lvl} ${icon('right')}</a></div>
+    <div class="list">${rec.map(({ kind, t }) => `<a class="row" href="#/${kind === 'g' ? 'gramatika' : 'slovicka'}/${t.id}">
+      <span class="row-ic">${icon(kind === 'g' ? 'book' : t.icon)}</span>
+      <span class="row-t"><b>${esc(t.title)}</b><small>${kind === 'g' ? 'Gramatika' : 'Slovíčka · ' + t.words.length + ' slov'}</small></span>
+      ${(kind === 'g' ? S.grammar[t.id] : S.vocab[t.id]) != null ? `<span class="row-score">${kind === 'g' ? S.grammar[t.id] : S.vocab[t.id]} %</span>` : ''}${icon('right')}</a>`).join('')}</div>
+  </section>
+
+  <section class="home-sec">
+    <div class="sec-head"><h2>Co tu najdeš</h2></div>
+    <div class="grid four">
+      <a class="tile" href="#/gramatika"><div class="icon">${icon('book')}</div><h3>Gramatika</h3><p>${GRAMMAR.length} témat s tabulkami a cvičením</p></a>
+      <a class="tile" href="#/slovicka"><div class="icon">${icon('cards')}</div><h3>Slovíčka</h3><p>${words} slov, kartičky a kvízy</p></a>
+      <a class="tile" href="#/situace"><div class="icon">${icon('message')}</div><h3>Situace</h3><p>${situ} dialogů z běžného života</p></a>
+      <a class="tile" href="#/cviceni"><div class="icon">${icon('target')}</div><h3>Procvičování</h3><p>Testy, der/die/das a slovesa</p></a>
+    </div>
+  </section>
+
+  <a class="banner" href="#/kalendar"><span class="row-ic">${icon('calendar')}</span><span><b>Doučování 1 na 1</b><small>Chceš to probrat osobně? Vyber si volný termín.</small></span>${icon('right')}</a>`;
+  $$('.level-pill').forEach(b => b.onclick = () => { S.level = b.dataset.l; save(); renderLevelSwitch(); pageHome(); });
   $$('.demo-opts button').forEach(b => b.onclick = () => {
     const ok = b.dataset.a === '1';
     $$('.demo-opts button').forEach(x => x.classList.remove('ok', 'bad'));
     b.classList.add(ok ? 'ok' : 'bad');
-    $('.demo-fb').innerHTML = ok ? icon('check') + ' Správně! das Mädchen' : icon('x') + ' Ještě jednou. Nápověda: -chen';
+    $('.demo-fb').innerHTML = ok ? icon('check') + ' Správně! Slova na -chen jsou vždy das.' : icon('x') + ' Ještě jednou. Nápověda: -chen';
     if (ok) { $('.demo-word .gap').textContent = 'das'; speak('das Mädchen'); }
   });
 }
@@ -322,9 +318,9 @@ function recommend() {
   return out;
 }
 function tile({ kind, t }) {
-  if (kind === 'g') return `<a class="tile" href="#/gramatika/${t.id}">${pill(S.grammar[t.id])}<span class="badge ${t.level}">${t.level}</span><h3 style="margin-top:6px">${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`;
+  if (kind === 'g') return `<a class="tile" href="#/gramatika/${t.id}">${pill(S.grammar[t.id])}<h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`;
   const known = t.words.filter(w => S.known[w.de]).length;
-  return `<a class="tile" href="#/slovicka/${t.id}">${pill(S.vocab[t.id])}<div class="icon">${icon(t.icon)}</div><span class="badge ${t.level}">${t.level}</span><h3 style="margin-top:6px">${esc(t.title)}</h3><p>${t.words.length} slovíček · umíš ${known}</p></a>`;
+  return `<a class="tile" href="#/slovicka/${t.id}">${pill(S.vocab[t.id])}<div class="icon">${icon(t.icon)}</div><h3>${esc(t.title)}</h3><p>${t.words.length} slovíček · umíš ${known}</p></a>`;
 }
 
 function pageGrammarList() {
@@ -440,7 +436,7 @@ function flashcards(root, words) {
 const PRON = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
 function pageTrainers(which) {
   if (which) return trainer(which);
-  app.innerHTML = `<h1>Cvičení a trenažéry</h1><p class="muted">Rychlé opakování napříč tématy. Úroveň <b>${S.level}</b> zahrnuje i všechna nižší témata.</p>
+  app.innerHTML = `<h1>Procvičování</h1><p class="muted">Rychlé opakování napříč tématy. Úroveň <b>${S.level}</b> zahrnuje i všechna nižší témata.</p>
   <div class="grid">
     <a class="tile" href="#/cviceni/test"><div class="icon">${icon('clipboard')}</div><h3>Souhrnný test ${S.level}</h3><p>20 náhodných úloh z gramatiky úrovně ${S.level}.</p></a>
     <a class="tile" href="#/cviceni/clen"><div class="icon">${icon('tag')}</div><h3>der / die / das</h3><p>Trénuj členy podstatných jmen ze všech slovíček do ${S.level}.</p></a>
@@ -448,6 +444,7 @@ function pageTrainers(which) {
     <a class="tile" href="#/cviceni/preterita"><div class="icon">${icon('clock')}</div><h3>Préteritum a perfektum</h3><p>Nepravidelná slovesa: fuhr – ist gefahren.</p></a>
     <a class="tile" href="#/cviceni/slovicka"><div class="icon">${icon('shuffle')}</div><h3>Mix slovíček</h3><p>15 náhodných slovíček ze všech témat do ${S.level}.</p></a>
     <a class="tile" href="#/cviceni/chyby"><div class="icon">${icon('dice')}</div><h3>Náhodná gramatika</h3><p>Mix úloh ze všech úrovní A1–${S.level}.</p></a>
+    <a class="tile" href="#/slovesa"><div class="icon">${icon('table')}</div><h3>Tabulka sloves</h3><p>Přehled sloves: přítomný čas, préteritum, perfektum.</p></a>
   </div>`;
 }
 function trainer(which) {
@@ -492,7 +489,7 @@ function pageSituationsList() {
   app.innerHTML = `<h1>Situace ze života</h1><p class="muted">Jak to skutečně proběhne v kavárně, v bance, u lékaře nebo na úřadě. Každá situace má dialog s výslovností a překladem, užitečné fráze a krátké cvičení.</p>`;
   app.append(levelTabs(S.level, l => { S.level = l; save(); renderLevelSwitch(); pageSituationsList(); }));
   const list = SITU.filter(t => t.level === S.level);
-  app.append(h(`<div class="grid">${list.map(t => `<a class="tile" href="#/situace/${t.id}">${pill(S.situ[t.id])}<div class="icon">${icon(t.icon)}</div><span class="badge ${t.level}">${t.level}</span><h3 style="margin-top:6px">${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`).join('')}</div>`));
+  app.append(h(`<div class="grid">${list.map(t => `<a class="tile" href="#/situace/${t.id}">${pill(S.situ[t.id])}<div class="icon">${icon(t.icon)}</div><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`).join('')}</div>`));
 }
 function pageSituation(id) {
   const t = SITU.find(x => x.id === id); if (!t) return notFound();
@@ -950,7 +947,8 @@ function notFound() { app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="#
 function route() {
   const parts = (location.hash.replace(/^#\/?/, '').split('?')[0] || '').split('/').filter(Boolean);
   const [page, a, b] = parts;
-  $$('.nav a, .account-btn').forEach(x => x.classList.toggle('active', x.dataset.nav === (page || 'home')));
+  const navKey = { slovesa: 'cviceni', pokrok: 'ucet' }[page] || page || 'home';
+  $$('.nav a, .account-btn').forEach(x => x.classList.toggle('active', x.dataset.nav === navKey));
   $('.nav').classList.remove('open');
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   switch (page) {
