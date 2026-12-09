@@ -722,3 +722,20 @@ kbd{display:inline-block;font:600 .72rem/1 Inter,sans-serif;padding:3px 6px;bord
 @media (max-width:640px){.t-bar{flex-wrap:nowrap;padding:8px 10px}.t-bar .t-done{font-size:.85rem}.t-bar .btn{padding:8px 12px;font-size:.9rem}}
 @media (max-width:640px){.t-bar:not(.done){position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border-radius:14px 14px 0 0;z-index:30}main:has(.t-bar:not(.done)){padding-bottom:80px}}
 .dl-list small{white-space:nowrap}.sheet-dl{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem}.sheet-dl .ic{width:16px;height:16px}
+/* přehled odpovědí a režim testu */
+.review{text-align:left;margin-top:18px}.review h3{margin:0 0 10px}
+.review ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.review li{display:flex;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.review li.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));background:var(--ok-soft)}
+.review li.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:var(--bad-soft)}
+.rv-ic .ic{width:18px;height:18px}.review li.ok .rv-ic{color:var(--ok)}.review li.bad .rv-ic{color:var(--bad)}
+.rv-q{font-weight:600}.rv-a{font-size:.92rem;color:var(--muted)}.rv-a b{color:var(--ink)}.rv-a .rv-c{color:var(--ok)}
+.rv-x{font-size:.88rem;margin-top:4px}.rv-x .ic{width:14px;height:14px}
+.exam-dots{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.exam-dots button{font:inherit;font-size:.78rem;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+.exam-dots button.done{background:var(--brand-soft);color:var(--ink);border-color:var(--brand-soft)}
+.exam-dots button.cur{border-color:var(--brand);color:var(--brand);font-weight:700}
+.exam .opt.sel{border-color:var(--brand);background:var(--brand);color:#fff}
+.exam-nav{flex-wrap:wrap;gap:8px}.exam-hint{margin:10px 0 0}
+.exam-confirm{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.place-opts .btn.sel{border-color:var(--brand);background:var(--brand-soft)}.place-nav{justify-content:center;margin-top:10px}.place-res .review{max-width:640px;margin:20px auto 0}

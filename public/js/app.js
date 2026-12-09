@@ -108,7 +108,7 @@ const TYPES = {
           const ok = o === ex.answer;
           $$('.opt', opts).forEach(x => { x.disabled = true; if (x.textContent === ex.answer) x.classList.add('ok'); });
           if (!ok) b.classList.add('bad');
-          done(ok, ex.answer);
+          done(ok, ex.answer, '', o);
         };
         opts.append(b);
       });
@@ -127,7 +127,7 @@ const TYPES = {
         check() {
           const r = compare(inp.value, ex.answer);
           inp.classList.add(r.ok ? 'ok' : 'bad'); inp.disabled = true;
-          done(r.ok, ex.answer[0], r.note);
+          done(r.ok, ex.answer[0], r.note, inp.value.trim());
         }
       };
     }
@@ -152,7 +152,7 @@ const TYPES = {
           const r = compare(given, ex.answer);
           $$('.chip', body).forEach(c => c.disabled = true);
           target.style.borderColor = r.ok ? 'var(--ok)' : 'var(--bad)';
-          done(r.ok, ex.answer[0]);
+          done(r.ok, ex.answer[0], '', given);
         }
       };
     }
@@ -198,7 +198,8 @@ function umlautBar(inp) {
 
 /* ---------- engine kvízu ---------- */
 function runQuiz(root, items, opts = {}) {
-  let i = 0, score = 0; const wrong = [];
+  if (opts.exam) return runExam(root, items.filter(e => e.type !== 'match'), opts);
+  let i = 0, score = 0; const wrong = [], log = [];
   root.innerHTML = '';
   const wrap = h('<div class="quiz"></div>'); root.append(wrap);
   const render = () => {
@@ -212,9 +213,10 @@ function runQuiz(root, items, opts = {}) {
       <div class="quiz-actions"><button class="btn primary check">Zkontrolovat</button><button class="btn primary next hidden">Další →</button></div>`;
     const body = $('.quiz-body', wrap), fb = $('.feedback', wrap), checkBtn = $('.check', wrap), nextBtn = $('.next', wrap);
     let answered = false;
-    const done = (ok, correct, note) => {
+    const done = (ok, correct, note, given) => {
       if (answered) return; answered = true;
       if (ok) score++; else wrong.push({ ex, correct });
+      log.push({ ex, ok, correct, given, note });
       if (ex.word) srsMark(ex.word, ok);
       record(ok);
       fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
@@ -231,13 +233,97 @@ function runQuiz(root, items, opts = {}) {
   };
   const finish = () => {
     const pct = Math.round(score / items.length * 100);
-    const msg = pct === 100 ? 'Perfektní!' : pct >= 80 ? 'Výborně!' : pct >= 50 ? 'Dobrá práce, ještě trochu procvičit.' : 'Nevzdávej to – zopakuj si výklad a zkus to znovu.';
-    wrap.innerHTML = `<div class="result"><div class="big">${pct} %</div><p>${score} z ${items.length} správně · ${msg}</p>
-      <div class="btn-row" style="justify-content:center"><button class="btn primary again">Znovu</button>${wrong.length ? '<button class="btn redo">Procvičit chyby</button>' : ''}${opts.nextHref ? `<a class="btn gold" href="${opts.nextHref}">${opts.nextLabel || 'Pokračovat'} →</a>` : ''}</div>
-      ${wrong.length ? `<div class="mistakes"><h3>Tvoje chyby</h3><ul>${wrong.map(w => `<li>${fmtQ(w.ex.q || (w.ex.type === 'match' ? 'Spojování dvojic' : 'Seřazení věty'))}${w.correct ? ` → <b>${esc(w.correct)}</b>` : ''}</li>`).join('')}</ul></div>` : ''}</div>`;
-    $('.again', wrap).onclick = () => runQuiz(root, opts.regenerate ? opts.regenerate() : shuffleKeepMatch(items), opts);
-    const redo = $('.redo', wrap); if (redo) redo.onclick = () => runQuiz(root, wrong.map(w => w.ex), { ...opts, onFinish: null });
+    wrap.innerHTML = resultHtml(pct, score, items.length, wrong.length, opts) + reviewHtml(log);
+    bindResult(wrap, root, items, wrong.map(w => w.ex), opts);
     if (opts.onFinish) opts.onFinish(pct);
+  };
+  render();
+}
+const quizMsg = pct => pct === 100 ? 'Perfektní!' : pct >= 80 ? 'Výborně!' : pct >= 50 ? 'Dobrá práce, ještě trochu procvičit.' : 'Nevzdávej to, zopakuj si výklad a zkus to znovu.';
+const resultHtml = (pct, score, n, nWrong, opts) => `<div class="result"><div class="big">${pct} %</div><p>${score} z ${n} správně · ${quizMsg(pct)}</p>
+  <div class="btn-row" style="justify-content:center"><button class="btn primary again">Znovu</button>${nWrong ? '<button class="btn redo">Procvičit chyby</button>' : ''}${opts.nextHref ? `<a class="btn gold" href="${opts.nextHref}">${opts.nextLabel || 'Pokračovat'} →</a>` : ''}</div></div>`;
+const qText = ex => ex.q || (ex.type === 'match' ? 'Spojování dvojic' : ex.type === 'order' ? 'Sestav větu' : '');
+const reviewHtml = log => `<div class="review"><h3>Přehled odpovědí</h3><ol>${log.map(l => `<li class="${l.ok ? 'ok' : 'bad'}">
+  <span class="rv-ic">${icon(l.ok ? 'check' : 'x')}</span><div><div class="rv-q">${fmtQ(qText(l.ex))}</div>
+  <div class="rv-a">${l.ex.type === 'match' ? (l.ok ? 'Bez chyby' : esc(l.note || 'S chybami')) : `Tvoje odpověď: <b>${l.given == null || l.given === '' ? '<i>bez odpovědi</i>' : esc(l.given)}</b>${l.ok ? '' : `${l.correct ? ` · správně: <b class="rv-c">${esc(l.correct)}</b>` : ''}`}`}</div>
+  ${!l.ok && l.ex.explain ? `<div class="rv-x">${icon('bulb')} ${esc(l.ex.explain)}</div>` : ''}</div></li>`).join('')}</ol></div>`;
+function bindResult(wrap, root, items, wrongEx, opts) {
+  $('.again', wrap).onclick = () => runQuiz(root, opts.regenerate ? opts.regenerate() : shuffleKeepMatch(items), opts);
+  const redo = $('.redo', wrap); if (redo) redo.onclick = () => runQuiz(root, wrongEx, { ...opts, exam: false, onFinish: null });
+}
+/* Režim testu: bez okamžité opravy, dá se vracet a měnit odpovědi, vyhodnotí se na konci. */
+function runExam(root, items, opts) {
+  items.forEach(e => { delete e._opts; delete e._order; });
+  let i = 0; const ans = items.map(() => null);
+  root.innerHTML = '';
+  const wrap = h('<div class="quiz exam"></div>'); root.append(wrap);
+  const answered = () => ans.filter(a => a != null && a !== '').length;
+  const grade = (ex, a) => {
+    if (a == null || a === '') return false;
+    if (ex.type === 'choice') return a === ex.answer;
+    return compare(a, ex.answer).ok;
+  };
+  const render = () => {
+    const ex = items[i];
+    wrap.innerHTML = `
+      <div class="quiz-top"><span>${i + 1} / ${items.length}</span><div class="progress"><div style="width:${answered() / items.length * 100}%"></div></div><span>${answered()} zodpovězeno</span></div>
+      <div class="exam-dots">${items.map((_, k) => `<button class="${k === i ? 'cur' : ''} ${ans[k] != null && ans[k] !== '' ? 'done' : ''}" data-go="${k}" aria-label="Otázka ${k + 1}">${k + 1}</button>`).join('')}</div>
+      <div class="quiz-type">${ex.label || TYPE_LABEL[ex.type]}</div>
+      <div class="quiz-body"></div>
+      <p class="muted small exam-hint">Odpověď můžeš kdykoli změnit. Výsledek uvidíš na konci.</p>
+      <div class="quiz-actions exam-nav"><button class="btn prev" ${i ? '' : 'disabled'}>← Předchozí</button>
+        ${i < items.length - 1 ? '<button class="btn primary nxt">Další →</button>' : ''}<button class="btn ${i === items.length - 1 ? 'primary' : 'ghost'} fin">${icon('check')} Vyhodnotit</button></div>`;
+    const body = $('.quiz-body', wrap);
+    const save = v => { ans[i] = v; const d = $(`[data-go="${i}"]`, wrap); d.classList.toggle('done', v != null && v !== ''); $('.quiz-top span:last-child', wrap).textContent = answered() + ' zodpovězeno'; $('.quiz-top .progress div', wrap).style.width = answered() / items.length * 100 + '%'; };
+    if (ex.type === 'choice') {
+      body.append(h(`<div class="quiz-q">${fmtQ(ex.q)}</div>`));
+      const o = h('<div class="opts"></div>');
+      (ex._opts = ex._opts || shuffle(ex.options)).forEach(opt => {
+        const b = h(`<button class="opt ${ans[i] === opt ? 'sel' : ''}">${esc(opt)}</button>`);
+        b.onclick = () => { $$('.opt', o).forEach(x => x.classList.toggle('sel', x === b)); save(opt); };
+        o.append(b);
+      });
+      body.append(o);
+    } else if (ex.type === 'input') {
+      body.append(h(`<div class="quiz-q">${fmtQ(ex.q)}</div>`));
+      const inp = h('<input class="answer-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Napiš odpověď…">');
+      inp.value = ans[i] || '';
+      inp.oninput = () => save(inp.value.trim());
+      inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (i < items.length - 1) { i++; render(); } } };
+      body.append(inp, umlautBar(inp));
+      $$('.umlauts button', body).forEach(b => b.addEventListener('click', () => save(inp.value.trim())));
+      setTimeout(() => inp.focus(), 30);
+    } else if (ex.type === 'order') {
+      const words = ex.answer[0].replace(/[.,!?]/g, '').split(/\s+/).filter(Boolean);
+      body.append(h(`<div class="quiz-q">Sestav větu:</div>`));
+      const target = h('<div class="chips target"></div>'), pool = h('<div class="chips"></div>');
+      ex._order = ex._order || shuffle(words);
+      const chosen = ans[i] ? ans[i].split(' ') : [], left = ex._order.slice();
+      chosen.forEach(w => { const k = left.indexOf(w); if (k >= 0) left.splice(k, 1); });
+      const sync = () => save($$('.chip', target).map(c => c.textContent).join(' '));
+      const mk = w => { const c = h(`<button class="chip">${esc(w)}</button>`); c.onclick = () => { (c.parentNode === pool ? target : pool).append(c); sync(); }; return c; };
+      chosen.forEach(w => target.append(mk(w))); left.forEach(w => pool.append(mk(w)));
+      body.append(target, pool);
+    }
+    $$('[data-go]', wrap).forEach(b => b.onclick = () => { i = +b.dataset.go; render(); });
+    $('.prev', wrap).onclick = () => { if (i) { i--; render(); } };
+    const nx = $('.nxt', wrap); if (nx) nx.onclick = () => { i++; render(); };
+    $('.fin', wrap).onclick = () => {
+      const miss = items.length - answered();
+      if (miss && !wrap.querySelector('.exam-confirm')) {
+        const box = h(`<div class="exam-confirm feedback bad">Nemáš vyplněno ${miss} ${miss === 1 ? 'otázku' : miss < 5 ? 'otázky' : 'otázek'}. <button class="btn small primary">Přesto vyhodnotit</button></div>`);
+        $('button', box).onclick = finish; $('.exam-nav', wrap).after(box); return;
+      }
+      finish();
+    };
+  };
+  const finish = () => {
+    const log = items.map((ex, k) => { const ok = grade(ex, ans[k]); record(ok); if (ex.word) srsMark(ex.word, ok); return { ex, ok, given: ans[k], correct: ex.type === 'choice' ? ex.answer : ex.answer[0] }; });
+    const score = log.filter(l => l.ok).length, pct = Math.round(score / items.length * 100);
+    wrap.innerHTML = resultHtml(pct, score, items.length, items.length - score, opts) + reviewHtml(log);
+    bindResult(wrap, root, items, log.filter(l => !l.ok).map(l => l.ex), opts);
+    if (opts.onFinish) opts.onFinish(pct);
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   render();
 }
@@ -515,7 +601,7 @@ function trainer(which) {
       ? { type: 'input', label: 'Préteritum (er/sie/es)', q: `${v.inf} – ${v.cz} → er ___`, answer: [v.prat], sayText: 'er ' + v.prat }
       : { type: 'input', label: 'Perfektum (er/sie/es)', q: `${v.inf} – ${v.cz} → er ___`, answer: [v.perf], sayText: 'er ' + v.perf })
   }[which];
-  runQuiz($('#quiz'), gen(), { regenerate: gen });
+  runQuiz($('#quiz'), gen(), { regenerate: gen, exam: which === 'test' || which === 'chyby' });
 }
 
 function reviewItems(words) {
@@ -1458,10 +1544,12 @@ function pagePlacement(welcome) {
   $('#pl-start').onclick = () => runPlacement();
 }
 function runPlacement() {
-  let li = 0, qi = 0, items = placementItems(LEVELS[0]), ok = 0; const scores = {};
+  let li = 0, qi = 0, items = placementItems(LEVELS[0]), ok = 0, lvAns = []; const scores = {}, plog = [];
   const finishLevel = () => {
+    ok = items.filter((it, k) => lvAns[k] === it.answer).length;
+    items.forEach((it, k) => plog.push({ ex: { q: it.q, type: 'choice' }, ok: lvAns[k] === it.answer, given: lvAns[k], correct: it.answer, level: LEVELS[li] }));
     scores[LEVELS[li]] = ok;
-    if (ok >= PLACE_PASS && li < LEVELS.length - 1) { li++; qi = 0; ok = 0; items = placementItems(LEVELS[li]); return render(); }
+    if (ok >= PLACE_PASS && li < LEVELS.length - 1) { li++; qi = 0; ok = 0; lvAns = []; items = placementItems(LEVELS[li]); return render(); }
     // výsledek: první úroveň, kterou ještě nezvládl (B2, pokud zvládl vše)
     const level = ok >= PLACE_PASS ? 'B2' : LEVELS[li];
     S.level = level; S.placed = { level, date: Date.now(), scores }; S.xp += 20; touchDay(); save();
@@ -1473,19 +1561,20 @@ function runPlacement() {
       <p class="muted">${allPassed ? 'Zvládl(a) jsi všechny úrovně až po B2, gratulujeme! Na webu teď uvidíš hlavně látku B2.' : li === 0 ? 'Začneme od základů. Za pár týdnů budeš překvapený/á, kolik toho umíš.' : `Úroveň ${LEVELS[li - 1]} už zvládáš. Teď je pro tebe nejlepší učit se látku ${level}.`} Web ti teď bude ukazovat gramatiku, slovíčka, situace a hry pro tuto úroveň.</p>
       <div class="place-bars">${LEVELS.map(l => `<div><span>${l}</span><div class="progress"><div style="width:${scores[l] != null ? Math.round(scores[l] / 6 * 100) : 0}%"></div></div><b>${scores[l] != null ? scores[l] + ' / 6' : '–'}</b></div>`).join('')}</div>
       <div class="btn-row"><a class="btn primary" href="/gramatika">${icon('book')} Gramatika ${level}</a><a class="btn" href="/slovicka">${icon('cards')} Slovíčka ${level}</a><a class="btn" href="/hry">${icon('dice')} Hry</a></div>
-      <p class="muted small">Úroveň můžeš kdykoli změnit v profilu nebo test zopakovat.</p></section>`;
+      <p class="muted small">Úroveň můžeš kdykoli změnit v profilu nebo test zopakovat.</p>${reviewHtml(plog)}</section>`;
   };
   const render = () => {
     if (qi >= items.length) return finishLevel();
     const it = items[qi], n = li * 6 + qi + 1;
-    const opts = shuffle(it.options);
+    const opts = it._o = it._o || shuffle(it.options);
     app.innerHTML = `<section class="card place-q">
       <div class="quiz-top"><span>Úroveň ${LEVELS[li]}</span><div class="progress"><div style="width:${(li * 6 + qi) / 24 * 100}%"></div></div><span>${n} / 24</span></div>
       <div class="place-question">${fmtQ(it.q)}</div>
-      <div class="place-opts">${opts.map(o => `<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
-      <button class="btn ghost small place-idk">Nevím</button></section>`;
-    $$('.place-opts button').forEach(b => b.onclick = () => { if (b.dataset.o === it.answer) ok++; qi++; render(); });
-    $('.place-idk').onclick = () => { qi++; render(); };
+      <div class="place-opts">${opts.map(o => `<button class="btn ${lvAns[qi] === o ? 'sel' : ''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+      <div class="btn-row place-nav">${qi ? `<button class="btn ghost small place-back">← Předchozí otázka</button>` : ''}<button class="btn ghost small place-idk">Nevím</button></div></section>`;
+    $$('.place-opts button').forEach(b => b.onclick = () => { lvAns[qi] = b.dataset.o; qi++; render(); });
+    $('.place-idk').onclick = () => { lvAns[qi] = null; qi++; render(); };
+    const back = $('.place-back'); if (back) back.onclick = () => { qi--; render(); };
   };
   render();
 }
