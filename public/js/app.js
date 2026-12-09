@@ -1089,11 +1089,21 @@ const FLAGS = {
 const flag = (f, cls = '') => `<svg class="flag ${cls}" viewBox="0 0 30 20" aria-hidden="true">${FLAGS[f]}</svg>`;
 const GEO_TOPICS = window.GEO_TOPICS;
 const deCell = t => `${speakBtn(t)} <span class="de">${esc(t)}</span>`;
+/* mapa z OpenStreetMap (bez klíče, bez cookies) a jednoduché věty pro každého */
+function geoMap(bbox, pin, title) {
+  const q = `bbox=${bbox.join('%2C')}&layer=mapnik${pin ? `&marker=${pin.join('%2C')}` : ''}`;
+  const big = pin ? `https://www.openstreetmap.org/?mlat=${pin[0]}&mlon=${pin[1]}#map=6/${pin[0]}/${pin[1]}` : `https://www.openstreetmap.org/#map=5/50.5/10.5`;
+  return `<figure class="geo-map"><iframe title="${esc(title)}" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?${q}"></iframe>
+    <figcaption class="muted small">${pin ? 'Špendlík ukazuje hlavní město. ' : ''}Mapu můžeš posouvat a přibližovat. <a href="${big}" target="_blank" rel="noopener">Otevřít velkou mapu</a></figcaption></figure>`;
+}
+const geoSimple = lines => `<ul class="geo-simple">${lines.map(([ic, t]) => `<li>${icon(ic)}<span>${esc(t)}</span></li>`).join('')}</ul>`;
 
 function pageGeoList() {
   const G = window.GEO;
   app.innerHTML = `<h1 class="h-ic">${icon('globe')} Zeměpis a reálie</h1>
   <p class="muted">Všechno důležité o zemích, kde se mluví německy: hlavní města, spolkové země, řeky, hory, svátky, historie i rozdíly v jazyce. Nakonec si to ověř v kvízu.</p>
+  <section class="card geo-easy"><h2 class="h-ic">${icon('smile')} Jednoduše</h2>${geoSimple(window.GEO_SIMPLE.overview.lines)}
+    ${geoMap(window.GEO_SIMPLE.overview.map, null, 'Mapa německy mluvících zemí')}</section>
   <h2>Německy mluvící země</h2>
   <div class="grid geo-countries">${G.countries.map(c => `<a class="tile" href="/zemepis/${c.id}">${flag(c.flag, 'big')}<h3>${esc(c.cz)}</h3><p>${esc(c.de)} · ${esc(c.capital)}</p></a>`).join('')}
     <a class="tile geo-quiz-tile" href="/zemepis/kviz"><div class="icon">${icon('quiz')}</div><h3>Zeměpisný kvíz</h3><p>10 otázek ze všeho, co tu je${S.geoBest != null ? ` · nejlépe ${S.geoBest}/10` : ''}</p></a></div>
@@ -1105,9 +1115,13 @@ function pageGeoCountry(id) {
   const G = window.GEO, c = G.countries.find(x => x.id === id); if (!c) return notFound();
   const i = G.countries.indexOf(c), prev = G.countries[i - 1], next = G.countries[i + 1];
   const isMuni = c.id === 'lichtenstejnsko' || c.id === 'lucembursko';
+  const E = (window.GEO_SIMPLE || {})[c.id];
   app.innerHTML = `<div class="crumbs"><a href="/zemepis">Zeměpis</a> › ${esc(c.cz)}</div>
   <div class="lesson">
     <div class="geo-head">${flag(c.flag, 'huge')}<div><h1>${esc(c.cz)}</h1><p class="muted">${speakBtn(c.official)} <span class="de">${esc(c.official)}</span></p></div></div>
+    ${E ? `<section class="card geo-easy"><h2 class="h-ic">${icon('smile')} ${esc(c.cz)} jednoduše</h2>${geoSimple(E.lines)}</section>
+    <section><h2 class="h-ic">${icon('pin')} Kde to je</h2>${geoMap(E.map, E.pin, 'Mapa: ' + c.cz)}</section>` : ''}
+    <h2 class="geo-more">Pro zvídavé: všechno podrobně</h2>
     <section><h2 class="h-ic">${icon('list')} Základní údaje</h2>
       <table class="vtable geo-facts"><tbody>${c.facts.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>
     <section><h2 class="h-ic">${icon('pin')} ${esc(c.regionsTitle)}</h2>

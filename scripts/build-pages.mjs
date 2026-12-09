@@ -26,7 +26,7 @@ const ctx = { console };
 ctx.window = ctx;
 vm.createContext(ctx);
 for (const s of scripts) vm.runInContext(fs.readFileSync(path.join(PUB, s), 'utf8'), ctx, { filename: s });
-const { LF, GEO, GEO_TOPICS, LF_SEO } = ctx;
+const { LF, GEO, GEO_TOPICS, LF_SEO, GEO_SIMPLE } = ctx;
 const SITU = LF.situations;
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 const LEVEL_TITLE = { A1: 'A1 · Začátečník', A2: 'A2 · Mírně pokročilý', B1: 'B1 · Středně pokročilý', B2: 'B2 · Pokročilý' };
@@ -124,6 +124,7 @@ add(['zemepis'], `<h1>Zeměpis a reálie</h1><p class="muted">Všechno důležit
 for (const c of GEO.countries) {
   add(['zemepis', c.id], `${crumbs(['/zemepis', 'Zeměpis'], [null, c.cz])}
   <div class="lesson"><div><h1>${esc(c.cz)}</h1><p class="muted"><span class="de">${esc(c.official)}</span></p></div>
+  ${GEO_SIMPLE && GEO_SIMPLE[c.id] ? `<section><h2>${esc(c.cz)} jednoduše</h2><ul>${GEO_SIMPLE[c.id].lines.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ul></section>` : ''}
   <section><h2>Základní údaje</h2>${facts(c.facts)}</section>
   <section><h2>${esc(c.regionsTitle)}</h2>${table(c.regions, ['Německy', 'Česky', ''])}${c.regionsNote ? `<p class="muted small">${esc(c.regionsNote)}</p>` : ''}</section>
   <section><h2>Důležitá města</h2>${table(c.cities.map(([de, cz, d]) => [de + (cz !== de ? ` (${cz})` : ''), d]))}</section>
