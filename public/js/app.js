@@ -253,12 +253,7 @@ function fullSentence(ex, correct) {
 /* ---------- hlavička ---------- */
 function renderLevelSwitch() {
   if (typeof renderNavMenus === 'function' && $('.nav-item')) renderNavMenus();
-  const el = $('.level-switch'); el.innerHTML = '';
-  LEVELS.forEach(l => {
-    const b = h(`<button class="${S.level === l ? 'active' : ''}" title="Úroveň ${l}">${l}</button>`);
-    b.onclick = () => { S.level = l; save(); renderLevelSwitch(); route(); };
-    el.append(b);
-  });
+  renderAccountBtn();
 }
 $('.menu-btn').onclick = e => { const n = $('.nav'); n.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', n.classList.contains('open')); };
 
@@ -303,6 +298,7 @@ function pageHome() {
   ${(() => { const d = srsDue().length; return d ? `<a class="banner" href="/cviceni/opakovani"><span class="row-ic">${icon('refresh')}</span><span><b>Dnes k opakování: ${d} ${d === 1 ? 'slovíčko' : d < 5 ? 'slovíčka' : 'slovíček'}</b><small>Pár minut teď a zítra si je budeš pamatovat.</small></span>${icon('right')}</a>` : ''; })()}
   <section class="home-sec">
     <div class="sec-head"><h2>Tvoje úroveň</h2><span class="muted">${esc(LEVEL_INFO[lvl].desc)}</span></div>
+    ${!S.placed ? `<a class="banner place-cta" href="/test-urovne"><span class="row-ic">${icon('target')}</span><span><b>Nevíš, kde začít? Udělej rozřazovací test</b><small>Za 5 až 10 minut zjistíš svoji úroveň a web ti podle ní připraví látku.</small></span>${icon('right')}</a>` : ''}
     <div class="level-row">${LEVELS.map(l => `<button class="level-pill ${lvl === l ? 'active' : ''}" data-l="${l}"><b>${l}</b><span>${LEVEL_INFO[l].name}</span><i style="--p:${levelProgress(l)}%"></i></button>`).join('')}</div>
   </section>
 
@@ -914,6 +910,7 @@ function mergeProgress(a, b) {
   out.known = { ...(b.known || {}), ...(a.known || {}) };
   out.srs = { ...(b.srs || {}) };
   for (const [de, c] of Object.entries(a.srs || {})) { const o = out.srs[de]; if (!o || c[2] > o[2] || (c[2] === o[2] && c[1] >= o[1])) out.srs[de] = c; }
+  if (!a.placed && b.placed) { out.placed = b.placed; out.level = b.level || out.level; }
   out.games = { ...(b.games || {}) };
   for (const [id, v] of Object.entries(a.games || {})) out.games[id] = out.games[id] == null ? v : id === 'pexeso' ? Math.min(v, out.games[id]) : Math.max(v, out.games[id]);
   for (const k of ['grammar', 'vocab', 'situ']) {
@@ -931,7 +928,7 @@ function pushProgress(now) {
 }
 function renderAccountBtn() {
   const b = $('.account-btn'); if (!b) return;
-  if (ME) b.innerHTML = `${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="av">${esc(ME.name[0] || '?').toUpperCase()}</span>`}<span class="ab-t"><b>${esc(ME.name.split(' ')[0])}</b><small>${S.xp} XP</small></span>`;
+  if (ME) b.innerHTML = `${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="av">${esc(ME.name[0] || '?').toUpperCase()}</span>`}<span class="ab-t"><b>${esc(ME.name.split(' ')[0])}</b><small>${S.level} · ${S.xp} XP</small></span>`;
   else b.innerHTML = `${icon('users')}<span class="ab-t"><b>Přihlásit</b></span>`;
 }
 async function initAuth() {
@@ -944,12 +941,12 @@ async function initAuth() {
     }
   } catch { authOnline = false; }
   authReady = true; renderAccountBtn(); renderNavMenus();
-  if (/^\/(ucet|kalendar)(\/|$)/.test(location.pathname) || (ME && location.pathname.replace(/\/$/, '') === '/hry')) route();
+  if (/^\/(ucet|kalendar)(\/|$)/.test(location.pathname) || (ME && /^\/(hry|test-urovne)\/?$/.test(location.pathname))) route();
 }
-async function afterLogin() {
+async function afterLogin(isNew) {
   const me = await jfetch('/api/auth/me');
   ME = me.user; S = mergeProgress(S, me.progress); save(); await pushProgress(true);
-  renderAccountBtn(); renderLevelSwitch(); go('/ucet');
+  renderAccountBtn(); renderLevelSwitch(); go(isNew && !S.placed ? '/test-urovne?vitej=1' : '/ucet');
 }
 
 function pageAccount() {
@@ -991,7 +988,7 @@ function pageAccount() {
     try {
       const r = await jfetch(mode === 'reg' ? '/api/auth/register' : '/api/auth/login', { method: 'POST', body: JSON.stringify(mode === 'reg' ? { ...v, progress: S } : v) });
       if (r.offline) throw new Error('V náhledu se přihlásit nedá.');
-      await afterLogin();
+      await afterLogin(mode === 'reg');
     } catch (err) { msg.innerHTML = `<div class="feedback bad">${icon('x')} ${esc(err.message)}</div>`; btn.disabled = false; }
   };
 }
@@ -1026,12 +1023,15 @@ async function pageProfile(welcome) {
   </section>
   ${ME.admin ? `<section class="adm-bk"><h2 class="h-ic">${icon('key')} Rezervace studentů</h2><div id="admbook" class="card"><p class="muted">Načítám…</p></div></section>` : ''}
   <div class="stats" style="margin:18px 0">${[['star', S.xp, 'XP'], ['flame', streak(), 'dní v řadě'], ['bookmark', knownN, 'naučených slovíček'], ['target', (S.answered ? Math.round(S.correct / S.answered * 100) : 0) + ' %', 'úspěšnost']].map(([i, b, s]) => `<div class="card pstat">${icon(i)}<div><b>${b}</b><div class="muted">${s}</div></div></div>`).join('')}</div>
+  <section class="my-level card"><div><h2 class="h-ic">${icon('target')} Moje úroveň: ${S.level}</h2><p class="muted">${S.placed && S.placed.scores ? 'Podle rozřazovacího testu' : S.placed ? 'Nastaveno ručně' : 'Ještě jsi nedělal(a) rozřazovací test.'}. Podle úrovně ti web vybírá látku, slovíčka a hry.</p></div>
+    ${levelChooser()}<a class="btn ${S.placed && S.placed.scores ? '' : 'primary'}" href="/test-urovne">${icon('target')} ${S.placed && S.placed.scores ? 'Udělat test znovu' : 'Udělat rozřazovací test'}</a></section>
   <h2>Pokrok podle úrovní</h2>
   <div class="levels">${LEVELS.map(l => `<a class="card level-card" href="/pokrok"><span class="badge ${l}">${l}</span> <b>${LEVEL_INFO[l].name}</b><div class="muted" style="font-size:.85rem;margin-top:6px">${levelProgress(l)} % splněno</div><div class="progress"><div style="width:${levelProgress(l)}%"></div></div></a>`).join('')}</div>
   <div class="profile-cols">
     <section><h2 class="h-ic">${icon('calendar')} Moje doučování</h2><div id="mybook" class="card"><p class="muted">Načítám…</p></div></section>
     <section><h2 class="h-ic">${icon('trophy')} Žebříček</h2><div id="board" class="card"><p class="muted">Načítám…</p></div></section>
   </div>`;
+  bindLevelChooser(app, () => pageProfile());
   $('#logout').onclick = async () => {
     await jfetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
     ME = null; S = defaults(); save(); renderAccountBtn(); renderLevelSwitch(); go('/ucet');
@@ -1226,6 +1226,69 @@ function pageGeoQuiz() {
   geoQuiz($('#quiz'), geoQuestions().slice(0, 10), good => { if (S.geoBest == null || good > S.geoBest) { S.geoBest = good; save(); } });
 }
 
+/* ---------- rozřazovací test ---------- */
+const PLACE_PASS = 4; // z 6 otázek na úroveň
+function placementItems(level) {
+  const gram = GRAMMAR.filter(t => t.level === level).flatMap(t => t.exercises).filter(e => e.type === 'choice' && e.options && e.options.length >= 2 && e.q && e.q.length < 140);
+  const words = VOCAB.filter(t => t.level === level).flatMap(t => t.words).filter(w => w.cz && w.de.length < 40);
+  const vq = sample(words, 2).map(w => {
+    const d = [...new Set(sample(words.filter(x => x.cz !== w.cz), 8).map(x => x.cz))].slice(0, 3);
+    return { q: `Co znamená „${w.de}“?`, options: [w.cz, ...d], answer: w.cz };
+  });
+  return shuffle([...sample(gram, 4).map(e => ({ q: e.q, options: e.options, answer: e.answer })), ...vq]);
+}
+function pagePlacement(welcome) {
+  const name = ME ? esc(ME.name.split(' ')[0]) : '';
+  app.innerHTML = `<section class="place-intro card">
+    ${welcome ? `<div class="feedback ok">${icon('check')} Vítej${name ? ', ' + name : ''}! Účet je hotový.</div>` : ''}
+    <h1 class="h-ic">${icon('target')} Rozřazovací test</h1>
+    <p>Zjistíme, na jaké úrovni se máš začít učit, abys nedělal(a) věci, které už umíš, ani nezačínal(a) příliš vysoko. Test postupuje od A1 nahoru a skončí sám, jakmile narazí na tvoji hranici.</p>
+    <ul class="place-facts"><li>${icon('clock')} 5 až 10 minut</li><li>${icon('list')} nejvýš 24 otázek</li><li>${icon('bulb')} když něco nevíš, klidně tipni nebo dej „Nevím“</li></ul>
+    <div class="btn-row"><button class="btn primary big" id="pl-start">${icon('play')} Začít test</button>${welcome || !S.placed ? `<a class="btn ghost" href="/" id="pl-skip">Přeskočit, začnu od A1</a>` : ''}</div>
+    ${S.placed ? `<p class="muted small">Naposledy: úroveň <b>${S.placed.level}</b> (${new Date(S.placed.date).toLocaleDateString('cs-CZ')}).</p>` : ''}
+  </section>`;
+  const skip = $('#pl-skip'); if (skip) skip.onclick = () => { if (!S.placed) { S.level = 'A1'; S.placed = { level: 'A1', date: Date.now(), skipped: true }; save(); } };
+  $('#pl-start').onclick = () => runPlacement();
+}
+function runPlacement() {
+  let li = 0, qi = 0, items = placementItems(LEVELS[0]), ok = 0; const scores = {};
+  const finishLevel = () => {
+    scores[LEVELS[li]] = ok;
+    if (ok >= PLACE_PASS && li < LEVELS.length - 1) { li++; qi = 0; ok = 0; items = placementItems(LEVELS[li]); return render(); }
+    // výsledek: první úroveň, kterou ještě nezvládl (B2, pokud zvládl vše)
+    const level = ok >= PLACE_PASS ? 'B2' : LEVELS[li];
+    S.level = level; S.placed = { level, date: Date.now(), scores }; S.xp += 20; touchDay(); save();
+    renderNavMenus(); renderAccountBtn();
+    const allPassed = ok >= PLACE_PASS;
+    app.innerHTML = `<section class="card place-res">
+      <div class="place-badge ${level}">${level}</div>
+      <h1>Tvoje úroveň: ${level} · ${LEVEL_INFO[level].name}</h1>
+      <p class="muted">${allPassed ? 'Zvládl(a) jsi všechny úrovně až po B2, gratulujeme! Na webu teď uvidíš hlavně látku B2.' : li === 0 ? 'Začneme od základů. Za pár týdnů budeš překvapený/á, kolik toho umíš.' : `Úroveň ${LEVELS[li - 1]} už zvládáš. Teď je pro tebe nejlepší učit se látku ${level}.`} Web ti teď bude ukazovat gramatiku, slovíčka, situace a hry pro tuto úroveň.</p>
+      <div class="place-bars">${LEVELS.map(l => `<div><span>${l}</span><div class="progress"><div style="width:${scores[l] != null ? Math.round(scores[l] / 6 * 100) : 0}%"></div></div><b>${scores[l] != null ? scores[l] + ' / 6' : '–'}</b></div>`).join('')}</div>
+      <div class="btn-row"><a class="btn primary" href="/gramatika">${icon('book')} Gramatika ${level}</a><a class="btn" href="/slovicka">${icon('cards')} Slovíčka ${level}</a><a class="btn" href="/hry">${icon('dice')} Hry</a></div>
+      <p class="muted small">Úroveň můžeš kdykoli změnit v profilu nebo test zopakovat.</p></section>`;
+  };
+  const render = () => {
+    if (qi >= items.length) return finishLevel();
+    const it = items[qi], n = li * 6 + qi + 1;
+    const opts = shuffle(it.options);
+    app.innerHTML = `<section class="card place-q">
+      <div class="quiz-top"><span>Úroveň ${LEVELS[li]}</span><div class="progress"><div style="width:${(li * 6 + qi) / 24 * 100}%"></div></div><span>${n} / 24</span></div>
+      <div class="place-question">${fmtQ(it.q)}</div>
+      <div class="place-opts">${opts.map(o => `<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+      <button class="btn ghost small place-idk">Nevím</button></section>`;
+    $$('.place-opts button').forEach(b => b.onclick = () => { if (b.dataset.o === it.answer) ok++; qi++; render(); });
+    $('.place-idk').onclick = () => { qi++; render(); };
+  };
+  render();
+}
+function levelChooser() {
+  return `<div class="level-choose">${LEVELS.map(l => `<button class="${S.level === l ? 'active' : ''}" data-l="${l}"><b>${l}</b><span>${LEVEL_INFO[l].name}</span></button>`).join('')}</div>`;
+}
+function bindLevelChooser(root, after) {
+  $$('.level-choose button', root).forEach(b => b.onclick = () => { S.level = b.dataset.l; S.placed = S.placed || { level: S.level, date: Date.now(), manual: true }; save(); renderNavMenus(); renderAccountBtn(); after(); });
+}
+
 /* ---------- hry ---------- */
 const GAMES = [
   { id: 'clenova-smrst', icon: 'flame', title: 'Členová smršť', desc: '60 sekund, co nejvíc slov se správným der, die, das. Série dávají bonus.', best: v => `${v} bodů` },
@@ -1251,7 +1314,7 @@ function pageGames(id) {
   gameCleanup();
   if (id) {
     const g = GAMES.find(x => x.id === id); if (!g) return notFound();
-    app.innerHTML = `<div class="crumbs"><a href="/hry">Hry</a> › ${S.level}</div><h1 class="h-ic">${icon(g.icon)} ${g.title}</h1><p class="muted">${g.desc} Slovíčka jsou z úrovně ${S.level} a nižších. Úroveň přepneš nahoře.</p><div id="game"></div>`;
+    app.innerHTML = `<div class="crumbs"><a href="/hry">Hry</a> › ${S.level}</div><h1 class="h-ic">${icon(g.icon)} ${g.title}</h1><p class="muted">${g.desc} Slovíčka jsou z úrovně ${S.level} a nižších. Úroveň změníš v <a href="/ucet">profilu</a> nebo <a href="/test-urovne">testem</a>.</p><div id="game"></div>`;
     const root = $('#game');
     ({ 'clenova-smrst': gameArticles, pexeso: gameMemory, presmycky: gameAnagram, 'pravda-lez': gameTrueFalse })[id](root);
     return;
@@ -1480,6 +1543,7 @@ function route() {
     case 'slovicka': a ? pageVocab(a, b) : pageVocabList(); break;
     case 'cviceni': pageTrainers(a); break;
     case 'hry': pageGames(a); break;
+    case 'test-urovne': pagePlacement(new URLSearchParams(location.search).has('vitej')); break;
     case 'situace': a ? pageSituation(a) : pageSituationsList(); break;
     case 'kalendar': a === 'sprava' ? pageAdmin() : pageCalendar(); break;
     case 'ucet': pageAccount(); break;

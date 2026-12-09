@@ -166,9 +166,9 @@ export async function handleAuth(req, env, url) {
     if (u) await env.DB.prepare('UPDATE users SET google_sub = ?1, avatar = COALESCE(avatar, ?2) WHERE id = ?3').bind(g.sub, avatar, u.id).run();
     else {
       const r = await env.DB.prepare('INSERT INTO users (email, name, google_sub, avatar) VALUES (?1, ?2, ?3, ?4)').bind(email, name, g.sub, avatar).run();
-      u = { id: r.meta.last_row_id };
+      u = { id: r.meta.last_row_id, isNew: true };
     }
-    const headers = new Headers({ location: `${url.origin}/ucet?vitej=1` });
+    const headers = new Headers({ location: `${url.origin}${u.isNew ? '/test-urovne?vitej=1' : '/ucet?vitej=1'}` });
     headers.append('set-cookie', await createSession(env, u.id));
     headers.append('set-cookie', cookie('lf_oauth', '', 0));
     return new Response(null, { status: 302, headers });
