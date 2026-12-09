@@ -114,6 +114,7 @@ async function sendBookingMails(env, b) {
 const START_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const PICK_FROM = 13, PICK_TO = 18;
+const PICK_DAYS = [1, 2]; // 0 = neděle … 1 = pondělí, 2 = úterý; jen v tyto dny si lze vybrat libovolný čas
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'nevím'];
 
 /* aktuální čas v Praze jako YYYY-MM-DDTHH:MM */
@@ -180,7 +181,7 @@ async function handleApi(req, env, url, ctx) {
       /* návštěvník si vybral libovolný čas (celé hodiny 13–18, max. 90 dní dopředu) */
       const now = pragueNow(), h = Number(start.slice(11, 13));
       const max = new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10);
-      if (start <= now || start.slice(0, 10) > max || start.slice(14) !== '00' || h < PICK_FROM || h > PICK_TO) return err('Tento čas nejde zarezervovat. Vyber si prosím jiný.');
+      if (start <= now || start.slice(0, 10) > max || start.slice(14) !== '00' || h < PICK_FROM || h > PICK_TO || !PICK_DAYS.includes(new Date(start.slice(0, 10) + 'T12:00:00Z').getUTCDay())) return err('Tento čas nejde zarezervovat. Vyber si prosím jiný.');
       const day = start.slice(0, 10);
       const { results } = await env.DB.prepare(`SELECT start, duration, status FROM slots WHERE start BETWEEN ?1 AND ?2`).bind(day + 'T00:00', day + 'T23:59').all();
       const mins = t => Number(t.slice(11, 13)) * 60 + Number(t.slice(14, 16)), a = mins(start);
