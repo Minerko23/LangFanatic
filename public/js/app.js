@@ -557,8 +557,6 @@ function pageProgress() {
 }
 
 function pageBrand() {
-  const colors = [['Fanatic červená', '#E5383B', 'Hlavní barva značky: logo, tlačítka, aktivní prvky.'], ['Inkoust', '#15171C', 'Text, nadpisy a tmavé plochy.'], ['Papír', '#FFFFFF', 'Karty a pozadí obsahu.'], ['Mlha', '#F3F4F6', 'Pozadí stránky a jemné plochy.'], ['Šedá', '#6B7280', 'Vedlejší text a popisky.']];
-  const genders = [['der', 'mužský rod', '#2563EB'], ['die', 'ženský rod', '#DB2777'], ['das', 'střední rod', '#059669'], ['die (mn. č.)', 'množné číslo', '#7C3AED']];
   app.innerHTML = `<h1>Značka LangFanatic</h1>
   <p class="muted">Jednoduchá, čistá a sebevědomá. Jedna výrazná červená, hodně bílé a jasná typografie.</p>
   <section class="brand-hero card">
@@ -571,21 +569,7 @@ function pageBrand() {
     <div class="card"><div class="wordmark">lang<span>fanatic</span></div><h3>Logotyp</h3><p class="muted">Vždy malými písmeny, Inter ExtraBold, „fanatic“ v červené. V textu píšeme LangFanatic.</p></div>
     <div class="card"><div class="clear"><img src="/brand/logo-mark.svg" alt="" width="64" height="64"></div><h3>Ochranná zóna</h3><p class="muted">Kolem loga nech volné místo alespoň o šířce jedné tečky přehlásky. Nedeformuj, neotáčej, nepřebarvuj.</p></div>
   </div>
-  <div class="btn-row"><a class="btn" href="/brand/logo.svg" download>${icon('download')} logo.svg</a><a class="btn" href="/brand/logo-white.svg" download>${icon('download')} logo-white.svg</a><a class="btn" href="/brand/logo-mark.svg" download>${icon('download')} symbol.svg</a></div>
-  <h2>Barvy</h2>
-  <div class="swatches">${colors.map(([n, hex, d]) => `<div class="swatch"><div class="chip" style="background:${hex}"></div><b>${n}</b><code>${hex}</code><span class="muted">${d}</span></div>`).join('')}</div>
-  <h3>Barvy členů</h3><p class="muted">Jediné další barvy v aplikaci. Mají funkci: pomáhají zapamatovat si rod.</p>
-  <div class="swatches">${genders.map(([a, d, hex]) => `<div class="swatch"><div class="chip" style="background:${hex}"></div><b style="color:${hex}">${a}</b><code>${hex}</code><span class="muted">${d}</span></div>`).join('')}</div>
-  <h2>Typografie</h2>
-  <div class="card type-spec"><div class="t1">Inter ExtraBold – nadpisy</div><div class="t2">Inter SemiBold – podnadpisy a tlačítka</div><div class="t3">Inter Regular – text. Ich lerne jeden Tag ein bisschen Deutsch. Äpfel, Öl, Übung, Straße.</div></div>
-  <h2>Ikony</h2><p class="muted">Lineární ikony 24 × 24 px, tah 2 px, zaoblené konce. Žádné emotikony.</p>
-  <div class="icon-grid">${ICON_NAMES.map(n => `<div title="${n}">${icon(n)}<span>${n}</span></div>`).join('')}</div>
-  <h2>Hlas značky</h2>
-  <div class="brand-grid">
-    <div class="card"><h3>${icon('message')} Mluvíme lidsky</h3><p class="muted">Tykáme, krátce a srozumitelně. Gramatiku vysvětlujeme česky a na příkladech.</p></div>
-    <div class="card"><h3>${icon('target')} Jdeme k věci</h3><p class="muted">Méně teorie, více procvičování. Každé téma končí cvičením.</p></div>
-    <div class="card"><h3>${icon('flame')} Motivujeme, nestresujeme</h3><p class="muted">Chyba je součást učení. Chválíme pokrok, ne dokonalost.</p></div>
-  </div>`;
+  <div class="btn-row"><a class="btn" href="/brand/logo.svg" download>${icon('download')} logo.svg</a><a class="btn" href="/brand/logo-white.svg" download>${icon('download')} logo-white.svg</a><a class="btn" href="/brand/logo-mark.svg" download>${icon('download')} symbol.svg</a></div>`;
 }
 
 function pageAbout() {
