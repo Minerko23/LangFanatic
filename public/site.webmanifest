@@ -1,0 +1,13 @@
+{
+  "name": "LangFanatic – němčina online zdarma",
+  "short_name": "LangFanatic",
+  "lang": "cs",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0E1014",
+  "theme_color": "#E5383B",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
