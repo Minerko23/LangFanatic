@@ -744,12 +744,24 @@ function pageAbout() {
       <div class="af-note">${icon('bulb')} Sloveso na 2. místě, příčestí na konci. Jedno pravidlo, stovky vět.</div>
     </div>
   </section>
-  <h2>Proč LangFanatic vznikl</h2>
-  <div class="about-text card">
-    <p>Spousta studentů zná ten pocit: učebnice je plná tabulek, pravidel a výjimek, ale chybí jim souvislosti. Člověk se naučí koncovky na test a za týden je zapomene. Němčina pak působí jako sbírka náhodných pravidel.</p>
-    <p>LangFanatic vznikl, aby to změnil. Každé téma vysvětlujeme česky, jednoduše a na příkladech z běžného života. Ukazujeme, <b>proč</b> se věci dějí a jak spolu souvisejí: že slovosled s vedlejší větou, perfektum i modální slovesa stojí na stejném principu větného rámce, nebo že akuzativ a dativ mají logiku, kterou se dá pochopit.</p>
-    <p>Cílem je, aby student němčině <b>rozuměl</b>. Když pochopíš systém, každé nové téma na něj jen navazuje a učení jde mnohem rychleji.</p>
-  </div>
+  <section class="about-me card">
+    <img class="about-photo" src="/img/david-rauk.jpg" alt="David Rauk, autor LangFanaticu" width="560" height="700" loading="lazy">
+    <div class="about-me-text">
+      <span class="eyebrow">Kdo za tím stojí</span>
+      <h2>Ahoj, jsem David</h2>
+      <p>Jmenuju se David Rauk, je mi 23 let a skoro tři roky pracuju v Německu. LangFanatic jsem založil na začátku roku 2024, kdy jsem se do Německa chystal poprvé.</p>
+      <p>Ze začátku pro mě bylo dost náročné se vůbec domluvit. Na úroveň, na které jsem dneska, jsem se dostával postupně a ten začátek si pamatuju moc dobře. Proto věřím, že tahle stránka pomůže každému, kdo to s němčinou potřebuje, ať už se učíš na maturitu, chystáš se za prací, nebo se chceš prostě konečně domluvit.</p>
+      <p>Všechno tady na webu je zdarma. Kdo chce jít víc do hloubky, může se mnou mít doučování.</p>
+    </div>
+  </section>
+  <section class="about-tutor card">
+    <div>
+      <h2>${icon('calendar')} Doučování se mnou</h2>
+      <p>Nebude to jen hodina povídání a pak čau. Předám ti zkušenosti, které jsem tady za ty roky nasbíral, a uslyšíš správnou výslovnost od někoho, kdo s němčinou žije každý den. Podle mě je to pro každého, kdo se učí jazyk, obrovská výhoda.</p>
+      <ul class="about-price"><li><b>První hodina</b><span>zdarma</span></li><li><b>Každá další hodina (60 min)</b><span>10 € / 250 Kč</span></li></ul>
+    </div>
+    <a class="btn primary big" href="/kalendar">${icon('calendar')} Rezervovat první hodinu zdarma</a>
+  </section>
   <h2>Na čem stavíme</h2>
   <div class="brand-grid about-values">
     <div class="card"><h3>${icon('message')} Srozumitelně a česky</h3><p class="muted">Bez zbytečných odborných pojmů. Gramatiku vysvětlujeme tak, jak by ji vysvětlil kamarád, který jí rozumí.</p></div>
@@ -844,7 +856,7 @@ async function pageCalendar() {
   calWeek = calWeek || mondayOf(new Date());
   const mon = calWeek, sun = addDays(mon, 6);
   app.innerHTML = `<h1 class="h-ic">${icon('calendar')} Kalendář doučování</h1>
-  <p class="muted">Vyber si čas, který ti vyhovuje, a zarezervuj si individuální doučování němčiny. Lekce trvá 60 minut. Po rezervaci se ti ozvu e-mailem a domluvíme se na detailech.</p>
+  <p class="muted">Vyber si čas, který ti vyhovuje, a zarezervuj si individuální doučování němčiny. Lekce trvá 60 minut. <b>První hodina je zdarma</b>, každá další stojí 10 € / 250 Kč. Po rezervaci se ti ozvu e-mailem a domluvíme se na detailech.</p>
   <div class="cal-nav"><button class="btn" id="prev">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next">${icon('right')}</button><button class="btn" id="today">Tento týden</button>${ME && ME.admin ? `<a class="btn primary cal-admin" href="/kalendar/sprava">${icon('key')} Spravovat termíny</a>` : ''}</div>
   <div id="cal"><p class="muted">Načítám termíny…</p></div><div id="book"></div>`;
   const thisMon = mondayOf(new Date());

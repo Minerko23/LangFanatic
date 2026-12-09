@@ -739,3 +739,15 @@ kbd{display:inline-block;font:600 .72rem/1 Inter,sans-serif;padding:3px 6px;bord
 .exam-nav{flex-wrap:wrap;gap:8px}.exam-hint{margin:10px 0 0}
 .exam-confirm{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .place-opts .btn.sel{border-color:var(--brand);background:var(--brand-soft)}.place-nav{justify-content:center;margin-top:10px}.place-res .review{max-width:640px;margin:20px auto 0}
+/* O mně */
+.about-me{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:center;padding:26px;margin:28px 0 16px}
+.about-photo{width:100%;height:auto;border-radius:18px;display:block;object-fit:cover;aspect-ratio:4/5}
+.about-me-text h2{margin:.2em 0 .5em;font-size:1.7rem}
+.about-me-text p{margin:0 0 .8em;line-height:1.7}
+.about-tutor{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 26px;margin-bottom:10px;border-color:var(--brand)}
+.about-tutor h2{margin:0 0 .4em;display:flex;align-items:center;gap:8px}.about-tutor h2 .ic{width:22px;height:22px;color:var(--brand)}
+.about-tutor p{margin:0 0 12px;max-width:640px;line-height:1.65}
+.about-price{list-style:none;padding:0;margin:0;display:flex;gap:12px;flex-wrap:wrap}
+.about-price li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
+.about-price li b{font-size:.85rem;color:var(--muted);font-weight:600}.about-price li span{font-size:1.25rem;font-weight:800;color:var(--brand)}
+@media (max-width:760px){.about-me{grid-template-columns:1fr;gap:18px}.about-photo{max-width:260px;margin:0 auto}.about-tutor{flex-direction:column;align-items:flex-start}}

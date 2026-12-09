@@ -166,8 +166,10 @@ add(['hry'], `<h1>Hry na učení němčiny</h1><p class="muted">Němčina hrou a
   <ul class="seo-links"><li><a href="/hry/clenova-smrst">Členová smršť: der, die, das na čas</a></li><li><a href="/hry/pexeso">Pexeso se slovíčky</a></li><li><a href="/hry/presmycky">Přesmyčky: poskládej německé slovo</a></li><li><a href="/hry/pravda-lez">Pravda, nebo lež? Rychlý kvíz překladů</a></li></ul>`, [['/hry', 'Hry']]);
 add(['o-projektu'], `<h1>Němčinu chceme pochopit, ne se ji jen nazpaměť učit</h1>
   <p class="about-lead">LangFanatic vznikl, aby pomohl studentům s němčinou. Chceme studium zjednodušit tak, aby každý pochopil, jak němčina funguje jako celek, a nejen si zapamatoval pár pravidel před písemkou.</p>
-  <p>Každé téma vysvětlujeme česky, jednoduše a na příkladech z běžného života. Gramatika, slovíčka, situace i cvičení jsou zdarma a bez registrace.</p>`, [['/o-projektu', 'O projektu']]);
-add(['kalendar'], `<h1>Doučování němčiny 1 na 1</h1><p class="muted">Chceš to probrat osobně? Vyber si volný termín v kalendáři. Doučování od A1 do B2: příprava na písemky, maturitu i konverzaci.</p>`, [['/kalendar', 'Doučování']]);
+  <p>Každé téma vysvětlujeme česky, jednoduše a na příkladech z běžného života. Gramatika, slovíčka, situace i cvičení jsou zdarma a bez registrace.</p>
+  <h2>Kdo za tím stojí</h2><p>Jmenuju se David Rauk, je mi 23 let a skoro tři roky pracuju v Německu. LangFanatic jsem založil na začátku roku 2024, kdy jsem se do Německa chystal poprvé.</p>
+  <h2>Doučování</h2><p>První hodina doučování je zdarma, každá další stojí 10 € / 250 Kč.</p>`, [['/o-projektu', 'O projektu']]);
+add(['kalendar'], `<h1>Doučování němčiny 1 na 1</h1><p class="muted">Chceš to probrat osobně? Vyber si volný termín v kalendáři. Doučování od A1 do B2: příprava na písemky, maturitu i konverzaci. První hodina zdarma, další 10 € / 250 Kč.</p>`, [['/kalendar', 'Doučování']]);
 
 /* ---------- zápis souborů ---------- */
 for (const d of GEN_DIRS) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
