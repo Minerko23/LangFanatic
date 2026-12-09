@@ -990,6 +990,8 @@ function renderNavMenus() {
       { id: 'casovani', icon: 'pen', title: 'Časování sloves' }, { id: 'preterita', icon: 'clock', title: 'Préteritum a perfektum' },
       { id: 'slovicka', icon: 'shuffle', title: 'Mix slovíček' }, { id: 'chyby', icon: 'dice', title: 'Náhodná gramatika' }], t => '#/cviceni/' + t.id)
       + `<a href="#/slovesa">${icon('table')}<span>Tabulka sloves</span></a>` },
+    zemepis: { title: 'Zeměpis a reálie', all: ['#/zemepis', 'Přehled'], body: window.GEO.countries.map(c => `<a href="#/zemepis/${c.id}">${flag(c.flag)}<span>${esc(c.cz)}</span></a>`).join('')
+      + col(GEO_TOPICS, t => '#/zemepis/t/' + t.id) + `<a href="#/zemepis/kviz">${icon('quiz')}<span>Zeměpisný kvíz</span></a>` },
     kalendar: { title: 'Doučování 1 na 1', all: ['#/kalendar', 'Otevřít kalendář'], body:
       `<a href="#/kalendar">${icon('calendar')}<span>Rezervovat termín</span></a><a href="#/ucet">${icon('users')}<span>Moje rezervace</span></a>`
       + (ME && ME.admin ? `<a href="#/kalendar/sprava">${icon('key')}<span>Spravovat termíny</span></a>` : '') }
@@ -1005,6 +1007,163 @@ function renderNavMenus() {
   });
 }
 document.addEventListener('click', e => { const a = e.target.closest('.drop a'); if (a) { const it = a.closest('.nav-item'); it.classList.add('closed'); setTimeout(() => it.classList.remove('closed'), 400); } });
+
+/* ---------- zeměpis a reálie ---------- */
+const FLAGS = {
+  de: '<rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/>',
+  at: '<rect width="30" height="20" fill="#C8102E"/><rect y="6.67" width="30" height="6.67" fill="#fff"/>',
+  ch: '<rect width="30" height="20" fill="#D52B1E"/><rect x="13" y="4" width="4" height="12" fill="#fff"/><rect x="9" y="8" width="12" height="4" fill="#fff"/>',
+  li: '<rect width="30" height="10" fill="#002B7F"/><rect y="10" width="30" height="10" fill="#CE1126"/><path d="M6 3.5h4l-.6 2.5H6.6z" fill="#FFD83D"/>',
+  lu: '<rect width="30" height="6.67" fill="#EA141D"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#00A3E0"/>'
+};
+const flag = (f, cls = '') => `<svg class="flag ${cls}" viewBox="0 0 30 20" aria-hidden="true">${FLAGS[f]}</svg>`;
+const GEO_TOPICS = [
+  { id: 'nemcina-v-zemich', icon: 'message', title: 'Němčina v Rakousku a ve Švýcarsku', summary: 'Paradeiser, Grüezi, Velo: slova, která se liší podle země.' },
+  { id: 'obyvatele', icon: 'users', title: 'Země, obyvatelé a jazyky', summary: 'der Österreicher, die Französin, in die Schweiz.' },
+  { id: 'cesko-nemecky', icon: 'pin', title: 'Česko německy', summary: 'Prag, Brünn, Moldau, Riesengebirge a další.' },
+  { id: 'svatky', icon: 'gift', title: 'Svátky a tradice', summary: 'Advent, Nikolaus, Fasching, Oktoberfest, St. Martin.' },
+  { id: 'historie', icon: 'clock', title: 'Historie v kostce', summary: 'Od Karla Velikého po sjednocení Německa.' },
+  { id: 'osobnosti', icon: 'star', title: 'Slavné osobnosti', summary: 'Goethe, Mozart, Kafka, Einstein, Federer.' },
+  { id: 'slovicka', icon: 'globe', title: 'Zeměpisná slovíčka a věty', summary: 'der Fluss, die Grenze, liegen an, grenzen an.' },
+  { id: 'dalsi-oblasti', icon: 'landmark', title: 'Kde dalšího se mluví německy', summary: 'Jižní Tyrolsko, Východní Belgie, Alsasko.' }
+];
+const deCell = t => `${speakBtn(t)} <span class="de">${esc(t)}</span>`;
+
+function pageGeoList() {
+  const G = window.GEO;
+  app.innerHTML = `<h1 class="h-ic">${icon('globe')} Zeměpis a reálie</h1>
+  <p class="muted">Všechno důležité o zemích, kde se mluví německy: hlavní města, spolkové země, řeky, hory, svátky, historie i rozdíly v jazyce. Nakonec si to ověř v kvízu.</p>
+  <h2>Německy mluvící země</h2>
+  <div class="grid geo-countries">${G.countries.map(c => `<a class="tile" href="#/zemepis/${c.id}">${flag(c.flag, 'big')}<h3>${esc(c.cz)}</h3><p>${esc(c.de)} · ${esc(c.capital)}</p></a>`).join('')}
+    <a class="tile geo-quiz-tile" href="#/zemepis/kviz"><div class="icon">${icon('quiz')}</div><h3>Zeměpisný kvíz</h3><p>10 otázek ze všeho, co tu je${S.geoBest != null ? ` · nejlépe ${S.geoBest}/10` : ''}</p></a></div>
+  <h2>Témata</h2>
+  <div class="grid">${GEO_TOPICS.map(t => `<a class="tile" href="#/zemepis/t/${t.id}"><div class="icon">${icon(t.icon)}</div><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`).join('')}</div>`;
+}
+
+function pageGeoCountry(id) {
+  const G = window.GEO, c = G.countries.find(x => x.id === id); if (!c) return notFound();
+  const i = G.countries.indexOf(c), prev = G.countries[i - 1], next = G.countries[i + 1];
+  const isMuni = c.id === 'lichtenstejnsko' || c.id === 'lucembursko';
+  app.innerHTML = `<div class="crumbs"><a href="#/zemepis">Zeměpis</a> › ${esc(c.cz)}</div>
+  <div class="lesson">
+    <div class="geo-head">${flag(c.flag, 'huge')}<div><h1>${esc(c.cz)}</h1><p class="muted">${speakBtn(c.official)} <span class="de">${esc(c.official)}</span></p></div></div>
+    <section><h2 class="h-ic">${icon('list')} Základní údaje</h2>
+      <table class="vtable geo-facts"><tbody>${c.facts.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>
+    <section><h2 class="h-ic">${icon('pin')} ${esc(c.regionsTitle)}</h2>
+      <table class="vtable"><thead><tr><th>Německy</th><th>Česky</th><th>${isMuni ? 'Poznámka' : 'Hlavní město'}</th></tr></thead>
+      <tbody>${c.regions.map(([de, cz, cap]) => `<tr><td>${deCell(de)}</td><td>${esc(cz)}</td><td>${esc(cap)}</td></tr>`).join('')}</tbody></table>
+      ${c.regionsNote ? `<p class="muted small geo-note">${icon('bulb')} ${esc(c.regionsNote)}</p>` : ''}</section>
+    <section><h2 class="h-ic">${icon('building')} Důležitá města</h2>
+      <table class="vtable"><tbody>${c.cities.map(([de, cz, d]) => `<tr><td>${deCell(de)}${cz !== de ? `<div class="ex">${esc(cz)}</div>` : ''}</td><td>${esc(d)}</td></tr>`).join('')}</tbody></table></section>
+    <section><h2 class="h-ic">${icon('leaf')} Příroda: řeky, jezera a hory</h2>
+      <table class="vtable geo-facts"><tbody>${c.nature.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>
+    <section><h2 class="h-ic">${icon('sparkle')} Zajímavosti</h2>
+      <ul class="geo-trivia">${c.trivia.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
+    <section><h2 class="h-ic">${icon('target')} Procvič si to</h2><div id="quiz"></div></section>
+    <div class="btn-row">${prev ? `<a class="btn" href="#/zemepis/${prev.id}">← ${esc(prev.cz)}</a>` : ''}${next ? `<a class="btn" href="#/zemepis/${next.id}">${esc(next.cz)} →</a>` : ''}<a class="btn primary" href="#/zemepis/kviz">${icon('quiz')} Velký kvíz</a></div>
+  </div>`;
+  geoQuiz($('#quiz'), geoQuestions(c.id).slice(0, 6));
+}
+
+function pageGeoTopic(id) {
+  const G = window.GEO, t = GEO_TOPICS.find(x => x.id === id); if (!t) return notFound();
+  let body = '';
+  if (id === 'nemcina-v-zemich') body = `<p class="muted">Němčina je pluricentrický jazyk: Německo, Rakousko i Švýcarsko mají vlastní spisovnou podobu. Nejvíc se liší slova kolem jídla a každodenního života. Ve škole se většinou učí německá varianta, ale v Rakousku tě s ní pochopí taky.</p>
+    <table class="vtable"><thead><tr><th>Německo</th><th>Rakousko</th><th>Švýcarsko</th><th>Česky</th></tr></thead>
+    <tbody>${G.variants.map(([de, at, ch, cz]) => `<tr><td>${deCell(de)}</td><td><span class="de">${esc(at)}</span></td><td><span class="de">${esc(ch)}</span></td><td>${esc(cz)}</td></tr>`).join('')}</tbody></table>
+    <div class="card situ-tip">${icon('bulb')}<p>Švýcaři doma mluví švýcarskými dialekty (Schwiizerdütsch), které se od spisovné němčiny hodně liší. Píšou ale spisovně, jen bez písmene ß. V Rakousku se navíc běžně říká „heuer“ (letos) a „Jause“ (svačina).</p></div>`;
+  else if (id === 'obyvatele') body = `<p class="muted">Většina zemí je bez členu (Deutschland, Österreich). Některé člen mají a pak se mění předložky: <b>in die Schweiz</b> (kam), <b>in der Schweiz</b> (kde), <b>aus der Schweiz</b> (odkud). Stejně tak die Slowakei, die Türkei, die Ukraine a die Niederlande (množné číslo).</p>
+    <table class="vtable"><thead><tr><th>Země</th><th>Obyvatel</th><th>Obyvatelka</th><th>Přídavné jméno</th><th>Jazyk</th></tr></thead>
+    <tbody>${G.nations.map(([l, m, f, a, lang]) => `<tr><td>${deCell(l)}</td><td>${esc(m)}</td><td>${esc(f)}</td><td>${esc(a)}</td><td>${esc(lang)}</td></tr>`).join('')}</tbody></table>
+    <div class="card situ-tip">${icon('bulb')}<p>Pozor na „der Deutsche“: skloňuje se jako přídavné jméno (ein Deutscher, die Deutschen). Slova na -e jako der Tscheche, der Pole nebo der Franzose mají v ostatních pádech -n: den Tschechen, mit dem Polen.</p></div>`;
+  else if (id === 'cesko-nemecky') body = `<p class="muted">Česko a německy mluvící země mají společnou dlouhou historii, a proto má skoro každé větší české město, řeka i pohoří německé jméno. Hodí se v textech, na mapách i na nádraží.</p>
+    <table class="vtable"><thead><tr><th>Německy</th><th>Česky</th></tr></thead><tbody>${G.czech.map(([de, cz]) => `<tr><td>${deCell(de)}</td><td>${esc(cz)}</td></tr>`).join('')}</tbody></table>`;
+  else if (id === 'svatky') body = `<table class="vtable"><thead><tr><th>Svátek</th><th>Kdy</th><th>Co se děje</th></tr></thead>
+    <tbody>${G.holidays.map(([n, d, x]) => `<tr><td>${deCell(n)}</td><td>${esc(d)}</td><td>${esc(x)}</td></tr>`).join('')}</tbody></table>
+    <div class="card situ-tip">${icon('bulb')}<p>Užitečné přání: Frohe Weihnachten! Frohe Ostern! Guten Rutsch ins neue Jahr! Alles Gute zum Geburtstag!</p></div>`;
+  else if (id === 'historie') body = `<ol class="geo-time">${G.history.map(([y, x]) => `<li><b>${esc(y)}</b><span>${esc(x)}</span></li>`).join('')}</ol>`;
+  else if (id === 'osobnosti') body = `<table class="vtable"><tbody>${G.people.map(([n, y, c, d]) => `<tr><td><b>${esc(n)}</b><div class="ex">${esc(y)} · ${esc(c)}</div></td><td>${esc(d)}</td></tr>`).join('')}</tbody></table>`;
+  else if (id === 'slovicka') body = `<h2>Slovíčka</h2><table class="vtable"><tbody>${G.geoWords.map(([de, cz]) => `<tr><td>${deCell(de)}</td><td>${esc(cz)}</td></tr>`).join('')}</tbody></table>
+    <h2>Užitečné věty</h2><table class="vtable"><tbody>${G.phrases.map(([de, cz]) => `<tr><td>${deCell(de)}</td><td>${esc(cz)}</td></tr>`).join('')}</tbody></table>`;
+  else if (id === 'dalsi-oblasti') body = `<p class="muted">Německy mluví jako mateřským jazykem asi 95 až 100 milionů lidí. Je to nejrozšířenější mateřský jazyk v Evropské unii. Kromě pěti „německých“ zemí se jím mluví i v těchto oblastech:</p>
+    <table class="vtable"><thead><tr><th>Oblast</th><th>Stát</th><th>Poznámka</th></tr></thead><tbody>${G.other.map(([a, b, c]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>`;
+  app.innerHTML = `<div class="crumbs"><a href="#/zemepis">Zeměpis</a> › ${esc(t.title)}</div>
+  <div class="lesson"><div><h1 class="h-ic">${icon(t.icon)} ${esc(t.title)}</h1></div>${body}
+  <section><h2 class="h-ic">${icon('target')} Procvič si to</h2><div id="quiz"></div></section>
+  <div class="btn-row"><a class="btn" href="#/zemepis">← Zeměpis</a><a class="btn primary" href="#/zemepis/kviz">${icon('quiz')} Velký kvíz</a></div></div>`;
+  geoQuiz($('#quiz'), geoQuestions(id).slice(0, 6));
+}
+
+/* otázky se generují z dat; scope = id země, id tématu, nebo nic (všechno) */
+function geoQuestions(scope) {
+  const G = window.GEO, Q = [];
+  const mc = (q, a, pool, note) => { const opts = shuffle([a, ...sample([...new Set(pool.filter(x => x && x !== a))], 3)]); Q.push({ q, a, opts, note }); };
+  const tag = (t, f) => { if (!scope || scope === t) f(); };
+  const cityName = s => s.replace(/\s*\(.*\)/, '');
+  G.countries.forEach(c => tag(c.id, () => {
+    mc(`Hlavní město: ${c.cz}?`, c.capital, G.countries.map(x => x.capital).concat(['Zürich', 'Genf', 'Salzburg', 'Hamburg', 'München']));
+    if (c.regions.length > 3 && !['lichtenstejnsko', 'lucembursko'].includes(c.id)) {
+      sample(c.regions, 5).forEach(([de, cz, cap]) => mc(`${c.id === 'svycarsko' ? 'Kanton' : 'Spolková země'} ${de}: hlavní město?`, cityName(cap), c.regions.map(r => cityName(r[2]))));
+      sample(c.regions, 3).forEach(([de, cz]) => cz !== de && mc(`Jak se česky řekne „${de}“?`, cz, c.regions.map(r => r[1])));
+    }
+    const peak = c.nature.find(r => /Nejvyšší/.test(r[0]));
+    if (peak) mc(`Nejvyšší hora nebo bod: ${c.cz}?`, peak[1].split(' – ')[0], G.countries.map(x => (x.nature.find(r => /Nejvyšší/.test(r[0])) || ['', ''])[1].split(' – ')[0]).concat(['Matterhorn', 'Brocken', 'Schneekoppe']));
+    const nb = c.nature.find(r => /Sousedé/.test(r[0]));
+    if (nb) { const n = nb[0].match(/\d+/)[0]; mc(`Kolik sousedních států má ${c.cz}?`, n, ['2', '3', '5', '7', '8', '9', '10'].filter(x => x !== n)); }
+    sample(c.cities, 2).forEach(([de]) => mc(`Ve které zemi leží ${de}?`, c.cz, G.countries.map(x => x.cz)));
+    const curr = c.facts.find(r => r[0] === 'Měna'); if (curr) mc(`Jakou měnu má ${c.cz}?`, /frank/.test(curr[1]) ? 'švýcarský frank' : 'euro', ['euro', 'švýcarský frank', 'koruna', 'marka']);
+    const hol = c.facts.find(r => r[0] === 'Státní svátek'); if (hol) mc(`Kdy má ${c.cz} státní svátek?`, hol[1].split(' – ')[0], G.countries.map(x => (x.facts.find(r => r[0] === 'Státní svátek') || ['', ''])[1].split(' – ')[0]));
+  }));
+  tag('nemcina-v-zemich', () => sample(G.variants.slice(0, 22), 8).forEach(([de, at, ch, cz]) => {
+    if (at !== de && !at.includes(de)) mc(`Rakousky „${cz}“ (v Německu ${de})?`, at.split(' / ')[0], G.variants.map(v => v[1].split(' / ')[0]));
+    else if (ch !== de) mc(`Švýcarsky „${cz}“ (v Německu ${de})?`, ch.split(' / ')[0], G.variants.map(v => v[2].split(' / ')[0]));
+  }));
+  tag('obyvatele', () => sample(G.nations, 8).forEach(([l, m, f, a], i) => i % 2
+    ? mc(`Obyvatelka země ${l}?`, f, G.nations.map(n => n[2]))
+    : mc(`Obyvatel země ${l}?`, m, G.nations.map(n => n[1]))));
+  tag('obyvatele', () => mc('Jedu do Švýcarska.', 'Ich fahre in die Schweiz.', ['Ich fahre nach Schweiz.', 'Ich fahre nach der Schweiz.', 'Ich fahre zu Schweiz.']));
+  tag('cesko-nemecky', () => sample(G.czech, 8).forEach(([de, cz]) => mc(`Německý název pro „${cz}“?`, de, G.czech.map(x => x[0]))));
+  tag('svatky', () => sample(G.holidays, 6).forEach(([n, d]) => mc(`Kdy je „${n}“?`, d, G.holidays.map(x => x[1]))));
+  tag('historie', () => sample(G.history, 6).forEach(([y, x]) => mc(`Kdy: ${x}?`, y, G.history.map(h => h[0]))));
+  tag('osobnosti', () => sample(G.people, 6).forEach(([n, y, c, d]) => mc(`Kdo: ${d}?`, n, G.people.map(p => p[0]))));
+  tag('slovicka', () => sample(G.geoWords, 8).forEach(([de, cz]) => mc(`Co znamená „${de}“?`, cz, G.geoWords.map(x => x[1]))));
+  tag('dalsi-oblasti', () => G.other.slice(0, 4).forEach(([a, b]) => mc(`Ve kterém státě leží oblast ${a}?`, b, G.other.map(x => x[1]).concat(['Rakousko', 'Švýcarsko']))));
+  return shuffle(Q);
+}
+
+function geoQuiz(root, qs, onEnd) {
+  let i = 0, good = 0;
+  const draw = () => {
+    if (i >= qs.length) {
+      root.innerHTML = `<div class="card geo-q"><h3>Hotovo: ${good} z ${qs.length}</h3><p class="muted">${good === qs.length ? 'Perfektní, tohle máš v malíčku!' : good >= qs.length * 0.6 ? 'Dobrá práce. Zkus to ještě jednou s jinými otázkami.' : 'Projdi si tabulky nahoře a zkus to znovu.'}</p>
+        <div class="btn-row"><button class="btn primary" id="again">${icon('refresh')} Nové otázky</button></div></div>`;
+      if (onEnd) onEnd(good, qs.length);
+      $('#again', root).onclick = () => { if (onEnd) route(); else { qs = shuffle(qs); i = 0; good = 0; draw(); } };
+      return;
+    }
+    const q = qs[i];
+    root.innerHTML = `<div class="card geo-q"><div class="muted small">Otázka ${i + 1} z ${qs.length}</div><h3>${esc(q.q)}</h3>
+      <div class="opts">${q.opts.map(o => `<button class="opt">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`;
+    $$('.opt', root).forEach(b => b.onclick = () => {
+      const ok = b.textContent === q.a; record(ok); if (ok) good++;
+      $$('.opt', root).forEach(x => { x.disabled = true; if (x.textContent === q.a) x.classList.add('ok'); });
+      if (!ok) b.classList.add('bad');
+      $('.fb', root).innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}">${icon(ok ? 'check' : 'x')} ${ok ? 'Správně!' : `Správně je: <b>${esc(q.a)}</b>`}</div>
+        <div class="btn-row"><button class="btn primary" id="nx">${i + 1 < qs.length ? 'Další' : 'Výsledek'} ${icon('right')}</button></div>`;
+      $('#nx', root).onclick = () => { i++; draw(); };
+      $('#nx', root).focus();
+    });
+  };
+  if (!qs.length) { root.innerHTML = ''; return; }
+  draw();
+}
+
+function pageGeoQuiz() {
+  app.innerHTML = `<div class="crumbs"><a href="#/zemepis">Zeměpis</a> › Kvíz</div>
+  <h1 class="h-ic">${icon('quiz')} Zeměpisný kvíz</h1><p class="muted">10 náhodných otázek o německy mluvících zemích. Za každou správnou odpověď dostaneš 10 XP.${S.geoBest != null ? ` Tvůj nejlepší výsledek: <b>${S.geoBest}/10</b>.` : ''}</p>
+  <div id="quiz"></div>`;
+  geoQuiz($('#quiz'), geoQuestions().slice(0, 10), good => { if (S.geoBest == null || good > S.geoBest) { S.geoBest = good; save(); } });
+}
 
 function notFound() { app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="#/">Zpět na úvod</a></p>`; }
 
@@ -1028,6 +1187,7 @@ function route() {
     case 'pokrok': pageProgress(); break;
     case 'znacka': pageBrand(); break;
     case 'o-projektu': pageAbout(); break;
+    case 'zemepis': a === 'kviz' ? pageGeoQuiz() : a === 't' ? pageGeoTopic(b) : a ? pageGeoCountry(a) : pageGeoList(); break;
     default: notFound();
   }
   window.scrollTo(0, 0);
