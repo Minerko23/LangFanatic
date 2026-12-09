@@ -433,3 +433,9 @@ h2{font-size:1.2rem;margin:1.6em 0 .7em}
   .drop{display:none}
 }
 @media (prefers-reduced-motion:reduce){.drop,.drop-grid a{transition:none}}
+
+/* přehled rezervací pro lektora v účtu */
+.adm-bk{margin-top:18px}
+.mybook.adm li{gap:4px}
+.adm-act{margin-top:4px}
+.btn.small{min-height:34px;padding:6px 12px;font-size:.88rem}

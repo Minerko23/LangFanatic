@@ -926,6 +926,27 @@ function pageAccount() {
     } catch (err) { msg.innerHTML = `<div class="feedback bad">${icon('x')} ${esc(err.message)}</div>`; btn.disabled = false; }
   };
 }
+async function loadAdminBookings() {
+  const box = $('#admbook'); if (!box) return;
+  const from = new Date(), to = addDays(from, 180);
+  try {
+    const d = await jfetch(`/api/admin/slots?from=${ymd(from)}&to=${ymd(to)}`);
+    const now = nowLocal(), list = (d.slots || []).filter(x => x.status === 'booked' && x.start > now);
+    box.innerHTML = (list.length ? `<ul class="mybook adm">${list.map(x => `<li>
+      <b>${esc(fmtStart(x.start))} – ${endTime(x.start, x.duration)}</b>
+      <span>${esc(x.name)} · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a> · <span class="badge ${esc(x.level)}">${esc(x.level)}</span></span>
+      ${x.note ? `<span class="muted">${esc(x.note)}</span>` : ''}
+      <span class="adm-act"><button class="btn small" data-rel="${x.id}">${icon('x')} Zrušit rezervaci</button></span></li>`).join('')}</ul>`
+      : '<p class="muted">Zatím si nikdo nic nezarezervoval.</p>')
+      + `<a class="btn" href="#/kalendar/sprava">${icon('calendar')} Otevřít správu kalendáře</a>`;
+    $$('[data-rel]', box).forEach(b => b.onclick = async () => {
+      if (!confirm('Opravdu zrušit tuto rezervaci? Termín bude zase volný.')) return;
+      b.disabled = true;
+      await jfetch(`/api/admin/slots/${b.dataset.rel}`, { method: 'DELETE' }).catch(() => {});
+      loadAdminBookings();
+    });
+  } catch (e) { box.innerHTML = `<p class="muted">Rezervace se nepodařilo načíst. ${esc(e.message || '')}</p>`; }
+}
 async function pageProfile(welcome) {
   const knownN = Object.keys(S.known).length;
   app.innerHTML = `${welcome ? `<div class="feedback ok">${icon('check')} Vítej, ${esc(ME.name.split(' ')[0])}! Jsi přihlášený a tvůj pokrok se teď ukládá k účtu.</div>` : ''}
@@ -934,6 +955,7 @@ async function pageProfile(welcome) {
     <div><h1>${esc(ME.name)}</h1><p class="muted">${esc(ME.email)} · ${ME.google ? 'přihlášení přes Google' : 'přihlášení e-mailem'}</p></div>
     <button class="btn" id="logout">${icon('left')} Odhlásit se</button>
   </section>
+  ${ME.admin ? `<section class="adm-bk"><h2 class="h-ic">${icon('key')} Rezervace studentů</h2><div id="admbook" class="card"><p class="muted">Načítám…</p></div></section>` : ''}
   <div class="stats" style="margin:18px 0">${[['star', S.xp, 'XP'], ['flame', streak(), 'dní v řadě'], ['bookmark', knownN, 'naučených slovíček'], ['target', (S.answered ? Math.round(S.correct / S.answered * 100) : 0) + ' %', 'úspěšnost']].map(([i, b, s]) => `<div class="card pstat">${icon(i)}<div><b>${b}</b><div class="muted">${s}</div></div></div>`).join('')}</div>
   <h2>Pokrok podle úrovní</h2>
   <div class="levels">${LEVELS.map(l => `<a class="card level-card" href="#/pokrok"><span class="badge ${l}">${l}</span> <b>${LEVEL_INFO[l].name}</b><div class="muted" style="font-size:.85rem;margin-top:6px">${levelProgress(l)} % splněno</div><div class="progress"><div style="width:${levelProgress(l)}%"></div></div></a>`).join('')}</div>
@@ -946,6 +968,7 @@ async function pageProfile(welcome) {
     ME = null; S = defaults(); save(); renderAccountBtn(); renderLevelSwitch(); if (location.hash === '#/ucet') route(); else location.hash = '#/ucet';
   };
   try {
+    if (ME.admin) loadAdminBookings();
     const [bk, lb] = await Promise.all([jfetch('/api/me/bookings'), jfetch('/api/leaderboard')]);
     const now = nowLocal(), up = (bk.bookings || []).filter(b => b.start > now), past = (bk.bookings || []).filter(b => b.start <= now);
     $('#mybook').innerHTML = (up.length ? `<ul class="mybook">${up.map(b => `<li><b>${esc(fmtStart(b.start))}</b><span class="muted">${b.duration} min${b.note ? ' · ' + esc(b.note) : ''}</span></li>`).join('')}</ul>` : '<p class="muted">Nemáš žádný nadcházející termín.</p>')
