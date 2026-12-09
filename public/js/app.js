@@ -654,7 +654,8 @@ function demoApi(path, opt = {}) {
   const inRange = x => x.start >= u.searchParams.get('from') + 'T00:00' && x.start <= u.searchParams.get('to') + 'T23:59';
   if (u.pathname === '/api/slots') return { slots: s.filter(x => inRange(x) && x.start > nowLocal()).map(({ id, start, duration, status }) => ({ id, start, duration, status })) };
   if (u.pathname === '/api/book') {
-    const x = s.find(x => x.id === Number(body.slot_id));
+    let x = body.slot_id ? s.find(x => x.id === Number(body.slot_id)) : s.find(x => x.start === body.start);
+    if (!x && body.start) { x = { id: Math.max(0, ...s.map(x => x.id)) + 1, start: body.start, duration: 60, status: 'free' }; s.push(x); }
     if (!x || x.status !== 'free') throw new Error('Tento termín už bohužel někdo zabral. Vyber si prosím jiný.');
     Object.assign(x, { status: 'booked', name: body.name, email: body.email, level: body.level, note: body.note }); demoSave(s);
     return { ok: true, slot: x };
@@ -684,11 +685,12 @@ async function api(path, opt = {}) {
 const demoNote = () => calDemo ? `<div class="cal-demo">${icon('eye')} Ukázkový režim: tady v náhledu se termíny ukládají jen v tvém prohlížeči. Na webu na Cloudflare už jde o skutečné rezervace.</div>` : '';
 
 let calWeek = null;
+const PICK_HOURS = Array.from({ length: 13 }, (_, i) => i + 8); // 8:00–20:00
 async function pageCalendar() {
   calWeek = calWeek || mondayOf(new Date());
   const mon = calWeek, sun = addDays(mon, 6);
   app.innerHTML = `<h1 class="h-ic">${icon('calendar')} Kalendář doučování</h1>
-  <p class="muted">Vyber si volný termín a zarezervuj si individuální doučování němčiny. Lekce trvá většinou 60 minut. Po rezervaci se ti ozvu e-mailem a domluvíme se na detailech.</p>
+  <p class="muted">Vyber si čas, který ti vyhovuje, a zarezervuj si individuální doučování němčiny. Lekce trvá 60 minut. Po rezervaci se ti ozvu e-mailem a domluvíme se na detailech.</p>
   <div class="cal-nav"><button class="btn" id="prev">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next">${icon('right')}</button><button class="btn" id="today">Tento týden</button>${ME && ME.admin ? `<a class="btn primary cal-admin" href="#/kalendar/sprava">${icon('key')} Spravovat termíny</a>` : ''}</div>
   <div id="cal"><p class="muted">Načítám termíny…</p></div><div id="book"></div>`;
   const thisMon = mondayOf(new Date());
@@ -700,18 +702,27 @@ async function pageCalendar() {
   try { data = await api(`/api/slots?from=${ymd(mon)}&to=${ymd(sun)}`); }
   catch (e) { $('#cal').innerHTML = `<div class="feedback bad">${icon('x')} ${esc(e.message)}</div>`; return; }
   if (location.hash.split('/')[1] !== 'kalendar' || calWeek !== mon) return;
-  const free = data.slots.filter(s => s.status === 'free').length;
+  const now = nowLocal(), maxDay = ymd(addDays(new Date(), 90));
+  const mins = t => Number(t.slice(11, 13)) * 60 + Number(t.slice(14, 16));
+  const busy = st => data.slots.some(s => s.status !== 'free' && s.start.slice(0, 10) === st.slice(0, 10) && mins(s.start) < mins(st) + 60 && mins(st) < mins(s.start) + s.duration);
+  let open = 0;
   $('#cal').innerHTML = demoNote() + `<div class="cal-week">${[0, 1, 2, 3, 4, 5, 6].map(i => {
-    const d = addDays(mon, i), list = data.slots.filter(s => s.start.slice(0, 10) === ymd(d));
-    return `<div class="cal-day ${ymd(d) === ymd(new Date()) ? 'today' : ''}"><div class="cal-dh"><span>${DAY_SHORT[i]}</span><b>${fmtDay(d)}</b></div>
-      ${list.length ? list.map(s => s.status === 'free'
-        ? `<button class="slot free" data-id="${s.id}" data-start="${s.start}" data-dur="${s.duration}">${s.start.slice(11)}<small>${s.duration} min</small></button>`
-        : `<div class="slot taken">${s.start.slice(11)}<small>obsazeno</small></div>`).join('') : '<div class="slot none">–</div>'}</div>`;
+    const d = addDays(mon, i), day = ymd(d);
+    const starts = [...new Set([...PICK_HOURS.map(h => `${day}T${pad(h)}:00`), ...data.slots.filter(s => s.start.slice(0, 10) === day).map(s => s.start)])].sort();
+    const cells = starts.filter(st => st > now && day <= maxDay).map(st => {
+      const s = data.slots.find(x => x.start === st);
+      if (s && s.status !== 'free' || (!s && busy(st))) return `<div class="slot taken">${st.slice(11)}<small>obsazeno</small></div>`;
+      open++;
+      const dur = s ? s.duration : 60;
+      return `<button class="slot free" ${s ? `data-id="${s.id}"` : ''} data-start="${st}" data-dur="${dur}">${st.slice(11)}<small>${dur} min</small></button>`;
+    });
+    return `<div class="cal-day ${day === ymd(new Date()) ? 'today' : ''}"><div class="cal-dh"><span>${DAY_SHORT[i]}</span><b>${fmtDay(d)}</b></div>
+      ${cells.length ? cells.join('') : '<div class="slot none">–</div>'}</div>`;
   }).join('')}</div>
-  <p class="muted cal-sum">${free ? `Tento týden je volných termínů: <b>${free}</b>.` : 'Tento týden už nejsou volné termíny. Zkus další týden.'}</p>`;
+  <p class="muted cal-sum">${open ? 'Klikni na čas, který ti vyhovuje, a vyplň krátký formulář.' : 'V tomto týdnu už nic volného není. Zkus další týden.'}</p>`;
   $$('.slot.free').forEach(b => b.onclick = () => {
     $$('.slot.free').forEach(x => x.classList.toggle('sel', x === b));
-    bookForm({ id: Number(b.dataset.id), start: b.dataset.start, duration: Number(b.dataset.dur) });
+    bookForm({ id: b.dataset.id ? Number(b.dataset.id) : null, start: b.dataset.start, duration: Number(b.dataset.dur) });
   });
 }
 function bookForm(slot) {
@@ -739,7 +750,7 @@ function bookForm(slot) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) { msg.innerHTML = `<div class="feedback bad">${icon('x')} Zadej prosím platný e-mail.</div>`; return; }
     btn.disabled = true;
     try {
-      await api('/api/book', { method: 'POST', body: JSON.stringify({ ...v, slot_id: slot.id }) });
+      await api('/api/book', { method: 'POST', body: JSON.stringify({ ...v, ...(slot.id ? { slot_id: slot.id } : { start: slot.start }) }) });
       box.innerHTML = `<div class="card book-done"><div class="tile-icon">${icon('check')}</div><div><h3>Termín je tvůj!</h3>
         <p>Rezervoval sis doučování <b>${esc(fmtStart(slot.start))}</b> (${slot.duration} minut). Brzy se ti ozvu na <b>${esc(v.email.trim())}</b> s dalšími informacemi.</p></div></div>`;
       const b = box.innerHTML; await pageCalendar(); $('#book').innerHTML = b;

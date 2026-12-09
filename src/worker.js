@@ -1,6 +1,6 @@
 /* LangFanatic – API pro rezervace doučování (Cloudflare Worker + D1)
  * Veřejné:  GET  /api/slots?from=YYYY-MM-DD&to=YYYY-MM-DD   volné a obsazené termíny (bez osobních údajů)
- *           POST /api/book  {slot_id, name, email, level, note}
+ *           POST /api/book  {slot_id | start, name, email, level, note}  (start = libovolná celá hodina 8–20)
  * Správa:   (hlavička Authorization: Bearer <ADMIN_PASSWORD>)
  *           GET    /api/admin/slots?from=&to=   termíny včetně rezervací
  *           POST   /api/admin/slots  {starts:["2026-12-10T16:00", …], duration:60}
@@ -36,6 +36,7 @@ const err = (msg, status = 400) => json({ error: msg }, status);
 
 const START_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const PICK_FROM = 8, PICK_TO = 20;
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'nevím'];
 
 /* aktuální čas v Praze jako YYYY-MM-DDTHH:MM */
@@ -88,14 +89,30 @@ async function handleApi(req, env, url) {
   if (path === '/api/book' && m === 'POST') {
     let b; try { b = await req.json(); } catch { return err('Neplatný požadavek.'); }
     if (b.website) return json({ ok: true }); // past na roboty
-    const id = Number(b.slot_id);
+    let id = Number(b.slot_id) || 0;
     const name = String(b.name || '').trim().slice(0, 80);
     const email = String(b.email || '').trim().slice(0, 120);
     const level = LEVELS.includes(b.level) ? b.level : 'nevím';
     const note = String(b.note || '').trim().slice(0, 500);
-    if (!id || name.length < 2) return err('Vyplň prosím jméno.');
+    const start = START_RE.test(String(b.start || '')) ? b.start : null;
+    if (!id && !start) return err('Vyber prosím termín.');
+    if (name.length < 2) return err('Vyplň prosím jméno.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('Zadej prosím platný e-mail.');
     const user = await currentUser(req, env);
+    if (!id) {
+      /* návštěvník si vybral libovolný čas (celé hodiny 8–20, max. 90 dní dopředu) */
+      const now = pragueNow(), h = Number(start.slice(11, 13));
+      const max = new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10);
+      if (start <= now || start.slice(0, 10) > max || start.slice(14) !== '00' || h < PICK_FROM || h > PICK_TO) return err('Tento čas nejde zarezervovat. Vyber si prosím jiný.');
+      const day = start.slice(0, 10);
+      const { results } = await env.DB.prepare(`SELECT start, duration, status FROM slots WHERE start BETWEEN ?1 AND ?2`).bind(day + 'T00:00', day + 'T23:59').all();
+      const mins = t => Number(t.slice(11, 13)) * 60 + Number(t.slice(14, 16)), a = mins(start);
+      const clash = results.some(x => x.start !== start && x.status === 'booked' && mins(x.start) < a + 60 && a < mins(x.start) + x.duration);
+      if (clash || results.some(x => x.start === start && x.status !== 'free')) return err('Tento termín už bohužel někdo zabral. Vyber si prosím jiný.', 409);
+      await env.DB.prepare(`INSERT OR IGNORE INTO slots (start, duration) VALUES (?1, 60)`).bind(start).run();
+      const row = await env.DB.prepare('SELECT id FROM slots WHERE start=?1').bind(start).first();
+      id = row.id;
+    }
     const res = await env.DB.prepare(
       `UPDATE slots SET status='booked', name=?1, email=?2, level=?3, note=?4, booked_at=datetime('now'), user_id=?7
        WHERE id=?5 AND status='free' AND start > ?6`
