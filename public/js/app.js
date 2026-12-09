@@ -28,7 +28,7 @@ function go(href) {
 
 /* ---------- úložiště pokroku ---------- */
 const KEY = 'langfanatic-v1';
-const defaults = () => ({ level: 'A1', grammar: {}, vocab: {}, known: {}, xp: 0, days: [], answered: 0, correct: 0, situ: {} });
+const defaults = () => ({ level: 'A1', grammar: {}, vocab: {}, known: {}, xp: 0, days: [], answered: 0, correct: 0, situ: {}, srs: {} });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = defaults(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} afterSave(); };
@@ -40,6 +40,18 @@ function streak() {
   if (!set.has(d.toISOString().slice(0, 10))) d.setDate(d.getDate() - 1);
   while (set.has(d.toISOString().slice(0, 10))) { n++; d.setDate(d.getDate() - 1); }
   return n;
+}
+/* ---------- opakování slovíček (Leitnerův systém) ----------
+   S.srs[de] = [přihrádka, den dalšího opakování, den posledního opakování]; dny = počet dní od 1. 1. 1970 */
+const SRS_DAYS = [0, 1, 3, 7, 14, 30, 60];
+const dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+function srsMark(de, ok) {
+  const c = S.srs[de], b = ok ? Math.min((c ? c[0] : 0) + 1, SRS_DAYS.length - 1) : 0, n = dayNum();
+  S.srs[de] = [b, n + (ok ? SRS_DAYS[b] : 0), n];
+}
+function srsDue() {
+  const n = dayNum(), map = new Map(allWords().map(w => [w.de, w]));
+  return Object.entries(S.srs).filter(([de, c]) => c[1] <= n && map.has(de)).sort((a, b) => a[1][0] - b[1][0] || a[1][1] - b[1][1]).map(([de]) => map.get(de));
 }
 function record(ok) { S.answered++; if (ok) { S.correct++; S.xp += 10; } touchDay(); save(); }
 
@@ -203,6 +215,7 @@ function runQuiz(root, items, opts = {}) {
     const done = (ok, correct, note) => {
       if (answered) return; answered = true;
       if (ok) score++; else wrong.push({ ex, correct });
+      if (ex.word) srsMark(ex.word, ok);
       record(ok);
       fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
       fb.innerHTML = (ok ? icon('check') + ' Správně!' : icon('x') + ' Špatně.' + (correct ? ` Správně: <b>${esc(correct)}</b>` : '')) +
@@ -286,6 +299,7 @@ function pageHome() {
     </div>
   </section>
 
+  ${(() => { const d = srsDue().length; return d ? `<a class="banner" href="/cviceni/opakovani"><span class="row-ic">${icon('refresh')}</span><span><b>Dnes k opakování: ${d} ${d === 1 ? 'slovíčko' : d < 5 ? 'slovíčka' : 'slovíček'}</b><small>Pár minut teď a zítra si je budeš pamatovat.</small></span>${icon('right')}</a>` : ''; })()}
   <section class="home-sec">
     <div class="sec-head"><h2>Tvoje úroveň</h2><span class="muted">${esc(LEVEL_INFO[lvl].desc)}</span></div>
     <div class="level-row">${LEVELS.map(l => `<button class="level-pill ${lvl === l ? 'active' : ''}" data-l="${l}"><b>${l}</b><span>${LEVEL_INFO[l].name}</span><i style="--p:${levelProgress(l)}%"></i></button>`).join('')}</div>
@@ -404,15 +418,15 @@ function vocabQuiz(words, n = 12) {
     const others = sample(words.filter(x => x.de !== w.de).concat(sample(pool.filter(x => x.de !== w.de), 6)), 40);
     if (k % 2 === 0) {
       const d = [...new Set(others.map(x => x.cz).filter(c => c !== w.cz))].slice(0, 3);
-      return { type: 'choice', label: 'Co znamená…', q: w.de, options: [w.cz, ...d], answer: w.cz, sayText: w.de, speakAnswer: false };
+      return { word: w.de, type: 'choice', label: 'Co znamená…', q: w.de, options: [w.cz, ...d], answer: w.cz, sayText: w.de, speakAnswer: false };
     }
     const d = [...new Set(others.map(x => x.de).filter(c => c !== w.de))].slice(0, 3);
-    return { type: 'choice', label: 'Jak se řekne německy…', q: w.cz, options: [w.de, ...d], answer: w.de };
+    return { word: w.de, type: 'choice', label: 'Jak se řekne německy…', q: w.cz, options: [w.de, ...d], answer: w.de };
   });
 }
 function writeQuiz(words, n = 10) {
   return sample(words, Math.min(n, words.length)).map(w => ({
-    type: 'input', label: isNoun(w) ? 'Napiš německy i se členem' : 'Napiš německy', q: w.cz, answer: [w.de, ...(w.alt || [])]
+    word: w.de, type: 'input', label: isNoun(w) ? 'Napiš německy i se členem' : 'Napiš německy', q: w.cz, answer: [w.de, ...(w.alt || [])]
   }));
 }
 function articleQuiz(nouns, n = 15) {
@@ -434,8 +448,8 @@ function flashcards(root, words) {
       <div class="btn-row">${speakBtn(w.de)}<button class="btn" id="again">${icon('refresh')} Ještě neumím</button><button class="btn primary" id="know">${icon('check')} Umím</button></div></div>`;
     const card = $('.flash', root);
     card.onclick = () => { card.classList.toggle('flipped'); if (card.classList.contains('flipped') || deFirst) speak(w.de); };
-    $('#again', root).onclick = () => { i++; draw(); };
-    $('#know', root).onclick = () => { S.known[w.de] = 1; S.xp += 2; touchDay(); save(); deck.splice(i, 1); draw(); };
+    $('#again', root).onclick = () => { srsMark(w.de, false); touchDay(); save(); i++; draw(); };
+    $('#know', root).onclick = () => { S.known[w.de] = 1; srsMark(w.de, true); S.xp += 2; touchDay(); save(); deck.splice(i, 1); draw(); };
     $('#dir', root).onchange = e => { deFirst = !e.target.checked; draw(); };
   };
   draw();
@@ -444,9 +458,11 @@ function flashcards(root, words) {
 /* ---------- trenažéry ---------- */
 const PRON = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
 function pageTrainers(which) {
+  if (which === 'opakovani') return pageReview();
   if (which) return trainer(which);
   app.innerHTML = `<h1>Procvičování</h1><p class="muted">Rychlé opakování napříč tématy. Úroveň <b>${S.level}</b> zahrnuje i všechna nižší témata.</p>
   <div class="grid">
+    <a class="tile" href="/cviceni/opakovani"><div class="icon">${icon('refresh')}</div><h3>Opakování slovíček</h3><p>${srsDue().length ? `Dnes čeká <b>${srsDue().length}</b> slovíček.` : 'Slovíčka se vrací přesně ve chvíli, kdy je začneš zapomínat.'}</p></a>
     <a class="tile" href="/cviceni/test"><div class="icon">${icon('clipboard')}</div><h3>Souhrnný test ${S.level}</h3><p>20 náhodných úloh z gramatiky úrovně ${S.level}.</p></a>
     <a class="tile" href="/cviceni/clen"><div class="icon">${icon('tag')}</div><h3>der / die / das</h3><p>Trénuj členy podstatných jmen ze všech slovíček do ${S.level}.</p></a>
     <a class="tile" href="/cviceni/casovani"><div class="icon">${icon('pen')}</div><h3>Časování v přítomném čase</h3><p>Napiš správný tvar slovesa podle osoby.</p></a>
@@ -475,6 +491,37 @@ function trainer(which) {
       : { type: 'input', label: 'Perfektum (er/sie/es)', q: `${v.inf} – ${v.cz} → er ___`, answer: [v.perf], sayText: 'er ' + v.perf })
   }[which];
   runQuiz($('#quiz'), gen(), { regenerate: gen });
+}
+
+function reviewItems(words) {
+  const list = sample(words, Math.min(20, words.length));
+  return vocabQuiz(list, list.length).map(it => {
+    const c = S.srs[it.word], w = list.find(x => x.de === it.word);
+    return c && c[0] >= 2 ? writeQuiz([w], 1)[0] : it;
+  });
+}
+function pageReview() {
+  const due = srsDue(), all = Object.values(S.srs), n = dayNum();
+  const fresh = allWords(S.level).filter(w => !S.srs[w.de]);
+  const soon = all.filter(c => c[1] > n && c[1] <= n + 7).length;
+  const solid = all.filter(c => c[0] >= 4).length;
+  app.innerHTML = `<div class="crumbs"><a href="/cviceni">Cvičení</a></div><h1 class="h-ic">${icon('refresh')} Opakování slovíček</h1>
+  <p class="muted">Slovíčko, které ti nejde, uvidíš brzy znovu. To, které umíš, se vrátí za 1, 3, 7, 14, 30 a nakonec 60 dní. Stačí pár minut denně a slovíčka zůstanou v hlavě natrvalo.</p>
+  <div class="about-nums srs-nums">
+    <div><b>${due.length}</b><span>dnes k opakování</span></div>
+    <div><b>${soon}</b><span>v příštích 7 dnech</span></div>
+    <div><b>${all.length}</b><span>slovíček ve sbírce</span></div>
+    <div><b>${solid}</b><span>dobře naučených</span></div>
+  </div>
+  <div class="btn-row">
+    ${due.length ? `<button class="btn primary" id="rv-due">${icon('refresh')} Opakovat ${Math.min(20, due.length)} slovíček</button>` : ''}
+    ${fresh.length ? `<button class="btn ${due.length ? '' : 'primary'}" id="rv-new">${icon('sparkle')} Naučit se 10 nových (${S.level})</button>` : ''}
+  </div>
+  ${!due.length ? `<p class="muted">${all.length ? 'Na dnešek máš hotovo. Zítra se ti tu objeví další slovíčka.' : 'Zatím tu nic není. Začni deseti novými slovíčky, nebo si udělej kvíz u kteréhokoli tématu slovíček. Každé slovíčko, se kterým se potkáš, se sem samo zařadí.'}</p>` : ''}
+  <div id="quiz"></div>`;
+  const start = gen => { $$('.btn-row, .srs-nums', app).forEach(e => e.remove()); runQuiz($('#quiz'), gen(), { regenerate: () => { const d = srsDue(); return d.length ? reviewItems(d) : gen(); }, nextHref: '/cviceni/opakovani', nextLabel: 'Přehled' }); };
+  const bd = $('#rv-due'); if (bd) bd.onclick = () => start(() => reviewItems(srsDue()));
+  const bn = $('#rv-new'); if (bn) bn.onclick = () => { const pick = sample(allWords(S.level).filter(w => !S.srs[w.de]), 10); start(() => vocabQuiz(pick, pick.length)); };
 }
 
 function pageVerbs() {
@@ -839,6 +886,8 @@ function mergeProgress(a, b) {
   out.correct = Math.max(a.correct || 0, b.correct || 0);
   out.days = [...new Set([...(a.days || []), ...(b.days || [])])].sort().slice(-400);
   out.known = { ...(b.known || {}), ...(a.known || {}) };
+  out.srs = { ...(b.srs || {}) };
+  for (const [de, c] of Object.entries(a.srs || {})) { const o = out.srs[de]; if (!o || c[2] > o[2] || (c[2] === o[2] && c[1] >= o[1])) out.srs[de] = c; }
   for (const k of ['grammar', 'vocab', 'situ']) {
     out[k] = { ...(b[k] || {}) };
     for (const [id, v] of Object.entries(a[k] || {})) out[k][id] = Math.max(v, out[k][id] ?? 0);

@@ -224,6 +224,8 @@ p{margin:.5em 0 .9em}
 .about-nums div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .about-nums b{display:block;font-size:2.2rem;font-weight:800;color:var(--brand);letter-spacing:-.03em;line-height:1.1}
 .about-nums span{color:var(--muted);font-size:.92rem}
+.srs-nums{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+@media (max-width:640px){.srs-nums{grid-template-columns:1fr 1fr}.srs-nums div{padding:12px 14px}.srs-nums b{font-size:1.7rem}}
 .about-cta{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .about-cta>div{flex:1 1 380px}.about-cta h3{margin-top:0}
 .home-about{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:28px}

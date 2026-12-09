@@ -34,6 +34,39 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 });
 const err = (msg, status = 400) => json({ error: msg }, status);
 
+/* ---------- e-maily o rezervaci (Cloudflare Email Service, vazba EMAIL) ---------- */
+const DAYS_CZ = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
+const escH = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function whenCz(start, duration) {
+  const [y, mo, d] = start.slice(0, 10).split('-').map(Number), hm = start.slice(11, 16);
+  const end = new Date(Date.UTC(2000, 0, 1, +hm.slice(0, 2), +hm.slice(3) + duration)).toISOString().slice(11, 16);
+  return `${DAYS_CZ[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()]} ${d}. ${mo}. ${y}, ${hm}–${end}`;
+}
+async function sendBookingMails(env, b) {
+  if (!env.EMAIL || typeof env.EMAIL.send !== 'function') return; // e-maily zatím nejsou zapnuté
+  const from = { email: env.MAIL_FROM || 'doucovani@langfanatic.eu', name: 'LangFanatic' };
+  const when = whenCz(b.start, b.duration);
+  const send = async msg => {
+    try { await env.EMAIL.send({ from, ...msg }); }
+    catch (e) { console.error('E-mail se nepodařilo odeslat:', e.code || '', e.message); }
+  };
+  const admins = adminEmails(env);
+  const jobs = [];
+  if (admins.length) jobs.push(send({
+    to: admins, replyTo: { email: b.email, name: b.name },
+    subject: `Nová rezervace: ${b.name}, ${when}`,
+    text: `Nová rezervace doučování\n\nKdy: ${when}\nJméno: ${b.name}\nE-mail: ${b.email}\nÚroveň: ${b.level}\nPoznámka: ${b.note || '–'}\n\nVšechny rezervace: https://langfanatic.eu/ucet`,
+    html: `<h2>Nová rezervace doučování</h2><p><b>Kdy:</b> ${escH(when)}<br><b>Jméno:</b> ${escH(b.name)}<br><b>E-mail:</b> ${escH(b.email)}<br><b>Úroveň:</b> ${escH(b.level)}<br><b>Poznámka:</b> ${escH(b.note || '–')}</p><p><a href="https://langfanatic.eu/ucet">Všechny rezervace</a></p>`
+  }));
+  jobs.push(send({
+    to: { email: b.email, name: b.name }, ...(admins.length ? { replyTo: admins[0] } : {}),
+    subject: `Rezervace doučování potvrzena: ${when}`,
+    text: `Ahoj ${b.name},\n\ntvoje doučování němčiny je zarezervované.\n\nKdy: ${when}\nÚroveň: ${b.level}\n\nPokud termín potřebuješ zrušit nebo změnit, stačí odpovědět na tento e-mail.\n\nTěším se!\nLangFanatic\nhttps://langfanatic.eu`,
+    html: `<p>Ahoj ${escH(b.name)},</p><p>tvoje doučování němčiny je zarezervované.</p><p><b>Kdy:</b> ${escH(when)}<br><b>Úroveň:</b> ${escH(b.level)}</p><p>Pokud termín potřebuješ zrušit nebo změnit, stačí odpovědět na tento e-mail.</p><p>Těším se!<br>LangFanatic<br><a href="https://langfanatic.eu">langfanatic.eu</a></p>`
+  }));
+  await Promise.all(jobs);
+}
+
 const START_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const PICK_FROM = 8, PICK_TO = 20;
@@ -68,7 +101,7 @@ function range(url) {
   return [from + 'T00:00', to + 'T23:59'];
 }
 
-async function handleApi(req, env, url) {
+async function handleApi(req, env, url, ctx) {
   if (!env.DB) return err('Databáze není připojená.', 503);
   await ensureSchema(env);
   const path = url.pathname.replace(/\/+$/, '');
@@ -119,6 +152,8 @@ async function handleApi(req, env, url) {
     ).bind(name, email, level, note, id, pragueNow(), user ? user.id : null).run();
     if (!res.meta.changes) return err('Tento termín už bohužel někdo zabral. Vyber si prosím jiný.', 409);
     const slot = await env.DB.prepare('SELECT id, start, duration FROM slots WHERE id=?1').bind(id).first();
+    const mails = sendBookingMails(env, { start: slot.start, duration: slot.duration, name, email, level, note });
+    if (ctx && ctx.waitUntil) ctx.waitUntil(mails); else await mails;
     return json({ ok: true, slot });
   }
 
@@ -153,10 +188,10 @@ async function handleApi(req, env, url) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname.startsWith('/api/')) {
-      try { return await handleApi(req, env, url); }
+      try { return await handleApi(req, env, url, ctx); }
       catch (e) { console.error(e); return err('Chyba serveru. Zkus to prosím znovu.', 500); }
     }
     return env.ASSETS.fetch(req);

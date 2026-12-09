@@ -16,6 +16,8 @@
     { "binding": "DB", "database_name": "langfanatic-doucovani" }
   ],
   "observability": { "enabled": true }
+  // E-maily o rezervaci: až bude v Cloudflare → Email → Email Sending zapnutá doména langfanatic.eu,
+  // přidej sem řádek  "send_email": [{ "name": "EMAIL" }]  (kód v src/worker.js je připravený).
   // Heslo pro správu kalendáře: v Cloudflare → Workers → langfanatic → Settings →
   // Variables and Secrets přidej Secret s názvem ADMIN_PASSWORD.
 }

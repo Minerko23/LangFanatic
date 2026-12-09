@@ -105,7 +105,7 @@ export async function handleAuth(req, env, url) {
     const exists = await env.DB.prepare('SELECT id, pass_hash FROM users WHERE email = ?1').bind(email).first();
     if (exists) return err(exists.pass_hash ? 'Účet s tímto e-mailem už existuje. Přihlas se.' : 'Tento e-mail už je registrovaný přes Google. Přihlas se tlačítkem Google.', 409);
     const { hash, salt } = await hashPassword(password);
-    const progress = b.progress ? JSON.stringify(b.progress).slice(0, 200000) : null;
+    const progress = b.progress ? JSON.stringify(b.progress).slice(0, 600000) : null;
     const r = await env.DB.prepare('INSERT INTO users (email, name, pass_hash, pass_salt, progress, xp) VALUES (?1, ?2, ?3, ?4, ?5, ?6)')
       .bind(email, name, hash, salt, progress, progress ? xpOf(progress) : 0).run();
     const setCookie = await createSession(env, r.meta.last_row_id);
@@ -177,7 +177,7 @@ export async function handleAuth(req, env, url) {
     if (!u) return err('Nejsi přihlášený.', 401);
     if (path === '/api/me/progress' && m === 'PUT') {
       const body = await req.text();
-      if (body.length > 200000) return err('Pokrok je příliš velký.', 413);
+      if (body.length > 600000) return err('Pokrok je příliš velký.', 413);
       let p; try { p = JSON.parse(body).progress; } catch { return err('Neplatný požadavek.'); }
       if (!p || typeof p !== 'object') return err('Chybí pokrok.');
       const s = JSON.stringify(p);
