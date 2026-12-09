@@ -518,3 +518,9 @@ kbd{display:inline-block;font:600 .72rem/1 Inter,sans-serif;padding:3px 6px;bord
 @media (min-width:861px){.nav{flex-wrap:nowrap}}
 @media (min-width:861px) and (max-width:1320px){.topbar{gap:14px;padding:12px 18px}.nav{gap:0}.nav a{padding:8px 8px;font-size:.9rem}}
 @media (min-width:861px) and (max-width:1060px){.nav a{padding:7px 6px;font-size:.85rem}.topbar .wordmark{display:none}}
+
+/* síň slávy */
+.hof{margin-top:34px;max-width:720px}.hof .tabs{flex-wrap:wrap}
+#hof{padding:6px 18px}
+.g-board{margin-top:22px;text-align:left;border-top:1px solid var(--line);padding-top:14px}.g-board h3{display:flex;align-items:center;gap:8px;font-size:1rem;margin:0 0 6px}.g-board h3 svg{width:18px;height:18px;color:var(--brand)}
+.board-me{margin:10px 0 4px;color:var(--muted)}.board-me b{color:var(--ink)}

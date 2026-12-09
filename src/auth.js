@@ -8,7 +8,7 @@
  *   GET  /api/auth/google/callback      návrat z Googlu
  *   PUT  /api/me/progress               {progress}
  *   GET  /api/me/bookings               moje rezervace doučování
- *   GET  /api/leaderboard               žebříček podle XP
+ *   GET  /api/leaderboard[?game=id]     žebříček podle XP nebo rekordů ve hře
  * Tajné proměnné na Cloudflare: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
  */
 export const AUTH_SCHEMA = [
@@ -29,6 +29,13 @@ export const AUTH_SCHEMA = [
   `CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id)`
 ];
 
+/* hry v žebříčku: povolený rozsah výsledků (ochrana proti nesmyslným číslům), asc = menší je lepší */
+const GAME_RULES = {
+  'clenova-smrst': { min: 1, max: 3000 },
+  'pravda-lez': { min: 1, max: 3000 },
+  'presmycky': { min: 1, max: 100 },
+  'pexeso': { min: 5, max: 3600, asc: true }
+};
 const COOKIE = 'lf_session';
 const SESSION_DAYS = 60;
 const enc = new TextEncoder();
@@ -169,8 +176,28 @@ export async function handleAuth(req, env, url) {
 
   /* ---- data přihlášeného uživatele ---- */
   if (path === '/api/leaderboard' && m === 'GET') {
-    const { results } = await env.DB.prepare('SELECT name, xp FROM users WHERE xp > 0 ORDER BY xp DESC LIMIT 10').all();
-    return json({ top: results.map(r => ({ name: r.name.split(' ')[0] + (r.name.split(' ')[1] ? ' ' + r.name.split(' ')[1][0] + '.' : ''), xp: r.xp })) });
+    /* ?game=<id> = rekordy ve hře (z uloženého pokroku), jinak celkové XP */
+    const short = n => n.split(' ')[0] + (n.split(' ')[1] ? ' ' + n.split(' ')[1][0] + '.' : '');
+    const me = await currentUser(req, env).catch(() => null);
+    const game = new URL(req.url).searchParams.get('game');
+    if (game) {
+      const g = GAME_RULES[game]; if (!g) return err('Neznámá hra.');
+      const col = `json_extract(progress, '$.games."${game}"')`;
+      const where = `progress IS NOT NULL AND ${col} IS NOT NULL AND ${col} BETWEEN ${g.min} AND ${g.max}`;
+      const { results } = await env.DB.prepare(`SELECT id, name, ${col} AS s FROM users WHERE ${where} ORDER BY s ${g.asc ? 'ASC' : 'DESC'}, id LIMIT 10`).all();
+      let mine = null;
+      if (me) {
+        const r = await env.DB.prepare(`SELECT ${col} AS s FROM users WHERE id = ?1 AND ${where}`).bind(me.id).first();
+        if (r) { const c = await env.DB.prepare(`SELECT COUNT(*) AS n FROM users WHERE ${where} AND ${col} ${g.asc ? '<' : '>'} ?1`).bind(r.s).first(); mine = { rank: c.n + 1, score: r.s }; }
+      }
+      const total = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM users WHERE ${where}`).first()).n;
+      return json({ game, total, mine, top: results.map(r => ({ name: short(r.name), score: r.s, me: !!me && r.id === me.id })) });
+    }
+    const { results } = await env.DB.prepare('SELECT id, name, xp FROM users WHERE xp > 0 ORDER BY xp DESC LIMIT 10').all();
+    let mine = null;
+    if (me && me.xp > 0) mine = { rank: (await env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE xp > ?1').bind(me.xp).first()).n + 1, score: me.xp };
+    const total = (await env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE xp > 0').first()).n;
+    return json({ total, mine, top: results.map(r => ({ name: short(r.name), xp: r.xp, score: r.xp, me: !!me && r.id === me.id })) });
   }
   if (path.startsWith('/api/me/')) {
     const u = await currentUser(req, env);

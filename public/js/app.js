@@ -944,7 +944,7 @@ async function initAuth() {
     }
   } catch { authOnline = false; }
   authReady = true; renderAccountBtn(); renderNavMenus();
-  if (/^\/(ucet|kalendar)(\/|$)/.test(location.pathname)) route();
+  if (/^\/(ucet|kalendar)(\/|$)/.test(location.pathname) || (ME && location.pathname.replace(/\/$/, '') === '/hry')) route();
 }
 async function afterLogin() {
   const me = await jfetch('/api/auth/me');
@@ -1042,7 +1042,7 @@ async function pageProfile(welcome) {
     const now = nowLocal(), up = (bk.bookings || []).filter(b => b.start > now), past = (bk.bookings || []).filter(b => b.start <= now);
     $('#mybook').innerHTML = (up.length ? `<ul class="mybook">${up.map(b => `<li><b>${esc(fmtStart(b.start))}</b><span class="muted">${b.duration} min${b.note ? ' · ' + esc(b.note) : ''}</span></li>`).join('')}</ul>` : '<p class="muted">Nemáš žádný nadcházející termín.</p>')
       + (past.length ? `<p class="muted small">Proběhlo: ${past.length}</p>` : '') + `<a class="btn primary" href="/kalendar">${icon('calendar')} Rezervovat termín</a>`;
-    $('#board').innerHTML = lb.top && lb.top.length ? `<ol class="board">${lb.top.map((r, i) => `<li class="${r.name.startsWith(ME.name.split(' ')[0]) ? 'me' : ''}"><span class="pos">${i + 1}</span><span>${esc(r.name)}</span><b>${r.xp} XP</b></li>`).join('')}</ol>` : '<p class="muted">Zatím tu nikdo není. Buď první!</p>';
+    $('#board').innerHTML = lb.top && lb.top.length ? `<ol class="board">${lb.top.map((r, i) => `<li class="${r.me ? 'me' : ''}"><span class="pos">${i + 1}</span><span>${esc(r.name)}</span><b>${r.xp} XP</b></li>`).join('')}</ol>` : '<p class="muted">Zatím tu nikdo není. Buď první!</p>';
   } catch { $('#mybook').innerHTML = '<p class="muted">Nepodařilo se načíst.</p>'; }
 }
 
@@ -1239,6 +1239,7 @@ const gameBest = (id, v, lower) => {
   const old = S.games[id], better = old == null || (lower ? v < old : v > old);
   if (better) S.games[id] = v;
   touchDay(); save();
+  let tries = 0; const load = () => { const el = $(`.g-board[data-g="${id}"] div`); if (el) gameBoard(el, id, 5); else if (tries++ < 12) setTimeout(load, 150); }; setTimeout(load, 50);
   return better && old != null ? 'new' : better ? 'first' : '';
 };
 const fmtBest = (id, r) => r === 'new' ? `<p class="g-rec">${icon('trophy')} Nový rekord!</p>` : S.games && S.games[id] != null ? `<p class="muted">Tvůj rekord: ${GAMES.find(g => g.id === id).best(S.games[id])}</p>` : '';
@@ -1256,7 +1257,31 @@ function pageGames(id) {
     return;
   }
   app.innerHTML = `<h1>Hry</h1><p class="muted">Němčina hrou: krátké hry na pár minut, u kterých se slovíčka a členy naučíš skoro mimochodem. Vybírají ze slovíček tvé úrovně (${S.level}).</p>
-  <div class="grid">${GAMES.map(g => `<a class="tile" href="/hry/${g.id}"><div class="icon">${icon(g.icon)}</div><h3>${g.title}</h3><p>${g.desc}</p>${S.games && S.games[g.id] != null ? `<span class="score-pill">${icon('trophy')} ${g.best(S.games[g.id])}</span>` : ''}</a>`).join('')}</div>`;
+  <div class="grid">${GAMES.map(g => `<a class="tile" href="/hry/${g.id}"><div class="icon">${icon(g.icon)}</div><h3>${g.title}</h3><p>${g.desc}</p>${S.games && S.games[g.id] != null ? `<span class="score-pill">${icon('trophy')} ${g.best(S.games[g.id])}</span>` : ''}</a>`).join('')}</div>
+  <section class="hof"><h2 class="h-ic">${icon('trophy')} Síň slávy</h2>
+  <p class="muted">Nejlepší hráči z celého webu. Zapisují se sem rekordy všech přihlášených a registrovaných hráčů.</p>
+  <div class="tabs" id="hof-tabs"><button data-g="">${icon('star')} Celkem XP</button>${GAMES.map(g => `<button data-g="${g.id}">${g.title}</button>`).join('')}</div>
+  <div id="hof" class="card"></div></section>`;
+  const tabs = $$('#hof-tabs button');
+  const pick = id => { tabs.forEach(b => b.classList.toggle('active', b.dataset.g === id)); gameBoard($('#hof'), id, 10); };
+  tabs.forEach(b => b.onclick = () => pick(b.dataset.g));
+  pick('');
+}
+/* žebříček (id hry, nebo '' = celkové XP) */
+async function gameBoard(el, id, limit = 5) {
+  if (!el) return;
+  el.innerHTML = '<p class="muted">Načítám žebříček…</p>';
+  const g = GAMES.find(x => x.id === id), fmt = v => g ? g.best(v) : `${v} XP`;
+  try {
+    if (ME) await pushProgress(true);
+    const r = await jfetch('/api/leaderboard' + (id ? '?game=' + encodeURIComponent(id) : ''));
+    const top = (r.top || []).slice(0, limit);
+    el.innerHTML = top.length
+      ? `<ol class="board">${top.map((x, i) => `<li class="${x.me ? 'me' : ''}"><span class="pos">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span><span>${esc(x.name)}${x.me ? ' (ty)' : ''}</span><b>${fmt(x.score)}</b></li>`).join('')}</ol>`
+        + (r.mine && !top.some(x => x.me) ? `<p class="board-me">Ty jsi na <b>${r.mine.rank}. místě</b> z ${r.total} s výsledkem ${fmt(r.mine.score)}.</p>` : '')
+        + (!ME ? `<p class="muted small"><a href="/ucet">Přihlas se</a> a zapiš se do žebříčku.</p>` : '')
+      : `<p class="muted">Zatím tu nikdo není. ${ME ? 'Zahraj si a buď první!' : '<a href="/ucet">Přihlas se</a> a buď první!'}</p>`;
+  } catch { el.innerHTML = '<p class="muted">Žebříček se teď nepodařilo načíst.</p>'; }
 }
 const startScreen = (root, text, onStart) => {
   root.innerHTML = `<div class="game card g-start"><p>${text}</p><button class="btn primary big">${icon('play')} Začít</button></div>`;
@@ -1294,7 +1319,7 @@ function gameArticles(root) {
       el.textContent = t; $('.g-timeline i', root).style.width = (t / 60 * 100) + '%';
       if (t <= 0) {
         gameCleanup(); const r = gameBest('clenova-smrst', score);
-        root.innerHTML = `<div class="game card result"><div class="big">${score}</div><p>bodů · ${ok} správně · nejdelší série ${best}</p>${fmtBest('clenova-smrst', r)}
+        root.innerHTML = `<div class="game card result"><div class="big">${score}</div><p>bodů · ${ok} správně · nejdelší série ${best}</p>${fmtBest('clenova-smrst', r)}<div class="g-board" data-g="clenova-smrst"><h3>${icon('trophy')} Nejlepší z webu</h3><div></div></div>
           <div class="btn-row" style="justify-content:center"><button class="btn primary again">${icon('refresh')} Hrát znovu</button><a class="btn" href="/gramatika/jak-poznat-rod">Jak poznat rod</a></div>
           ${wrong.length ? `<div class="mistakes"><h3>Tohle si zapamatuj</h3><p>${[...new Map(wrong.map(x => [x.de, x])).values()].map(x => `<span class="chip">${colorWord(x.de, x.pl)}</span>`).join(' ')}</p></div>` : ''}</div>`;
         $('.again', root).onclick = () => gameArticles(root);
@@ -1324,7 +1349,7 @@ function gameMemory(root) {
       if (found === pairs.length) {
         gameCleanup(); const secs = Math.round((Date.now() - start) / 1000), r = gameBest('pexeso', secs, true);
         setTimeout(() => {
-          root.innerHTML = `<div class="game card result"><div class="big">${secs} s</div><p>${moves} tahů</p>${fmtBest('pexeso', r)}
+          root.innerHTML = `<div class="game card result"><div class="big">${secs} s</div><p>${moves} tahů</p>${fmtBest('pexeso', r)}<div class="g-board" data-g="pexeso"><h3>${icon('trophy')} Nejlepší z webu</h3><div></div></div>
             <div class="btn-row" style="justify-content:center"><button class="btn primary again">${icon('refresh')} Nová hra</button></div>
             <div class="mistakes"><h3>Slovíčka z této hry</h3>${wordTable(pairs)}</div></div>`;
           $('.again', root).onclick = () => gameMemory(root); addSpeakers(root);
@@ -1343,7 +1368,7 @@ function gameAnagram(root) {
     gameCleanup();
     if (r >= rounds.length) {
       const res = gameBest('presmycky', score);
-      root.innerHTML = `<div class="game card result"><div class="big">${score}</div><p>bodů z ${rounds.length * 10}</p>${fmtBest('presmycky', res)}
+      root.innerHTML = `<div class="game card result"><div class="big">${score}</div><p>bodů z ${rounds.length * 10}</p>${fmtBest('presmycky', res)}<div class="g-board" data-g="presmycky"><h3>${icon('trophy')} Nejlepší z webu</h3><div></div></div>
         <div class="btn-row" style="justify-content:center"><button class="btn primary again">${icon('refresh')} Hrát znovu</button></div>
         <div class="mistakes"><h3>Slovíčka z této hry</h3>${wordTable(rounds.map(x => x.w))}</div></div>`;
       $('.again', root).onclick = () => gameAnagram(root); addSpeakers(root); return;
@@ -1422,7 +1447,7 @@ function gameTrueFalse(root) {
       el.textContent = t; $('.g-timeline i', root).style.width = (t / 45 * 100) + '%';
       if (t <= 0) {
         gameCleanup(); const r = gameBest('pravda-lez', score);
-        root.innerHTML = `<div class="game card result"><div class="big">${score}</div><p>bodů · ${n - wrong.length} z ${n} správně</p>${fmtBest('pravda-lez', r)}
+        root.innerHTML = `<div class="game card result"><div class="big">${score}</div><p>bodů · ${n - wrong.length} z ${n} správně</p>${fmtBest('pravda-lez', r)}<div class="g-board" data-g="pravda-lez"><h3>${icon('trophy')} Nejlepší z webu</h3><div></div></div>
           <div class="btn-row" style="justify-content:center"><button class="btn primary again">${icon('refresh')} Hrát znovu</button></div>
           ${wrong.length ? `<div class="mistakes"><h3>Tohle si zopakuj</h3>${wordTable([...new Map(wrong.map(x => [x.de, x])).values()])}</div>` : ''}</div>`;
         $('.again', root).onclick = () => gameTrueFalse(root); addSpeakers(root);
