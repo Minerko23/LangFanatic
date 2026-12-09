@@ -266,41 +266,46 @@ function umlautBar(inp) {
 function runQuiz(root, items, opts = {}) {
   root.dataset.gate = '1';
   if (opts.exam) return runExam(root, items.filter(e => e.type !== 'match'), opts);
-  let i = 0, score = 0; const wrong = [], log = [];
+  let i = 0; const res = items.map(() => null);
+  const score = () => res.filter(r => r && r.ok).length;
   root.innerHTML = '';
   const wrap = h('<div class="quiz"></div>'); root.append(wrap);
   const render = () => {
     if (i >= items.length) return finish();
-    const ex = items[i];
+    const ex = items[i], prev = res[i];
     wrap.innerHTML = `
-      <div class="quiz-top"><span>${i + 1} / ${items.length}</span><div class="progress"><div style="width:${i / items.length * 100}%"></div></div><span>✓ ${score}</span></div>
+      <div class="quiz-top"><span>${i + 1} / ${items.length}</span><div class="progress"><div style="width:${res.filter(Boolean).length / items.length * 100}%"></div></div><span>✓ ${score()}</span></div>
       <div class="quiz-type">${ex.label || TYPE_LABEL[ex.type]}</div>
+      ${prev ? `<p class="muted small quiz-again">${icon('left')} Vracíš se k otázce. Minule: <b>${prev.ok ? 'správně' : 'špatně'}</b>${prev.given ? ` (${esc(prev.given)})` : ''}. Můžeš odpovědět znovu, nebo pokračovat dál.</p>` : ''}
       <div class="quiz-body"></div>
       <div class="feedback hidden"></div>
-      <div class="quiz-actions"><button class="btn primary check">Zkontrolovat</button><button class="btn primary next hidden">Další →</button></div>`;
+      <div class="quiz-actions"><button class="btn prev ${i ? '' : 'hidden'}">← Předchozí</button><button class="btn primary check">Zkontrolovat</button><button class="btn primary next ${prev ? '' : 'hidden'}">Další →</button></div>`;
     const body = $('.quiz-body', wrap), fb = $('.feedback', wrap), checkBtn = $('.check', wrap), nextBtn = $('.next', wrap);
     let answered = false;
     const done = (ok, correct, note, given) => {
       if (answered) return; answered = true;
-      if (ok) score++; else wrong.push({ ex, correct });
-      log.push({ ex, ok, correct, given, note });
       if (ex.word) srsMark(ex.word, ok);
-      record(ok);
+      if (!prev) record(ok);
+      res[i] = { ex, ok, correct, given, note };
+      $('.quiz-top span:last-child', wrap).textContent = '✓ ' + score();
       fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
       fb.innerHTML = (ok ? icon('check') + ' Správně!' : icon('x') + ' Špatně.' + (correct ? ` Správně: <b>${esc(correct)}</b>` : '')) +
         (note ? `<span class="why">${esc(note)}</span>` : '') + (ex.explain ? `<span class="why">${icon('bulb')} ${esc(ex.explain)}</span>` : '');
       if (correct && /[a-zäöüß]/i.test(correct) && ex.speakAnswer !== false) fb.insertAdjacentHTML('beforeend', ' ' + speakBtn(ex.sayText || fullSentence(ex, correct)));
       checkBtn.classList.add('hidden'); nextBtn.classList.remove('hidden'); nextBtn.focus();
     };
+    delete ex._opts; delete ex._order;
     const api = TYPES[ex.type].render(body, ex, done);
     if (!api.needsCheck) checkBtn.classList.add('hidden');
     checkBtn.onclick = () => api.check();
     if (api.input) api.input.addEventListener('keydown', e => { if (e.key === 'Enter' && !answered) { e.preventDefault(); api.check(); } });
     nextBtn.onclick = () => { i++; render(); };
+    $('.prev', wrap).onclick = () => { if (i > 0) { i--; render(); } };
   };
   const finish = () => {
-    const pct = Math.round(score / items.length * 100);
-    wrap.innerHTML = resultHtml(pct, score, items.length, wrong.length, opts) + reviewHtml(log);
+    const log = res.filter(Boolean), wrong = log.filter(r => !r.ok);
+    const pct = Math.round(score() / items.length * 100);
+    wrap.innerHTML = resultHtml(pct, score(), items.length, wrong.length, opts) + reviewHtml(log);
     bindResult(wrap, root, items, wrong.map(w => w.ex), opts);
     if (opts.onFinish) opts.onFinish(pct);
   };
@@ -1570,26 +1575,37 @@ function geoQuestions(scope) {
 }
 
 function geoQuiz(root, qs, onEnd) {
-  let i = 0, good = 0;
+  root.dataset.gate = '1';
+  let i = 0, res = qs.map(() => null);
+  const good = () => res.filter(r => r && r.ok).length;
   const draw = () => {
     if (i >= qs.length) {
-      root.innerHTML = `<div class="card geo-q"><h3>Hotovo: ${good} z ${qs.length}</h3><p class="muted">${good === qs.length ? 'Perfektní, tohle máš v malíčku!' : good >= qs.length * 0.6 ? 'Dobrá práce. Zkus to ještě jednou s jinými otázkami.' : 'Projdi si tabulky nahoře a zkus to znovu.'}</p>
+      const g = good();
+      root.innerHTML = `<div class="card geo-q"><h3>Hotovo: ${g} z ${qs.length}</h3><p class="muted">${g === qs.length ? 'Perfektní, tohle máš v malíčku!' : g >= qs.length * 0.6 ? 'Dobrá práce. Zkus to ještě jednou s jinými otázkami.' : 'Projdi si tabulky nahoře a zkus to znovu.'}</p>
         <div class="btn-row"><button class="btn primary" id="again">${icon('refresh')} Nové otázky</button></div></div>`;
-      if (onEnd) onEnd(good, qs.length);
-      $('#again', root).onclick = () => { if (onEnd) route(); else { qs = shuffle(qs); i = 0; good = 0; draw(); } };
+      if (onEnd) onEnd(g, qs.length);
+      $('#again', root).onclick = () => { if (onEnd) route(); else { qs = shuffle(qs); i = 0; res = qs.map(() => null); draw(); } };
       return;
     }
-    const q = qs[i];
+    const q = qs[i], prev = res[i];
+    const navBtns = answered => `${i ? `<button class="btn geo-pv">${icon('left')} Předchozí</button>` : ''}${answered ? `<button class="btn primary geo-nx">${i + 1 < qs.length ? 'Další' : 'Výsledek'} ${icon('right')}</button>` : ''}`;
     root.innerHTML = `<div class="card geo-q"><div class="muted small">Otázka ${i + 1} z ${qs.length}</div><h3>${esc(q.q)}</h3>
-      <div class="opts">${q.opts.map(o => `<button class="opt">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`;
+      ${prev ? `<p class="muted small">Minule: <b>${prev.ok ? 'správně' : 'špatně'}</b> (${esc(prev.given)}). Můžeš odpovědět znovu.</p>` : ''}
+      <div class="opts">${q.opts.map(o => `<button class="opt">${esc(o)}</button>`).join('')}</div><div class="fb"></div>
+      <div class="btn-row geo-nav">${navBtns(!!prev)}</div></div>`;
+    const bindNav = () => {
+      const pv = $('.geo-pv', root); if (pv) pv.onclick = () => { i--; draw(); };
+      const nx = $('.geo-nx', root); if (nx) { nx.onclick = () => { i++; draw(); }; return nx; }
+    };
+    bindNav();
     $$('.opt', root).forEach(b => b.onclick = () => {
-      const ok = b.textContent === q.a; record(ok); if (ok) good++;
+      const ok = b.textContent === q.a; if (!prev) record(ok);
+      res[i] = { ok, given: b.textContent };
       $$('.opt', root).forEach(x => { x.disabled = true; if (x.textContent === q.a) x.classList.add('ok'); });
       if (!ok) b.classList.add('bad');
-      $('.fb', root).innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}">${icon(ok ? 'check' : 'x')} ${ok ? 'Správně!' : `Správně je: <b>${esc(q.a)}</b>`}</div>
-        <div class="btn-row"><button class="btn primary" id="nx">${i + 1 < qs.length ? 'Další' : 'Výsledek'} ${icon('right')}</button></div>`;
-      $('#nx', root).onclick = () => { i++; draw(); };
-      $('#nx', root).focus();
+      $('.fb', root).innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}">${icon(ok ? 'check' : 'x')} ${ok ? 'Správně!' : `Správně je: <b>${esc(q.a)}</b>`}</div>`;
+      $('.geo-nav', root).innerHTML = navBtns(true);
+      const nx = bindNav(); if (nx) nx.focus();
     });
   };
   if (!qs.length) { root.innerHTML = ''; return; }
