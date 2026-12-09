@@ -64,6 +64,16 @@ window.LF_SEO = (() => {
       `Přehled ${LF.verbs.length} nejdůležitějších německých sloves: přítomný čas, préteritum a perfektum. Nepravidelná slovesa zvýrazněná, s výslovností a českým významem.`);
     if (page === 'cviceni' && !a) return r(`Cvičení z němčiny online zdarma – testy, der/die/das, slovesa | ${BRAND}`,
       `Procvičování němčiny online zdarma: souhrnné testy A1–B2, trenažér členů der/die/das, časování sloves, préteritum a perfektum nepravidelných sloves a mix slovíček.`);
+    if (page === 'testy' && !a) return r(`Didaktické testy z němčiny online – jako u maturity, A1–B2 | ${BRAND}`,
+      `Didaktické testy z němčiny zdarma: poslech, čtení s porozuměním, doplňování a gramatika. ${(LF.tests || []).length} testů od A1 do B2 s časomírou, vyhodnocením a vysvětlením.`);
+    if (page === 'testy') {
+      const t = (LF.tests || []).find(x => x.id === a); if (!t) return null;
+      return r(`Test z němčiny ${t.level}: ${t.title} – didaktický test online | ${BRAND}`,
+        `Didaktický test z němčiny ${t.level} (${t.title}): ${t.parts.map(p => (p.title || '').toLowerCase()).filter(Boolean).join(', ')}. ${t.minutes} minut, vyhodnocení a vysvětlení chyb zdarma.`,
+        { h1: t.title, level: t.level, kind: 'Test' });
+    }
+    if (page === 'materialy') return r(`Pracovní listy a učebnice němčiny ke stažení zdarma (PDF) | ${BRAND}`,
+      `Pracovní listy z němčiny v PDF ke stažení zdarma: ke každému tématu gramatiky a slovíček cvičení s klíčem, didaktické testy a učebnice A1, A2, B1 a B2.`);
     if (page === 'test-urovne') return r(`Rozřazovací test z němčiny zdarma – zjisti svou úroveň A1–B2 | ${BRAND}`,
       `Online rozřazovací test z němčiny zdarma: za 5 až 10 minut zjistíš, jestli jsi na úrovni A1, A2, B1 nebo B2, a hned se můžeš začít učit na své úrovni.`);
     if (page === 'hry' && !a) return r(`Hry na učení němčiny zdarma – pexeso, der/die/das, přesmyčky | ${BRAND}`,

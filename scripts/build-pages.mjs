@@ -16,8 +16,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
-const GEN_DIRS = ['gramatika', 'slovicka', 'situace', 'zemepis'];
-const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html'];
+const GEN_DIRS = ['gramatika', 'slovicka', 'situace', 'zemepis', 'testy'];
+const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html'];
 
 /* ---------- načtení dat stejně jako v prohlížeči ---------- */
 const template = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
@@ -156,6 +156,11 @@ add(['slovesa'], `<h1>Tabulka německých sloves</h1><p class="muted">Nejdůlež
   ${LF.verbs.map(v => `<tr><td class="${v.irr ? 'irr' : ''}">${esc(v.inf)}</td><td>${esc(v.cz)}</td><td>${v.pres.slice(0, 3).map(esc).join(' / ')}</td><td>${v.pres.slice(3).map(esc).join(' / ')}</td><td>${esc(v.prat)}</td><td>${esc(v.perf)}</td></tr>`).join('')}</tbody></table></div>`, [['/slovesa', 'Tabulka sloves']]);
 add(['cviceni'], `<h1>Procvičování</h1><p class="muted">Rychlé opakování napříč tématy: souhrnné testy podle úrovně, trenažér členů der/die/das, časování sloves, préteritum a perfektum nepravidelných sloves a mix slovíček.</p>
   <ul class="seo-links"><li><a href="/cviceni/test">Souhrnný test</a></li><li><a href="/cviceni/clen">der / die / das</a></li><li><a href="/cviceni/casovani">Časování v přítomném čase</a></li><li><a href="/cviceni/preterita">Préteritum a perfektum</a></li><li><a href="/cviceni/slovicka">Mix slovíček</a></li><li><a href="/cviceni/chyby">Náhodná gramatika</a></li><li><a href="/slovesa">Tabulka sloves</a></li></ul>`, [['/cviceni', 'Procvičování']]);
+add(['testy'], `<h1>Didaktické testy z němčiny</h1><p class="muted">Testy jako u maturity: poslech, čtení s porozuměním, doplňování a gramatika, s časomírou a vyhodnocením.</p>
+  <ul class="seo-links">${(LF.tests || []).map(t => `<li><a href="/testy/${t.id}">${esc(t.level)}: ${esc(t.title)}</a></li>`).join('')}</ul>`, [['/testy', 'Testy']]);
+for (const t of (LF.tests || [])) add(['testy', t.id], `${crumbs(['/testy', 'Testy'], [null, t.title])}<h1>${esc(t.title)} (${t.level})</h1>
+  <p class="muted">${t.parts.length} částí, ${t.minutes} minut: ${t.parts.map(p => esc(p.title || '')).join(', ')}.</p>`, [['/testy', 'Testy'], ['/testy/' + t.id, t.title]]);
+add(['materialy'], `<h1>Materiály ke stažení</h1><p class="muted">Pracovní listy, didaktické testy a učebnice němčiny v PDF zdarma, s klíčem.</p>`, [['/materialy', 'Ke stažení']]);
 add(['test-urovne'], `<h1>Rozřazovací test z němčiny</h1><p class="muted">Zjisti za 5 až 10 minut, jestli jsi na úrovni A1, A2, B1 nebo B2. Test postupuje od nejlehčích otázek a skončí, jakmile narazí na tvoji hranici. Zdarma a bez registrace.</p>`, [['/test-urovne', 'Rozřazovací test']]);
 add(['hry'], `<h1>Hry na učení němčiny</h1><p class="muted">Němčina hrou a zdarma: krátké hry, u kterých se naučíš slovíčka a členy der, die, das skoro mimochodem.</p>
   <ul class="seo-links"><li><a href="/hry/clenova-smrst">Členová smršť: der, die, das na čas</a></li><li><a href="/hry/pexeso">Pexeso se slovíčky</a></li><li><a href="/hry/presmycky">Přesmyčky: poskládej německé slovo</a></li><li><a href="/hry/pravda-lez">Pravda, nebo lež? Rychlý kvíz překladů</a></li></ul>`, [['/hry', 'Hry']]);

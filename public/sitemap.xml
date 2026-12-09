@@ -231,6 +231,16 @@
   <url><loc>https://langfanatic.eu/zemepis/t/dalsi-oblasti</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovesa</loc><priority>0.8</priority></url>
   <url><loc>https://langfanatic.eu/cviceni</loc><priority>0.8</priority></url>
+  <url><loc>https://langfanatic.eu/testy</loc><priority>0.8</priority></url>
+  <url><loc>https://langfanatic.eu/testy/a1-1</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/testy/a1-2</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/testy/a2-1</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/testy/a2-2</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/testy/b1-1</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/testy/b1-2</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/testy/b2-1</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/testy/b2-2</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/materialy</loc><priority>0.8</priority></url>
   <url><loc>https://langfanatic.eu/test-urovne</loc><priority>0.8</priority></url>
   <url><loc>https://langfanatic.eu/hry</loc><priority>0.8</priority></url>
   <url><loc>https://langfanatic.eu/o-projektu</loc><priority>0.8</priority></url>
