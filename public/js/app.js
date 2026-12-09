@@ -56,15 +56,55 @@ function srsDue() {
 function record(ok) { S.answered++; if (ok) { S.correct++; S.xp += 10; } touchDay(); save(); }
 
 /* ---------- výslovnost ---------- */
-let deVoice = null;
-function pickVoice() { const vs = speechSynthesis.getVoices(); deVoice = vs.find(v => v.lang === 'de-DE') || vs.find(v => v.lang && v.lang.startsWith('de')) || null; }
+let deVoice = null, deVoices = [];
+// Hodnocení hlasů: přednost mají neurální / „přirozené“ hlasy (Edge Natural, Google, Apple Premium/Enhanced, Siri),
+// robotické syntezátory (eSpeak apod.) jdou až na konec.
+function voiceScore(v) {
+  const n = (v.name || '').toLowerCase(); let sc = 0;
+  if (v.lang === 'de-DE') sc += 5; else if (/^de/i.test(v.lang || '')) sc += 3; else return -1;
+  if (/natural|neural|online/.test(n)) sc += 40;
+  if (/premium/.test(n)) sc += 35;
+  if (/enhanced|erweitert|siri/.test(n)) sc += 30;
+  if (/google/.test(n)) sc += 25;
+  if (/katja|conrad|amala|seraphina|florian|killian|anna|helena|markus|petra|yannick/.test(n)) sc += 8;
+  if (/espeak|compact|kompakt|robot/.test(n)) sc -= 30;
+  if (!v.localService) sc += 2;
+  return sc;
+}
+function pickVoice() {
+  deVoices = speechSynthesis.getVoices().filter(v => voiceScore(v) >= 0).sort((a, b) => voiceScore(b) - voiceScore(a));
+  deVoice = deVoices[0] || null;
+}
 if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+// Lidštější podání: přirozené tempo, žádné závorky a lomítka, krátké pauzy mezi větami.
+function cleanSay(t) { return String(t).replace(/\(.*?\)/g, '').replace(/\s*\/\s*/g, ', ').replace(/…|\.\.\./g, '.').replace(/\s+/g, ' ').trim(); }
+function utter(text, { voice = deVoice, rate = .95, pitch = 1 } = {}) {
+  const u = new SpeechSynthesisUtterance(cleanSay(text));
+  u.lang = 'de-DE'; u.rate = rate; u.pitch = pitch; if (voice) u.voice = voice;
+  return u;
+}
+// Přehraje řadu replik postupně s krátkou pauzou, jako když mluví člověk.
+let sayQueueId = 0;
+function sayQueue(items, onEnd) {
+  speechSynthesis.cancel();
+  const id = ++sayQueueId;
+  const next = i => {
+    if (id !== sayQueueId) return;
+    if (i >= items.length) { onEnd && onEnd(true); return; }
+    const it = items[i], u = utter(it.text, it);
+    let done = false;
+    const go = () => { if (done) return; done = true; it.onend && it.onend(); setTimeout(() => next(i + 1), it.pause ?? 350); };
+    u.onstart = () => it.onstart && it.onstart();
+    u.onend = go; u.onerror = go;
+    speechSynthesis.speak(u);
+  };
+  next(0);
+}
+function stopSpeech() { sayQueueId++; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
 function speak(text) {
   if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/\(.*?\)/g, ''));
-  u.lang = 'de-DE'; u.rate = .9; if (deVoice) u.voice = deVoice;
-  speechSynthesis.speak(u);
+  sayQueueId++; speechSynthesis.cancel();
+  speechSynthesis.speak(utter(text));
 }
 const speakBtn = text => `<button class="speak" data-say="${esc(text)}" title="Přehrát výslovnost" aria-label="Přehrát">${icon('volume')}</button>`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); e.stopPropagation(); speak(b.dataset.say); } });
@@ -683,14 +723,14 @@ function pageSituation(id) {
   $('#tr').onclick = e => { dlg.classList.toggle('hide-cz'); $('span', e.currentTarget).textContent = dlg.classList.contains('hide-cz') ? 'Zobrazit překlad' : 'Skrýt překlad'; };
   $('#playall').onclick = () => {
     if (!('speechSynthesis' in window)) return;
-    speechSynthesis.cancel();
     const bubbles = $$('.bubble', dlg);
-    t.dialog.forEach((l, i) => {
-      const u = new SpeechSynthesisUtterance(l.de); u.lang = 'de-DE'; u.rate = .9; if (deVoice) u.voice = deVoice;
-      u.onstart = () => { bubbles.forEach(b => b.classList.remove('playing')); bubbles[i].classList.add('playing'); };
-      if (i === t.dialog.length - 1) u.onend = () => bubbles[i].classList.remove('playing');
-      speechSynthesis.speak(u);
-    });
+    // Každá postava má jiný hlas (pokud jich prohlížeč nabízí víc), jinak aspoň jinou výšku hlasu.
+    const whos = [...new Set(t.dialog.map(l => l.who))];
+    const alt = deVoices.find(v => v !== deVoice && voiceScore(v) >= voiceScore(deVoice) - 15);
+    const cast = who => { const k = whos.indexOf(who); return k % 2 === 0 ? { voice: deVoice, pitch: 1 } : (alt ? { voice: alt, pitch: 1 } : { voice: deVoice, pitch: .85 }); };
+    sayQueue(t.dialog.map((l, i) => ({ text: l.de, rate: .95, ...cast(l.who), pause: 500,
+      onstart: () => { bubbles.forEach(b => b.classList.remove('playing')); bubbles[i].classList.add('playing'); },
+      onend: () => bubbles[i].classList.remove('playing') })));
   };
   runQuiz($('#quiz'), t.exercises.slice(), {
     onFinish: pct => { S.situ[t.id] = Math.max(S.situ[t.id] || 0, pct); save(); },
@@ -1843,13 +1883,8 @@ const KIND_LABEL = { listen: 'Poslech', read: 'Čtení s porozuměním', tf: 'Ri
 const testCount = t => t.parts.reduce((a, p) => a + p.items.length, 0);
 function speakLong(text, onEnd) {
   if (!('speechSynthesis' in window)) { onEnd && onEnd(false); return; }
-  speechSynthesis.cancel();
   const parts = text.replace(/\s+/g, ' ').match(/[^.!?–]+[.!?–]*/g).map(s => s.trim()).filter(Boolean);
-  parts.forEach((s, i) => {
-    const u = new SpeechSynthesisUtterance(s); u.lang = 'de-DE'; u.rate = .88; if (deVoice) u.voice = deVoice;
-    if (i === parts.length - 1) u.onend = () => onEnd && onEnd(true);
-    speechSynthesis.speak(u);
-  });
+  sayQueue(parts.map(s => ({ text: s, rate: .92, pause: /[.!?]$/.test(s) ? 450 : 200 })), onEnd);
 }
 function pageTestList() {
   S.tests = S.tests || {};
@@ -1924,7 +1959,7 @@ function pageTest(id) {
   };
   const finish = timeUp => {
     if (finished) return; finished = true; clearInterval(gameTimer);
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    stopSpeech();
     const per = t.parts.map(() => 0); let ok = 0;
     items.forEach(it => {
       const v = ans[it.qid], good = v === it.answer, el = $(`[data-item="${it.qid}"]`);
@@ -2141,7 +2176,7 @@ function route() {
   const navKey = { slovesa: 'cviceni', pokrok: 'ucet', materialy: 'testy' }[page] || page || 'home';
   $$('.nav a, .account-btn').forEach(x => x.classList.toggle('active', x.dataset.nav === navKey));
   $('.nav').classList.remove('open');
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  stopSpeech();
   closeSearch();
   switch (page) {
     case undefined: pageHome(); break;
