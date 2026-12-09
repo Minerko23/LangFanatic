@@ -95,8 +95,12 @@ p{margin:.5em 0 .9em}
 .demo-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .demo-opts button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 0;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
 .demo-opts button:hover{border-color:var(--ink)}
+.demo-opts button:disabled{cursor:default;opacity:1}
 .demo-opts button.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
 .demo-opts button.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.demo-word .gap.m{color:var(--der,#2563EB)}.demo-word .gap.f{color:var(--die,#DB2777)}.demo-word .gap.n{color:var(--das,#059669)}
+.demo-card.demo-in .demo-word,.demo-card.demo-in .demo-cz{animation:demoIn .35s ease}
+@keyframes demoIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .demo-fb{font-size:.85rem;color:var(--muted);margin-top:12px;display:flex;gap:6px;align-items:center;min-height:1.4em}
 .demo-chip{position:absolute;background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font-size:.85rem;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.15);display:flex;gap:6px;align-items:center}
 .demo-chip .ic{color:var(--brand)}

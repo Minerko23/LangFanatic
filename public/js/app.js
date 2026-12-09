@@ -325,13 +325,36 @@ function pageHome() {
 
   <a class="banner" href="/kalendar"><span class="row-ic">${icon('calendar')}</span><span><b>Doučování 1 na 1</b><small>Chceš to probrat osobně? Vyber si volný termín.</small></span>${icon('right')}</a>`;
   $$('.level-pill').forEach(b => b.onclick = () => { S.level = b.dataset.l; save(); renderLevelSwitch(); pageHome(); });
+  homeDemo();
+}
+/* ukázka „Který člen?“ na úvodní stránce: po každé odpovědi nové slovo */
+const DEMO_RULES = [[/(chen|lein)$/, 'das', 'Slova na -chen a -lein jsou vždy das.'], [/(ung|heit|keit|schaft|ion|tät)$/, 'die', 'Slova na -ung, -heit, -keit, -schaft, -ion a -tät jsou vždy die.'], [/(ling|ismus)$/, 'der', 'Slova na -ling a -ismus jsou vždy der.'], [/(um|ment)$/, 'das', 'Slova na -um a -ment bývají das.']];
+function homeDemo() {
+  const pool = allWords('A2').filter(w => isNoun(w) && /^(der|die|das) [A-ZÄÖÜ][a-zäöüß]{2,11}$/.test(w.de));
+  if (!pool.length) return;
+  let w = pool.find(x => x.de === 'das Mädchen') || pool[0], n = 0, timer = 0;
+  const render = () => {
+    const card = $('.demo-card'); if (!card) return;
+    card.classList.remove('demo-in'); void card.offsetWidth; card.classList.add('demo-in');
+    $('.demo-word', card).innerHTML = `<span class="gap">…</span> ${esc(w.de.slice(4))}`;
+    $('.demo-cz', card).textContent = w.cz;
+    $('.demo-fb', card).textContent = 'Klikni na správný člen.';
+    $$('.demo-dots i', card).forEach((d, i) => d.classList.toggle('on', i === n % 4));
+    $$('.demo-opts button', card).forEach(x => { x.classList.remove('ok', 'bad'); x.disabled = false; });
+  };
+  const next = () => { let x; do { x = pool[Math.random() * pool.length | 0]; } while (x.de === w.de && pool.length > 1); w = x; n++; render(); };
   $$('.demo-opts button').forEach(b => b.onclick = () => {
-    const ok = b.dataset.a === '1';
-    $$('.demo-opts button').forEach(x => x.classList.remove('ok', 'bad'));
-    b.classList.add(ok ? 'ok' : 'bad');
-    $('.demo-fb').innerHTML = ok ? icon('check') + ' Správně! Slova na -chen jsou vždy das.' : icon('x') + ' Ještě jednou. Nápověda: -chen';
-    if (ok) { $('.demo-word .gap').textContent = 'das'; speak('das Mädchen'); }
+    clearTimeout(timer);
+    const art = w.de.slice(0, 3), ok = b.textContent.trim() === art, g = { der: 'm', die: 'f', das: 'n' }[art];
+    const rule = DEMO_RULES.find(([re, x]) => x === art && re.test(w.de.slice(4)));
+    $$('.demo-opts button').forEach(x => { x.disabled = true; if (x.textContent.trim() === art) x.classList.add('ok'); });
+    if (!ok) b.classList.add('bad');
+    const gap = $('.demo-word .gap'); gap.textContent = art; gap.className = 'gap ' + g;
+    $('.demo-fb').innerHTML = icon(ok ? 'check' : 'x') + '<span>' + (ok ? 'Správně!' : `Správně je <b>${art}</b>.`) + (rule ? ' ' + rule[2] : '') + '</span>';
+    speak(w.de);
+    timer = setTimeout(next, rule ? 2600 : ok ? 1400 : 2000);
   });
+  render();
 }
 function recommend() {
   const g = GRAMMAR.filter(t => t.level === S.level), v = VOCAB.filter(t => t.level === S.level);
