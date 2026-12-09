@@ -8,6 +8,25 @@ const w50 = require('world-atlas/countries-50m.json');
 const C50 = topo.feature(w50, w50.objects.countries).features;
 const rivers = require('./rivers.json').features.filter(f => f.geometry);
 const lakes = require('./lakes.json').features.filter(f => f.geometry);
+const vm = require('vm');
+const gctx = { console }; gctx.window = gctx; vm.createContext(gctx);
+vm.runInContext(fs.readFileSync('/home/user/langfanatic/public/js/data/zemepis.js', 'utf8'), gctx);
+const normR = n => n.replace(/^Kanton /, '').replace(/^Freie Hansestadt /, '').replace(/ \(.*\)$/, '').trim();
+const REG_INFO = {};
+for (const c of gctx.GEO.countries) for (const [de, cz, cap] of c.regions || []) REG_INFO[normR(de)] = { de: normR(de), cz, cap };
+const { topology } = require('topojson-server');
+const simp = require('topojson-simplify');
+const adm = require('./adm1.json').features.filter(f => ['DE', 'AT', 'CH'].includes(f.properties.iso_a2))
+  .map(f => ({ type: 'Feature', properties: { cc: f.properties.iso_a2, key: normR(f.properties.name_de || f.properties.name) }, geometry: f.geometry }));
+let admTopo = simp.presimplify(topology({ a: { type: 'FeatureCollection', features: adm } }));
+admTopo = simp.simplify(admTopo, simp.quantile(admTopo, 0.2));
+const ADM = topo.feature(admTopo, admTopo.objects.a).features;
+const CC = { nemecko: 'DE', rakousko: 'AT', svycarsko: 'CH' };
+const regionsFor = (cc, path) => ADM.filter(f => f.properties.cc === cc).map(f => {
+  const info = REG_INFO[f.properties.key]; if (!info) console.log('NO INFO', f.properties.key);
+  const d = path(f); const c = path.centroid(f); const [[a, b], [e, g]] = path.bounds(f);
+  return { de: info ? info.de : f.properties.key, cz: info ? info.cz : f.properties.key, cap: info ? info.cap : '', d, lx: Math.round(c[0] * 10) / 10, ly: Math.round(c[1] * 10) / 10, size: Math.round(Math.min(e - a, g - b)) };
+});
 
 const NAMES = { // ISO numeric -> [německy, česky]
   276: ['Deutschland', 'Německo'], 40: ['Österreich', 'Rakousko'], 756: ['die Schweiz', 'Švýcarsko'], 438: ['Liechtenstein', 'Lichtenštejnsko'],
@@ -116,14 +135,14 @@ for (const [key, box] of Object.entries(BOX)) {
     lk.push({ de: (LAKE_DE[n] || [])[0] || '', cz: (LAKE_DE[n] || [])[1] || '', d, lx: Math.round(c[0]), ly: Math.round(c[1]) });
   }
   const cities = CITIES[key].map(([de, cz, lon, lat, type, fact]) => { const [x, y] = proj([lon, lat]); return { de, cz, x: Math.round(x), y: Math.round(y), type, fact }; });
-  out[key] = { w: W, h: H, countries, rivers: rv, lakes: lk, cities };
+  out[key] = { w: W, h: H, countries, rivers: rv, lakes: lk, cities, regions: CC[key] ? regionsFor(CC[key], path) : [] };
   if (key === 'overview') {
     out[key].zoom = {};
     for (const f of (C50)) {
       const id = Number(f.id); if (!SLUG[id]) continue;
       const [[x0, y0], [x1, y1]] = d3.geoPath(proj).bounds(f);
       const sl = SLUG[id];
-      out[key].zoom[sl] = { box: [x0, y0, x1, y1].map(v => Math.round(v * 10) / 10),
+      out[key].zoom[sl] = { regions: CC[sl] ? regionsFor(CC[sl], d3.geoPath(proj).digits(1)) : [], box: [x0, y0, x1, y1].map(v => Math.round(v * 10) / 10),
         cities: CITIES[sl].map(([de, cz, lon, lat, type, fact]) => { const [x, y] = proj([lon, lat]); return { de, cz, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, type, fact }; }) };
     }
   }

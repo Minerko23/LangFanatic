@@ -627,3 +627,11 @@ kbd{display:inline-block;font:600 .72rem/1 Inter,sans-serif;padding:3px 6px;bord
 .gmap-trivia ul{margin:4px 0 0;padding-left:18px;display:grid;gap:4px;font-size:.92rem;line-height:1.4}
 .gmap.zoomed .gmap-card{max-width:min(360px,75%)}
 .gm-dots{transition:opacity .4s}.gmap.zoomed .gm-dots{opacity:0}
+/* spolkové země / kantony */
+.gm-r{fill:transparent;stroke:rgba(255,235,230,.55);stroke-width:.9;vector-effect:non-scaling-stroke;cursor:help;transition:fill .2s}
+.gm-r:hover,.gm-r.sel{fill:rgba(255,255,255,.18);stroke:#fff;stroke-width:1.6}
+.gm-regions{opacity:0}
+.gmap.go .gm-regions{animation:gmIn .8s ease-out 1.5s forwards}
+.gmap.go .gm-zregions .gm-regions{animation:gmIn .5s ease-out forwards}
+.gm-rlabels text{fill:rgba(255,255,255,.82);text-anchor:middle;font-weight:600;font-style:italic;pointer-events:none;paint-order:stroke;stroke:rgba(110,10,20,.35);stroke-width:3px}
+.gmap.no-regions .gm-regions,.gmap.no-cities .gm-zoomc{display:none}
