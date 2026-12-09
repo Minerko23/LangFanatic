@@ -231,6 +231,7 @@ function fullSentence(ex, correct) {
 
 /* ---------- hlavička ---------- */
 function renderLevelSwitch() {
+  if (typeof renderNavMenus === 'function' && $('.nav-item')) renderNavMenus();
   const el = $('.level-switch'); el.innerHTML = '';
   LEVELS.forEach(l => {
     const b = h(`<button class="${S.level === l ? 'active' : ''}" title="Úroveň ${l}">${l}</button>`);
@@ -688,7 +689,7 @@ async function pageCalendar() {
   const mon = calWeek, sun = addDays(mon, 6);
   app.innerHTML = `<h1 class="h-ic">${icon('calendar')} Kalendář doučování</h1>
   <p class="muted">Vyber si volný termín a zarezervuj si individuální doučování němčiny. Lekce trvá většinou 60 minut. Po rezervaci se ti ozvu e-mailem a domluvíme se na detailech.</p>
-  <div class="cal-nav"><button class="btn" id="prev">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next">${icon('right')}</button><button class="btn" id="today">Tento týden</button></div>
+  <div class="cal-nav"><button class="btn" id="prev">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next">${icon('right')}</button><button class="btn" id="today">Tento týden</button>${ME && ME.admin ? `<a class="btn primary cal-admin" href="#/kalendar/sprava">${icon('key')} Spravovat termíny</a>` : ''}</div>
   <div id="cal"><p class="muted">Načítám termíny…</p></div><div id="book"></div>`;
   const thisMon = mondayOf(new Date());
   $('#prev').disabled = mon <= thisMon;
@@ -750,10 +751,11 @@ function bookForm(slot) {
 const ADMIN_KEY = 'langfanatic-admin';
 const HOURS = Array.from({ length: 14 }, (_, i) => i + 7); // 7:00–20:00
 let adminWeek = null, adminDur = 60;
-function adminHeaders() { return { authorization: 'Bearer ' + (sessionStorage.getItem(ADMIN_KEY) || '') }; }
+function adminHeaders() { const pw = sessionStorage.getItem(ADMIN_KEY); return pw ? { authorization: 'Bearer ' + pw } : {}; }
 async function pageAdmin() {
-  if (!sessionStorage.getItem(ADMIN_KEY)) {
+  if (!sessionStorage.getItem(ADMIN_KEY) && !(ME && ME.admin)) {
     app.innerHTML = `<h1 class="h-ic">${icon('key')} Správa kalendáře</h1>
+    <p class="muted">Přihlas se účtem lektora, nebo zadej heslo pro správu.</p>
     <form class="card admin-login"><label>Heslo pro správu<input type="password" name="pw" autocomplete="current-password" required></label>
     <button class="btn primary">${icon('right')} Přihlásit</button><div class="form-msg"></div></form>`;
     $('form').onsubmit = async e => {
@@ -770,15 +772,15 @@ async function pageAdmin() {
   <p class="muted">Klikni na políčko a označ, kdy můžeš učit (zelená = volný termín). Dalším kliknutím termín zase zrušíš. Rezervované termíny jsou červené, kliknutím uvidíš, kdo si je zabral.</p>
   <div class="cal-nav"><button class="btn" id="prev">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next">${icon('right')}</button>
     <label class="dur">Délka lekce <select id="dur">${[30, 45, 60, 90].map(d => `<option ${d === adminDur ? 'selected' : ''}>${d}</option>`).join('')}</select> min</label>
-    <button class="btn" id="copy">${icon('refresh')} Zkopírovat na další týden</button><button class="btn" id="logout">Odhlásit</button></div>
+    <button class="btn" id="copy">${icon('refresh')} Zkopírovat na další týden</button>${sessionStorage.getItem(ADMIN_KEY) ? '<button class="btn" id="logout">Odhlásit</button>' : ''}</div>
   <div id="grid"><p class="muted">Načítám…</p></div><div id="detail"></div><div id="list"></div>`;
   $('#prev').onclick = () => { adminWeek = addDays(mon, -7); pageAdmin(); };
   $('#next').onclick = () => { adminWeek = addDays(mon, 7); pageAdmin(); };
   $('#dur').onchange = e => { adminDur = Number(e.target.value); };
-  $('#logout').onclick = () => { sessionStorage.removeItem(ADMIN_KEY); pageAdmin(); };
+  if ($('#logout')) $('#logout').onclick = () => { sessionStorage.removeItem(ADMIN_KEY); pageAdmin(); };
   let data;
   try { data = await api(`/api/admin/slots?from=${ymd(mon)}&to=${ymd(sun)}`, { headers: adminHeaders() }); }
-  catch (e) { if (e.status === 401) { sessionStorage.removeItem(ADMIN_KEY); return pageAdmin(); } $('#grid').innerHTML = `<div class="feedback bad">${icon('x')} ${esc(e.message)}</div>`; return; }
+  catch (e) { if (e.status === 401 && sessionStorage.getItem(ADMIN_KEY)) { sessionStorage.removeItem(ADMIN_KEY); return pageAdmin(); } $('#grid').innerHTML = `<div class="feedback bad">${icon('x')} ${esc(e.message)}</div>`; return; }
   const byStart = Object.fromEntries(data.slots.map(s => [s.start, s])), now = nowLocal();
   $('#grid').innerHTML = demoNote() + `<div class="admin-grid"><div></div>${[0, 1, 2, 3, 4, 5, 6].map(i => `<div class="ag-h">${DAY_SHORT[i]} <b>${fmtDay(addDays(mon, i))}</b></div>`).join('')}
     ${HOURS.map(h => `<div class="ag-t">${pad(h)}:00</div>${[0, 1, 2, 3, 4, 5, 6].map(i => {
@@ -861,7 +863,7 @@ async function initAuth() {
       S = mergeProgress(S, me.progress); save(); pushProgress(true);
     }
   } catch { authOnline = false; }
-  authReady = true; renderAccountBtn();
+  authReady = true; renderAccountBtn(); renderNavMenus();
   if (location.hash.startsWith('#/ucet') || location.hash.startsWith('#/kalendar')) route();
 }
 async function afterLogin() {
@@ -941,6 +943,35 @@ async function pageProfile(welcome) {
   } catch { $('#mybook').innerHTML = '<p class="muted">Nepodařilo se načíst.</p>'; }
 }
 
+/* ---------- rolovací nabídky v menu ---------- */
+function renderNavMenus() {
+  const lvl = S.level;
+  const col = (items, href) => items.map(t => `<a href="${href(t)}">${t.icon ? icon(t.icon) : ''}<span>${esc(t.title)}</span></a>`).join('');
+  const menus = {
+    gramatika: { title: `Gramatika ${lvl}`, all: ['#/gramatika', 'Všechna témata'], body: col(GRAMMAR.filter(t => t.level === lvl).map(t => ({ ...t, icon: 'book' })), t => '#/gramatika/' + t.id) },
+    slovicka: { title: `Slovíčka ${lvl}`, all: ['#/slovicka', 'Všechna témata a hledání'], body: col(VOCAB.filter(t => t.level === lvl), t => '#/slovicka/' + t.id) },
+    situace: { title: `Situace ${lvl}`, all: ['#/situace', 'Všechny situace'], body: col(SITU.filter(t => t.level === lvl), t => '#/situace/' + t.id) },
+    cviceni: { title: 'Procvičování', all: ['#/cviceni', 'Všechny trenažéry'], body: col([
+      { id: 'test', icon: 'clipboard', title: `Souhrnný test ${lvl}` }, { id: 'clen', icon: 'tag', title: 'der / die / das' },
+      { id: 'casovani', icon: 'pen', title: 'Časování sloves' }, { id: 'preterita', icon: 'clock', title: 'Préteritum a perfektum' },
+      { id: 'slovicka', icon: 'shuffle', title: 'Mix slovíček' }, { id: 'chyby', icon: 'dice', title: 'Náhodná gramatika' }], t => '#/cviceni/' + t.id)
+      + `<a href="#/slovesa">${icon('table')}<span>Tabulka sloves</span></a>` },
+    kalendar: { title: 'Doučování 1 na 1', all: ['#/kalendar', 'Otevřít kalendář'], body:
+      `<a href="#/kalendar">${icon('calendar')}<span>Rezervovat termín</span></a><a href="#/ucet">${icon('users')}<span>Moje rezervace</span></a>`
+      + (ME && ME.admin ? `<a href="#/kalendar/sprava">${icon('key')}<span>Spravovat termíny</span></a>` : '') }
+  };
+  $$('.nav > .nav-item, .nav > a').forEach(el => {
+    const a = el.matches('a') ? el : $('a', el), key = a.dataset.nav, m = menus[key];
+    if (!m) return;
+    let item = el.matches('.nav-item') ? el : null;
+    if (!item) { item = h('<div class="nav-item"></div>'); a.replaceWith(item); item.append(a); a.classList.add('nav-link'); }
+    $('.drop', item)?.remove();
+    const n = (m.body.match(/<a /g) || []).length;
+    item.append(h(`<div class="drop ${n > 8 ? 'wide' : ''}"><div class="drop-in"><div class="drop-head"><b>${m.title}</b><a href="${m.all[0]}">${m.all[1]} ${icon('right')}</a></div><div class="drop-grid">${m.body}</div></div></div>`));
+  });
+}
+document.addEventListener('click', e => { const a = e.target.closest('.drop a'); if (a) { const it = a.closest('.nav-item'); it.classList.add('closed'); setTimeout(() => it.classList.remove('closed'), 400); } });
+
 function notFound() { app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="#/">Zpět na úvod</a></p>`; }
 
 /* ---------- router ---------- */
@@ -966,7 +997,8 @@ function route() {
     default: notFound();
   }
   window.scrollTo(0, 0);
+  if (app.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) app.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
 }
 window.addEventListener('hashchange', route);
-renderLevelSwitch(); renderAccountBtn(); route(); initAuth();
+renderLevelSwitch(); renderAccountBtn(); renderNavMenus(); route(); initAuth();
 })();

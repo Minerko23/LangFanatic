@@ -93,7 +93,7 @@ export async function handleAuth(req, env, url) {
     const u = await currentUser(req, env);
     if (!u) return json({ user: null });
     let progress = null; try { progress = u.progress ? JSON.parse(u.progress) : null; } catch {}
-    return json({ user: publicUser(u), progress });
+    return json({ user: { ...publicUser(u), admin: String(env.ADMIN_EMAILS || '').toLowerCase().split(/[,;\s]+/).includes(u.email) }, progress });
   }
 
   if (path === '/api/auth/register' && m === 'POST') {

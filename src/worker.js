@@ -52,10 +52,13 @@ async function safeEqual(a, b) {
   let d = 0; for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i];
   return d === 0;
 }
+const adminEmails = env => String(env.ADMIN_EMAILS || '').toLowerCase().split(/[,;\s]+/).filter(Boolean);
+export const isAdminUser = (u, env) => !!u && adminEmails(env).includes(String(u.email).toLowerCase());
 async function isAdmin(req, env) {
   const h = req.headers.get('authorization') || '';
   const token = h.startsWith('Bearer ') ? h.slice(7) : '';
-  return !!token && !!env.ADMIN_PASSWORD && await safeEqual(token, env.ADMIN_PASSWORD);
+  if (token && env.ADMIN_PASSWORD && await safeEqual(token, env.ADMIN_PASSWORD)) return true;
+  return isAdminUser(await currentUser(req, env), env);
 }
 
 function range(url) {
@@ -103,8 +106,8 @@ async function handleApi(req, env, url) {
   }
 
   if (path.startsWith('/api/admin')) {
-    if (!env.ADMIN_PASSWORD) return err('Heslo pro správu ještě není nastavené (proměnná ADMIN_PASSWORD na Cloudflare).', 503);
-    if (!await isAdmin(req, env)) return err('Špatné heslo.', 401);
+    if (!env.ADMIN_PASSWORD && !adminEmails(env).length) return err('Správa ještě není nastavená: na Cloudflare přidej proměnnou ADMIN_EMAILS (tvůj e-mail) nebo ADMIN_PASSWORD.', 503);
+    if (!await isAdmin(req, env)) return err('Nemáš oprávnění ke správě. Přihlas se účtem lektora nebo zadej heslo.', 401);
 
     if (path === '/api/admin/slots' && m === 'GET') {
       const r = range(url); if (!r) return err('Chybí rozsah from/to.');
