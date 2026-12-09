@@ -606,3 +606,24 @@ kbd{display:inline-block;font:600 .72rem/1 Inter,sans-serif;padding:3px 6px;bord
 .gmap-name{font-size:1.25rem;display:flex;align-items:center;gap:6px;margin:2px 0}
 @media (max-width:700px){.gmap-card{position:static;max-width:none;margin:0 10px 10px;box-shadow:none}.gmap-bar .small{display:none}}
 @media (prefers-reduced-motion:reduce){.gmap *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+/* přiblížení země na přehledové mapě */
+.gm-n,.gm-f,.gm-river,.gm-river-hit,.gm-lake{vector-effect:non-scaling-stroke}
+.gm-f{transition:opacity .5s}
+.gmap.zoomed .gm-f:not(.cur){opacity:.25}
+.gmap.zoomed .gm-focus{filter:none}
+.gmap.zoomed .gm-f.cur{filter:drop-shadow(0 0 3px rgba(255,120,110,.8))}
+.gmap.zoomed .gm-cities,.gmap.zoomed .gm-labels{opacity:0;pointer-events:none}
+.gm-cities,.gm-labels{transition:opacity .4s}
+.gmap.go .gm-zoomc .gm-pop{animation:gmPop .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*.08s) forwards}
+.gmap-back{position:absolute;right:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.gmap-back .ic{width:16px;height:16px}
+.gmap-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gmap-card p .ic{width:16px;height:16px;vertical-align:-3px;color:var(--brand)}
+.gmap-back[hidden]{display:none}
+.gmap-de{display:flex;align-items:center;gap:4px}
+.gmap-trivia{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--brand-soft)}
+.gmap-trivia b{display:flex;align-items:center;gap:6px;color:var(--brand);font-size:.85rem}
+.gmap-trivia .ic{width:15px;height:15px}
+.gmap-trivia ul{margin:4px 0 0;padding-left:18px;display:grid;gap:4px;font-size:.92rem;line-height:1.4}
+.gmap.zoomed .gmap-card{max-width:min(360px,75%)}
+.gm-dots{transition:opacity .4s}.gmap.zoomed .gm-dots{opacity:0}

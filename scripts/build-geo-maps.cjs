@@ -117,6 +117,16 @@ for (const [key, box] of Object.entries(BOX)) {
   }
   const cities = CITIES[key].map(([de, cz, lon, lat, type, fact]) => { const [x, y] = proj([lon, lat]); return { de, cz, x: Math.round(x), y: Math.round(y), type, fact }; });
   out[key] = { w: W, h: H, countries, rivers: rv, lakes: lk, cities };
+  if (key === 'overview') {
+    out[key].zoom = {};
+    for (const f of (C50)) {
+      const id = Number(f.id); if (!SLUG[id]) continue;
+      const [[x0, y0], [x1, y1]] = d3.geoPath(proj).bounds(f);
+      const sl = SLUG[id];
+      out[key].zoom[sl] = { box: [x0, y0, x1, y1].map(v => Math.round(v * 10) / 10),
+        cities: CITIES[sl].map(([de, cz, lon, lat, type, fact]) => { const [x, y] = proj([lon, lat]); return { de, cz, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, type, fact }; }) };
+    }
+  }
   console.log(key, H, countries.length, rv.map(r => r.de).join(','), lk.length, JSON.stringify(out[key]).length);
 }
 fs.writeFileSync('/home/user/langfanatic/public/js/data/geo-maps.js', '/* Mapy německy mluvících zemí (Natural Earth, public domain), předpočítané do SVG. Generuje /tmp/geo/build.js */\nwindow.GEO_MAPS=' + JSON.stringify(out) + ';\n');

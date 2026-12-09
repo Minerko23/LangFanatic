@@ -1100,17 +1100,23 @@ function loadGeoMaps() {
   });
 }
 function geoMap(key, title) {
-  return `<figure class="gmap" data-map="${key}" aria-label="${esc(title)}"><div class="gmap-stage"><div class="gmap-load muted">${icon('globe')} Načítám mapu…</div></div>
+  return `<figure class="gmap" data-map="${key}" aria-label="${esc(title)}"><div class="gmap-stage"><button class="gmap-back" data-zoomout hidden>${icon('left')} Celá mapa</button><div class="gmap-load muted">${icon('globe')} Načítám mapu…</div></div>
     <div class="gmap-bar"><div class="gmap-chips">
       <button class="gm-chip on" data-layer="cities">${icon('building')} Města</button>
       <button class="gm-chip on" data-layer="rivers">${icon('leaf')} Řeky a jezera</button>
       <button class="gm-chip on" data-layer="labels">${icon('tag')} Sousedé</button></div>
-      <span class="muted small">${key === 'overview' ? 'Klikni na zemi a dozvíš se víc.' : 'Najeď nebo klikni na město, řeku nebo sousední zemi.'}</span></div>
+      <span class="muted small">${key === 'overview' ? 'Klikni na zemi a mapa se na ni přiblíží.' : 'Najeď nebo klikni na město, řeku nebo sousední zemi.'}</span></div>
     <div class="gmap-card" hidden></div></figure>`;
 }
 function initGeoMaps() {
   const figs = $$('.gmap'); if (!figs.length) return;
   loadGeoMaps().then(() => figs.forEach(drawGeoMap)).catch(() => figs.forEach(f => { f.querySelector('.gmap-load').textContent = 'Mapu se nepodařilo načíst.'; }));
+}
+function cityG(c, i, fs, right) {
+  return `<g class="gm-city ${c.type}" transform="translate(${c.x} ${c.y})" data-k="c" data-de="${esc(c.de)}" data-cz="${esc(c.cz)}" data-fact="${esc(c.fact)}" tabindex="0"><g class="gm-pop" style="--i:${i}">
+      ${c.type === 'cap' || c.type === 'home' ? `<circle r="${fs * 0.9}" class="gm-pulse"/>` : ''}<circle r="${fs * 1.3}" class="gm-hit"/>
+      <circle r="${c.type ? fs * 0.42 : fs * 0.3}" class="gm-dot"/>${c.type === 'cap' ? `<path d="M0 ${-fs * 0.95}l${fs * 0.25} ${fs * 0.5}h${fs * 0.55}l-${fs * 0.45} ${fs * 0.33}l${fs * 0.18} ${fs * 0.55}l-${fs * 0.53} -${fs * 0.33}l-${fs * 0.53} ${fs * 0.33}l${fs * 0.18} -${fs * 0.55}l-${fs * 0.45} -${fs * 0.33}h${fs * 0.55}z" class="gm-star" transform="translate(0 ${-fs * 0.55})"/>` : ''}
+      <text x="${right ? -fs * 0.8 : fs * 0.8}" y="${fs * 0.35}" class="gm-ctext" ${right ? 'text-anchor="end"' : ''}>${esc(c.cz)}</text></g></g>`;
 }
 function drawGeoMap(fig) {
   const key = fig.dataset.map, M = window.GEO_MAPS[key]; if (!M) return;
@@ -1127,7 +1133,7 @@ function drawGeoMap(fig) {
       <pattern id="${uid}dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--gm-dot)"/></pattern>
       <filter id="${uid}glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${M.w / 90}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
-    <rect width="${M.w}" height="${M.h}" fill="url(#${uid}sea)"/><rect width="${M.w}" height="${M.h}" fill="url(#${uid}dots)"/>
+    <rect width="${M.w}" height="${M.h}" fill="url(#${uid}sea)"/><rect width="${M.w}" height="${M.h}" fill="url(#${uid}dots)" class="gm-dots"/>
     <g class="gm-neigh">${neigh.map(c => `<path d="${c.d}" class="gm-n${c.home ? ' gm-home' : ''}" data-k="n" data-de="${esc(c.de)}" data-cz="${esc(c.cz)}"/>`).join('')}</g>
     <g class="gm-focus" filter="url(#${uid}glow)">${focus.map((c, i) => `<path d="${c.d}" pathLength="1" style="--i:${i}" class="gm-f" fill="url(#${uid}fill)" data-k="f" data-id="${c.id}" data-de="${esc(c.de)}" data-cz="${esc(c.cz)}"/>`).join('')}</g>
     <g class="gm-water" data-layer="rivers">
@@ -1135,30 +1141,77 @@ function drawGeoMap(fig) {
       ${M.rivers.map(r => `<path d="${r.d}" class="gm-river" data-k="r" data-de="${esc((RIVER_ART[r.de] || 'die') + ' ' + r.de)}" data-cz="${esc(r.cz)}"/><path d="${r.d}" class="gm-river-hit" data-k="r" data-de="${esc((RIVER_ART[r.de] || 'die') + ' ' + r.de)}" data-cz="${esc(r.cz)}"/>`).join('')}</g>
     <g class="gm-labels" data-layer="labels" style="font-size:${fs}px">${neigh.filter(c => inView(c) && c.de !== 'Liechtenstein').map(c => `<text x="${c.lx}" y="${nudge(c)}" class="${c.home ? 'gm-lhome' : ''}">${esc(c.de)}</text>${c.home ? `<text x="${c.lx}" y="${c.ly + fs * 1.25}" class="gm-lsub">tady jsme my</text>` : ''}`).join('')}
       ${key === 'overview' ? focus.filter(c => inView(c) && c.id !== 'lichtenstejnsko').map(c => `<text x="${c.lx}" y="${c.ly + (c.id === 'nemecko' ? -fs * 2.6 : c.id === 'lucembursko' ? -fs * 1.6 : fs * 2.4)}" class="gm-lfocus">${esc(c.de)}</text>`).join('') : ''}</g>
-    <g class="gm-cities" data-layer="cities" style="font-size:${fs * 0.95}px">${M.cities.map((c, i) => `<g class="gm-city ${c.type}" transform="translate(${c.x} ${c.y})" data-k="c" data-de="${esc(c.de)}" data-cz="${esc(c.cz)}" data-fact="${esc(c.fact)}" tabindex="0"><g class="gm-pop" style="--i:${i}">
-      ${c.type === 'cap' || c.type === 'home' ? `<circle r="${fs * 0.9}" class="gm-pulse"/>` : ''}<circle r="${fs * 1.3}" class="gm-hit"/>
-      <circle r="${c.type ? fs * 0.42 : fs * 0.3}" class="gm-dot"/>${c.type === 'cap' ? `<path d="M0 ${-fs * 0.95}l${fs * 0.25} ${fs * 0.5}h${fs * 0.55}l-${fs * 0.45} ${fs * 0.33}l${fs * 0.18} ${fs * 0.55}l-${fs * 0.53} -${fs * 0.33}l-${fs * 0.53} ${fs * 0.33}l${fs * 0.18} -${fs * 0.55}l-${fs * 0.45} -${fs * 0.33}h${fs * 0.55}z" class="gm-star" transform="translate(0 ${-fs * 0.55})"/>` : ''}
-      <text x="${right(c) ? -fs * 0.8 : fs * 0.8}" y="${fs * 0.35}" class="gm-ctext" ${right(c) ? 'text-anchor="end"' : ''}>${esc(c.de)}</text></g></g>`).join('')}</g>
+    <g class="gm-cities" data-layer="cities" style="font-size:${fs * 0.95}px">${M.cities.map((c, i) => cityG(c, i, fs, right(c))).join('')}</g>
+    <g class="gm-zoomc" data-layer="cities"></g>
   </svg>`;
+  let vb = [0, 0, M.w, M.h], anim, zoomed = null;
   const stage = fig.querySelector('.gmap-stage');
-  stage.innerHTML = svg;
-  const el = stage.querySelector('svg');
+  stage.querySelector('.gmap-load')?.remove(); stage.insertAdjacentHTML('beforeend', svg);
+  const el = stage.querySelector('.gmap-svg');
   const show = t => {
     const k = t.dataset.k, de = t.dataset.de, cz = t.dataset.cz;
     const kind = { c: 'Město', r: 'Řeka', l: 'Jezero', n: 'Sousední země', f: 'Země' }[k];
-    card.innerHTML = `<div class="gmap-kind">${kind}</div><div class="gmap-name">${speakBtn(de)} <b class="de">${esc(de)}</b></div>
-      ${cz && cz !== de ? `<div class="muted">česky: ${esc(cz)}</div>` : ''}${t.dataset.fact ? `<p>${esc(t.dataset.fact)}</p>` : ''}
-      ${k === 'f' && key === 'overview' ? `<a class="btn primary small" href="/zemepis/${t.dataset.id}">Prozkoumat ${esc(cz)} →</a>` : ''}`;
+    card.innerHTML = `<div class="gmap-kind">${kind}</div>${k === 'c' ? `<div class="gmap-name"><b>${esc(cz)}</b></div><div class="muted gmap-de">německy: ${speakBtn(de)} <span class="de">${esc(de)}</span></div>` : `<div class="gmap-name">${speakBtn(de)} <b class="de">${esc(de)}</b></div>
+      ${cz && cz !== de ? `<div class="muted">česky: ${esc(cz)}</div>` : ''}`}${t.dataset.fact ? `<p>${esc(t.dataset.fact)}</p>` : ''}
+      ${k === 'f' && key === 'overview' ? `<p class="muted small">Klikni na zemi a mapa se na ni přiblíží.</p>` : ''}${zoomed ? `<div class="gmap-btns"><a class="btn primary small" href="/zemepis/${zoomed}">Vše o zemi →</a><button class="btn small" data-zoomout>${icon('left')} Celá mapa</button></div>` : ''}`;
     card.hidden = false;
     el.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
     if (k === 'r') el.querySelectorAll(`.gm-river[data-de="${CSS.escape(de)}"]`).forEach(x => x.classList.add('sel')); else t.classList.add('sel');
   };
-  el.addEventListener('mouseover', e => { const t = e.target.closest('[data-k]'); if (t) show(t); });
+  el.addEventListener('mouseover', e => { const t = e.target.closest('[data-k]'); if (t && !(card.dataset.lock && t.dataset.k !== 'c')) show(t); });
   el.addEventListener('focusin', e => { const t = e.target.closest('[data-k]'); if (t) show(t); });
+  /* přehled: klik na zemi = přiblížit a ukázat hlavní město a velká města */
+  const setVB = v => { vb = v; el.setAttribute('viewBox', v.map(n => n.toFixed(1)).join(' ')); };
+  const animTo = (target, done) => {
+    cancelAnimationFrame(anim);
+    const from = vb.slice(), t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 900;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      setVB(from.map((f, j) => f + (target[j] - f) * e)); if (k < 1) anim = requestAnimationFrame(step); else done && done(); };
+    anim = requestAnimationFrame(step);
+  };
+  const zoomTo = id => {
+    const Z = M.zoom && M.zoom[id]; if (!Z) return;
+    zoomed = id;
+    const [x0, y0, x1, y1] = Z.box, pad = 0.18;
+    const tiny = x1 - x0 < M.w * 0.05;
+    let w = Math.max(x1 - x0, M.w * (tiny ? 0.16 : 0.1)) * (1 + pad * 2), h = Math.max(y1 - y0, M.h * (tiny ? 0.16 : 0.1)) * (1 + pad * 2);
+    if (w / h > M.w / M.h) h = w * M.h / M.w; else w = h * M.w / M.h;
+    const cx = (x0 + x1) / 2 - (fig.clientWidth > 700 ? w * 0.17 : 0), cy = (y0 + y1) / 2;
+    const clamp = (v, size, max) => Math.min(Math.max(v, 0), Math.max(0, max - size));
+    const target = [clamp(cx - w / 2, w, M.w), clamp(cy - h / 2, h, M.h), w, h];
+    const zfs = fs * w / M.w;
+    fig.classList.add('zoomed');
+    el.querySelectorAll('.gm-f').forEach(p => p.classList.toggle('cur', p.dataset.id === id));
+    el.querySelector('.gm-zoomc').innerHTML = '';
+    animTo(target, () => {
+      if (zoomed !== id) return;
+      const zc = el.querySelector('.gm-zoomc');
+      zc.style.fontSize = zfs * 0.95 + 'px';
+      zc.innerHTML = Z.cities.filter(c => !tiny || c.type === 'cap').map((c, i) => cityG(c, i, zfs, c.x > target[0] + target[2] - zfs * 9)).join('');
+    });
+    const f = el.querySelector(`.gm-f[data-id="${id}"]`), cap = Z.cities.find(c => c.type === 'cap'), big = Z.cities.filter(c => c !== cap);
+    const GS = (window.GEO_SIMPLE || {})[id], trivia = GS ? GS.lines.filter(([ic]) => ic === 'sparkle' || ic === 'message' || ic === 'euro').map(x => x[1]) : [];
+    card.innerHTML = `<div class="gmap-kind">Země</div><div class="gmap-name">${speakBtn(f.dataset.de)} <b class="de">${esc(f.dataset.de)}</b></div>
+      <div class="muted">česky: ${esc(f.dataset.cz)}</div>
+      <p>${icon('star')} Hlavní město: <b>${esc(cap.cz)}</b>${cap.cz !== cap.de ? ` <span class="muted">(${esc(cap.de)})</span>` : ''}</p>
+      <p class="small">${icon('building')} Další města: ${big.map(c => esc(c.cz)).join(', ')}</p>
+      ${trivia.length ? `<div class="gmap-trivia"><b>${icon('sparkle')} Zajímavosti</b><ul>${trivia.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      <p class="muted small">Najeď na město a dozvíš se o něm víc.</p>
+      <div class="gmap-btns"><a class="btn primary small" href="/zemepis/${id}">Vše o zemi →</a><button class="btn small" data-zoomout>${icon('left')} Celá mapa</button></div>`;
+    card.hidden = false; card.dataset.lock = '1';
+    fig.querySelector('.gmap-back').hidden = false;
+  };
+  const zoomOut = () => {
+    zoomed = null; fig.classList.remove('zoomed'); el.querySelector('.gm-zoomc').innerHTML = '';
+    el.querySelectorAll('.gm-f.cur').forEach(p => p.classList.remove('cur'));
+    card.hidden = true; delete card.dataset.lock; fig.querySelector('.gmap-back').hidden = true;
+    animTo([0, 0, M.w, M.h]);
+  };
+  fig.addEventListener('click', e => { if (e.target.closest('[data-zoomout]')) zoomOut(); });
   el.addEventListener('click', e => {
     const t = e.target.closest('[data-k]'); if (!t) return;
-    if (t.dataset.k === 'f' && key === 'overview' && !matchMedia('(hover:none)').matches) return go('/zemepis/' + t.dataset.id);
-    show(t);
+    if (t.dataset.k === 'f' && key === 'overview') { delete card.dataset.lock; return zoomTo(t.dataset.id); }
+    delete card.dataset.lock; show(t);
   });
   fig.querySelectorAll('.gm-chip[data-layer]').forEach(b => b.onclick = () => {
     b.classList.toggle('on'); el.querySelector(`[data-layer="${b.dataset.layer}"]`).classList.toggle('off', !b.classList.contains('on'));
