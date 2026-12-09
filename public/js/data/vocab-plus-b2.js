@@ -98,7 +98,7 @@ die Zweitmeinung|die Zweitmeinungen|druhý názor (lékaře)|Ich möchte eine Zw
 die Schmerztablette|die Schmerztabletten|prášek proti bolesti|Nehmen Sie eine Schmerztablette.
 die Beschwerden|–|potíže|Seit wann haben Sie die Beschwerden?
 der Bluthochdruck|–|vysoký krevní tlak|Er leidet an Bluthochdruck.
-die Zuckerkrankheit / Diabetes|–|cukrovka|Diabetes ist eine chronische Krankheit.
+die Zuckerkrankheit / der Diabetes|–|cukrovka|Diabetes ist eine chronische Krankheit.
 der Herzinfarkt|die Herzinfarkte|infarkt|Er hatte einen Herzinfarkt.
 der Schlaganfall|die Schlaganfälle|mrtvice|Nach dem Schlaganfall braucht sie Reha.
 die Krebserkrankung|die Krebserkrankungen|rakovina|Die Krebserkrankung wurde früh erkannt.

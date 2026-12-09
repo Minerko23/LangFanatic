@@ -181,7 +181,7 @@ das Einfamilienhaus|die Einfamilienhäuser|rodinný dům|Wir träumen von einem 
 das Reihenhaus|die Reihenhäuser|řadový dům|Sie wohnen in einem Reihenhaus.
 der Altbau|die Altbauten|starší zástavba, činžák|Die Wohnung ist in einem Altbau.
 der Neubau|die Neubauten|novostavba|Der Neubau hat einen Aufzug.
-die Quadratmeter|–|metry čtvereční|Die Wohnung hat 70 Quadratmeter.
+der Quadratmeter|die Quadratmeter|metr čtvereční|Die Wohnung hat 70 Quadratmeter.
 die Kaltmiete|–|nájem bez služeb|Die Kaltmiete beträgt 800 Euro.
 die Warmmiete|–|nájem včetně služeb|Die Warmmiete ist 1000 Euro.
 der Mietvertrag|die Mietverträge|nájemní smlouva|Ich unterschreibe den Mietvertrag.

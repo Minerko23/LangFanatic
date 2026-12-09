@@ -365,7 +365,7 @@ das Christkind|–|Ježíšek|Bei uns bringt das Christkind die Geschenke.
 der Weihnachtsmann|die Weihnachtsmänner|Santa Claus, Děda Mráz|Der Weihnachtsmann hat einen roten Mantel.
 der Weihnachtsmarkt|die Weihnachtsmärkte|vánoční trh|Wir trinken Glühwein auf dem Weihnachtsmarkt.
 der Glühwein|–|svařák|Ein Glühwein, bitte.
-die Plätzchen|–|cukroví|Wir backen Plätzchen.
+das Plätzchen|die Plätzchen|sušenka (mn. č. cukroví)|Wir backen Plätzchen.
 das Osterei|die Ostereier|velikonoční vajíčko|Die Kinder suchen Ostereier.
 der Osterhase|die Osterhasen|velikonoční zajíček|Der Osterhase bringt Schokolade.
 Pfingsten||letnice|Zu Pfingsten haben wir frei.
@@ -397,7 +397,7 @@ der Quark|–|tvaroh|Zum Kuchen brauche ich Quark.
 die Hefe|–|droždí|Der Teig braucht Hefe.
 der Teig|die Teige|těsto|Der Teig muss eine Stunde ruhen.
 das Gewürz|die Gewürze|koření|Welche Gewürze brauchen wir?
-die Paprika|die Paprikas|paprika|Die Paprika ist rot.
+der Paprika|die Paprikas|paprika (hovorově i die Paprika)|Der Paprika ist rot.
 der Pilz|die Pilze|houba|Wir sammeln Pilze im Wald.
 der Spinat|–|špenát|Kinder mögen oft keinen Spinat.
 das Rindfleisch|–|hovězí maso|Ich koche eine Suppe aus Rindfleisch.

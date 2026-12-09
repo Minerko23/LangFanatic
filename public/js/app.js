@@ -295,6 +295,7 @@ function pageHome() {
         <div class="demo-cz">dívka</div>
         <div class="demo-opts"><button data-a="0">der</button><button data-a="0">die</button><button data-a="1">das</button></div>
         <div class="demo-fb">Klikni na správný člen.</div>
+        <a class="demo-more" href="/gramatika/jak-poznat-rod">Jak poznat der, die, das ${icon('right')}</a>
       </div>
     </div>
   </section>

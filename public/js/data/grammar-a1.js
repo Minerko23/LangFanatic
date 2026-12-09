@@ -68,7 +68,7 @@ html:`<p>Každé německé podstatné jméno má rod a píše se s <b>velkým p�
 <tr><td class="m">der</td><td>dny, měsíce, roční období, světové strany; -er (osoby), -ling, -ismus: der Montag, der Winter, der Lehrer</td></tr>
 <tr><td class="f">die</td><td>-ung, -heit, -keit, -schaft, -ion, -tät, -ie, většinou -e: die Zeitung, die Freiheit, die Nation, die Lampe</td></tr>
 <tr><td class="n">das</td><td>-chen, -lein (zdrobněliny), -ment, -um, infinitivy jako podst. jména: das Mädchen, das Zentrum, das Essen</td></tr></table>
-<div class="tip">U složených slov rozhoduje <b>poslední část</b>: das Haus + die Tür = <b>die</b> Haustür.</div>
+<div class="tip">U složených slov rozhoduje <b>poslední část</b>: das Haus + die Tür = <b>die</b> Haustür. Všechna pravidla, výjimky a tipy najdeš v tématu <a href="/gramatika/jak-poznat-rod">der, die, das: proč a jak poznat rod</a>.</div>
 <h3>Množné číslo</h3><p>Člen je v množném čísle vždy <b>die</b>. Koncovky jsou různé, proto se je učte: der Tisch → die Tisch<b>e</b>, die Lampe → die Lampe<b>n</b>, das Buch → die B<b>ü</b>ch<b>er</b>, das Auto → die Auto<b>s</b>, der Lehrer → die Lehrer.</p>`,
 exercises:[
  C('___ Zeitung',['die','der','das'],'-ung = vždy ženský rod.'), C('___ Mädchen',['das','die','der'],'-chen = vždy střední rod.'),
@@ -77,6 +77,76 @@ exercises:[
  C('Ich habe ___ Bruder.',['einen','ein','eine']), C('Das ist ___ Lampe.',['eine','ein','einen']),
  C('___ Haustür',['die','das','der'],'Rozhoduje poslední část: die Tür.'), I('das Buch → die ___ (mn. č.)','Bücher'),
  M([['der Tisch','stůl'],['die Tür','dveře'],['das Fenster','okno'],['der Stuhl','židle'],['die Lampe','lampa']])
+]},
+{ level:'A1', id:'jak-poznat-rod', title:'der, die, das: proč a jak poznat rod', summary:'K čemu jsou členy, kdy který použít a podle čeho uhodneš rod.',
+html:`<p>Člen je pro němčinu to, co pro češtinu koncovka. Česky poznáš rod a pád z konce slova (<i>pes, psa, psovi</i>). Německé podstatné jméno se většinou nemění, a tak tuhle informaci nese <b>člen před ním</b>: <span class="de">der Hund, den Hund, dem Hund</span>. Člen ti řekne tři věci najednou: <b>rod</b>, <b>číslo</b> a <b>pád</b>.</p>
+<table><tr><th></th><th>mužský</th><th>ženský</th><th>střední</th><th>množné č.</th></tr>
+<tr><td>určitý člen</td><td class="m">der</td><td class="f">die</td><td class="n">das</td><td class="p">die</td></tr>
+<tr><td>neurčitý člen</td><td class="m">ein</td><td class="f">eine</td><td class="n">ein</td><td class="p">–</td></tr></table>
+<h3>Rod je gramatický, ne „skutečný“</h3>
+<p>Rod v němčině často nesouhlasí s češtinou ani s logikou: <span class="de">der Tisch</span> (stůl, to sedí), ale <span class="de">die Sonne</span> (slunce), <span class="de">der Mond</span> (měsíc), <span class="de">das Auto</span>, <span class="de">das Mädchen</span> (dívka je střední rod, protože slovo končí na -chen). Proto se každé podstatné jméno učíme <b>rovnou se členem</b>, nikdy samotné.</p>
+
+<h3>Kdy der/die/das, kdy ein/eine a kdy nic</h3>
+<table><tr><th>člen</th><th>kdy</th><th>příklad</th></tr>
+<tr><td><b>der, die, das</b></td><td>věc je známá, konkrétní, už o ní byla řeč, nebo je jen jedna</td><td><span class="de">Die Sonne scheint. Wo ist der Schlüssel?</span></td></tr>
+<tr><td><b>ein, eine</b></td><td>něco nového, jedno z mnoha, „nějaký“</td><td><span class="de">Ich habe eine Idee. Da ist ein Café.</span></td></tr>
+<tr><td><b>bez členu</b></td><td>povolání a národnost po <i>sein/werden</i>, látky a nepočitatelné věci obecně, neurčité množné číslo, jména a většina zemí a měst</td><td><span class="de">Ich bin Lehrer. Ich trinke Kaffee. Ich kaufe Äpfel. Ich wohne in Prag.</span></td></tr>
+<tr><td><b>kein, keine</b></td><td>zápor místo <i>ein</i> nebo místo „bez členu“</td><td><span class="de">Ich habe keine Zeit. Das ist kein Problem.</span></td></tr></table>
+<div class="ex"><p><span class="de">Da ist ein Hund. Der Hund ist sehr groß.</span> <em>– Tam je (nějaký) pes. Ten pes je hodně velký.</em></p><p><span class="de">Ich brauche einen Stift. – Der Stift liegt auf dem Tisch.</span> <em>– Potřebuju (nějakou) propisku. – Ta propiska leží na stole.</em></p></div>
+<div class="tip">Země se členem si zapamatuj zvlášť: <b>die</b> Schweiz, <b>die</b> Slowakei, <b>die</b> Türkei, <b>die</b> USA, <b>die</b> Niederlande. Ostatní (Deutschland, Österreich, Tschechien) člen nemají.</div>
+
+<h3>Jak poznat rod: pravidla, která opravdu fungují</h3>
+<p>Na většinu slov existuje vodítko. Nejspolehlivější je <b>koncovka</b>.</p>
+<table><tr><th>rod</th><th>téměř vždy</th><th>příklady</th></tr>
+<tr><td class="f">die</td><td><b>-ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ie, -enz, -ei</b> a ženské osoby na <b>-in</b></td><td>die Zeitung, die Freiheit, die Freundschaft, die Nation, die Musik, die Bäckerei, die Lehrerin</td></tr>
+<tr><td class="n">das</td><td><b>-chen, -lein</b> (zdrobněliny, vždy!) a <b>sloveso jako podstatné jméno</b></td><td>das Mädchen, das Brötchen, das Fräulein, das Essen, das Schwimmen</td></tr>
+<tr><td class="n">das</td><td>většinou <b>-um, -ment, -nis</b>, slova na <b>Ge-</b>, cizí slova na <b>-o</b></td><td>das Zentrum, das Dokument, das Ergebnis, das Gemüse, das Auto, das Kino</td></tr>
+<tr><td class="m">der</td><td><b>-ling, -ismus, -or, -ig, -ich</b> a osoby na <b>-er, -ist, -ent, -eur</b></td><td>der Frühling, der Tourismus, der Motor, der Honig, der Teppich, der Lehrer, der Journalist, der Student, der Friseur</td></tr></table>
+<h3>Skupiny slov</h3>
+<table><tr><th>rod</th><th>skupina</th><th>příklady</th></tr>
+<tr><td class="m">der</td><td>muži a samci, dny, měsíce, roční období, světové strany, počasí, alkohol (kromě <i>das Bier</i>)</td><td>der Vater, der Montag, der Mai, der Winter, der Norden, der Regen, der Wein</td></tr>
+<tr><td class="f">die</td><td>ženy a samice, většina slov na <b>-e</b>, číslovky jako podstatná jména</td><td>die Mutter, die Kuh, die Lampe, die Straße, die Eins</td></tr>
+<tr><td class="n">das</td><td>mláďata, barvy, kovy, hotely, kina, většina zemí a měst</td><td>das Kind, das Kalb, das Blau, das Gold, das Hotel, das schöne Prag</td></tr></table>
+<div class="tip"><b>Výjimky existují</b>, ale je jich málo: <i>der Name, der Junge, der Kunde</i> (na -e, a přesto der), <i>das Auge, das Ende</i>, <i>die Erlaubnis</i>, <i>der Reichtum</i>, <i>das Labor, das Tor</i>. Když si nejsi jistý, tipni podle koncovky. Budeš mít pravdu mnohem častěji než náhodou.</div>
+
+<h3>Složená slova: rozhoduje poslední část</h3>
+<p>Němčina skládá slova jako lego. Rod má vždy <b>to poslední</b>:</p>
+<div class="ex"><p><span class="de">das Haus + <b>die</b> Tür = <b>die</b> Haustür</span> <em>– domovní dveře</em></p><p><span class="de">die Hand + <b>der</b> Schuh = <b>der</b> Handschuh</span> <em>– rukavice</em></p><p><span class="de">kühlen + <b>der</b> Schrank = <b>der</b> Kühlschrank; das Wort + <b>das</b> Buch = <b>das</b> Wörterbuch</span></p></div>
+
+<h3>Stejné slovo, jiný rod, jiný význam</h3>
+<table><tr><th></th><th>význam</th><th></th><th>význam</th></tr>
+<tr><td class="m">der See</td><td>jezero</td><td class="f">die See</td><td>moře</td></tr>
+<tr><td class="m">der Leiter</td><td>vedoucí</td><td class="f">die Leiter</td><td>žebřík</td></tr>
+<tr><td class="n">das Steuer</td><td>volant</td><td class="f">die Steuer</td><td>daň</td></tr>
+<tr><td class="m">der Band</td><td>svazek (kniha)</td><td class="f">die Band</td><td>kapela</td></tr></table>
+
+<h3>Člen se mění podle pádu</h3>
+<p>Proto je rod tak důležitý: bez něj nevíš, jaký tvar členu použít. Podrobně to najdeš u akuzativu a dativu.</p>
+<table><tr><th></th><th>mužský</th><th>ženský</th><th>střední</th><th>množné č.</th></tr>
+<tr><td>1. pád (kdo, co)</td><td>der / ein</td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr>
+<tr><td>4. pád (koho, co)</td><td><b>den / einen</b></td><td>die / eine</td><td>das / ein</td><td>die / –</td></tr>
+<tr><td>3. pád (komu, čemu)</td><td><b>dem / einem</b></td><td><b>der / einer</b></td><td><b>dem / einem</b></td><td><b>den</b> (+ -n)</td></tr>
+<tr><td>2. pád (koho, čeho)</td><td><b>des / eines</b> (+ -s)</td><td><b>der / einer</b></td><td><b>des / eines</b> (+ -s)</td><td><b>der</b></td></tr></table>
+<p>S předložkou se člen často spojí: <b>im</b> (in dem), <b>am</b> (an dem), <b>zum</b> (zu dem), <b>zur</b> (zu der), <b>ins</b> (in das), <b>beim</b> (bei dem), <b>vom</b> (von dem).</p>
+
+<h3>Jak se rod naučit</h3>
+<ul><li>Uč se slovíčko vždy <b>se členem a s množným číslem</b>: <i>der Tisch, die Tische</i>.</li>
+<li>Používej <b>barvy</b>. Na LangFanaticu je <span class="m">der</span> modře, <span class="f">die</span> růžově a <span class="n">das</span> zeleně. Barvu si mozek zapamatuje snáz než písmena.</li>
+<li>Nejdřív se podívej na <b>koncovku</b>, teprve pak hádej.</li>
+<li>Procvičuj krátce a často. Trenažér der/die/das a opakování slovíček najdeš v Procvičování.</li></ul>`,
+exercises:[
+ C('___ Wohnung',['die','der','das'],'-ung = vždy die.'), C('___ Brötchen',['das','der','die'],'-chen = vždy das.'),
+ C('___ Frühling',['der','die','das'],'-ling = der.'), C('___ Gesundheit',['die','der','das'],'-heit = vždy die.'),
+ C('___ Schwimmen',['das','der','die'],'Sloveso jako podstatné jméno je vždy das.'), C('___ Optimismus',['der','die','das'],'-ismus = der.'),
+ C('___ Lehrerin',['die','der','das'],'Ženské osoby na -in jsou die.'), C('___ Dienstag',['der','die','das'],'Dny v týdnu jsou der.'),
+ C('___ Kinderzimmer (das Kind + das Zimmer)',['das','der','die'],'Rozhoduje poslední část: das Zimmer.'),
+ C('___ Haustür (das Haus + die Tür)',['die','das','der'],'Rozhoduje poslední část: die Tür.'),
+ C('Ich bin ___ Student.',['–','ein','der'],'Povolání a role po sein bývají bez členu: Ich bin Student.'),
+ C('Ich trinke gern ___ Tee.',['–','der','einen'],'Obecně o nápoji mluvíme bez členu.'),
+ C('Da ist ___ Katze. Die Katze ist schwarz.',['eine','die','ein'],'Poprvé zmíněno = neurčitý člen.'),
+ C('Wir fahren in ___ Schweiz.',['die','–','das'],'Schweiz je jedna z mála zemí se členem.'),
+ I('in dem Kino = ___ Kino','im','in + dem = im'),
+ M([['der See','jezero'],['die See','moře'],['das Steuer','volant'],['die Steuer','daň'],['die Leiter','žebřík']])
 ]},
 { level:'A1', id:'akuzativ', title:'Akuzativ (4. pád)', summary:'den, einen, keinen – předmět věty.',
 html:`<p>Akuzativ odpovídá českému 4. pádu (koho? co?). Je to přímý předmět po většině sloves: <i>haben, brauchen, kaufen, sehen, essen, möchten, es gibt…</i></p>

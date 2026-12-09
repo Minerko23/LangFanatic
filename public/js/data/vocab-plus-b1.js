@@ -238,7 +238,7 @@ das Finanzamt|die Finanzämter|finanční úřad|Das Finanzamt schickt einen Bri
 das Standesamt|die Standesämter|matrika|Wir heiraten auf dem Standesamt.
 die Ausländerbehörde|die Ausländerbehörden|cizinecká policie|Ich habe einen Termin bei der Ausländerbehörde.
 das Jobcenter|die Jobcenter|úřad práce|Er geht zum Jobcenter.
-der Reisepass verlängern||prodloužit pas|Ich muss meinen Reisepass verlängern.
+den Reisepass verlängern||prodloužit pas|Ich muss meinen Reisepass verlängern.
 das Passfoto|die Passfotos|pasová fotka|Bringen Sie zwei Passfotos mit.
 die Bearbeitungszeit|die Bearbeitungszeiten|doba vyřízení|Die Bearbeitungszeit beträgt vier Wochen.
 der Bescheid|die Bescheide|rozhodnutí (úřadu)|Ich habe den Bescheid bekommen.

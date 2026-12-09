@@ -101,6 +101,7 @@ p{margin:.5em 0 .9em}
 .demo-word .gap.m{color:var(--der,#2563EB)}.demo-word .gap.f{color:var(--die,#DB2777)}.demo-word .gap.n{color:var(--das,#059669)}
 .demo-card.demo-in .demo-word,.demo-card.demo-in .demo-cz{animation:demoIn .35s ease}
 @keyframes demoIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.demo-more{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:.85rem;font-weight:600;color:var(--brand);text-decoration:none}.demo-more:hover{text-decoration:underline}.demo-more svg{width:14px;height:14px}
 .demo-fb{font-size:.85rem;color:var(--muted);margin-top:12px;display:flex;gap:6px;align-items:center;min-height:1.4em}
 .demo-chip{position:absolute;background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font-size:.85rem;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,.15);display:flex;gap:6px;align-items:center}
 .demo-chip .ic{color:var(--brand)}
