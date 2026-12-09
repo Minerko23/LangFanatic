@@ -192,6 +192,7 @@
   <url><loc>https://langfanatic.eu/zemepis/t/dalsi-oblasti</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovesa</loc><priority>0.8</priority></url>
   <url><loc>https://langfanatic.eu/cviceni</loc><priority>0.8</priority></url>
+  <url><loc>https://langfanatic.eu/hry</loc><priority>0.8</priority></url>
   <url><loc>https://langfanatic.eu/o-projektu</loc><priority>0.8</priority></url>
   <url><loc>https://langfanatic.eu/kalendar</loc><priority>0.8</priority></url>
 </urlset>

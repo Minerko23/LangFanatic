@@ -28,7 +28,7 @@ function go(href) {
 
 /* ---------- úložiště pokroku ---------- */
 const KEY = 'langfanatic-v1';
-const defaults = () => ({ level: 'A1', grammar: {}, vocab: {}, known: {}, xp: 0, days: [], answered: 0, correct: 0, situ: {}, srs: {} });
+const defaults = () => ({ level: 'A1', grammar: {}, vocab: {}, known: {}, xp: 0, days: [], answered: 0, correct: 0, situ: {}, srs: {}, games: {} });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = defaults(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} afterSave(); };
@@ -324,6 +324,7 @@ function pageHome() {
     </div>
   </section>
 
+  <a class="banner" href="/hry"><span class="row-ic">${icon('dice')}</span><span><b>Němčina hrou</b><small>Pexeso, přesmyčky, der/die/das na čas a další hry na pár minut.</small></span>${icon('right')}</a>
   <a class="banner" href="/kalendar"><span class="row-ic">${icon('calendar')}</span><span><b>Doučování 1 na 1</b><small>Chceš to probrat osobně? Vyber si volný termín.</small></span>${icon('right')}</a>`;
   $$('.level-pill').forEach(b => b.onclick = () => { S.level = b.dataset.l; save(); renderLevelSwitch(); pageHome(); });
   homeDemo();
@@ -493,6 +494,7 @@ function pageTrainers(which) {
     <a class="tile" href="/cviceni/preterita"><div class="icon">${icon('clock')}</div><h3>Préteritum a perfektum</h3><p>Nepravidelná slovesa: fuhr – ist gefahren.</p></a>
     <a class="tile" href="/cviceni/slovicka"><div class="icon">${icon('shuffle')}</div><h3>Mix slovíček</h3><p>15 náhodných slovíček ze všech témat do ${S.level}.</p></a>
     <a class="tile" href="/cviceni/chyby"><div class="icon">${icon('dice')}</div><h3>Náhodná gramatika</h3><p>Mix úloh ze všech úrovní A1–${S.level}.</p></a>
+    <a class="tile" href="/hry"><div class="icon">${icon('dice')}</div><h3>Hry</h3><p>Pexeso, přesmyčky, členová smršť a pravda/lež.</p></a>
     <a class="tile" href="/slovesa"><div class="icon">${icon('table')}</div><h3>Tabulka sloves</h3><p>Přehled sloves: přítomný čas, préteritum, perfektum.</p></a>
   </div>`;
 }
@@ -912,6 +914,8 @@ function mergeProgress(a, b) {
   out.known = { ...(b.known || {}), ...(a.known || {}) };
   out.srs = { ...(b.srs || {}) };
   for (const [de, c] of Object.entries(a.srs || {})) { const o = out.srs[de]; if (!o || c[2] > o[2] || (c[2] === o[2] && c[1] >= o[1])) out.srs[de] = c; }
+  out.games = { ...(b.games || {}) };
+  for (const [id, v] of Object.entries(a.games || {})) out.games[id] = out.games[id] == null ? v : id === 'pexeso' ? Math.min(v, out.games[id]) : Math.max(v, out.games[id]);
   for (const k of ['grammar', 'vocab', 'situ']) {
     out[k] = { ...(b[k] || {}) };
     for (const [id, v] of Object.entries(a[k] || {})) out[k][id] = Math.max(v, out[k][id] ?? 0);
@@ -1055,6 +1059,7 @@ function renderNavMenus() {
       { id: 'casovani', icon: 'pen', title: 'Časování sloves' }, { id: 'preterita', icon: 'clock', title: 'Préteritum a perfektum' },
       { id: 'slovicka', icon: 'shuffle', title: 'Mix slovíček' }, { id: 'chyby', icon: 'dice', title: 'Náhodná gramatika' }], t => '/cviceni/' + t.id)
       + `<a href="/slovesa">${icon('table')}<span>Tabulka sloves</span></a>` },
+    hry: { title: 'Hry', all: ['/hry', 'Všechny hry'], body: col(GAMES, g => '/hry/' + g.id) },
     zemepis: { title: 'Zeměpis a reálie', all: ['/zemepis', 'Přehled'], body: window.GEO.countries.map(c => `<a href="/zemepis/${c.id}">${flag(c.flag)}<span>${esc(c.cz)}</span></a>`).join('')
       + col(GEO_TOPICS, t => '/zemepis/t/' + t.id) + `<a href="/zemepis/kviz">${icon('quiz')}<span>Zeměpisný kvíz</span></a>` },
     kalendar: { title: 'Doučování 1 na 1', all: ['/kalendar', 'Otevřít kalendář'], body:
@@ -1221,6 +1226,211 @@ function pageGeoQuiz() {
   geoQuiz($('#quiz'), geoQuestions().slice(0, 10), good => { if (S.geoBest == null || good > S.geoBest) { S.geoBest = good; save(); } });
 }
 
+/* ---------- hry ---------- */
+const GAMES = [
+  { id: 'clenova-smrst', icon: 'flame', title: 'Členová smršť', desc: '60 sekund, co nejvíc slov se správným der, die, das. Série dávají bonus.', best: v => `${v} bodů` },
+  { id: 'pexeso', icon: 'cards', title: 'Pexeso', desc: 'Najdi dvojice: německé slovo a jeho český význam.', best: v => `${v} s` },
+  { id: 'presmycky', icon: 'shuffle', title: 'Přesmyčky', desc: 'Poskládej německé slovo z přeházených písmen.', best: v => `${v} bodů` },
+  { id: 'pravda-lez', icon: 'check', title: 'Pravda, nebo lež?', desc: 'Sedí překlad? Rozhodni co nejrychleji, máš 45 sekund.', best: v => `${v} bodů` }
+];
+const gameNouns = () => allWords(S.level).filter(w => isNoun(w) && /^(der|die|das) [A-ZÄÖÜ][a-zäöüß]{2,13}$/.test(w.de));
+const gameBest = (id, v, lower) => {
+  S.games = S.games || {};
+  const old = S.games[id], better = old == null || (lower ? v < old : v > old);
+  if (better) S.games[id] = v;
+  touchDay(); save();
+  return better && old != null ? 'new' : better ? 'first' : '';
+};
+const fmtBest = (id, r) => r === 'new' ? `<p class="g-rec">${icon('trophy')} Nový rekord!</p>` : S.games && S.games[id] != null ? `<p class="muted">Tvůj rekord: ${GAMES.find(g => g.id === id).best(S.games[id])}</p>` : '';
+let gameTimer = 0, gameKeys = null;
+function gameCleanup() { clearInterval(gameTimer); clearTimeout(gameTimer); if (gameKeys) document.removeEventListener('keydown', gameKeys); gameKeys = null; }
+const onKeys = fn => { gameKeys = fn; document.addEventListener('keydown', fn); };
+
+function pageGames(id) {
+  gameCleanup();
+  if (id) {
+    const g = GAMES.find(x => x.id === id); if (!g) return notFound();
+    app.innerHTML = `<div class="crumbs"><a href="/hry">Hry</a> › ${S.level}</div><h1 class="h-ic">${icon(g.icon)} ${g.title}</h1><p class="muted">${g.desc} Slovíčka jsou z úrovně ${S.level} a nižších. Úroveň přepneš nahoře.</p><div id="game"></div>`;
+    const root = $('#game');
+    ({ 'clenova-smrst': gameArticles, pexeso: gameMemory, presmycky: gameAnagram, 'pravda-lez': gameTrueFalse })[id](root);
+    return;
+  }
+  app.innerHTML = `<h1>Hry</h1><p class="muted">Němčina hrou: krátké hry na pár minut, u kterých se slovíčka a členy naučíš skoro mimochodem. Vybírají ze slovíček tvé úrovně (${S.level}).</p>
+  <div class="grid">${GAMES.map(g => `<a class="tile" href="/hry/${g.id}"><div class="icon">${icon(g.icon)}</div><h3>${g.title}</h3><p>${g.desc}</p>${S.games && S.games[g.id] != null ? `<span class="score-pill">${icon('trophy')} ${g.best(S.games[g.id])}</span>` : ''}</a>`).join('')}</div>`;
+}
+const startScreen = (root, text, onStart) => {
+  root.innerHTML = `<div class="game card g-start"><p>${text}</p><button class="btn primary big">${icon('play')} Začít</button></div>`;
+  $('button', root).onclick = onStart;
+};
+
+/* Členová smršť */
+function gameArticles(root) {
+  const pool = gameNouns(); if (pool.length < 10) { root.innerHTML = '<p class="muted">Na této úrovni je málo slov.</p>'; return; }
+  startScreen(root, 'Klikej na správný člen, nebo použij klávesy <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>. Každá správná odpověď v řadě přidá bonus.', () => {
+    let score = 0, streak = 0, best = 0, t = 60, w, lock = false, ok = 0; const wrong = [];
+    root.innerHTML = `<div class="game card"><div class="g-bar"><span class="g-time">${icon('clock')} <b>60</b> s</span><span class="g-streak"></span><span class="g-score"><b>0</b> bodů</span></div>
+      <div class="g-timeline"><i></i></div><div class="g-word"></div><div class="g-cz muted"></div>
+      <div class="g-opts three"><button data-a="der" class="m">der <kbd>1</kbd></button><button data-a="die" class="f">die <kbd>2</kbd></button><button data-a="das" class="n">das <kbd>3</kbd></button></div></div>`;
+    const next = () => { let x; do { x = pool[Math.random() * pool.length | 0]; } while (w && x.de === w.de); w = x; lock = false;
+      $('.g-word', root).innerHTML = `<span class="gap">…</span> ${esc(w.de.slice(4))}`; $('.g-cz', root).textContent = w.cz;
+      $$('.g-opts button', root).forEach(b => b.classList.remove('ok', 'bad')); };
+    const answer = a => {
+      if (lock) return; lock = true;
+      const art = w.de.slice(0, 3), good = a === art;
+      $$('.g-opts button', root).forEach(b => { if (b.dataset.a === art) b.classList.add('ok'); else if (b.dataset.a === a) b.classList.add('bad'); });
+      const gap = $('.g-word .gap', root); gap.textContent = art; gap.className = 'gap ' + { der: 'm', die: 'f', das: 'n' }[art];
+      if (good) { ok++; streak++; best = Math.max(best, streak); score += 10 + Math.min(streak - 1, 10) * 2; S.xp += 2; }
+      else { streak = 0; wrong.push(w); }
+      $('.g-score b', root).textContent = score;
+      $('.g-streak', root).innerHTML = streak >= 3 ? `${icon('flame')} ${streak}× v řadě` : '';
+      root.firstChild.classList.toggle('shake', !good);
+      setTimeout(next, good ? 350 : 1100);
+    };
+    $$('.g-opts button', root).forEach(b => b.onclick = () => answer(b.dataset.a));
+    onKeys(e => { const a = { 1: 'der', 2: 'die', 3: 'das', ArrowLeft: 'der', ArrowDown: 'die', ArrowRight: 'das' }[e.key]; if (a) { e.preventDefault(); answer(a); } });
+    next();
+    gameTimer = setInterval(() => {
+      t--; const el = $('.g-time b', root); if (!el) return gameCleanup();
+      el.textContent = t; $('.g-timeline i', root).style.width = (t / 60 * 100) + '%';
+      if (t <= 0) {
+        gameCleanup(); const r = gameBest('clenova-smrst', score);
+        root.innerHTML = `<div class="game card result"><div class="big">${score}</div><p>bodů · ${ok} správně · nejdelší série ${best}</p>${fmtBest('clenova-smrst', r)}
+          <div class="btn-row" style="justify-content:center"><button class="btn primary again">${icon('refresh')} Hrát znovu</button><a class="btn" href="/gramatika/jak-poznat-rod">Jak poznat rod</a></div>
+          ${wrong.length ? `<div class="mistakes"><h3>Tohle si zapamatuj</h3><p>${[...new Map(wrong.map(x => [x.de, x])).values()].map(x => `<span class="chip">${colorWord(x.de, x.pl)}</span>`).join(' ')}</p></div>` : ''}</div>`;
+        $('.again', root).onclick = () => gameArticles(root);
+      }
+    }, 1000);
+  });
+}
+
+/* Pexeso */
+function gameMemory(root) {
+  const words = allWords(S.level).filter(w => w.de.length <= 22 && w.cz.length <= 24);
+  const pairs = sample(words, 6);
+  const cards = shuffle(pairs.flatMap((w, i) => [{ i, txt: colorWord(w.de, w.pl), de: true }, { i, txt: esc(w.cz), de: false }]));
+  let open = [], found = 0, moves = 0, start = 0, busy = false;
+  root.innerHTML = `<div class="game card"><div class="g-bar"><span class="g-time">${icon('clock')} <b>0</b> s</span><span></span><span class="g-moves"><b>0</b> tahů</span></div>
+    <div class="memo">${cards.map((c, k) => `<button class="memo-card" data-k="${k}" aria-label="Karta"><span class="memo-back">${icon('sparkle')}</span><span class="memo-face ${c.de ? 'de' : ''}">${c.txt}</span></button>`).join('')}</div></div>`;
+  $$('.memo-card', root).forEach(btn => btn.onclick = () => {
+    if (busy || btn.classList.contains('open') || btn.classList.contains('done')) return;
+    if (!start) { start = Date.now(); gameTimer = setInterval(() => { const el = $('.g-time b', root); if (!el) return gameCleanup(); el.textContent = Math.round((Date.now() - start) / 1000); }, 500); }
+    const c = cards[btn.dataset.k]; btn.classList.add('open'); open.push([btn, c]);
+    if (c.de) speak(pairs[c.i].de);
+    if (open.length < 2) return;
+    moves++; $('.g-moves b', root).textContent = moves;
+    const [[b1, c1], [b2, c2]] = open; open = [];
+    if (c1.i === c2.i) {
+      b1.classList.add('done'); b2.classList.add('done'); found++; S.xp += 3;
+      if (found === pairs.length) {
+        gameCleanup(); const secs = Math.round((Date.now() - start) / 1000), r = gameBest('pexeso', secs, true);
+        setTimeout(() => {
+          root.innerHTML = `<div class="game card result"><div class="big">${secs} s</div><p>${moves} tahů</p>${fmtBest('pexeso', r)}
+            <div class="btn-row" style="justify-content:center"><button class="btn primary again">${icon('refresh')} Nová hra</button></div>
+            <div class="mistakes"><h3>Slovíčka z této hry</h3>${wordTable(pairs)}</div></div>`;
+          $('.again', root).onclick = () => gameMemory(root); addSpeakers(root);
+        }, 600);
+      }
+    } else { busy = true; setTimeout(() => { b1.classList.remove('open'); b2.classList.remove('open'); busy = false; }, 900); }
+  });
+}
+
+/* Přesmyčky */
+function gameAnagram(root) {
+  const pool = allWords(S.level).map(w => ({ w, word: isNoun(w) ? w.de.slice(4) : w.de })).filter(x => /^[A-Za-zÄÖÜäöüß]{4,9}$/.test(x.word));
+  if (pool.length < 10) { root.innerHTML = '<p class="muted">Na této úrovni je málo slov.</p>'; return; }
+  const rounds = sample(pool, 10); let r = 0, score = 0;
+  const round = () => {
+    gameCleanup();
+    if (r >= rounds.length) {
+      const res = gameBest('presmycky', score);
+      root.innerHTML = `<div class="game card result"><div class="big">${score}</div><p>bodů z ${rounds.length * 10}</p>${fmtBest('presmycky', res)}
+        <div class="btn-row" style="justify-content:center"><button class="btn primary again">${icon('refresh')} Hrát znovu</button></div>
+        <div class="mistakes"><h3>Slovíčka z této hry</h3>${wordTable(rounds.map(x => x.w))}</div></div>`;
+      $('.again', root).onclick = () => gameAnagram(root); addSpeakers(root); return;
+    }
+    const { w, word } = rounds[r]; const letters = word.split('');
+    let tiles; do { tiles = shuffle(letters.map((ch, i) => ({ ch, i }))); } while (tiles.map(t => t.ch).join('') === word && word.length > 1);
+    let picked = [], hints = 0, done = false;
+    const art = isNoun(w) ? w.de.slice(0, 3) : '';
+    root.innerHTML = `<div class="game card"><div class="g-bar"><span>${r + 1} / ${rounds.length}</span><span></span><span class="g-score"><b>${score}</b> bodů</span></div>
+      <div class="g-cz big-cz">${esc(w.cz)}</div>${art ? `<p class="muted center">podstatné jméno: <b class="${{ der: 'm', die: 'f', das: 'n' }[art]}">${art}</b> …</p>` : ''}
+      <div class="ana-slots"></div><div class="ana-tiles"></div>
+      <div class="btn-row" style="justify-content:center"><button class="btn hint">${icon('bulb')} Nápověda</button><button class="btn skip">Přeskočit</button></div><div class="feedback hidden"></div></div>`;
+    const draw = () => {
+      $('.ana-slots', root).innerHTML = letters.map((_, k) => `<button class="ana-slot ${picked[k] ? 'full' : ''} ${picked[k] && picked[k].hint ? 'hinted' : ''}" data-k="${k}">${picked[k] ? esc(picked[k].ch) : ''}</button>`).join('');
+      $('.ana-tiles', root).innerHTML = tiles.map((t, k) => `<button class="tile-l ${picked.includes(t) ? 'used' : ''}" data-k="${k}">${esc(t.ch)}</button>`).join('');
+      $$('.ana-tiles button', root).forEach(b => b.onclick = () => { const t = tiles[b.dataset.k]; if (done || picked.includes(t)) return; const k = picked.findIndex(x => !x); if (k < 0) picked.push(t); else picked[k] = t; check(); });
+      $$('.ana-slots button', root).forEach(b => b.onclick = () => { const k = +b.dataset.k; if (done || !picked[k] || picked[k].hint) return; picked[k] = undefined; while (picked.length && !picked[picked.length - 1]) picked.pop(); draw(); });
+    };
+    const finish = (good, pts) => {
+      done = true; score += pts; S.xp += pts ? 3 : 0; record(good);
+      const fb = $('.feedback', root); fb.className = 'feedback ' + (good ? 'ok' : 'bad');
+      fb.innerHTML = (good ? icon('check') + ` Správně! +${pts}` : icon('x') + ' Správně je') + ` <b>${colorWord(w.de, w.pl)}</b>`;
+      speak(w.de); $('.g-score b', root).textContent = score;
+      $('.hint', root).remove(); const s = $('.skip', root); s.textContent = 'Další →'; s.classList.add('primary'); s.onclick = () => { r++; round(); }; s.focus();
+    };
+    const check = () => {
+      draw();
+      if (picked.filter(Boolean).length < letters.length) return;
+      if (picked.map(t => t.ch).join('') === word) finish(true, Math.max(2, 10 - hints * 3));
+      else { root.firstChild.classList.add('shake'); setTimeout(() => { root.firstChild.classList.remove('shake'); picked = picked.map(t => t && t.hint ? t : undefined); while (picked.length && !picked[picked.length - 1]) picked.pop(); draw(); }, 500); }
+    };
+    $('.hint', root).onclick = () => {
+      if (done) return; hints++;
+      const k = letters.findIndex((ch, i) => !(picked[i] && picked[i].ch === ch && picked[i].hint));
+      if (k < 0) return;
+      picked = picked.map((t, i) => t && t.hint ? t : undefined);
+      const t = tiles.find(x => x.ch === letters[k] && !picked.includes(x)); picked[k] = Object.assign(t, { hint: true });
+      check();
+    };
+    $('.skip', root).onclick = () => { if (!done) finish(false, 0); };
+    onKeys(e => { if (done) return; const t = tiles.find(x => x.ch.toLowerCase() === e.key.toLowerCase() && !picked.includes(x)); if (t) { const k = picked.findIndex(x => !x); if (k < 0) picked.push(t); else picked[k] = t; check(); } else if (e.key === 'Backspace') { const k = picked.map(x => x && !x.hint).lastIndexOf(true); if (k >= 0) { picked[k] = undefined; while (picked.length && !picked[picked.length - 1]) picked.pop(); draw(); } } });
+    draw();
+  };
+  gameCleanup(); round();
+}
+
+/* Pravda, nebo lež? */
+function gameTrueFalse(root) {
+  const pool = allWords(S.level); if (pool.length < 10) return;
+  startScreen(root, 'Ukážeme ti německé slovo a překlad. Sedí? Klikni, nebo použij šipky <kbd>←</kbd> pravda a <kbd>→</kbd> lež.', () => {
+    let score = 0, streak = 0, t = 45, cur, lock = false, n = 0; const wrong = [];
+    root.innerHTML = `<div class="game card"><div class="g-bar"><span class="g-time">${icon('clock')} <b>45</b> s</span><span class="g-streak"></span><span class="g-score"><b>0</b> bodů</span></div>
+      <div class="g-timeline"><i></i></div><div class="tf-card"><div class="g-word"></div><div class="tf-eq">=</div><div class="g-cz big-cz"></div></div>
+      <div class="g-opts two"><button data-a="1" class="yes">${icon('check')} Pravda <kbd>←</kbd></button><button data-a="0" class="no">${icon('x')} Lež <kbd>→</kbd></button></div></div>`;
+    const next = () => {
+      const w = pool[Math.random() * pool.length | 0], truth = Math.random() < .5;
+      let cz = w.cz; if (!truth) { let o; do { o = pool[Math.random() * pool.length | 0]; } while (o.cz === w.cz); cz = o.cz; }
+      cur = { w, truth, cz }; lock = false;
+      $('.g-word', root).innerHTML = colorWord(w.de, w.pl); $('.g-cz', root).textContent = cz;
+      $$('.g-opts button', root).forEach(b => b.classList.remove('ok', 'bad'));
+    };
+    const answer = yes => {
+      if (lock) return; lock = true; n++;
+      const good = yes === cur.truth, btn = $(`.g-opts button[data-a="${yes ? 1 : 0}"]`, root);
+      btn.classList.add(good ? 'ok' : 'bad');
+      if (good) { streak++; score += 10 + Math.min(streak - 1, 10); S.xp += 1; } else { streak = 0; wrong.push(cur.w); }
+      if (!good && !cur.truth) $('.g-cz', root).innerHTML = `<s>${esc(cur.cz)}</s> → ${esc(cur.w.cz)}`;
+      $('.g-score b', root).textContent = score; $('.g-streak', root).innerHTML = streak >= 3 ? `${icon('flame')} ${streak}× v řadě` : '';
+      setTimeout(next, good ? 300 : 1300);
+    };
+    $$('.g-opts button', root).forEach(b => b.onclick = () => answer(b.dataset.a === '1'));
+    onKeys(e => { if (e.key === 'ArrowLeft') { e.preventDefault(); answer(true); } if (e.key === 'ArrowRight') { e.preventDefault(); answer(false); } });
+    next();
+    gameTimer = setInterval(() => {
+      t--; const el = $('.g-time b', root); if (!el) return gameCleanup();
+      el.textContent = t; $('.g-timeline i', root).style.width = (t / 45 * 100) + '%';
+      if (t <= 0) {
+        gameCleanup(); const r = gameBest('pravda-lez', score);
+        root.innerHTML = `<div class="game card result"><div class="big">${score}</div><p>bodů · ${n - wrong.length} z ${n} správně</p>${fmtBest('pravda-lez', r)}
+          <div class="btn-row" style="justify-content:center"><button class="btn primary again">${icon('refresh')} Hrát znovu</button></div>
+          ${wrong.length ? `<div class="mistakes"><h3>Tohle si zopakuj</h3>${wordTable([...new Map(wrong.map(x => [x.de, x])).values()])}</div>` : ''}</div>`;
+        $('.again', root).onclick = () => gameTrueFalse(root); addSpeakers(root);
+      }
+    }, 1000);
+  });
+}
+
 function updateMeta(parts) {
   const m = window.LF_SEO && window.LF_SEO.meta(parts);
   if (!m) { const h1 = $('h1', app); document.title = (h1 ? h1.textContent.trim() + ' | ' : '') + 'LangFanatic'; return; }
@@ -1232,6 +1442,7 @@ function notFound() { app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="/
 
 /* ---------- router ---------- */
 function route() {
+  gameCleanup();
   const parts = curParts();
   const [page, a, b] = parts;
   const navKey = { slovesa: 'cviceni', pokrok: 'ucet' }[page] || page || 'home';
@@ -1243,6 +1454,7 @@ function route() {
     case 'gramatika': a ? pageGrammar(a) : pageGrammarList(); break;
     case 'slovicka': a ? pageVocab(a, b) : pageVocabList(); break;
     case 'cviceni': pageTrainers(a); break;
+    case 'hry': pageGames(a); break;
     case 'situace': a ? pageSituation(a) : pageSituationsList(); break;
     case 'kalendar': a === 'sprava' ? pageAdmin() : pageCalendar(); break;
     case 'ucet': pageAccount(); break;
