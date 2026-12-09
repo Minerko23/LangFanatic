@@ -1089,12 +1089,82 @@ const FLAGS = {
 const flag = (f, cls = '') => `<svg class="flag ${cls}" viewBox="0 0 30 20" aria-hidden="true">${FLAGS[f]}</svg>`;
 const GEO_TOPICS = window.GEO_TOPICS;
 const deCell = t => `${speakBtn(t)} <span class="de">${esc(t)}</span>`;
-/* mapa z OpenStreetMap (bez klíče, bez cookies) a jednoduché věty pro každého */
-function geoMap(bbox, pin, title) {
-  const q = `bbox=${bbox.join('%2C')}&layer=mapnik${pin ? `&marker=${pin.join('%2C')}` : ''}`;
-  const big = pin ? `https://www.openstreetmap.org/?mlat=${pin[0]}&mlon=${pin[1]}#map=6/${pin[0]}/${pin[1]}` : `https://www.openstreetmap.org/#map=5/50.5/10.5`;
-  return `<figure class="geo-map"><iframe title="${esc(title)}" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?${q}"></iframe>
-    <figcaption class="muted small">${pin ? 'Špendlík ukazuje hlavní město. ' : ''}Mapu můžeš posouvat a přibližovat. <a href="${big}" target="_blank" rel="noopener">Otevřít velkou mapu</a></figcaption></figure>`;
+/* Interaktivní mapa (vlastní SVG z Natural Earth): země, sousedé, řeky, jezera, města. Data se načtou až na stránce zeměpisu. */
+const RIVER_ART = { Rhein: 'der', Main: 'der', Inn: 'der', Tessin: 'der' };
+let geoMapsReady;
+function loadGeoMaps() {
+  if (window.GEO_MAPS) return Promise.resolve();
+  return geoMapsReady = geoMapsReady || new Promise((ok, bad) => {
+    const sc = document.createElement('script'); sc.src = '/js/data/geo-maps.js?v=' + (document.querySelector('script[src*="app.js?v="]')?.src.split('v=')[1] || '1');
+    sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc);
+  });
+}
+function geoMap(key, title) {
+  return `<figure class="gmap" data-map="${key}" aria-label="${esc(title)}"><div class="gmap-stage"><div class="gmap-load muted">${icon('globe')} Načítám mapu…</div></div>
+    <div class="gmap-bar"><div class="gmap-chips">
+      <button class="gm-chip on" data-layer="cities">${icon('building')} Města</button>
+      <button class="gm-chip on" data-layer="rivers">${icon('leaf')} Řeky a jezera</button>
+      <button class="gm-chip on" data-layer="labels">${icon('tag')} Sousedé</button></div>
+      <span class="muted small">${key === 'overview' ? 'Klikni na zemi a dozvíš se víc.' : 'Najeď nebo klikni na město, řeku nebo sousední zemi.'}</span></div>
+    <div class="gmap-card" hidden></div></figure>`;
+}
+function initGeoMaps() {
+  const figs = $$('.gmap'); if (!figs.length) return;
+  loadGeoMaps().then(() => figs.forEach(drawGeoMap)).catch(() => figs.forEach(f => { f.querySelector('.gmap-load').textContent = 'Mapu se nepodařilo načíst.'; }));
+}
+function drawGeoMap(fig) {
+  const key = fig.dataset.map, M = window.GEO_MAPS[key]; if (!M) return;
+  const uid = 'g' + key, card = fig.querySelector('.gmap-card');
+  const neigh = M.countries.filter(c => !c.focus), focus = M.countries.filter(c => c.focus);
+  const inView = c => c.lx > 30 && c.lx < M.w - 30 && c.ly > 20 && c.ly < M.h - 20;
+  const fs = Math.round(M.w / 50 * Math.min(2.1, Math.max(1, 720 / (fig.clientWidth || 720))));
+  const nudge = c => M.cities.some(t => Math.abs(t.y - c.ly) < fs * 1.2 && c.lx > t.x - fs * 6 && c.lx < t.x + fs * 9) ? c.ly + fs * 1.8 : c.ly;
+  const right = c => c.x > M.w - fs * 9;
+  const svg = `<svg viewBox="0 0 ${M.w} ${M.h}" class="gmap-svg" role="img">
+    <defs>
+      <radialGradient id="${uid}sea" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="var(--gm-sea1)"/><stop offset="1" stop-color="var(--gm-sea2)"/></radialGradient>
+      <linearGradient id="${uid}fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B5E"/><stop offset=".55" stop-color="#E5383B"/><stop offset="1" stop-color="#B0203A"/></linearGradient>
+      <pattern id="${uid}dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--gm-dot)"/></pattern>
+      <filter id="${uid}glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${M.w / 90}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <rect width="${M.w}" height="${M.h}" fill="url(#${uid}sea)"/><rect width="${M.w}" height="${M.h}" fill="url(#${uid}dots)"/>
+    <g class="gm-neigh">${neigh.map(c => `<path d="${c.d}" class="gm-n${c.home ? ' gm-home' : ''}" data-k="n" data-de="${esc(c.de)}" data-cz="${esc(c.cz)}"/>`).join('')}</g>
+    <g class="gm-focus" filter="url(#${uid}glow)">${focus.map((c, i) => `<path d="${c.d}" pathLength="1" style="--i:${i}" class="gm-f" fill="url(#${uid}fill)" data-k="f" data-id="${c.id}" data-de="${esc(c.de)}" data-cz="${esc(c.cz)}"/>`).join('')}</g>
+    <g class="gm-water" data-layer="rivers">
+      ${M.lakes.map(l => `<path d="${l.d}" class="gm-lake" ${l.de ? `data-k="l" data-de="${esc(l.de)}" data-cz="${esc(l.cz)}"` : ''}/>`).join('')}
+      ${M.rivers.map(r => `<path d="${r.d}" class="gm-river" data-k="r" data-de="${esc((RIVER_ART[r.de] || 'die') + ' ' + r.de)}" data-cz="${esc(r.cz)}"/><path d="${r.d}" class="gm-river-hit" data-k="r" data-de="${esc((RIVER_ART[r.de] || 'die') + ' ' + r.de)}" data-cz="${esc(r.cz)}"/>`).join('')}</g>
+    <g class="gm-labels" data-layer="labels" style="font-size:${fs}px">${neigh.filter(c => inView(c) && c.de !== 'Liechtenstein').map(c => `<text x="${c.lx}" y="${nudge(c)}" class="${c.home ? 'gm-lhome' : ''}">${esc(c.de)}</text>${c.home ? `<text x="${c.lx}" y="${c.ly + fs * 1.25}" class="gm-lsub">tady jsme my</text>` : ''}`).join('')}
+      ${key === 'overview' ? focus.filter(c => inView(c) && c.id !== 'lichtenstejnsko').map(c => `<text x="${c.lx}" y="${c.ly + (c.id === 'nemecko' ? -fs * 2.6 : c.id === 'lucembursko' ? -fs * 1.6 : fs * 2.4)}" class="gm-lfocus">${esc(c.de)}</text>`).join('') : ''}</g>
+    <g class="gm-cities" data-layer="cities" style="font-size:${fs * 0.95}px">${M.cities.map((c, i) => `<g class="gm-city ${c.type}" transform="translate(${c.x} ${c.y})" data-k="c" data-de="${esc(c.de)}" data-cz="${esc(c.cz)}" data-fact="${esc(c.fact)}" tabindex="0"><g class="gm-pop" style="--i:${i}">
+      ${c.type === 'cap' || c.type === 'home' ? `<circle r="${fs * 0.9}" class="gm-pulse"/>` : ''}<circle r="${fs * 1.3}" class="gm-hit"/>
+      <circle r="${c.type ? fs * 0.42 : fs * 0.3}" class="gm-dot"/>${c.type === 'cap' ? `<path d="M0 ${-fs * 0.95}l${fs * 0.25} ${fs * 0.5}h${fs * 0.55}l-${fs * 0.45} ${fs * 0.33}l${fs * 0.18} ${fs * 0.55}l-${fs * 0.53} -${fs * 0.33}l-${fs * 0.53} ${fs * 0.33}l${fs * 0.18} -${fs * 0.55}l-${fs * 0.45} -${fs * 0.33}h${fs * 0.55}z" class="gm-star" transform="translate(0 ${-fs * 0.55})"/>` : ''}
+      <text x="${right(c) ? -fs * 0.8 : fs * 0.8}" y="${fs * 0.35}" class="gm-ctext" ${right(c) ? 'text-anchor="end"' : ''}>${esc(c.de)}</text></g></g>`).join('')}</g>
+  </svg>`;
+  const stage = fig.querySelector('.gmap-stage');
+  stage.innerHTML = svg;
+  const el = stage.querySelector('svg');
+  const show = t => {
+    const k = t.dataset.k, de = t.dataset.de, cz = t.dataset.cz;
+    const kind = { c: 'Město', r: 'Řeka', l: 'Jezero', n: 'Sousední země', f: 'Země' }[k];
+    card.innerHTML = `<div class="gmap-kind">${kind}</div><div class="gmap-name">${speakBtn(de)} <b class="de">${esc(de)}</b></div>
+      ${cz && cz !== de ? `<div class="muted">česky: ${esc(cz)}</div>` : ''}${t.dataset.fact ? `<p>${esc(t.dataset.fact)}</p>` : ''}
+      ${k === 'f' && key === 'overview' ? `<a class="btn primary small" href="/zemepis/${t.dataset.id}">Prozkoumat ${esc(cz)} →</a>` : ''}`;
+    card.hidden = false;
+    el.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
+    if (k === 'r') el.querySelectorAll(`.gm-river[data-de="${CSS.escape(de)}"]`).forEach(x => x.classList.add('sel')); else t.classList.add('sel');
+  };
+  el.addEventListener('mouseover', e => { const t = e.target.closest('[data-k]'); if (t) show(t); });
+  el.addEventListener('focusin', e => { const t = e.target.closest('[data-k]'); if (t) show(t); });
+  el.addEventListener('click', e => {
+    const t = e.target.closest('[data-k]'); if (!t) return;
+    if (t.dataset.k === 'f' && key === 'overview' && !matchMedia('(hover:none)').matches) return go('/zemepis/' + t.dataset.id);
+    show(t);
+  });
+  fig.querySelectorAll('.gm-chip[data-layer]').forEach(b => b.onclick = () => {
+    b.classList.toggle('on'); el.querySelector(`[data-layer="${b.dataset.layer}"]`).classList.toggle('off', !b.classList.contains('on'));
+  });
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { fig.classList.add('go'); io.disconnect(); } }), { threshold: 0.25 });
+  io.observe(fig);
 }
 const geoSimple = lines => `<ul class="geo-simple">${lines.map(([ic, t]) => `<li>${icon(ic)}<span>${esc(t)}</span></li>`).join('')}</ul>`;
 
@@ -1103,12 +1173,13 @@ function pageGeoList() {
   app.innerHTML = `<h1 class="h-ic">${icon('globe')} Zeměpis a reálie</h1>
   <p class="muted">Všechno důležité o zemích, kde se mluví německy: hlavní města, spolkové země, řeky, hory, svátky, historie i rozdíly v jazyce. Nakonec si to ověř v kvízu.</p>
   <section class="card geo-easy"><h2 class="h-ic">${icon('smile')} Jednoduše</h2>${geoSimple(window.GEO_SIMPLE.overview.lines)}
-    ${geoMap(window.GEO_SIMPLE.overview.map, null, 'Mapa německy mluvících zemí')}</section>
+    ${geoMap('overview', 'Mapa německy mluvících zemí')}</section>
   <h2>Německy mluvící země</h2>
   <div class="grid geo-countries">${G.countries.map(c => `<a class="tile" href="/zemepis/${c.id}">${flag(c.flag, 'big')}<h3>${esc(c.cz)}</h3><p>${esc(c.de)} · ${esc(c.capital)}</p></a>`).join('')}
     <a class="tile geo-quiz-tile" href="/zemepis/kviz"><div class="icon">${icon('quiz')}</div><h3>Zeměpisný kvíz</h3><p>10 otázek ze všeho, co tu je${S.geoBest != null ? ` · nejlépe ${S.geoBest}/10` : ''}</p></a></div>
   <h2>Témata</h2>
   <div class="grid">${GEO_TOPICS.map(t => `<a class="tile" href="/zemepis/t/${t.id}"><div class="icon">${icon(t.icon)}</div><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`).join('')}</div>`;
+  initGeoMaps();
 }
 
 function pageGeoCountry(id) {
@@ -1120,7 +1191,7 @@ function pageGeoCountry(id) {
   <div class="lesson">
     <div class="geo-head">${flag(c.flag, 'huge')}<div><h1>${esc(c.cz)}</h1><p class="muted">${speakBtn(c.official)} <span class="de">${esc(c.official)}</span></p></div></div>
     ${E ? `<section class="card geo-easy"><h2 class="h-ic">${icon('smile')} ${esc(c.cz)} jednoduše</h2>${geoSimple(E.lines)}</section>
-    <section><h2 class="h-ic">${icon('pin')} Kde to je</h2>${geoMap(E.map, E.pin, 'Mapa: ' + c.cz)}</section>` : ''}
+    <section><h2 class="h-ic">${icon('pin')} Prozkoumej mapu</h2>${geoMap(c.id, 'Mapa: ' + c.cz)}</section>` : ''}
     <h2 class="geo-more">Pro zvídavé: všechno podrobně</h2>
     <section><h2 class="h-ic">${icon('list')} Základní údaje</h2>
       <table class="vtable geo-facts"><tbody>${c.facts.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>
@@ -1138,6 +1209,7 @@ function pageGeoCountry(id) {
     <div class="btn-row">${prev ? `<a class="btn" href="/zemepis/${prev.id}">← ${esc(prev.cz)}</a>` : ''}${next ? `<a class="btn" href="/zemepis/${next.id}">${esc(next.cz)} →</a>` : ''}<a class="btn primary" href="/zemepis/kviz">${icon('quiz')} Velký kvíz</a></div>
   </div>`;
   geoQuiz($('#quiz'), geoQuestions(c.id).slice(0, 6));
+  initGeoMaps();
 }
 
 function pageGeoTopic(id) {

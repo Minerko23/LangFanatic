@@ -547,8 +547,62 @@ kbd{display:inline-block;font:600 .72rem/1 Inter,sans-serif;padding:3px 6px;bord
 .geo-simple{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:1.15rem;line-height:1.55}
 .geo-simple li{display:flex;gap:12px;align-items:flex-start}
 .geo-simple .ic{flex:0 0 auto;width:26px;height:26px;color:var(--brand);margin-top:2px}
-.geo-map{margin:16px 0 0}
-.geo-map iframe{width:100%;height:420px;border:1px solid var(--line);border-radius:14px;display:block;background:var(--card)}
-.geo-map figcaption{margin-top:6px}
 .geo-more{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:1.1rem;color:var(--muted)}
-@media (max-width:700px){.geo-map iframe{height:300px}.geo-simple{font-size:1.05rem}}
+@media (max-width:700px){.geo-simple{font-size:1.05rem}}
+
+/* Interaktivní mapa */
+.gmap{--gm-sea1:#E8F1FB;--gm-sea2:#D3E3F5;--gm-dot:rgba(30,60,110,.10);--gm-land:#F4F1EC;--gm-landh:#ECE4D8;--gm-border:#C9C2B6;--gm-water:#3B8BEB;--gm-lake:#8EC1F5;--gm-text:#5B6170;
+  margin:16px 0 0;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 10px 40px rgba(0,0,0,.08)}
+@media (prefers-color-scheme:dark){.gmap{--gm-sea1:#14213A;--gm-sea2:#0B1220;--gm-dot:rgba(140,180,255,.10);--gm-land:#1E2430;--gm-landh:#27303F;--gm-border:#3A4354;--gm-water:#4DA3FF;--gm-lake:#2F6DB5;--gm-text:#9AA6BA;box-shadow:0 10px 50px rgba(0,0,0,.5)}}
+.gmap-stage{position:relative;min-height:240px;background:radial-gradient(circle at 50% 40%,var(--gm-sea1),var(--gm-sea2))}
+.gmap-load{display:flex;gap:8px;align-items:center;justify-content:center;min-height:240px}
+.gmap-svg{display:block;width:100%;height:auto;max-height:78vh;margin:0 auto;user-select:none;-webkit-tap-highlight-color:transparent}
+.gm-n{fill:var(--gm-land);stroke:var(--gm-border);stroke-width:1;transition:fill .25s;cursor:help}
+.gm-n:hover,.gm-n.sel{fill:var(--gm-landh)}
+.gm-home{fill:var(--gm-landh);stroke:#E5383B;stroke-width:1.6;stroke-dasharray:5 4}
+.gm-f{stroke:#FFD2CC;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;cursor:pointer;transition:filter .25s}
+.gmap.go .gm-f{animation:gmDraw 1.6s ease-out calc(var(--i)*.25s) forwards,gmFill .9s ease-out calc(1.1s + var(--i)*.25s) forwards}
+.gm-f:hover,.gm-f.sel{filter:brightness(1.15) saturate(1.1)}
+@keyframes gmDraw{to{stroke-dashoffset:0}}
+@keyframes gmFill{to{fill-opacity:.92}}
+.gm-lake{fill:var(--gm-lake);stroke:var(--gm-water);stroke-width:.8;cursor:help}
+.gm-lake.sel{fill:var(--gm-water)}
+.gm-river{fill:none;stroke:var(--gm-water);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 5;opacity:.9;pointer-events:none}
+.gmap.go .gm-river{animation:gmFlow 1.4s linear infinite}
+.gm-river.sel{stroke-width:4.5;opacity:1;stroke-dasharray:none;filter:drop-shadow(0 0 6px var(--gm-water))}
+.gm-river-hit{fill:none;stroke:transparent;stroke-width:14;cursor:help}
+@keyframes gmFlow{to{stroke-dashoffset:-11}}
+.gm-labels text{fill:var(--gm-text);text-anchor:middle;font-weight:700;letter-spacing:.12em;text-transform:uppercase;pointer-events:none;opacity:.8}
+.gm-labels .gm-lhome{fill:#E5383B;opacity:1}
+.gm-labels .gm-lsub{fill:#E5383B;text-transform:none;letter-spacing:0;font-weight:600;font-size:.8em;opacity:1}
+.gm-labels .gm-lfocus{fill:#fff;font-size:1.25em;letter-spacing:.06em;text-transform:none;opacity:0;paint-order:stroke;stroke:rgba(120,10,20,.55);stroke-width:4px}
+.gmap.go .gm-lfocus{animation:gmIn .6s ease-out 1.8s forwards}
+.gm-city{cursor:pointer;outline:none}
+.gm-pop{opacity:0}
+.gmap.go .gm-pop{animation:gmPop .5s cubic-bezier(.3,1.6,.5,1) calc(1.6s + var(--i)*.09s) forwards}
+.gm-dot{fill:#fff;stroke:#15171C;stroke-width:2;transform-box:fill-box;transform-origin:center;transition:transform .15s}
+.gm-city.cap .gm-dot{fill:#FFD84D}
+.gm-city.home .gm-dot{fill:#E5383B;stroke:#fff}
+.gm-star{fill:#FFD84D;stroke:#7A5A00;stroke-width:1}
+.gm-hit{fill:transparent}
+.gm-pulse{fill:none;stroke:#FFD84D;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:gmPulse 2s ease-out infinite}
+.gm-city.home .gm-pulse{stroke:#E5383B}
+.gm-ctext{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.gm-city:hover .gm-dot,.gm-city.sel .gm-dot,.gm-city:focus .gm-dot{transform:scale(1.5)}
+.gm-city:hover .gm-ctext,.gm-city.sel .gm-ctext{fill:#E5383B}
+@keyframes gmPop{from{opacity:0;transform:translateY(-14px)}to{opacity:1}}
+@keyframes gmPulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.6);opacity:0}}
+@keyframes gmIn{to{opacity:1}}
+.gm-water.off,.gm-labels.off,.gm-cities.off{display:none}
+.gmap-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-top:1px solid var(--line)}
+.gmap-chips{display:flex;gap:8px;flex-wrap:wrap}
+.gm-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.gm-chip .ic{width:16px;height:16px}
+.gm-chip.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.gmap-card{position:absolute;left:14px;top:14px;max-width:min(320px,70%);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.25);animation:gmIn .2s ease-out;opacity:0;animation-fill-mode:forwards}
+.gmap-card p{margin:6px 0 0;line-height:1.45}
+.gmap-card .btn{margin-top:10px}
+.gmap-kind{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--brand);font-weight:700}
+.gmap-name{font-size:1.25rem;display:flex;align-items:center;gap:6px;margin:2px 0}
+@media (max-width:700px){.gmap-card{position:static;max-width:none;margin:0 10px 10px;box-shadow:none}.gmap-bar .small{display:none}}
+@media (prefers-reduced-motion:reduce){.gmap *{animation-duration:.01s!important;animation-iteration-count:1!important}}
