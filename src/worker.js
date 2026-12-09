@@ -246,6 +246,16 @@ export default {
       try { return await handleApi(req, env, url, ctx); }
       catch (e) { console.error(e); return err('Chyba serveru. Zkus to prosím znovu.', 500); }
     }
+    // PDF materiály jen pro přihlášené (jinak přesměruje na registraci)
+    if (/^\/materialy\/.+\.pdf$/i.test(url.pathname)) {
+      let user = null;
+      try { user = await currentUser(req, env); } catch (e) { console.error(e); }
+      if (!user) return Response.redirect(`${url.origin}/materialy?prihlaseni=1`, 302);
+      const r = await env.ASSETS.fetch(req);
+      const out = new Response(r.body, r);
+      out.headers.set('Cache-Control', 'private, max-age=3600');
+      return out;
+    }
     return env.ASSETS.fetch(req);
   }
 };

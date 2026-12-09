@@ -53,7 +53,7 @@ function srsDue() {
   const n = dayNum(), map = new Map(allWords().map(w => [w.de, w]));
   return Object.entries(S.srs).filter(([de, c]) => c[1] <= n && map.has(de)).sort((a, b) => a[1][0] - b[1][0] || a[1][1] - b[1][1]).map(([de]) => map.get(de));
 }
-function record(ok) { S.answered++; if (ok) { S.correct++; S.xp += 10; } touchDay(); save(); }
+function record(ok) { guestCount(); S.answered++; if (ok) { S.correct++; S.xp += 10; } touchDay(); save(); }
 
 /* ---------- výslovnost ---------- */
 let deVoice = null, deVoices = [];
@@ -106,6 +106,32 @@ function speak(text) {
   sayQueueId++; speechSynthesis.cancel();
   speechSynthesis.speak(utter(text));
 }
+/* ---------- registrace: limit cvičení bez účtu, zamčené testy a materiály ---------- */
+const GUEST_LIMIT = 20;
+const guestN = () => +(localStorage.getItem('lf_guest_n') || 0);
+function guestCount() { if (!ME) localStorage.setItem('lf_guest_n', guestN() + 1); }
+const gateOn = () => authReady && authOnline && !ME;
+const guestBlocked = () => gateOn() && guestN() >= GUEST_LIMIT;
+function rememberNext() { try { sessionStorage.setItem('lf_next', location.pathname + location.search); } catch {} }
+function lockCard(title, text) {
+  return `<section class="card lock-card">${icon('key')}<h2>${title}</h2><p>${text}</p>
+    <div class="btn-row"><a class="btn primary" href="/ucet?rezim=registrace" data-next>${icon('check')} Vytvořit účet zdarma</a><a class="btn" href="/ucet" data-next>Už mám účet, přihlásit</a></div>
+    <p class="muted small">Registrace trvá pár vteřin a jde i přes Google. Tvůj dosavadní pokrok se k účtu přidá.</p></section>`;
+}
+function showGate() {
+  if ($('#gate')) return;
+  const m = h(`<div id="gate" class="gate-bg" role="dialog" aria-modal="true">${lockCard('Pokračuj s bezplatným účtem', `Máš za sebou ${GUEST_LIMIT} cvičení, paráda. Aby ses mohl(a) učit dál, vytvoř si účet. Je zdarma a pokrok (XP, série dní, naučená slovíčka) se ti uloží na mobilu i na počítači.`)}</div>`);
+  $('.lock-card', m).insertAdjacentHTML('beforeend', '<button class="gate-x" aria-label="Zavřít">×</button>');
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('.gate-x') || e.target.closest('[data-next]')) m.remove(); });
+  document.body.append(m);
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-next]')) rememberNext(); }, true);
+// Po vyčerpání limitu zablokuje odpovídání ve cvičeních a hrách (čtení, slovíčka a výslovnost zůstávají volné).
+['click', 'keydown'].forEach(t => document.addEventListener(t, e => {
+  if (!guestBlocked() || !e.target.closest || !e.target.closest('[data-gate]')) return;
+  if (t === 'keydown' && !['Enter', ' '].includes(e.key) && !e.target.closest('#game')) return;
+  e.preventDefault(); e.stopImmediatePropagation(); showGate();
+}, true));
 const speakBtn = text => `<button class="speak" data-say="${esc(text)}" title="Přehrát výslovnost" aria-label="Přehrát">${icon('volume')}</button>`;
 document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); e.stopPropagation(); speak(b.dataset.say); } });
 
@@ -238,6 +264,7 @@ function umlautBar(inp) {
 
 /* ---------- engine kvízu ---------- */
 function runQuiz(root, items, opts = {}) {
+  root.dataset.gate = '1';
   if (opts.exam) return runExam(root, items.filter(e => e.type !== 'match'), opts);
   let i = 0, score = 0; const wrong = [], log = [];
   root.innerHTML = '';
@@ -1084,15 +1111,19 @@ async function initAuth() {
     if (me.user) {
       ME = me.user;
       S = mergeProgress(S, me.progress); save(); pushProgress(true);
+      let nx = null; try { nx = sessionStorage.getItem('lf_next'); sessionStorage.removeItem('lf_next'); } catch {}
+      if (nx && nx.startsWith('/') && !nx.startsWith('/ucet') && /^\/ucet\/?$/.test(location.pathname)) history.replaceState(null, '', nx);
     }
   } catch { authOnline = false; }
   authReady = true; renderAccountBtn(); renderNavMenus();
-  if (/^\/(ucet|kalendar)(\/|$)/.test(location.pathname) || (ME && /^\/(hry|test-urovne)\/?$/.test(location.pathname))) route();
+  if (/^\/(ucet|kalendar|materialy|testy\/)/.test(location.pathname) || (ME && /^\/(hry|test-urovne)\/?$/.test(location.pathname))) route();
 }
 async function afterLogin(isNew) {
   const me = await jfetch('/api/auth/me');
   ME = me.user; S = mergeProgress(S, me.progress); save(); await pushProgress(true);
-  renderAccountBtn(); renderLevelSwitch(); go(isNew && !S.placed ? '/test-urovne?vitej=1' : '/ucet');
+  renderAccountBtn(); renderLevelSwitch();
+  let nx = null; try { nx = sessionStorage.getItem('lf_next'); sessionStorage.removeItem('lf_next'); } catch {}
+  go(nx && nx.startsWith('/') && !nx.startsWith('/ucet') ? nx : isNew && !S.placed ? '/test-urovne?vitej=1' : '/ucet');
 }
 
 function pageAccount() {
@@ -1665,7 +1696,7 @@ function pageGames(id) {
   if (id) {
     const g = GAMES.find(x => x.id === id); if (!g) return notFound();
     app.innerHTML = `<div class="crumbs"><a href="/hry">Hry</a> › ${S.level}</div><h1 class="h-ic">${icon(g.icon)} ${g.title}</h1><p class="muted">${g.desc} Slovíčka jsou z úrovně ${S.level} a nižších. Úroveň změníš v <a href="/ucet">profilu</a> nebo <a href="/test-urovne">testem</a>.</p><div id="game"></div>`;
-    const root = $('#game');
+    const root = $('#game'); root.dataset.gate = '1';
     ({ 'clenova-smrst': gameArticles, pexeso: gameMemory, presmycky: gameAnagram, 'slovni-fotbal': gameWordChain, 'pravda-lez': gameTrueFalse })[id](root);
     return;
   }
@@ -1901,6 +1932,8 @@ function pageTestList() {
 function pageTest(id) {
   const t = TESTS.find(x => x.id === id);
   if (!t) return notFound();
+  if (!authReady) { app.innerHTML = '<p class="muted">Načítám…</p>'; return; }
+  if (gateOn()) { app.innerHTML = `<div class="crumbs"><a href="/testy">Testy</a> › ${t.level}</div><h1>${esc(t.title)}</h1>` + lockCard('Testy jsou pro registrované', `Tenhle test má ${testCount(t)} úloh a ${t.minutes} minut. Na konci uvidíš body, správné odpovědi i vysvětlení. Stačí si zdarma vytvořit účet.`); return; }
   let n = 0; const items = [];
   const optBtns = (qid, opts) => `<div class="t-opts">${opts.map(o => `<button type="button" class="t-opt" data-q="${qid}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
   const partsHtml = t.parts.map((p, pi) => {
@@ -2005,6 +2038,8 @@ function pageTest(id) {
 
 /* ---------- materiály ke stažení ---------- */
 function pageMaterials() {
+  if (!authReady) { app.innerHTML = '<p class="muted">Načítám…</p>'; return; }
+  if (gateOn()) { app.innerHTML = `<h1 class="h-ic">${icon('download')} Materiály ke stažení</h1>` + lockCard('Materiály jsou pro registrované', 'Učebnice A1 až B2, 59 pracovních listů z gramatiky, 90 ze slovíček a tištěné testy. Všechno v PDF a zdarma, stačí si vytvořit účet.'); return; }
   const tab = (l, list) => list.length ? `<ul class="dl-list">${list.join('')}</ul>` : '';
   const dl = (href, title, meta) => `<li><a href="${href}" download>${icon('download')}<span>${esc(title)}</span></a><small class="muted">${meta}</small></li>`;
   app.innerHTML = `<h1 class="h-ic">${icon('download')} Materiály ke stažení</h1>

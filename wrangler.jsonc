@@ -9,7 +9,7 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/materialy/*"]
   },
   // Databáze termínů. Při prvním nasazení ji Cloudflare vytvoří automaticky.
   "d1_databases": [
