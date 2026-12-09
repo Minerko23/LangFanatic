@@ -1,6 +1,6 @@
 /* LangFanatic – API pro rezervace doučování (Cloudflare Worker + D1)
  * Veřejné:  GET  /api/slots?from=YYYY-MM-DD&to=YYYY-MM-DD   volné a obsazené termíny (bez osobních údajů)
- *           POST /api/book  {slot_id | start, name, email, level, note}  (start = libovolná celá hodina 8–20)
+ *           POST /api/book  {slot_id | start, name, email, level, note}  (start = libovolná celá hodina 13–18)
  * Správa:   (hlavička Authorization: Bearer <ADMIN_PASSWORD>)
  *           GET    /api/admin/slots?from=&to=   termíny včetně rezervací
  *           POST   /api/admin/slots  {starts:["2026-12-10T16:00", …], duration:60}
@@ -113,7 +113,7 @@ async function sendBookingMails(env, b) {
 
 const START_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
-const PICK_FROM = 8, PICK_TO = 20;
+const PICK_FROM = 13, PICK_TO = 18;
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'nevím'];
 
 /* aktuální čas v Praze jako YYYY-MM-DDTHH:MM */
@@ -177,7 +177,7 @@ async function handleApi(req, env, url, ctx) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('Zadej prosím platný e-mail.');
     const user = await currentUser(req, env);
     if (!id) {
-      /* návštěvník si vybral libovolný čas (celé hodiny 8–20, max. 90 dní dopředu) */
+      /* návštěvník si vybral libovolný čas (celé hodiny 13–18, max. 90 dní dopředu) */
       const now = pragueNow(), h = Number(start.slice(11, 13));
       const max = new Date(Date.now() + 90 * 864e5).toISOString().slice(0, 10);
       if (start <= now || start.slice(0, 10) > max || start.slice(14) !== '00' || h < PICK_FROM || h > PICK_TO) return err('Tento čas nejde zarezervovat. Vyber si prosím jiný.');

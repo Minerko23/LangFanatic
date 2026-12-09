@@ -746,7 +746,7 @@ async function api(path, opt = {}) {
 const demoNote = () => calDemo ? `<div class="cal-demo">${icon('eye')} Ukázkový režim: tady v náhledu se termíny ukládají jen v tvém prohlížeči. Na webu na Cloudflare už jde o skutečné rezervace.</div>` : '';
 
 let calWeek = null;
-const PICK_HOURS = Array.from({ length: 13 }, (_, i) => i + 8); // 8:00–20:00
+const PICK_HOURS = Array.from({ length: 6 }, (_, i) => i + 13); // 13:00–18:00
 async function pageCalendar() {
   calWeek = calWeek || mondayOf(new Date());
   const mon = calWeek, sun = addDays(mon, 6);
@@ -769,7 +769,7 @@ async function pageCalendar() {
   let open = 0;
   $('#cal').innerHTML = demoNote() + `<div class="cal-week">${[0, 1, 2, 3, 4, 5, 6].map(i => {
     const d = addDays(mon, i), day = ymd(d);
-    const starts = [...new Set([...PICK_HOURS.map(h => `${day}T${pad(h)}:00`), ...data.slots.filter(s => s.start.slice(0, 10) === day).map(s => s.start)])].sort();
+    const starts = [...new Set([...PICK_HOURS.map(h => `${day}T${pad(h)}:00`), ...data.slots.filter(s => s.start.slice(0, 10) === day).map(s => s.start)])].sort().filter(st => PICK_HOURS.includes(Number(st.slice(11, 13))));
     const cells = starts.filter(st => st > now && day <= maxDay).map(st => {
       const s = data.slots.find(x => x.start === st);
       if (s && s.status !== 'free' || (!s && busy(st))) return `<div class="slot taken">${st.slice(11)}<small>obsazeno</small></div>`;
