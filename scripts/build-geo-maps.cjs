@@ -25,7 +25,7 @@ const CC = { nemecko: 'DE', rakousko: 'AT', svycarsko: 'CH' };
 const regionsFor = (cc, path) => ADM.filter(f => f.properties.cc === cc).map(f => {
   const info = REG_INFO[f.properties.key]; if (!info) console.log('NO INFO', f.properties.key);
   const d = path(f); const c = path.centroid(f); const [[a, b], [e, g]] = path.bounds(f);
-  return { de: info ? info.de : f.properties.key, cz: info ? info.cz : f.properties.key, cap: info ? info.cap : '', d, lx: Math.round(c[0] * 10) / 10, ly: Math.round(c[1] * 10) / 10, size: Math.round(Math.min(e - a, g - b)) };
+  return { de: info ? info.de : f.properties.key, cz: info ? info.cz : f.properties.key, cap: info ? info.cap : '', fact: REGION_FACTS[f.properties.key] || '', b: [a, b, e, g].map(v => Math.round(v)), d, lx: Math.round(c[0] * 10) / 10, ly: Math.round(c[1] * 10) / 10, size: Math.round(Math.min(e - a, g - b)) };
 });
 
 const NAMES = { // ISO numeric -> [německy, česky]
@@ -102,6 +102,12 @@ const BOX = { // [západ, jih, východ, sever]
   overview: [3.2, 45.4, 19.2, 55.3], nemecko: [4.8, 46.9, 16.0, 55.2], rakousko: [9.0, 46.0, 17.6, 49.4],
   svycarsko: [5.6, 45.6, 10.8, 48.0], lichtenstejnsko: [9.35, 47.0, 9.72, 47.3], lucembursko: [5.55, 49.38, 6.65, 50.22],
 };
+const { CITY_DB, REGION_FACTS } = require('./geo-cities.cjs');
+const cityObj = (proj, [de, cz, lon, lat, tier, state, pop, fact, sights]) => { const [x, y] = proj([lon, lat]);
+  return { de, cz, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, type: tier === 0 ? 'cap' : '', tier, state, stateCz: state && REG_INFO[state] ? REG_INFO[state].cz : '', pop, fact, sights }; };
+const citiesFor = (key, proj) => key === 'overview'
+  ? [...Object.values(CITY_DB).map(l => cityObj(proj, l[0])), { ...cityObj(proj, ['Prag', 'Praha', 14.42, 50.08, 1, '', 1384, 'Tady jsme my! Praha se německy řekne Prag.', []]), type: 'home' }]
+  : CITY_DB[key].map(c => cityObj(proj, c));
 const W = 800;
 const out = {};
 for (const [key, box] of Object.entries(BOX)) {
@@ -134,7 +140,7 @@ for (const [key, box] of Object.entries(BOX)) {
     const c = path.centroid(f);
     lk.push({ de: (LAKE_DE[n] || [])[0] || '', cz: (LAKE_DE[n] || [])[1] || '', d, lx: Math.round(c[0]), ly: Math.round(c[1]) });
   }
-  const cities = CITIES[key].map(([de, cz, lon, lat, type, fact]) => { const [x, y] = proj([lon, lat]); return { de, cz, x: Math.round(x), y: Math.round(y), type, fact }; });
+  const cities = citiesFor(key, proj);
   out[key] = { w: W, h: H, countries, rivers: rv, lakes: lk, cities, regions: CC[key] ? regionsFor(CC[key], path) : [] };
   if (key === 'overview') {
     out[key].zoom = {};
@@ -143,7 +149,7 @@ for (const [key, box] of Object.entries(BOX)) {
       const [[x0, y0], [x1, y1]] = d3.geoPath(proj).bounds(f);
       const sl = SLUG[id];
       out[key].zoom[sl] = { regions: CC[sl] ? regionsFor(CC[sl], d3.geoPath(proj).digits(1)) : [], box: [x0, y0, x1, y1].map(v => Math.round(v * 10) / 10),
-        cities: CITIES[sl].map(([de, cz, lon, lat, type, fact]) => { const [x, y] = proj([lon, lat]); return { de, cz, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, type, fact }; }) };
+        cities: citiesFor(sl, proj) };
     }
   }
   console.log(key, H, countries.length, rv.map(r => r.de).join(','), lk.length, JSON.stringify(out[key]).length);

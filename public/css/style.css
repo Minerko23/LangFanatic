@@ -612,7 +612,7 @@ kbd{display:inline-block;font:600 .72rem/1 Inter,sans-serif;padding:3px 6px;bord
 .gmap.zoomed .gm-f:not(.cur){opacity:.25}
 .gmap.zoomed .gm-focus{filter:none}
 .gmap.zoomed .gm-f.cur{filter:drop-shadow(0 0 3px rgba(255,120,110,.8))}
-.gmap.zoomed .gm-cities,.gmap.zoomed .gm-labels{opacity:0;pointer-events:none}
+.gmap.zoomed .gm-labels{opacity:0;pointer-events:none}
 .gm-cities,.gm-labels{transition:opacity .4s}
 .gmap.go .gm-zoomc .gm-pop{animation:gmPop .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*.08s) forwards}
 .gmap-back{position:absolute;right:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
@@ -634,4 +634,26 @@ kbd{display:inline-block;font:600 .72rem/1 Inter,sans-serif;padding:3px 6px;bord
 .gmap.go .gm-regions{animation:gmIn .8s ease-out 1.5s forwards}
 .gmap.go .gm-zregions .gm-regions{animation:gmIn .5s ease-out forwards}
 .gm-rlabels text{fill:rgba(255,255,255,.82);text-anchor:middle;font-weight:600;font-style:italic;pointer-events:none;paint-order:stroke;stroke:rgba(110,10,20,.35);stroke-width:3px}
-.gmap.no-regions .gm-regions,.gmap.no-cities .gm-zoomc{display:none}
+.gmap.no-regions .gm-regs,.gmap.no-cities .gm-cities,.gmap.no-rivers .gm-water,.gmap.no-labels .gm-labels{display:none}
+
+.gm-regs{opacity:0}.gmap.go .gm-regs{animation:gmIn .8s ease-out 1.5s forwards}
+.gm-r.hov{fill:rgba(255,255,255,.14);stroke:#fff}
+.gm-r.sel{fill:rgba(255,255,255,.22);stroke:#fff;stroke-width:2.2}
+.gm-river.hov{stroke-width:4.5;opacity:1;stroke-dasharray:none;filter:drop-shadow(0 0 6px var(--gm-water))}
+.gm-n.hov{fill:var(--gm-landh)}.gm-lake.hov{fill:var(--gm-water)}
+.gm-city.hov .gm-dot{transform:scale(1.5)}.gm-city.hov .gm-ctext,.gm-city.sel .gm-ctext{fill:#E5383B}
+.gm-city.sel .gm-dot{transform:scale(1.7);fill:#FFD84D}
+.gmap.moving .gm-cities,.gmap.moving .gm-rlabels{opacity:0}
+.gm-cities,.gm-rlabels{transition:opacity .2s}
+.gmap.go .gm-cities.quick .gm-pop{animation-delay:calc(var(--i)*.015s)}
+.gm-city.t2 .gm-dot{fill:#fff;opacity:.9}
+.gmap-stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:.92rem}
+.gmap-stats span{display:inline-flex;align-items:center;gap:5px}.gmap-stats .ic{width:15px;height:15px;color:var(--brand)}
+.gmap-cities{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.gm-cchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.gm-cchip:hover{border-color:var(--brand);color:var(--brand)}.gm-cchip .ic{width:13px;height:13px;color:#E0A800}
+.gmap-card{max-height:calc(100% - 28px);overflow:auto}
+
+.gm-ctext{stroke-width:.28em}.gm-rlabels text{stroke-width:.25em}.gm-labels .gm-lfocus{stroke-width:.22em}
+.gm-dot,.gm-pulse,.gm-star{vector-effect:non-scaling-stroke}
+.gmap.go .gm-pop{animation-delay:calc(1.6s + var(--i)*.035s)}
