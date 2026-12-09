@@ -47,13 +47,13 @@ h3{font-size:11pt;margin:14px 0 6px;break-after:avoid}
 .instr{color:#4B5563;margin:-4px 0 8px;font-size:9.5pt}
 table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:6px 0 10px}
 th,td{border:1px solid #DDE0E5;padding:4px 7px;text-align:left;vertical-align:top}th{background:#F3F4F6}
-.words{columns:2;column-gap:18px;font-size:9.3pt}
-.words div{break-inside:avoid;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #D1D5DB;padding:2.5px 0}
+.words{columns:2;column-gap:18px;font-size:8.8pt;line-height:1.35}
+.words div{break-inside:avoid;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #D1D5DB;padding:1.5px 0}
 .words b{font-weight:600}.words i{font-style:normal;color:#4B5563;text-align:right}
 .der{color:#2563EB}.die{color:#DB2777}.das{color:#059669}
-ol.ex{margin:0;padding-left:22px}ol.ex li{margin:0 0 7px;break-inside:avoid}
+ol.ex{margin:0;padding-left:28px}.part,.vt,.keysec,.lesson table,.text,.ads,.box{break-inside:avoid}ol.ex li{margin:0 0 7px;break-inside:avoid}ol.ex.two{columns:2;column-gap:26px}ol.ex.two li{margin-bottom:9px}
 .line{display:inline-block;min-width:150px;border-bottom:1px solid #9CA3AF;height:1.1em;vertical-align:bottom}
-.gap{display:inline-block;min-width:70px;border-bottom:1px solid #9CA3AF;height:1em;vertical-align:baseline}
+.gap{display:inline-block;min-width:60px;border-bottom:1px solid #9CA3AF;height:1em;vertical-align:baseline}
 .opts{color:#374151}.opts span{margin-right:16px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
 .art{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 18px}.art div{white-space:nowrap}
@@ -63,7 +63,7 @@ ol.ex{margin:0;padding-left:22px}ol.ex li{margin:0 0 7px;break-inside:avoid}
 .ads div{display:flex;gap:10px;margin:0 0 5px}.ads b{flex:0 0 20px;height:20px;border-radius:5px;background:#E5383B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9pt}
 .key{break-before:page}
 .key h2{color:#E5383B}
-.key ol{columns:2;column-gap:24px;font-size:9.3pt;margin:0;padding-left:20px}.key ol li{break-inside:avoid;margin-bottom:2px}
+.key ol{columns:2;column-gap:24px;font-size:9.3pt;margin:0;padding-left:28px}.key ol li{break-inside:avoid;margin-bottom:2px}
 .keysec{margin-bottom:8px}
 .lesson .tip{border-left:3px solid #E5383B;background:#FDECEC;padding:6px 10px;border-radius:0 6px 6px 0;margin:8px 0}
 .lesson .ex p{margin:3px 0}.lesson .de{font-weight:600}.lesson em{color:#4B5563}
@@ -88,15 +88,15 @@ function vocabSheet(t, opts = {}) {
   const r = rng('v' + t.id), words = t.words.filter(w => w.de && w.cz);
   const key = [];
   const wl = `<div class="words">${words.map(w => { const g = gender(w.de); return `<div><b>${g ? `<span class="${g}">${g}</span> ${esc(bare(w.de))}` : esc(w.de)}${w.pl && w.pl !== '-' && w.pl !== '–' ? ` <small style="color:#9CA3AF">(${esc(w.pl)})</small>` : ''}</b><i>${esc(w.cz)}</i></div>`; }).join('')}</div>`;
-  if (opts.listOnly) return `<h2>${esc(t.title)}</h2>${wl}`;
-  let n = 0, html = `<h1>${esc(t.title)} <span class="lv">${t.level}</span></h1><p class="sub">Pracovní list ke slovíčkům · ${words.length} slov · klíč najdeš na poslední straně</p>
-  <h2><span class="n">${++n}</span> Slovíčka</h2>${wl}`;
+  if (opts.listOnly) return `<div class="vt"><h2>${esc(t.title)}</h2>${wl}</div>`;
+  let n = 0, html = `<div class="blk" data-merge><h1>${esc(t.title)} <span class="lv">${t.level}</span></h1><p class="sub">Pracovní list ke slovíčkům · ${words.length} slov · klíč najdeš na poslední straně</p>
+  <h2><span class="n">${++n}</span> Slovíčka</h2>${wl}</div><div class="blk" style="break-before:page">`;
   // A: překlad
-  const tr = shuf(words, r).slice(0, 10);
-  html += `<h2 style="break-before:page"><span class="n">${++n}</span> Přelož do němčiny</h2><p class="instr">U podstatných jmen napiš i člen.</p><ol class="ex grid2">${tr.map(w => `<li>${esc(w.cz)}<br><span class="line" style="min-width:220px"></span></li>`).join('')}</ol>`;
+  const tr = shuf(words, r).slice(0, 8);
+  html += `<h2><span class="n">${++n}</span> Přelož do němčiny</h2><p class="instr">U podstatných jmen napiš i člen.</p><ol class="ex two">${tr.map(w => `<li>${esc(w.cz)}: <span class="line" style="min-width:130px"></span></li>`).join('')}</ol>`;
   key.push([n, 'Přelož do němčiny', tr.map(w => w.de)]);
   // B: členy
-  const nouns = shuf(words.filter(w => gender(w.de)), r).slice(0, 12);
+  const nouns = shuf(words.filter(w => gender(w.de)), r).slice(0, 9);
   if (nouns.length >= 6) {
     html += `<h2><span class="n">${++n}</span> der, die, nebo das?</h2><p class="instr">Doplň správný člen.</p><ol class="ex art">${nouns.map(w => `<li><span class="gap" style="min-width:42px"></span> ${esc(bare(w.de))}</li>`).join('')}</ol>`;
     key.push([n, 'der, die, nebo das?', nouns.map(w => w.de)]);
@@ -104,7 +104,7 @@ function vocabSheet(t, opts = {}) {
   // C: doplň do věty
   const gaps = [];
   for (const w of shuf(words, r)) {
-    if (!w.ex || gaps.length >= 8) continue;
+    if (!w.ex || gaps.length >= 6) continue;
     const b = bare(w.de).replace(/\s*\(.*?\)\s*/g, '').trim(); if (!b || b.includes(' ') && !w.ex.includes(b)) continue;
     const re = new RegExp(`(^|[^A-Za-zÄÖÜäöüß])(${b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=[^A-Za-zÄÖÜäöüß]|$)`);
     if (re.test(w.ex)) gaps.push({ w: b, s: w.ex.replace(re, '$1___') });
@@ -114,15 +114,15 @@ function vocabSheet(t, opts = {}) {
     key.push([n, 'Doplň slovo do věty', gaps.map(g => g.w)]);
   }
   // D: spojování
-  const mp = shuf(words, r).slice(0, 8), cz = shuf(mp, r);
+  const mp = shuf(words, r).slice(0, 6), cz = shuf(mp, r);
   html += `<h2><span class="n">${++n}</span> Spoj německé slovo s českým významem</h2><div class="grid2" style="break-inside:avoid"><ol class="ex">${mp.map(w => `<li>${esc(w.de)} <span class="gap" style="min-width:30px"></span></li>`).join('')}</ol>
     <div>${cz.map((w, i) => `<div style="margin-bottom:7px"><b>${L[i]})</b> ${esc(w.cz)}</div>`).join('')}</div></div>`;
   key.push([n, 'Spojování', mp.map(w => L[cz.indexOf(w)])]);
   // E: věty
-  html += `<h2><span class="n">${++n}</span> Napiš vlastní věty</h2><p class="instr">Vyber si pět slov z tohoto tématu a napiš s nimi německé věty.</p>${'<div style="border-bottom:1px solid #C9CDD3;height:26px"></div>'.repeat(5)}`;
+  html += `<h2><span class="n">${++n}</span> Napiš vlastní věty</h2><p class="instr">Vyber si čtyři slova z tohoto tématu a napiš s nimi německé věty.</p>${'<div style="border-bottom:1px solid #C9CDD3;height:26px"></div>'.repeat(4)}</div>`;
   return { html, key };
 }
-const keyHtml = (title, key) => `<div class="key"><h2>Klíč: ${esc(title)}</h2>${key.map(([n, t, a]) => `<div class="keysec"><h3>${n}. ${esc(t)}</h3><ol>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div>`;
+const keyHtml = (title, key) => `<div class="key blk"><h2>Klíč: ${esc(title)}</h2>${key.map(([n, t, a]) => `<div class="keysec"><h3>${n}. ${esc(t)}</h3><ol>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div>`;
 
 /* ---------- gramatika ---------- */
 function grammarSheet(t) {
@@ -131,14 +131,14 @@ function grammarSheet(t) {
     i++;
     if (e.type === 'choice') { const o = shuf(e.options, r); key.push(`${L[o.indexOf(e.answer)]}) ${e.answer}`); return `<li>${fmtQ(e.q)}<div class="opts">${o.map((x, k) => `<span>${L[k]}) ${esc(x)}</span>`).join('')}</div></li>`; }
     if (e.type === 'input') { key.push(e.answer.join(' / ')); return `<li>${/_{2,}/.test(e.q) ? fmtQ(e.q) : fmtQ(e.q) + ' <span class="line"></span>'}</li>`; }
-    if (e.type === 'order') { const ws = shuf(e.answer[0].replace(/[.?!]$/, '').split(/\s+/), r); key.push(e.answer[0]); return `<li>Seřaď: <b>${ws.map(esc).join(' / ')}</b><br><span class="line" style="min-width:95%"></span></li>`; }
+    if (e.type === 'order') { const ws = shuf(e.answer[0].replace(/[.?!]$/, '').split(/\s+/), r); key.push(e.answer[0]); return `<li>Seřaď: <b>${ws.map(esc).join(' / ')}</b><br><span class="line" style="min-width:96%"></span></li>`; }
     if (e.type === 'match') { const cz = shuf(e.pairs.map(p => p[1]), r); key.push(e.pairs.map((p, k) => `${k + 1}–${L[cz.indexOf(p[1])]}`).join(', '));
       return `<li>Spoj dvojice:<div class="grid2"><div>${e.pairs.map((p, k) => `<div>${k + 1}. ${esc(p[0])}</div>`).join('')}</div><div>${cz.map((c, k) => `<div>${L[k]}) ${esc(c)}</div>`).join('')}</div></div></li>`; }
     key.push('–'); return `<li></li>`;
   });
-  const html = `<h1>${esc(t.title)} <span class="lv">${t.level}</span></h1><p class="sub">${esc(t.summary || '')}</p>
+  const html = `<div class="blk"><h1>${esc(t.title)} <span class="lv">${t.level}</span></h1><p class="sub">${esc(t.summary || '')}</p>
   <h2><span class="n">1</span> Výklad</h2><div class="lesson">${t.html}</div>
-  <h2><span class="n">2</span> Cvičení</h2><ol class="ex">${items.join('')}</ol>`;
+  <h2><span class="n">2</span> Cvičení</h2><ol class="ex two">${items.join('')}</ol></div>`;
   return { html, key: [[2, 'Cvičení', key]] };
 }
 
@@ -160,12 +160,12 @@ function testSheet(t) {
       const o = shuf(it[1], r); key.push(`${L[o.indexOf(it[1][0])]}) ${it[1][0]}`);
       return `<li>${fmtQ(it[0])}<div class="opts">${o.map((x, k) => `<span>${L[k]}) ${esc(x)}</span>`).join('')}</div></li>`;
     }).join('')}</ol>`;
-    return `<h2 ${pi && p.text && p.text.length > 600 ? 'style="break-before:page"' : ''}><span class="n">${pi + 1}</span> ${esc(p.title || KL[p.kind])} <small style="color:#6B7280;font-weight:500">(${p.items.length} b.)</small></h2><p class="instr">${esc(p.instr || '')}</p>${body}`;
+    return `<div class="part"><h2><span class="n">${pi + 1}</span> ${esc(p.title || KL[p.kind])} <small style="color:#6B7280;font-weight:500">(${p.items.length} b.)</small></h2><p class="instr">${esc(p.instr || '')}</p>${body}</div>`;
   }).join('');
   const total = n;
-  const html = `<h1>${esc(t.title)} <span class="lv">${t.level}</span></h1><p class="sub">Didaktický test · ${t.parts.length} částí · ${total} bodů · ${t.minutes} minut · hranice úspěchu 44 % (${Math.ceil(total * .44)} bodů)</p>${parts}`;
+  const html = `<div class="blk"><h1>${esc(t.title)} <span class="lv">${t.level}</span></h1><p class="sub">Didaktický test · ${t.parts.length} částí · ${total} bodů · ${t.minutes} minut · hranice úspěchu 44 % (${Math.ceil(total * .44)} bodů)</p>${parts}</div>`;
   const listen = t.parts.filter(p => p.kind === 'listen').map(p => `<h3>Přepis nahrávky</h3><div class="text">${esc(p.audio)}</div>`).join('');
-  return { html, keyBlock: `<div class="key"><h2>Klíč: ${esc(t.title)}</h2><ol>${key.map(k => `<li>${esc(k)}</li>`).join('')}</ol>${listen}</div>` };
+  return { html, keyBlock: `<div class="key blk"><h2>Klíč: ${esc(t.title)}</h2><ol>${key.map(k => `<li>${esc(k)}</li>`).join('')}</ol>${listen}</div>` };
 }
 
 /* ---------- učebnice ---------- */
@@ -175,14 +175,30 @@ function book(level) {
   const cover = `<div class="cover"><div class="brand" style="font-size:20pt">${logo}<div>lang<span>fanatic</span></div></div><div style="height:40mm"></div>
     <div class="big">${level}</div><h1>Učebnice němčiny</h1><p>${LEVEL_NAME[level]}. ${gr.length} kapitol gramatiky vysvětlených česky, ${vo.length} témat slovní zásoby (${words} slov), cvičení a klíč.</p>
     <p style="margin-top:30mm;font-size:10pt">langfanatic.eu · zdarma pro výuku i samostudium · vydání ${new Date().toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' })}</p></div>`;
-  const toc = `<h1>Obsah</h1><h2>Gramatika</h2><div class="toc">${gr.map((g, i) => `<div>${i + 1}. ${esc(g.title)}</div>`).join('')}</div><h2>Slovní zásoba</h2><div class="toc">${vo.map((v, i) => `<div>${i + 1}. ${esc(v.title)}</div>`).join('')}</div><h2>Klíč ke cvičením</h2>`;
+  const toc = `<div class="blk"><h1>Obsah</h1><h2>Gramatika</h2><div class="toc">${gr.map((g, i) => `<div>${i + 1}. ${esc(g.title)}</div>`).join('')}</div><h2>Slovní zásoba</h2><div class="toc">${vo.map((v, i) => `<div>${i + 1}. ${esc(v.title)}</div>`).join('')}</div><h2>Klíč ke cvičením</h2></div>`;
   const keys = [];
-  const chapters = gr.map((g, i) => { const s = grammarSheet(g); keys.push([i + 1, g.title, s.key[0][2]]); return `<div class="chapter">${s.html.replace('<h1>', `<h1>${i + 1}. `)}</div>`; }).join('');
-  const vocab = `<div class="chapter"><h1>Slovní zásoba ${level}</h1>${vo.map(v => vocabSheet(v, { listOnly: true })).join('')}</div>`;
-  const key = `<div class="key"><h1>Klíč ke cvičením</h1>${keys.map(([n, t, a]) => `<div class="keysec"><h3>${n}. ${esc(t)}</h3><ol>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div>`;
+  const chapters = gr.map((g, i) => { const s = grammarSheet(g); keys.push([i + 1, g.title, s.key[0][2]]); return `<div class="chapter blk">${s.html.replace('<div class="blk">', '<div>').replace('<h1>', `<h1>${i + 1}. `)}</div>`; }).join('');
+  const vocab = `<div class="chapter blk"><h1>Slovní zásoba ${level}</h1>${vo.map(v => vocabSheet(v, { listOnly: true })).join('')}</div>`;
+  const key = `<div class="key blk"><h1>Klíč ke cvičením</h1>${keys.map(([n, t, a]) => `<div class="keysec"><h3>${n}. ${esc(t)}</h3><ol>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}</div>`;
   return page(`Učebnice němčiny ${level}`, 'Učebnice', level, toc + chapters + vocab + key, { cover, noHead: true });
 }
 
+/* Každý blok (.blk) začíná na nové stránce. Když přeteče o kousek (do ~22 %),
+   zmenšíme ho, aby se vešel o stránku méně – typicky celý list na jednu stranu. */
+async function fitBlocks() {
+  await document.fonts.ready;
+  const H = (297 - 34) * 96 / 25.4, MINZ = 0.84;
+  for (const b of document.querySelectorAll('.blk[data-merge]')) {
+    const off = b.getBoundingClientRect().top + window.scrollY, nx = b.nextElementSibling;
+    if (nx && nx.classList.contains('blk') && (H * 0.94 - off) / b.getBoundingClientRect().height < MINZ) { nx.style.breakBefore = 'auto'; b.append(...nx.childNodes); nx.remove(); }
+  }
+  const blocks = [...document.querySelectorAll('.blk')];
+  blocks.forEach((b, i) => {
+    const off = i === 0 ? b.getBoundingClientRect().top + window.scrollY : 0;
+    const h = b.getBoundingClientRect().height, tot = h + off, n = Math.ceil(tot / (H * 0.97));
+    if (n > 1) { const z = (H * (n - 1) * 0.94 - off) / h; if (z >= MINZ) b.style.zoom = z.toFixed(3); }
+  });
+}
 /* ---------- výstup ---------- */
 (async () => {
   const jobs = [];
@@ -193,14 +209,17 @@ function book(level) {
   const todo = jobs.filter(([f]) => f.includes(only));
   if (!only) fs.rmSync(OUT, { recursive: true, force: true });
   const b = await chromium.launch();
-  const pg = await b.newPage();
+  const pg = await b.newPage({ viewport: { width: Math.round(180 * 96 / 25.4), height: 1000 } });
+  await pg.emulateMedia({ media: 'print' });
   let bytes = 0;
   for (const [file, make] of todo) {
     const out = path.join(OUT, file); fs.mkdirSync(path.dirname(out), { recursive: true });
     await pg.setContent(make(), { waitUntil: 'load' });
+    await pg.evaluate(fitBlocks);
+    if (process.env.DBG) console.log(file, await pg.evaluate(() => [...document.querySelectorAll('.blk')].map(b => Math.round(b.getBoundingClientRect().top) + '+' + Math.round(b.getBoundingClientRect().height) + ':' + (b.style.zoom || 1))));
     const label = file.replace(/\.pdf$/, '').split('/').pop();
     const pdf = await pg.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true, headerTemplate: '<div></div>',
-      footerTemplate: `<div style="font:7pt Arial,sans-serif;color:#9CA3AF;width:100%;padding:0 15mm;display:flex;justify-content:space-between"><span>langfanatic.eu · zdarma pro výuku i samostudium</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>` });
+      footerTemplate: `<div style="font:7.5pt Arial,sans-serif;color:#9CA3AF;width:100%;padding:0 15mm;text-align:right"><span class="pageNumber"></span> / <span class="totalPages"></span></div>` });
     fs.writeFileSync(out, pdf); bytes += pdf.length;
   }
   await b.close();
