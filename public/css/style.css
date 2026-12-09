@@ -657,3 +657,5 @@ kbd{display:inline-block;font:600 .72rem/1 Inter,sans-serif;padding:3px 6px;bord
 .gm-ctext{stroke-width:.28em}.gm-rlabels text{stroke-width:.25em}.gm-labels .gm-lfocus{stroke-width:.22em}
 .gm-dot,.gm-pulse,.gm-star{vector-effect:non-scaling-stroke}
 .gmap.go .gm-pop{animation-delay:calc(1.6s + var(--i)*.035s)}
+.footer-ig{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;margin-left:auto}.footer-ig:hover{color:var(--brand)}
+.about-ig{margin-top:16px}.about-ig .btn svg{vertical-align:-3px}

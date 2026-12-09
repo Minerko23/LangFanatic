@@ -137,6 +137,9 @@
   <url><loc>https://langfanatic.eu/slovicka/slovesa-b1</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/pridavna-b1</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/sport-fitness</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/povolani-b1</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/emoce-b1</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/pocitac-b1</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/formalni-obraty</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/slovesa-b2</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/migrace</loc><priority>0.6</priority></url>
@@ -146,6 +149,9 @@
   <url><loc>https://langfanatic.eu/slovicka/studium-veda</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/abstraktni-b2</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/pridavna-b2</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/umeni-literatura</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/idiomy-plus</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/prislovce-b2</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/situace</loc><priority>0.8</priority></url>
   <url><loc>https://langfanatic.eu/situace/kavarna</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/situace/restaurace</loc><priority>0.6</priority></url>

@@ -178,7 +178,7 @@ for (const p of pages) {
   if (!m) throw new Error('Chybí titulek pro /' + p.parts.join('/'));
   const ld = [];
   if (!p.parts.length) ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'LangFanatic', alternateName: 'Lang Fanatic', url: LF_SEO.SITE + '/', inLanguage: 'cs', description: 'Němčina online zdarma pro Čechy od A1 do B2: gramatika, slovíčka, dialogy, cvičení a doučování.' });
-  if (!p.parts.length) ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: 'LangFanatic', url: LF_SEO.SITE + '/', logo: LF_SEO.SITE + '/brand/logo-square.png' });
+  if (!p.parts.length) ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: 'LangFanatic', url: LF_SEO.SITE + '/', logo: LF_SEO.SITE + '/brand/logo-square.png', sameAs: ['https://www.instagram.com/langfanatic/'] });
   if (p.bc.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['/', 'LangFanatic'], ...p.bc].map(([u, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: LF_SEO.SITE + u })) });
   if (m.level) ld.push({ '@context': 'https://schema.org', '@type': 'LearningResource', name: m.h1, description: m.description, url: m.url, inLanguage: 'cs', educationalLevel: m.level, learningResourceType: m.kind, isAccessibleForFree: true, teaches: 'Němčina (' + m.level + ')', provider: { '@type': 'Organization', name: 'LangFanatic', url: LF_SEO.SITE + '/' } });
   const head = `<!--seo-->

@@ -680,6 +680,10 @@ function pageAbout() {
   <div class="card about-cta">
     <div><h3>Pro koho je LangFanatic</h3><p class="muted">Pro studenty středních a vysokých škol, pro ty, kdo se chystají na maturitu nebo zkoušku Goethe-Zertifikat, a pro každého, kdo chce němčině konečně porozumět. Projekt dál roste a přibývat budou další témata a cvičení.</p></div>
     <a class="btn primary" href="/">${icon('right')} Vybrat si úroveň</a>
+  </div>
+  <div class="card about-cta about-ig">
+    <div><h3>Sleduj nás na Instagramu</h3><p class="muted">Slovíčka, tipy a novinky z LangFanaticu najdeš i na Instagramu.</p></div>
+    <a class="btn" href="https://www.instagram.com/langfanatic/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> @langfanatic</a>
   </div>`;
 }
 /* ---------- kalendář doučování ---------- */

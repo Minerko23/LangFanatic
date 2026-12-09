@@ -219,7 +219,6 @@ die Dämmung||zateplení|Eine gute Dämmung spart Energie.
 der Stromverbrauch||spotřeba elektřiny|Unser Stromverbrauch ist gesunken.
 der Stromanbieter|die Stromanbieter|dodavatel elektřiny|Ich wechsle den Stromanbieter.
 das Stromnetz|die Stromnetze|elektrická síť|Das Stromnetz muss ausgebaut werden.
-der Speicher|die Speicher|úložiště (energie)|Wir brauchen bessere Speicher für Strom.
 der Kohleausstieg||odklon od uhlí|Der Kohleausstieg ist für 2038 geplant.
 der Atomausstieg||odklon od jádra|Deutschland hat den Atomausstieg beschlossen.
 die Treibhausgase||skleníkové plyny|Treibhausgase erwärmen die Erde.
@@ -460,3 +459,99 @@ zielstrebig||cílevědomý|Sie ist sehr zielstrebig.
 eigenständig||samostatný|Er arbeitet eigenständig.
 mühsam||namáhavý|Das war ein mühsamer Weg.
 aufwendig||nákladný, pracný|Die Renovierung war aufwendig.`);
+
+T('B2','umeni-literatura','palette','Umění a literatura',`
+die Novelle|die Novellen|novela|Kafkas „Die Verwandlung“ ist eine Novelle.
+die Kurzgeschichte|die Kurzgeschichten|povídka|Wir lesen eine Kurzgeschichte von Borchert.
+das Märchen|die Märchen|pohádka|Die Brüder Grimm sammelten Märchen.
+die Sage|die Sagen|pověst|Die Sage erzählt von einem Drachen.
+die Fabel|die Fabeln|bajka|In der Fabel sprechen die Tiere.
+die Lyrik||lyrika, poezie|Sie liest gern Lyrik.
+der Reim|die Reime|rým|Das Gedicht hat keinen Reim.
+die Nebenfigur|die Nebenfiguren|vedlejší postava|Die Nebenfiguren sind gut gezeichnet.
+der Ich-Erzähler|die Ich-Erzähler|vypravěč v první osobě|Der Roman hat einen Ich-Erzähler.
+die Spannung||napětí|Die Spannung steigt bis zum Schluss.
+das offene Ende||otevřený konec|Der Film hat ein offenes Ende.
+der Herausgeber|die Herausgeber|vydavatel|Der Herausgeber hat ein Vorwort geschrieben.
+das Vorwort|die Vorworte|předmluva|Im Vorwort erklärt der Autor seine Idee.
+das Kapitel|die Kapitel|kapitola|Ich lese noch ein Kapitel.
+das Taschenbuch|die Taschenbücher|paperback|Das Taschenbuch ist billiger.
+das Hörbuch|die Hörbücher|audiokniha|Im Auto höre ich Hörbücher.
+der Kritiker|die Kritiker|kritik|Die Kritiker waren begeistert.
+die Bildhauerei||sochařství|Sie studiert Bildhauerei.
+das Porträt|die Porträts|portrét|Das Porträt zeigt den König.
+die Landschaftsmalerei||krajinomalba|Er ist bekannt für Landschaftsmalerei.
+das Stillleben|die Stillleben|zátiší|Das Stillleben zeigt Obst und Blumen.
+das Ölgemälde|die Ölgemälde|olejomalba|Das Ölgemälde hängt im Museum.
+die Leinwand|die Leinwände|plátno|Der Maler steht vor der Leinwand.
+der Pinselstrich|die Pinselstriche|tah štětcem|Man sieht jeden Pinselstrich.
+die Vernissage|die Vernissagen|vernisáž|Wir sind zur Vernissage eingeladen.
+der Kurator|die Kuratoren|kurátor|Der Kurator erklärt die Bilder.
+die Romantik||romantismus|In der Romantik spielte die Natur eine große Rolle.
+die Aufklärung||osvícenství|Lessing ist ein Autor der Aufklärung.
+der Barock||baroko|Die Kirche ist im Stil des Barock gebaut.
+die Gotik||gotika|Der Kölner Dom ist ein Meisterwerk der Gotik.
+abstrakt||abstraktní|Ich verstehe abstrakte Kunst nicht.
+das Meisterwerk|die Meisterwerke|mistrovské dílo|Das Bild ist ein Meisterwerk.
+die Inspiration|die Inspirationen|inspirace|Die Natur ist ihre Inspiration.
+der Dichter|die Dichter|básník|Goethe war ein großer Dichter.`);
+
+T('B2','idiomy-plus','message','Další ustálená spojení',`
+die Daumen drücken||držet palce|Ich drücke dir morgen die Daumen.
+sich kein Blatt vor den Mund nehmen||nebrat si servítky|Sie nimmt sich kein Blatt vor den Mund.
+jemandem unter die Arme greifen||pomoct někomu|Meine Eltern greifen mir finanziell unter die Arme.
+in den sauren Apfel beißen||spolknout hořkou pilulku|Wir müssen in den sauren Apfel beißen und zahlen.
+sich die Zähne ausbeißen an||vylámat si zuby na|An dieser Aufgabe beiße ich mir die Zähne aus.
+jemanden auf den Arm nehmen||dělat si z někoho legraci|Du nimmst mich auf den Arm!
+die Ruhe weghaben||mít klid v duši|Du hast ja die Ruhe weg!
+alles auf eine Karte setzen||vsadit vše na jednu kartu|Er hat alles auf eine Karte gesetzt.
+ein Brett vor dem Kopf haben||mít zatemněno|Heute habe ich ein Brett vor dem Kopf.
+die Kuh vom Eis holen||vyřešit problém|Wir müssen jetzt die Kuh vom Eis holen.
+wie ein Fisch auf dem Trockenen||jako ryba na suchu|Ohne Internet fühle ich mich wie ein Fisch auf dem Trockenen.
+auf dem Schlauch stehen||nechápat, mít zpoždění ve vedení|Sorry, ich stehe gerade auf dem Schlauch.
+den Ball flach halten||nepřehánět to, zůstat v klidu|Halt mal den Ball flach!
+gegen den Strom schwimmen||plavat proti proudu|Sie schwimmt gern gegen den Strom.
+jemandem den Wind aus den Segeln nehmen||vzít někomu vítr z plachet|Mit dem Argument nahm sie ihm den Wind aus den Segeln.
+mit offenen Karten spielen||hrát s otevřenými kartami|Lass uns mit offenen Karten spielen.
+das Eis brechen||prolomit ledy|Ein Witz hat das Eis gebrochen.
+im siebten Himmel sein||být v sedmém nebi|Seit sie verliebt ist, ist sie im siebten Himmel.
+aus einer Mücke einen Elefanten machen||dělat z komára velblouda|Mach doch nicht aus einer Mücke einen Elefanten!
+die Hände in den Schoß legen||složit ruce do klína|Wir dürfen jetzt nicht die Hände in den Schoß legen.
+kalte Füße bekommen||dostat strach, couvnout|Kurz vor der Hochzeit bekam er kalte Füße.
+eine Extrawurst wollen||chtít zvláštní zacházení|Er will immer eine Extrawurst.
+nur Bahnhof verstehen||nerozumět ani slovo|Ich verstehe nur Bahnhof.`);
+
+T('B2','prislovce-b2','list','Příslovce a částice B2',`
+allenfalls||nanejvýš, přinejlepším|Das dauert allenfalls eine Stunde.
+keinesfalls||v žádném případě|Das darf keinesfalls passieren.
+offenbar||zřejmě|Er hat offenbar keine Zeit.
+angeblich||údajně|Er ist angeblich krank.
+tatsächlich||skutečně|Das ist tatsächlich passiert.
+ohnehin||stejně, beztak|Ich muss ohnehin in die Stadt.
+sowieso||stejně|Ich wollte sowieso gehen.
+immerhin||přinejmenším, alespoň|Immerhin hat er sich entschuldigt.
+letztlich||nakonec|Letztlich ist das deine Entscheidung.
+mittlerweile||mezitím, už|Mittlerweile wohne ich in Wien.
+neuerdings||v poslední době|Neuerdings fährt er mit dem Rad.
+vorhin||před chvílí|Vorhin hat jemand angerufen.
+demnächst||brzy, v nejbližší době|Demnächst eröffnet ein neues Café.
+künftig||v budoucnu|Künftig gelten neue Regeln.
+bislang||dosud|Bislang gibt es keine Antwort.
+stets||vždy|Er ist stets pünktlich.
+häufig||často|Das passiert häufig.
+gelegentlich||příležitostně|Gelegentlich gehe ich ins Theater.
+kaum||sotva|Ich habe kaum geschlafen.
+beinahe||téměř|Ich wäre beinahe gefallen.
+nahezu||téměř|Das ist nahezu unmöglich.
+größtenteils||většinou|Die Arbeit ist größtenteils fertig.
+weitgehend||do značné míry|Das Problem ist weitgehend gelöst.
+teilweise||částečně|Ich stimme dir teilweise zu.
+lediglich||pouze|Es fehlt lediglich eine Unterschrift.
+zumindest||přinejmenším|Ruf zumindest an!
+überhaupt||vůbec|Hast du überhaupt Zeit?
+durchaus||zcela, docela|Das ist durchaus möglich.
+ebenfalls||rovněž|Ich wünsche Ihnen ebenfalls einen schönen Tag.
+umso mehr||tím spíše|Umso mehr freue ich mich auf den Urlaub.
+nach wie vor||stále, i nadále|Er wohnt nach wie vor in Prag.
+von vornherein||od začátku|Das war von vornherein klar.
+auf Anhieb||napoprvé, hned|Ich habe die Prüfung auf Anhieb bestanden.`);

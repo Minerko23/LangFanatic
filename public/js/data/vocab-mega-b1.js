@@ -365,3 +365,101 @@ das Klettern||lezení|Klettern ist mein Hobby.
 das Yoga||jóga|Ich mache jeden Morgen Yoga.
 der Teamgeist||týmový duch|Der Teamgeist ist sehr wichtig.
 fair||férový|Das war kein faires Spiel.`);
+
+T('B1','povolani-b1','briefcase','Povolání a řemesla',`
+der Metzger|die Metzger|řezník|Der Metzger verkauft Wurst.
+der Konditor|die Konditoren|cukrář|Der Konditor macht Torten.
+der Schreiner|die Schreiner|truhlář (jižní Německo)|Der Schreiner repariert die Tür.
+der Maurer|die Maurer|zedník|Der Maurer baut eine Mauer.
+der Dachdecker|die Dachdecker|pokrývač|Der Dachdecker repariert das Dach.
+der Zimmermann|die Zimmerleute|tesař|Der Zimmermann arbeitet mit Holz.
+der Schlosser|die Schlosser|zámečník|Der Schlosser öffnet die Tür.
+der Schneider|die Schneider|krejčí|Der Schneider kürzt die Hose.
+der Schuster|die Schuster|švec|Der Schuster repariert die Schuhe.
+der Landwirt|die Landwirte|zemědělec|Der Landwirt hat viele Kühe.
+der Fischer|die Fischer|rybář|Der Fischer fährt aufs Meer.
+der Förster|die Förster|lesník|Der Förster kennt jeden Baum.
+der Tierarzt|die Tierärzte|veterinář|Wir gehen mit dem Hund zum Tierarzt.
+der Zahnarzthelfer|die Zahnarzthelfer|zubní asistent|Der Zahnarzthelfer bereitet alles vor.
+die Hebamme|die Hebammen|porodní asistentka|Die Hebamme hilft bei der Geburt.
+der Altenpfleger|die Altenpfleger|pečovatel o seniory|Altenpfleger werden dringend gesucht.
+der Erzieher|die Erzieher|vychovatel|Die Erzieherin spielt mit den Kindern.
+der Sozialarbeiter|die Sozialarbeiter|sociální pracovník|Der Sozialarbeiter hilft Familien.
+der Steuerberater|die Steuerberater|daňový poradce|Der Steuerberater macht meine Steuererklärung.
+der Buchhalter|die Buchhalter|účetní|Der Buchhalter prüft die Rechnungen.
+der Bankkaufmann|die Bankkaufleute|bankovní úředník|Er hat eine Lehre als Bankkaufmann gemacht.
+der Versicherungsvertreter|die Versicherungsvertreter|pojišťovák|Der Versicherungsvertreter kommt morgen.
+der Immobilienmakler|die Immobilienmakler|realitní makléř|Der Immobilienmakler zeigt uns die Wohnung.
+der Grafiker|die Grafiker|grafik|Der Grafiker hat das Logo entworfen.
+der Fotograf|die Fotografen|fotograf|Der Fotograf macht Hochzeitsfotos.
+der Dolmetscher|die Dolmetscher|tlumočník|Der Dolmetscher übersetzt simultan.
+der Reiseleiter|die Reiseleiter|průvodce|Der Reiseleiter erklärt die Geschichte.
+der Rezeptionist|die Rezeptionisten|recepční|Der Rezeptionist gibt uns den Schlüssel.
+der Hotelfachmann|die Hotelfachleute|hotelový odborník|Sie macht eine Ausbildung zur Hotelfachfrau.
+der Lokführer|die Lokführer|strojvedoucí|Der Lokführer fährt den Zug.
+der Busfahrer|die Busfahrer|řidič autobusu|Der Busfahrer wartet noch kurz.
+der Lkw-Fahrer|die Lkw-Fahrer|řidič kamionu|Lkw-Fahrer sind oft lange unterwegs.
+der Postbote|die Postboten|pošťák|Der Postbote bringt ein Paket.
+der Soldat|die Soldaten|voják|Der Soldat dient in der Armee.
+der Rettungssanitäter|die Rettungssanitäter|záchranář|Der Rettungssanitäter leistet Erste Hilfe.
+selbstständig sein||být OSVČ|Sie ist seit zwei Jahren selbstständig.
+der Freiberufler|die Freiberufler|svobodné povolání, freelancer|Als Freiberufler arbeite ich von zu Hause.
+die Lehre|die Lehren|učení (učební obor)|Er macht eine Lehre als Elektriker.
+der Lehrling|die Lehrlinge|učeň|Der Lehrling lernt schnell.
+der Meister|die Meister|mistr (řemesla)|Er hat die Meisterprüfung bestanden.`);
+
+T('B1','emoce-b1','heart','Emoce a pocity podrobně',`
+der Ärger||zlost, mrzutost|Ich hatte heute viel Ärger.
+der Stolz||hrdost|Mit Stolz zeigte er sein Zeugnis.
+die Dankbarkeit||vděčnost|Ich empfinde große Dankbarkeit.
+die Sehnsucht||touha, stesk|Ich habe Sehnsucht nach dem Meer.
+die Neugier||zvědavost|Aus Neugier habe ich das Buch geöffnet.
+die Langeweile||nuda|Aus Langeweile spielt er am Handy.
+die Ungeduld||netrpělivost|Seine Ungeduld nervt mich.
+die Erleichterung||úleva|Die Prüfung ist vorbei. Was für eine Erleichterung!
+die Begeisterung||nadšení|Die Kinder schreien vor Begeisterung.
+die Abneigung||nechuť, odpor|Er hat eine Abneigung gegen Katzen.
+der Hass||nenávist|Hass ist keine Lösung.
+hassen||nenávidět|Ich hasse Montage.
+das Mitleid||soucit|Ich habe Mitleid mit ihm.
+die Hilflosigkeit||bezmoc|Ich fühlte eine große Hilflosigkeit.
+die Verzweiflung||zoufalství|In seiner Verzweiflung rief er die Polizei.
+die Gelassenheit||klid, vyrovnanost|Mit Gelassenheit geht alles leichter.
+das Selbstvertrauen||sebedůvěra|Er hat wenig Selbstvertrauen.
+sich aufregen über||rozčilovat se kvůli|Reg dich nicht so auf!
+sich fürchten vor||bát se čeho|Das Kind fürchtet sich vor dem Gewitter.
+sich sehnen nach||toužit po|Ich sehne mich nach Ruhe.
+sich schuldig fühlen||cítit se vinen|Ich fühle mich schuldig.
+gerührt||dojatý|Ich war zu Tränen gerührt.
+gekränkt||ukřivděný|Sie war gekränkt.
+genervt||otrávený|Ich bin total genervt.
+deprimiert||sklíčený|Im Winter bin ich oft deprimiert.
+niedergeschlagen||skleslý|Nach der Niederlage war er niedergeschlagen.
+verlegen||rozpačitý|Sie lächelte verlegen.
+die Gänsehaut||husí kůže|Bei dem Lied bekomme ich Gänsehaut.
+Mir ist zum Heulen zumute.||Je mi do breku.|Nach dem Streit war mir zum Heulen zumute.
+Das geht mir auf die Nerven.||To mi leze na nervy.|Der Lärm geht mir auf die Nerven.`);
+
+T('B1','pocitac-b1','laptop','Počítač a internet',`
+die Taste|die Tasten|klávesa|Drück die Enter-Taste.
+der Speicher|die Speicher|paměť|Der Speicher ist voll.
+die Festplatte|die Festplatten|pevný disk|Die Festplatte ist kaputt.
+das Laufwerk|die Laufwerke|jednotka (disk)|Das Laufwerk C ist voll.
+die Anwendung|die Anwendungen|aplikace|Die Anwendung stürzt ständig ab.
+einfügen||vložit|Füge den Text hier ein.
+ausschneiden||vyjmout|Schneide das Bild aus.
+rückgängig machen||vrátit zpět|Kann man das rückgängig machen?
+anklicken||kliknout na|Klick auf den Link.
+doppelklicken||dvakrát kliknout|Doppelklick auf das Symbol.
+der Cursor|die Cursor|kurzor|Der Cursor blinkt.
+das Symbol|die Symbole|ikona|Klick auf das Symbol oben rechts.
+die Startseite|die Startseiten|domovská stránka|Geh zurück zur Startseite.
+sich einloggen||přihlásit se|Ich logge mich mit meinem Passwort ein.
+sich ausloggen||odhlásit se|Vergiss nicht, dich auszuloggen.
+sich registrieren||zaregistrovat se|Registriere dich kostenlos.
+der Virus|die Viren|virus|Der Computer hat einen Virus.
+das Antivirenprogramm|die Antivirenprogramme|antivir|Installier ein Antivirenprogramm.
+die Sicherheitskopie|die Sicherheitskopien|záloha|Mach eine Sicherheitskopie!
+das Backup|die Backups|záloha|Ich mache jede Woche ein Backup.
+der Spam||spam|Die Mail ist im Spam gelandet.
+der Bildschirmhintergrund||tapeta (pozadí)|Ich ändere den Bildschirmhintergrund.`);
