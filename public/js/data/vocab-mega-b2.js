@@ -36,7 +36,37 @@ ausschließlich||výhradně|Der Parkplatz ist ausschließlich für Kunden.
 beziehungsweise (bzw.)||respektive|Die Kurse finden montags bzw. mittwochs statt.
 Es lässt sich festhalten, dass …||Lze konstatovat, že …|Es lässt sich festhalten, dass die Zahlen steigen.
 Zusammenfassend lässt sich sagen …||Shrnuto lze říci …|Zusammenfassend lässt sich sagen, dass das Projekt erfolgreich war.
-Es ist davon auszugehen, dass …||Lze předpokládat, že …|Es ist davon auszugehen, dass die Preise steigen.`);
+Es ist davon auszugehen, dass …||Lze předpokládat, že …|Es ist davon auszugehen, dass die Preise steigen.
+Hiermit bestätige ich …||Tímto potvrzuji …|Hiermit bestätige ich den Erhalt der Unterlagen.
+Bezug nehmend auf …||S odkazem na …|Bezug nehmend auf Ihr Schreiben vom 3. Mai …
+Für Rückfragen stehe ich Ihnen gern zur Verfügung.||V případě dotazů jsem vám k dispozici.|Für Rückfragen stehe ich Ihnen gern zur Verfügung.
+Ich wäre Ihnen dankbar, wenn …||Byl bych vám vděčný, kdyby …|Ich wäre Ihnen dankbar, wenn Sie mir bald antworten könnten.
+Anbei sende ich Ihnen …||V příloze vám posílám …|Anbei sende ich Ihnen meinen Lebenslauf.
+Leider muss ich Ihnen mitteilen, dass …||Bohužel vám musím sdělit, že …|Leider muss ich Ihnen mitteilen, dass der Termin ausfällt.
+Ich beziehe mich auf …||Odvolávám se na …|Ich beziehe mich auf unser Telefonat.
+Vielen Dank für Ihre Mühe.||Děkuji za vaši snahu.|Vielen Dank für Ihre Mühe und Geduld.
+in der Anlage||v příloze|In der Anlage finden Sie das Formular.
+umgehend||neprodleně|Bitte antworten Sie umgehend.
+fristgerecht||včas, v termínu|Die Unterlagen wurden fristgerecht eingereicht.
+ordnungsgemäß||řádně|Der Antrag wurde ordnungsgemäß gestellt.
+zu Händen (z. Hd.)||k rukám|z. Hd. Frau Müller
+unverbindlich||nezávazný|Das Angebot ist unverbindlich.
+verbindlich||závazný|Die Anmeldung ist verbindlich.
+die Kenntnisnahme||vzetí na vědomí|Zur Kenntnisnahme an alle Mitarbeiter.
+die Rückmeldung|die Rückmeldungen|zpětná vazba, odpověď|Ich freue mich auf Ihre Rückmeldung.
+Ich freue mich auf Ihre Antwort.||Těším se na vaši odpověď.|Ich freue mich auf Ihre baldige Antwort.
+Mit besten Grüßen||S pozdravem|Mit besten Grüßen, Jana Novák
+Sehr geehrte Frau …||Vážená paní …|Sehr geehrte Frau Schmidt,
+im Auftrag (i. A.)||v zastoupení|i. A. Thomas Weber
+vorbehaltlich||s výhradou|Vorbehaltlich Ihrer Zustimmung beginnen wir am Montag.
+gegebenenfalls (ggf.)||případně|Bitte bringen Sie ggf. Ihren Ausweis mit.
+beiliegend||přiložený|Beiliegend finden Sie die Rechnung.
+diesbezüglich||v této věci|Diesbezüglich habe ich noch eine Frage.
+sich wenden an||obrátit se na|Bitte wenden Sie sich an unsere Kundenberatung.
+in Anspruch nehmen||využít|Sie können unseren Service in Anspruch nehmen.
+zur Verfügung stellen||poskytnout|Wir stellen Ihnen ein Zimmer zur Verfügung.
+Rücksprache halten||konzultovat|Ich halte Rücksprache mit meinem Chef.
+eine Frist einhalten||dodržet lhůtu|Bitte halten Sie die Frist ein.`);
 
 T('B2','slovesa-b2','pen','Pokročilá slovesa',`
 beabsichtigen||zamýšlet|Wir beabsichtigen, das Büro zu vergrößern.
@@ -55,7 +85,6 @@ sich befassen mit||zabývat se|Die Studie befasst sich mit Stress bei Kindern.
 sich bewähren||osvědčit se|Die Methode hat sich bewährt.
 sich ergeben aus||vyplývat z|Daraus ergibt sich ein neues Problem.
 überwiegen||převažovat|Die Vorteile überwiegen die Nachteile.
-unterscheiden||rozlišovat|Man muss zwischen Fakten und Meinungen unterscheiden.
 unterstellen||podsouvat, obvinit|Er unterstellt mir, dass ich gelogen habe.
 veranlassen||podnítit, nařídit|Was hat dich dazu veranlasst?
 vermeiden||vyhnout se|Wir wollen Fehler vermeiden.
@@ -73,7 +102,30 @@ beanspruchen||nárokovat si, vyžadovat|Das Projekt beansprucht viel Zeit.
 erschweren||ztížit|Der Schnee erschwert die Fahrt.
 erleichtern||usnadnit|Die App erleichtert den Alltag.
 fördern||podporovat|Der Staat fördert erneuerbare Energien.
-verfügen über||disponovat|Das Hotel verfügt über 200 Zimmer.`);
+verfügen über||disponovat|Das Hotel verfügt über 200 Zimmer.
+beeinträchtigen||narušit, omezit|Der Lärm beeinträchtigt die Konzentration.
+hervorrufen||vyvolat|Das Medikament kann Allergien hervorrufen.
+auslösen||spustit, vyvolat|Der Artikel löste eine Debatte aus.
+beitragen zu||přispět k|Jeder kann zum Klimaschutz beitragen.
+sich auswirken auf||mít dopad na|Die Krise wirkt sich auf den Arbeitsmarkt aus.
+sich herausstellen||ukázat se|Es stellte sich heraus, dass er recht hatte.
+unterschätzen||podcenit|Man sollte das Risiko nicht unterschätzen.
+überschätzen||přecenit|Er überschätzt seine Fähigkeiten.
+anpassen||přizpůsobit|Wir passen uns an die Situation an.
+einführen||zavést|Die Firma führt ein neues System ein.
+verringern||snížit|Wir müssen die Kosten verringern.
+verstärken||posílit|Der Wind verstärkt sich.
+erweitern||rozšířit|Ich möchte meinen Wortschatz erweitern.
+beschleunigen||urychlit|Die Digitalisierung beschleunigt den Prozess.
+verzögern||zdržet|Der Bau hat sich verzögert.
+verhindern||zabránit|Wie können wir das verhindern?
+gefährden||ohrozit|Rauchen gefährdet die Gesundheit.
+nachlassen||polevit, slábnout|Der Regen lässt nach.
+schwanken||kolísat|Die Preise schwanken stark.
+bemängeln||vytýkat|Die Kunden bemängeln die Qualität.
+beanstanden||reklamovat, namítat|Er hat die Rechnung beanstandet.
+befürchten||obávat se|Ich befürchte, dass es zu spät ist.
+bedauern||litovat|Wir bedauern den Fehler sehr.`);
 
 T('B2','migrace','globe','Migrace a multikulturní společnost',`
 die Migration||migrace|Migration verändert die Gesellschaft.
@@ -102,10 +154,37 @@ das Heimweh||stesk po domově|Im ersten Jahr hatte ich oft Heimweh.
 der Kulturschock|die Kulturschocks|kulturní šok|Nach dem Umzug hatte sie einen Kulturschock.
 die Parallelgesellschaft|die Parallelgesellschaften|paralelní společnost|Man will Parallelgesellschaften vermeiden.
 fliehen||uprchnout|Die Familie ist vor dem Krieg geflohen.
-verfolgen||pronásledovat|Er wurde politisch verfolgt.
 benachteiligen||znevýhodňovat|Frauen werden oft benachteiligt.
 gleichberechtigt||rovnoprávný|Alle Menschen sind gleichberechtigt.
-weltoffen||otevřený světu|Hamburg ist eine weltoffene Stadt.`);
+weltoffen||otevřený světu|Hamburg ist eine weltoffene Stadt.
+die Zuwanderung||přistěhovalectví|Deutschland braucht Zuwanderung.
+der Zuwanderer|die Zuwanderer|přistěhovalec|Viele Zuwanderer arbeiten in der Pflege.
+die Abwanderung||odliv obyvatel|Die Abwanderung aus dem Osten war groß.
+das Herkunftsland|die Herkunftsländer|země původu|Sie spricht oft über ihr Herkunftsland.
+das Zielland|die Zielländer|cílová země|Deutschland ist ein beliebtes Zielland.
+die Fluchtursache|die Fluchtursachen|příčina útěku|Krieg ist die häufigste Fluchtursache.
+der Geflüchtete|die Geflüchteten|uprchlík|Die Geflüchteten wohnen in einer Unterkunft.
+die Erstaufnahmeeinrichtung|die Erstaufnahmeeinrichtungen|přijímací středisko|Er war zuerst in einer Erstaufnahmeeinrichtung.
+das Bleiberecht||právo na pobyt|Sie hat ein Bleiberecht bekommen.
+die Duldung|die Duldungen|tolerovaný pobyt|Er lebt seit Jahren mit einer Duldung.
+abschieben||deportovat|Der Mann wurde abgeschoben.
+die doppelte Staatsbürgerschaft||dvojí občanství|Sie hat die doppelte Staatsbürgerschaft.
+der Integrationskurs|die Integrationskurse|integrační kurz|Im Integrationskurs lernt man Deutsch.
+der Einbürgerungstest|die Einbürgerungstests|test k získání občanství|Er hat den Einbürgerungstest bestanden.
+die Anerkennung||uznání|Die Anerkennung seines Abschlusses dauert lange.
+anerkennen||uznat|Ihr Diplom wird in Deutschland anerkannt.
+die Fachkraft|die Fachkräfte|kvalifikovaný pracovník|Deutschland sucht Fachkräfte aus dem Ausland.
+die Blaue Karte||modrá karta (pro odborníky)|Mit der Blauen Karte darf sie in Deutschland arbeiten.
+der Gastarbeiter|die Gastarbeiter|gastarbeiter|In den 60er Jahren kamen viele Gastarbeiter.
+multikulturell||multikulturní|Berlin ist eine multikulturelle Stadt.
+die Ausgrenzung||vyloučení|Ausgrenzung führt zu Konflikten.
+die Willkommenskultur||kultura přijetí|2015 sprach man viel von Willkommenskultur.
+die Zweisprachigkeit||dvojjazyčnost|Zweisprachigkeit ist ein Vorteil.
+sich einleben||zabydlet se|Hast du dich schon eingelebt?
+die Behördengänge||vyřizování na úřadech|Die Behördengänge sind anstrengend.
+die Grenzkontrolle|die Grenzkontrollen|hraniční kontrola|An der Grenze gibt es wieder Kontrollen.
+die Schleuser|die Schleuser|převaděči|Die Schleuser verlangen viel Geld.
+die Menschenrechtsorganisation|die Menschenrechtsorganisationen|organizace pro lidská práva|Eine Menschenrechtsorganisation kritisiert die Lage.`);
 
 T('B2','klima-energie','sun','Klima a energie',`
 das Treibhausgas|die Treibhausgase|skleníkový plyn|Methan ist ein starkes Treibhausgas.
@@ -131,7 +210,38 @@ reduzieren||snížit|Wir müssen den Plastikmüll reduzieren.
 verschwenden||plýtvat|Wir verschwenden zu viel Energie.
 einsparen||ušetřit|So kann man viel Strom einsparen.
 umsteigen auf||přejít na|Viele steigen auf das Fahrrad um.
-der Klimaschutz||ochrana klimatu|Klimaschutz ist Aufgabe aller.`);
+der Klimaschutz||ochrana klimatu|Klimaschutz ist Aufgabe aller.
+die Photovoltaik||fotovoltaika|Photovoltaik wird immer billiger.
+die Windkraftanlage|die Windkraftanlagen|větrná elektrárna|An der Küste stehen viele Windkraftanlagen.
+das Windrad|die Windräder|větrník, větrná turbína|Das Windrad dreht sich langsam.
+die Erdwärme||geotermální energie|Erdwärme kann Häuser heizen.
+die Dämmung||zateplení|Eine gute Dämmung spart Energie.
+der Stromverbrauch||spotřeba elektřiny|Unser Stromverbrauch ist gesunken.
+der Stromanbieter|die Stromanbieter|dodavatel elektřiny|Ich wechsle den Stromanbieter.
+das Stromnetz|die Stromnetze|elektrická síť|Das Stromnetz muss ausgebaut werden.
+der Speicher|die Speicher|úložiště (energie)|Wir brauchen bessere Speicher für Strom.
+der Kohleausstieg||odklon od uhlí|Der Kohleausstieg ist für 2038 geplant.
+der Atomausstieg||odklon od jádra|Deutschland hat den Atomausstieg beschlossen.
+die Treibhausgase||skleníkové plyny|Treibhausgase erwärmen die Erde.
+der CO₂-Fußabdruck||uhlíková stopa|Fliegen vergrößert den CO₂-Fußabdruck.
+kompensieren||kompenzovat|Man kann Flüge kompensieren.
+die Klimaneutralität||klimatická neutralita|Klimaneutralität bis 2045 ist das Ziel.
+das Klimaabkommen|die Klimaabkommen|klimatická dohoda|Das Pariser Klimaabkommen wurde 2015 beschlossen.
+die Erderhitzung||přehřívání Země|Die Erderhitzung schreitet voran.
+das Extremwetter||extrémní počasí|Extremwetter wird häufiger.
+das Hochwasser|die Hochwasser|povodeň|Nach dem Regen kam das Hochwasser.
+die Wasserknappheit||nedostatek vody|In Spanien herrscht Wasserknappheit.
+der Anstieg||nárůst|Der Anstieg der Temperaturen ist messbar.
+der Lebensraum|die Lebensräume|životní prostor, biotop|Viele Tiere verlieren ihren Lebensraum.
+die Verschwendung||plýtvání|Lebensmittelverschwendung ist ein großes Problem.
+die Verkehrswende||proměna dopravy|Die Verkehrswende braucht bessere Bahnen.
+der Ausbau||rozšíření, výstavba|Der Ausbau der Windkraft geht langsam.
+die CO₂-Steuer||uhlíková daň|Die CO₂-Steuer macht Benzin teurer.
+der Emissionshandel||obchod s emisemi|Der Emissionshandel soll CO₂ reduzieren.
+die Klimabewegung||klimatické hnutí|Die Klimabewegung ist vor allem jung.
+der Klimaaktivist|die Klimaaktivisten|klimatický aktivista|Klimaaktivisten blockierten die Straße.
+energiesparend||úsporný|Wir kaufen nur energiesparende Geräte.
+die Wende||obrat|Wir brauchen eine echte Wende.`);
 
 T('B2','etika','scale','Etika a hodnoty',`
 die Ethik||etika|In der Schule haben wir Ethik.
@@ -153,9 +263,7 @@ die Überzeugung|die Überzeugungen|přesvědčení|Sie handelt aus Überzeugung
 der Glaube||víra|Der Glaube gibt ihm Kraft.
 die Tugend|die Tugenden|ctnost|Geduld ist eine Tugend.
 die Rücksicht||ohleduplnost|Nimm bitte Rücksicht auf die Nachbarn.
-rücksichtsvoll||ohleduplný|Er ist ein rücksichtsvoller Fahrer.
 selbstlos||nesobecký|Ihre Hilfe war völlig selbstlos.
-fair||férový|Das Spiel war nicht fair.
 vertretbar||obhajitelný|Ist das ethisch vertretbar?
 verwerflich||zavrženíhodný|Sein Verhalten ist moralisch verwerflich.
 das Tierwohl||dobré životní podmínky zvířat|Viele Kunden achten auf das Tierwohl.
@@ -163,7 +271,27 @@ der Tierversuch|die Tierversuche|pokus na zvířatech|Tierversuche sind umstritt
 die Sterbehilfe||eutanazie|Die Sterbehilfe ist ein schwieriges Thema.
 rechtfertigen||ospravedlnit|Wie willst du das rechtfertigen?
 respektieren||respektovat|Ich respektiere deine Entscheidung.
-die Zivilcourage||občanská statečnost|Zivilcourage ist im Alltag wichtig.`);
+die Zivilcourage||občanská statečnost|Zivilcourage ist im Alltag wichtig.
+verantwortungsvoll||zodpovědný|Sie geht verantwortungsvoll mit Geld um.
+die Pflicht|die Pflichten|povinnost|Wählen ist ein Recht, keine Pflicht.
+die Wertvorstellung|die Wertvorstellungen|hodnotová představa|Unsere Wertvorstellungen haben sich verändert.
+die Haltung|die Haltungen|postoj|Er hat eine klare Haltung.
+gerechtfertigt||ospravedlnitelný|Ist Gewalt jemals gerechtfertigt?
+das schlechte Gewissen||špatné svědomí|Ich habe ein schlechtes Gewissen.
+die Vergebung||odpuštění|Sie bittet um Vergebung.
+die Integrität||integrita|Er ist ein Mann mit Integrität.
+die Fairness||férovost|Fairness ist im Sport wichtig.
+die Selbstbestimmung||sebeurčení|Jeder hat das Recht auf Selbstbestimmung.
+die Massentierhaltung||velkochov zvířat|Massentierhaltung wird stark kritisiert.
+die Ausbeutung||vykořisťování|Die Ausbeutung der Arbeiter ist ein Skandal.
+die Kinderarbeit||dětská práce|Kinderarbeit ist verboten.
+der faire Handel||spravedlivý obchod|Der Kaffee stammt aus fairem Handel.
+der Konsum||spotřeba|Unser Konsum hat Folgen.
+das Gemeinwohl||obecné blaho|Firmen sollten auch ans Gemeinwohl denken.
+der Missbrauch||zneužití|Der Missbrauch von Daten ist strafbar.
+wegschauen||dívat se jinam|Wir dürfen nicht wegschauen.
+der Grundsatz|die Grundsätze|zásada|Das widerspricht meinen Grundsätzen.
+die Gewissensfrage|die Gewissensfragen|otázka svědomí|Das ist für mich eine Gewissensfrage.`);
 
 T('B2','vyjednavani','briefcase','Jednání a obchod',`
 die Vereinbarung|die Vereinbarungen|dohoda|Wir haben eine Vereinbarung getroffen.
@@ -183,13 +311,44 @@ zusagen||přislíbit|Der Kunde hat schon zugesagt.
 nachgeben||ustoupit|Am Ende hat er nachgegeben.
 entgegenkommen||vyjít vstříc|Wir können Ihnen beim Preis entgegenkommen.
 abschließen||uzavřít|Wir haben den Vertrag abgeschlossen.
-verbindlich||závazný|Das Angebot ist verbindlich.
-unverbindlich||nezávazný|Wir schicken Ihnen ein unverbindliches Angebot.
 langfristig||dlouhodobý|Wir planen langfristig.
 kurzfristig||krátkodobý, narychlo|Der Termin wurde kurzfristig abgesagt.
 Darauf können wir uns einigen.||Na tom se můžeme dohodnout.|Zehn Prozent Rabatt? Darauf können wir uns einigen.
 Ich schlage vor, dass …||Navrhuji, aby …|Ich schlage vor, dass wir uns nächste Woche wieder treffen.
-Das kommt für uns nicht infrage.||To pro nás nepřichází v úvahu.|Eine Preiserhöhung kommt für uns nicht infrage.`);
+Das kommt für uns nicht infrage.||To pro nás nepřichází v úvahu.|Eine Preiserhöhung kommt für uns nicht infrage.
+der Verhandlungspartner|die Verhandlungspartner|vyjednávací partner|Der Verhandlungspartner war gut vorbereitet.
+die Verhandlungsposition|die Verhandlungspositionen|vyjednávací pozice|Unsere Verhandlungsposition ist stark.
+das Zugeständnis|die Zugeständnisse|ústupek|Beide Seiten mussten Zugeständnisse machen.
+der Spielraum||prostor (pro jednání)|Beim Preis haben wir wenig Spielraum.
+die Schmerzgrenze||hranice únosnosti|Das ist meine absolute Schmerzgrenze.
+der Preisnachlass|die Preisnachlässe|sleva z ceny|Können Sie uns einen Preisnachlass geben?
+die Laufzeit|die Laufzeiten|doba trvání|Der Vertrag hat eine Laufzeit von zwei Jahren.
+die Vertragsbedingungen||smluvní podmínky|Lesen Sie die Vertragsbedingungen genau.
+die Klausel|die Klauseln|doložka|Diese Klausel müssen wir streichen.
+unterzeichnen||podepsat|Der Vertrag wird morgen unterzeichnet.
+die Einigung|die Einigungen|dohoda|Wir haben endlich eine Einigung erzielt.
+sich einigen auf||dohodnout se na|Wir haben uns auf einen Preis geeinigt.
+erzielen||dosáhnout|Wir haben ein gutes Ergebnis erzielt.
+scheitern||ztroskotat|Die Verhandlungen sind gescheitert.
+der Abbruch||přerušení|Es kam zum Abbruch der Gespräche.
+die Forderung|die Forderungen|požadavek|Die Gewerkschaft stellt hohe Forderungen.
+fordern||požadovat|Sie fordern mehr Lohn.
+nachverhandeln||znovu vyjednat|Wir müssen den Vertrag nachverhandeln.
+die Bedenken||pochybnosti, výhrady|Ich habe Bedenken bei diesem Punkt.
+einwenden||namítnout|Darf ich etwas einwenden?
+der Einwand|die Einwände|námitka|Ihr Einwand ist berechtigt.
+berechtigt||oprávněný|Die Kritik ist berechtigt.
+die Win-win-Situation|die Win-win-Situationen|výhodná situace pro obě strany|Das ist eine Win-win-Situation.
+nachvollziehbar||pochopitelný|Ihre Position ist nachvollziehbar.
+auf etwas eingehen||reagovat na něco, zabývat se něčím|Ich gehe gern auf Ihren Vorschlag ein.
+in Aussicht stellen||přislíbit|Man hat uns einen Bonus in Aussicht gestellt.
+unter Druck setzen||vyvíjet tlak|Lassen Sie sich nicht unter Druck setzen.
+die Frist verlängern||prodloužit lhůtu|Können wir die Frist verlängern?
+Wie wäre es, wenn …?||Co kdyby …?|Wie wäre es, wenn wir uns in der Mitte treffen?
+Ich schlage vor, …||Navrhuji …|Ich schlage vor, wir machen eine Pause.
+Damit kann ich leben.||S tím můžu žít.|Zehn Prozent Rabatt? Damit kann ich leben.
+Das kommt nicht in Frage.||To nepřichází v úvahu.|Ein höherer Preis kommt nicht in Frage.
+Darüber lässt sich reden.||O tom se dá mluvit.|Eine längere Frist? Darüber lässt sich reden.`);
 
 T('B2','studium-veda','book','Studium a akademická němčina',`
 der Dozent|die Dozenten|vyučující (na VŠ)|Die Dozentin erklärt sehr gut.
@@ -202,4 +361,102 @@ der Schluss|die Schlüsse|závěr|Im Schluss fasst man alles zusammen.
 belegen||doložit|Die Zahlen belegen die These.
 die Grafik|die Grafiken|graf|Die Grafik zeigt die Entwicklung.
 die Tendenz|die Tendenzen|tendence|Die Tendenz ist steigend.
-die Immatrikulation||zápis ke studiu|Die Immatrikulation ist im September.`);
+die Immatrikulation||zápis ke studiu|Die Immatrikulation ist im September.
+die Abgabe|die Abgaben|odevzdání|Die Abgabe ist am 31. März.
+die Studiengebühren||školné|In Deutschland gibt es kaum Studiengebühren.
+der Numerus clausus||omezení přijetí podle známek|Der Numerus clausus für Psychologie ist hoch.
+die Fakultät|die Fakultäten|fakulta|Die philosophische Fakultät ist im Altbau.
+der Lehrstuhl|die Lehrstühle|katedra|Er arbeitet am Lehrstuhl für Geschichte.
+der Doktorand|die Doktoranden|doktorand|Die Doktoranden treffen sich jede Woche.
+die Promotion|die Promotionen|doktorát (získání)|Nach der Promotion will sie forschen.
+die Dissertation|die Dissertationen|disertační práce|Er schreibt seine Dissertation über Kafka.
+der Betreuer|die Betreuer|vedoucí práce|Mein Betreuer hat mir gutes Feedback gegeben.
+die Fachliteratur||odborná literatura|Lies zuerst die Fachliteratur.
+das Plagiat|die Plagiate|plagiát|Die Arbeit war ein Plagiat.
+die Fußnote|die Fußnoten|poznámka pod čarou|Die Quelle steht in der Fußnote.
+die Fragestellung|die Fragestellungen|výzkumná otázka|Die Fragestellung ist zu breit.
+die Methodik||metodika|Die Methodik muss genau beschrieben werden.
+der Fragebogen|die Fragebögen|dotazník|Bitte füllen Sie den Fragebogen aus.
+die Auswertung|die Auswertungen|vyhodnocení|Die Auswertung der Daten dauert.
+die Wirkung|die Wirkungen|účinek|Das Medikament hat eine starke Wirkung.
+die Wissenschaftlerin|die Wissenschaftlerinnen|vědkyně|Die Wissenschaftlerin bekam einen Preis.
+interdisziplinär||interdisciplinární|Das Projekt ist interdisziplinär.
+die Veröffentlichung|die Veröffentlichungen|publikace|Sie hat viele Veröffentlichungen.
+die Konferenz|die Konferenzen|konference|Er spricht auf einer Konferenz in Wien.
+der Vortrag|die Vorträge|přednáška, proslov|Ihr Vortrag war sehr interessant.`);
+
+T('B2','abstraktni-b2','brain','Abstraktní slova pro diskusi',`
+der Ansatz|die Ansätze|přístup; náznak|Das ist ein interessanter Ansatz.
+der Auslöser|die Auslöser|spouštěč|Was war der Auslöser für den Streit?
+der Anlass|die Anlässe|příležitost, podnět|Aus welchem Anlass feiert ihr?
+der Bestandteil|die Bestandteile|součást|Sport ist ein fester Bestandteil meines Lebens.
+die Tragweite||dosah|Die Tragweite der Entscheidung ist groß.
+das Ausmaß|die Ausmaße|rozsah|Das Ausmaß der Schäden ist enorm.
+der Umfang|die Umfänge|rozsah, objem|Der Umfang der Arbeit ist zu groß.
+der Stellenwert||význam, hodnota|Bildung hat einen hohen Stellenwert.
+der Trend|die Trends|trend|Das ist ein neuer Trend.
+der Wandel||změna, proměna|Die Gesellschaft ist im Wandel.
+die Veränderung|die Veränderungen|změna|Veränderungen machen vielen Angst.
+der Zustand|die Zustände|stav|Der Zustand des Patienten ist stabil.
+die Gegebenheit|die Gegebenheiten|daná okolnost|Wir müssen uns an die Gegebenheiten anpassen.
+die Auffassung|die Auffassungen|názor, pojetí|Ich bin der Auffassung, dass …
+die Gewissheit||jistota|Jetzt haben wir Gewissheit.
+die Wahrscheinlichkeit|die Wahrscheinlichkeiten|pravděpodobnost|Die Wahrscheinlichkeit ist gering.
+die Ausnahme|die Ausnahmen|výjimka|Keine Regel ohne Ausnahme.
+der Maßstab|die Maßstäbe|měřítko|Das setzt neue Maßstäbe.
+das Anliegen|die Anliegen|záležitost, prosba|Was ist Ihr Anliegen?
+der Beweggrund|die Beweggründe|pohnutka|Was waren seine Beweggründe?
+der Nutzen||užitek|Der Nutzen ist größer als die Kosten.
+der Aufwand||námaha, vynaložené úsilí|Der Aufwand lohnt sich.
+das Potenzial|die Potenziale|potenciál|Das Projekt hat großes Potenzial.
+die Chance|die Chancen|šance|Das ist deine Chance!
+die Gefahr|die Gefahren|nebezpečí|Es besteht keine Gefahr.
+der Mangel an||nedostatek čeho|Es herrscht ein Mangel an Lehrern.
+der Überfluss||nadbytek|Wir leben im Überfluss.
+die Vielzahl||množství|Es gibt eine Vielzahl von Möglichkeiten.
+der Bruchteil|die Bruchteile|zlomek|Nur ein Bruchteil wurde verkauft.
+der Wendepunkt|die Wendepunkte|zlom, bod obratu|Das war ein Wendepunkt in meinem Leben.
+der Rückschlag|die Rückschläge|nezdar|Nach dem Rückschlag gab sie nicht auf.
+das Gleichgewicht||rovnováha|Ich suche ein Gleichgewicht zwischen Arbeit und Freizeit.`);
+
+T('B2','pridavna-b2','sparkle','Přídavná jména B2',`
+ausschlaggebend||rozhodující|Der Preis war ausschlaggebend.
+maßgeblich||rozhodující, směrodatný|Sie war maßgeblich am Erfolg beteiligt.
+erheblich||značný|Die Kosten sind erheblich gestiegen.
+beträchtlich||značný|Er hat ein beträchtliches Vermögen.
+geringfügig||nepatrný|Die Preise sind geringfügig gestiegen.
+vorübergehend||přechodný|Das Geschäft ist vorübergehend geschlossen.
+dauerhaft||trvalý|Wir suchen eine dauerhafte Lösung.
+vielfältig||rozmanitý|Das Angebot ist sehr vielfältig.
+vielseitig||všestranný|Sie ist sehr vielseitig.
+umfassend||rozsáhlý, komplexní|Wir bieten eine umfassende Beratung.
+ausführlich||podrobný|Er hat ausführlich berichtet.
+knapp||těsný, stručný|Die Zeit ist knapp.
+zutreffend||výstižný, správný|Bitte kreuzen Sie Zutreffendes an.
+angemessen||přiměřený|Der Preis ist angemessen.
+unangemessen||nepřiměřený|Seine Reaktion war unangemessen.
+zulässig||přípustný|Das ist rechtlich nicht zulässig.
+bedenklich||znepokojivý|Die Entwicklung ist bedenklich.
+heikel||ožehavý|Das ist ein heikles Thema.
+brisant||výbušný (téma)|Die Informationen sind brisant.
+aufschlussreich||poučný|Das Gespräch war sehr aufschlussreich.
+anschaulich||názorný|Sie erklärt das sehr anschaulich.
+widersprüchlich||rozporuplný|Die Aussagen sind widersprüchlich.
+einheitlich||jednotný|Wir brauchen eine einheitliche Regelung.
+gleichwertig||rovnocenný|Die Abschlüsse sind gleichwertig.
+ebenbürtig||rovnocenný (soupeř)|Die Gegner waren ebenbürtig.
+zeitgemäß||moderní, odpovídající době|Das Gesetz ist nicht mehr zeitgemäß.
+bahnbrechend||převratný|Das war eine bahnbrechende Erfindung.
+gravierend||závažný|Das sind gravierende Fehler.
+verheerend||zničující|Das Erdbeben war verheerend.
+unvermeidlich||nevyhnutelný|Der Streit war unvermeidlich.
+unverzichtbar||nepostradatelný|Das Handy ist für viele unverzichtbar.
+zweckmäßig||účelný|Die Kleidung ist zweckmäßig.
+vorbildlich||příkladný|Sein Verhalten war vorbildlich.
+voreingenommen||zaujatý|Der Richter war nicht voreingenommen.
+sachlich||věcný|Bitte bleib sachlich.
+nüchtern||střízlivý|Er sieht die Sache nüchtern.
+zielstrebig||cílevědomý|Sie ist sehr zielstrebig.
+eigenständig||samostatný|Er arbeitet eigenständig.
+mühsam||namáhavý|Das war ein mühsamer Weg.
+aufwendig||nákladný, pracný|Die Renovierung war aufwendig.`);

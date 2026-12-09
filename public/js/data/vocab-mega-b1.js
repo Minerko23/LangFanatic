@@ -5,10 +5,39 @@ der Kopierer|die Kopierer|kopírka|Der Kopierer ist schon wieder kaputt.
 die Kundin|die Kundinnen|zákaznice|Die Kundin ruft wegen der Rechnung an.
 die Mittagspause|die Mittagspausen|polední pauza|In der Mittagspause gehe ich in die Kantine.
 die Dienstreise|die Dienstreisen|služební cesta|Nächste Woche bin ich auf Dienstreise.
-die Videokonferenz|die Videokonferenzen|videokonference|Die Videokonferenz beginnt in fünf Minuten.
 ausdrucken||vytisknout|Kannst du das bitte ausdrucken?
 dringend||naléhavý|Die Sache ist dringend.
-im Anhang||v příloze|Im Anhang finden Sie die Rechnung.`);
+im Anhang||v příloze|Im Anhang finden Sie die Rechnung.
+der Aktenordner|die Aktenordner|šanon|Die Rechnungen sind im blauen Aktenordner.
+der Locher|die Locher|děrovačka|Kannst du mir den Locher geben?
+der Hefter|die Hefter|sešívačka|Der Hefter ist leer.
+die Heftklammer|die Heftklammern|sponka do sešívačky|Wir brauchen neue Heftklammern.
+die Büroklammer|die Büroklammern|kancelářská sponka|Halte die Blätter mit einer Büroklammer zusammen.
+der Textmarker|die Textmarker|zvýrazňovač|Markiere die wichtigen Stellen mit dem Textmarker.
+der Notizblock|die Notizblöcke|poznámkový blok|Auf dem Notizblock steht seine Nummer.
+der Klebezettel|die Klebezettel|lepicí papírek|Ich klebe einen Klebezettel an den Bildschirm.
+der Scanner|die Scanner|skener|Scann das Dokument bitte ein.
+die Druckerpatrone|die Druckerpatronen|náplň do tiskárny|Die Druckerpatrone ist leer.
+der Bürostuhl|die Bürostühle|kancelářská židle|Mein Bürostuhl ist sehr bequem.
+das Großraumbüro|die Großraumbüros|open space kancelář|Im Großraumbüro ist es oft laut.
+der Besprechungsraum|die Besprechungsräume|zasedačka|Das Meeting ist im Besprechungsraum 2.
+der Terminkalender|die Terminkalender|diář|Ich schaue in meinen Terminkalender.
+die Vorlage|die Vorlagen|šablona|Benutze bitte diese Vorlage.
+der Entwurf|die Entwürfe|návrh, koncept|Hier ist der erste Entwurf.
+die Ablage|die Ablagen|archiv, odkládání dokumentů|Die alten Briefe kommen in die Ablage.
+das Postfach|die Postfächer|e-mailová schránka|Mein Postfach ist voll.
+der Verteiler|die Verteiler|seznam příjemců|Ich setze dich auf den Verteiler.
+in Kopie setzen||dát do kopie|Bitte setz mich in Kopie.
+die Abwesenheitsnotiz|die Abwesenheitsnotizen|automatická odpověď (nepřítomnost)|Ich habe eine Abwesenheitsnotiz eingerichtet.
+die Durchwahl|die Durchwahlen|klapka|Meine Durchwahl ist 214.
+die Zentrale|die Zentralen|ústředna, centrála|Rufen Sie bitte die Zentrale an.
+die Kaffeeküche|die Kaffeeküchen|kuchyňka|Treffen wir uns in der Kaffeeküche?
+die Kernarbeitszeit||povinná pracovní doba|Die Kernarbeitszeit ist von 10 bis 15 Uhr.
+der Abteilungsleiter|die Abteilungsleiter|vedoucí oddělení|Der Abteilungsleiter ist im Urlaub.
+die Sekretärin|die Sekretärinnen|sekretářka|Die Sekretärin vereinbart die Termine.
+der Praktikant|die Praktikanten|praktikant|Unser Praktikant ist sehr motiviert.
+abheften||založit (do šanonu)|Hefte die Rechnung bitte ab.
+sich krankmelden||hlásit se nemocný|Er hat sich heute krankgemeldet.`);
 
 T('B1','spolecnost','users','Společnost a soužití',`
 die Bevölkerung|die Bevölkerungen|obyvatelstvo|Die Bevölkerung wird immer älter.
@@ -32,7 +61,21 @@ die Kriminalität||kriminalita|Die Kriminalität ist gestiegen.
 sich engagieren||angažovat se|Sie engagiert sich für Tierschutz.
 sozial||sociální|Er arbeitet in einem sozialen Beruf.
 gerecht||spravedlivý|Das ist nicht gerecht!
-ungerecht||nespravedlivý|Die Entscheidung ist ungerecht.`);
+ungerecht||nespravedlivý|Die Entscheidung ist ungerecht.
+obdachlos||bez domova|Im Winter ist es für Obdachlose gefährlich.
+der Jugendliche|die Jugendlichen|mladistvý|Jugendliche brauchen Freiräume.
+die Senioren||senioři|Im Park treffen sich viele Senioren.
+das Altersheim|die Altersheime|domov důchodců|Mein Opa wohnt im Altersheim.
+die Kinderbetreuung||péče o děti|Die Kinderbetreuung ist teuer.
+die Alleinerziehende|die Alleinerziehenden|samoživitelka|Alleinerziehende haben es oft schwer.
+protestieren||protestovat|Die Studenten protestieren gegen die Gebühren.
+die Spende|die Spenden|dar|Wir sammeln Spenden für die Schule.
+spenden||darovat|Ich spende jedes Jahr Blut.
+die Wohltätigkeit||dobročinnost|Das Konzert ist für Wohltätigkeit.
+die Sitte|die Sitten|mrav, zvyk|Andere Länder, andere Sitten.
+gläubig||věřící|Meine Großeltern sind gläubig.
+sich integrieren||začlenit se|Er hat sich schnell integriert.
+benachteiligt||znevýhodněný|Benachteiligte Kinder brauchen Hilfe.`);
 
 T('B1','vyziva','utensils','Výživa a zdravé jídlo',`
 das Lebensmittel|die Lebensmittel|potravina|Wir kaufen Lebensmittel im Supermarkt.
@@ -50,7 +93,25 @@ zubereiten||připravit (jídlo)|Das Essen ist schnell zubereitet.
 dämpfen||dusit, vařit v páře|Gedämpftes Gemüse ist gesund.
 enthalten||obsahovat|Das Produkt enthält Nüsse.
 fettarm||nízkotučný|Ich kaufe fettarmen Joghurt.
-der Appetit||chuť k jídlu|Ich habe keinen Appetit.`);
+der Appetit||chuť k jídlu|Ich habe keinen Appetit.
+der Nährstoff|die Nährstoffe|živina|Gemüse enthält viele Nährstoffe.
+der Mineralstoff|die Mineralstoffe|minerální látka|Wasser enthält Mineralstoffe.
+das Spurenelement|die Spurenelemente|stopový prvek|Eisen ist ein wichtiges Spurenelement.
+kalorienarm||nízkokalorický|Ich esse abends etwas Kalorienarmes.
+zuckerfrei||bez cukru|Der Kaugummi ist zuckerfrei.
+die Hülsenfrüchte||luštěniny|Linsen und Bohnen sind Hülsenfrüchte.
+die Linse|die Linsen|čočka|Heute koche ich Linsensuppe.
+die Kichererbse|die Kichererbsen|cizrna|Aus Kichererbsen macht man Hummus.
+der Haferflocken||ovesné vločky|Zum Frühstück esse ich Haferflocken.
+die Zwischenmahlzeit|die Zwischenmahlzeiten|svačina|Eine kleine Zwischenmahlzeit hilft gegen Hunger.
+der Heißhunger||záchvat hladu, chuť na něco|Abends habe ich oft Heißhunger auf Schokolade.
+das Untergewicht||podváha|Das Mädchen hat Untergewicht.
+die Lebensmittelunverträglichkeit|die Lebensmittelunverträglichkeiten|potravinová intolerance|Sie hat eine Lebensmittelunverträglichkeit.
+das Haltbarkeitsdatum|die Haltbarkeitsdaten|datum spotřeby|Schau mal auf das Haltbarkeitsdatum.
+abgelaufen||prošlý|Der Joghurt ist abgelaufen.
+der Zusatzstoff|die Zusatzstoffe|přídatná látka|Das Produkt hat viele Zusatzstoffe.
+nahrhaft||výživný|Die Suppe ist sehr nahrhaft.
+sich satt essen||najíst se dosyta|Die Kinder haben sich satt gegessen.`);
 
 T('B1','nazory','message','Názory a diskuse',`
 meiner Meinung nach||podle mého názoru|Meiner Meinung nach ist das falsch.
@@ -81,7 +142,22 @@ wahrscheinlich||pravděpodobně|Wahrscheinlich kommt er später.
 sicher||jistě|Sicher hast du recht.
 übertreiben||přehánět|Jetzt übertreibst du aber!
 Das kommt darauf an.||To záleží na okolnostech.|Ob ich mitkomme? Das kommt darauf an.
-Was hältst du davon?||Co si o tom myslíš?|Wir fahren nach Wien. Was hältst du davon?`);
+Was hältst du davon?||Co si o tom myslíš?|Wir fahren nach Wien. Was hältst du davon?
+Meiner Meinung nach …||Podle mého názoru …|Meiner Meinung nach ist das zu teuer.
+Das stimmt nicht.||To není pravda.|Das stimmt nicht, ich war pünktlich.
+Ich stimme dir zu.||Souhlasím s tebou.|Ich stimme dir völlig zu.
+Es kommt darauf an.||Záleží na tom.|Kommst du mit? – Es kommt darauf an, wann.
+Ehrlich gesagt …||Upřímně řečeno …|Ehrlich gesagt habe ich keine Lust.
+Ich bin mir nicht sicher.||Nejsem si jistý.|Ich bin mir nicht sicher, ob das stimmt.
+Kann sein.||Možná.|Kommt er heute? – Kann sein.
+Auf keinen Fall!||V žádném případě!|Gehst du zu Fuß? – Auf keinen Fall!
+Auf jeden Fall!||Rozhodně!|Kommst du zur Party? – Auf jeden Fall!
+vermuten||domnívat se|Ich vermute, dass er nicht kommt.
+eindeutig||jednoznačný|Die Antwort ist eindeutig.
+fragwürdig||pochybný|Diese Methode ist fragwürdig.
+subjektiv||subjektivní|Das ist natürlich subjektiv.
+kritisieren||kritizovat|Die Zeitung kritisiert die Regierung.
+loben||chválit|Der Lehrer lobt die Schüler.`);
 
 T('B1','slovesa-predlozky','layers2','Slovesa s předložkami',`
 achten auf||dávat pozor na|Achte auf den Verkehr!
@@ -99,7 +175,6 @@ sich entscheiden für||rozhodnout se pro|Ich habe mich für das blaue Kleid ents
 erzählen von||vyprávět o|Erzähl mir von deiner Reise!
 fragen nach||ptát se na|Er fragt nach dem Weg.
 gehören zu||patřit k|Das gehört zu meinen Aufgaben.
-sich gewöhnen an||zvyknout si na|Ich habe mich an das Wetter gewöhnt.
 glauben an||věřit v|Ich glaube an dich.
 halten von||mít názor na|Was hältst du von dem Plan?
 handeln von||pojednávat o|Der Film handelt von einer Familie.
@@ -133,7 +208,24 @@ die Gebrauchsanweisung|die Gebrauchsanweisungen|návod k použití|Lies zuerst d
 anschließen||připojit|Ich schließe den Drucker an den Laptop an.
 bohren||vrtat|Darf man am Sonntag bohren?
 tauschen||vyměnit|Ich muss die Batterie tauschen.
-der Kundendienst||zákaznický servis|Ruf den Kundendienst an.`);
+der Kundendienst||zákaznický servis|Ruf den Kundendienst an.
+der Dübel|die Dübel|hmoždinka|Für die Wand brauchst du Dübel.
+der Pinsel|die Pinsel|štětec|Mit dem Pinsel streiche ich die Tür.
+schrauben||šroubovat|Ich schraube das Regal an die Wand.
+festziehen||utáhnout|Zieh die Schraube fest.
+austauschen||vyměnit|Wir müssen das Fenster austauschen.
+die Verlängerungsschnur|die Verlängerungsschnüre|prodlužovačka|Wir brauchen eine Verlängerungsschnur.
+der Kurzschluss|die Kurzschlüsse|zkrat|Es gab einen Kurzschluss.
+reparieren lassen||nechat opravit|Ich lasse das Auto reparieren.
+der Heimwerker|die Heimwerker|domácí kutil|Er ist ein begeisterter Heimwerker.
+der Baumarkt|die Baumärkte|hobbymarket|Ich fahre schnell in den Baumarkt.
+die Wasserwaage|die Wasserwaagen|vodováha|Mit der Wasserwaage hängt das Bild gerade.
+das Maßband|die Maßbänder|svinovací metr|Hol mal das Maßband.
+die Säge|die Sägen|pila|Mit der Säge schneide ich das Brett.
+das Brett|die Bretter|prkno|Das Brett ist zu lang.
+kleben||lepit|Ich klebe die Tasse wieder zusammen.
+abdichten||utěsnit|Wir müssen das Fenster abdichten.
+die Heizung entlüften||odvzdušnit topení|Im Herbst entlüfte ich die Heizung.`);
 
 T('B1','spojky-prislovce','list','Spojky a příslovce pro souvislý text',`
 obwohl||ačkoli|Obwohl es regnet, gehen wir spazieren.
@@ -171,3 +263,105 @@ allerdings||ovšem|Das ist gut, allerdings etwas teuer.
 außer||kromě|Alle kommen außer Peter.
 stattdessen||místo toho|Ich hatte keine Zeit, stattdessen hat mein Bruder geholfen.
 nämlich||totiž|Ich komme nicht, ich bin nämlich krank.`);
+
+T('B1','slovesa-b1','pen','Důležitá slovesa B1',`
+sich bemühen um||snažit se o|Ich bemühe mich um eine bessere Note.
+sich eignen für||hodit se pro|Das Buch eignet sich für Anfänger.
+sich erkundigen nach||informovat se na|Ich erkundige mich nach dem Preis.
+sich entschließen||rozhodnout se|Er hat sich entschlossen, Arzt zu werden.
+sich weigern||zdráhat se, odmítnout|Er weigert sich, das zu bezahlen.
+sich erholen von||zotavit se z|Sie erholt sich von der Operation.
+sich halten an||dodržovat|Halte dich an die Regeln!
+sich wehren gegen||bránit se proti|Er wehrt sich gegen die Vorwürfe.
+überreden||přemluvit|Er hat mich überredet mitzukommen.
+überraschen||překvapit|Wir überraschen sie mit einer Party.
+überlegen||rozmyslet si|Ich überlege es mir noch.
+unterscheiden||rozlišovat|Kannst du die Zwillinge unterscheiden?
+verbessern||zlepšit|Ich möchte mein Deutsch verbessern.
+verändern||změnit|Die Stadt hat sich sehr verändert.
+verfolgen||sledovat, pronásledovat|Ich verfolge die Nachrichten.
+versprechen||slíbit|Versprich mir, dass du kommst.
+verstecken||schovat|Wo hast du die Geschenke versteckt?
+vorhaben||mít v plánu|Was hast du am Wochenende vor?
+zugeben||přiznat|Er gibt seinen Fehler zu.
+zusammenfassen||shrnout|Kannst du den Text zusammenfassen?
+erwähnen||zmínit|Er hat das nicht erwähnt.
+ermutigen||povzbudit|Sie hat mich ermutigt, weiterzumachen.
+erschrecken||vyděsit (se)|Du hast mich erschreckt!
+erwarten||očekávat|Ich erwarte deinen Anruf.
+genießen||užívat si|Wir genießen die Sonne.
+gestalten||utvářet, navrhnout|Sie gestaltet die Webseite.
+klären||objasnit, vyjasnit|Das müssen wir noch klären.
+leisten||dokázat, vykonat|Du hast viel geleistet.
+sich leisten||dovolit si (finančně)|Das kann ich mir nicht leisten.
+lösen||vyřešit|Wir lösen das Problem zusammen.
+merken||všimnout si|Ich habe nichts gemerkt.
+sich merken||zapamatovat si|Ich kann mir keine Namen merken.
+schaffen||zvládnout|Das schaffst du!
+umgehen mit||zacházet s|Er kann gut mit Kindern umgehen.
+verlangen||požadovat|Er verlangt zu viel Geld.`);
+
+T('B1','pridavna-b1','tag','Přídavná jména B1',`
+ähnlich||podobný|Die Schwestern sehen sich ähnlich.
+unterschiedlich||rozdílný|Wir haben unterschiedliche Meinungen.
+selbstverständlich||samozřejmý|Das ist doch selbstverständlich.
+notwendig||nutný|Ist das wirklich notwendig?
+nötig||potřebný|Das ist nicht nötig.
+überflüssig||zbytečný|Das ist überflüssig.
+möglich||možný|Ist das möglich?
+unmöglich||nemožný|Das ist unmöglich!
+vorsichtig||opatrný|Sei vorsichtig!
+gefährlich||nebezpečný|Die Straße ist gefährlich.
+deutlich||zřetelný|Sprich bitte deutlicher.
+öffentlich||veřejný|Das ist ein öffentlicher Park.
+privat||soukromý|Das ist meine private Nummer.
+persönlich||osobní|Ich möchte ihn persönlich sprechen.
+allgemein||obecný|Das ist allgemein bekannt.
+besonders||zvláštní, obzvlášť|Das ist ein besonderer Tag.
+außergewöhnlich||výjimečný|Sie hat ein außergewöhnliches Talent.
+gewöhnlich||obvyklý|Gewöhnlich stehe ich um sechs auf.
+üblich||běžný|Das ist hier so üblich.
+typisch||typický|Das ist typisch deutsch!
+fremd||cizí|Ich bin hier fremd.
+bekannt||známý|Der Schauspieler ist sehr bekannt.
+unbekannt||neznámý|Der Täter ist unbekannt.
+erstaunt||udivený|Er war erstaunt über den Preis.
+verzweifelt||zoufalý|Sie war völlig verzweifelt.
+beliebt||oblíbený|Das Café ist sehr beliebt.
+wertvoll||cenný|Der Ring ist sehr wertvoll.
+kostbar||vzácný, drahocenný|Zeit ist kostbar.
+praktisch||praktický|Die Tasche ist sehr praktisch.
+unbequem||nepohodlný|Der Stuhl ist unbequem.
+regelmäßig||pravidelný|Ich mache regelmäßig Sport.
+gleichzeitig||současný, zároveň|Ich kann nicht zwei Sachen gleichzeitig machen.
+vorläufig||prozatímní|Das ist nur eine vorläufige Lösung.
+endgültig||konečný|Das ist meine endgültige Entscheidung.
+ausreichend||dostačující|Das Geld ist ausreichend.
+geeignet||vhodný|Der Film ist für Kinder nicht geeignet.`);
+
+T('B1','sport-fitness','dumbbell','Sport, fitness a soutěže',`
+das Turnier|die Turniere|turnaj|Unser Team hat das Turnier gewonnen.
+das Training|die Trainings|trénink|Das Training war anstrengend.
+pfeifen||pískat|Der Schiedsrichter pfeift das Spiel ab.
+ein Tor schießen||vstřelit gól|In der letzten Minute schoss sie ein Tor.
+das Unentschieden|die Unentschieden|remíza|Das Spiel endete unentschieden.
+der Sieg|die Siege|vítězství|Das war ein wichtiger Sieg.
+die Niederlage|die Niederlagen|porážka|Die Niederlage war bitter.
+der Pokal|die Pokale|pohár|Der Pokal steht im Regal.
+die Tabelle|die Tabellen|tabulka|Wir sind auf Platz drei der Tabelle.
+die Bestzeit|die Bestzeiten|nejlepší čas|Das ist meine persönliche Bestzeit.
+das Doping||doping|Der Radfahrer wurde wegen Doping gesperrt.
+sich aufwärmen||rozcvičit se|Vor dem Laufen wärme ich mich auf.
+die Kondition||kondice|Ich habe keine gute Kondition.
+fit bleiben||zůstat fit|Ich gehe joggen, um fit zu bleiben.
+das Gewicht heben||zvedat činky|Er hebt im Fitnessstudio Gewichte.
+die Hantel|die Hanteln|činka|Die Hantel wiegt zehn Kilo.
+das Laufband|die Laufbänder|běžecký pás|Ich laufe auf dem Laufband.
+der Mitgliedsbeitrag|die Mitgliedsbeiträge|členský příspěvek|Der Mitgliedsbeitrag kostet 30 Euro im Monat.
+der Radfahrer|die Radfahrer|cyklista|Die Radfahrer fahren auf dem Radweg.
+die Bahn|die Bahnen|dráha (bazén)|Ich schwimme zwanzig Bahnen.
+der Lift|die Lifte|vlek, lanovka|Wir fahren mit dem Lift nach oben.
+das Klettern||lezení|Klettern ist mein Hobby.
+das Yoga||jóga|Ich mache jeden Morgen Yoga.
+der Teamgeist||týmový duch|Der Teamgeist ist sehr wichtig.
+fair||férový|Das war kein faires Spiel.`);

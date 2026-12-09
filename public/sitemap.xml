@@ -125,6 +125,8 @@
   <url><loc>https://langfanatic.eu/slovicka/hudba-film</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/slovesa-a2</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/zdravi-lekar</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/materialy-tvary</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/zahrada</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/kancelar</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/spolecnost</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/vyziva</loc><priority>0.6</priority></url>
@@ -132,6 +134,9 @@
   <url><loc>https://langfanatic.eu/slovicka/slovesa-predlozky</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/opravy-technika</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/spojky-prislovce</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/slovesa-b1</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/pridavna-b1</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/sport-fitness</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/formalni-obraty</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/slovesa-b2</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/migrace</loc><priority>0.6</priority></url>
@@ -139,6 +144,8 @@
   <url><loc>https://langfanatic.eu/slovicka/etika</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/vyjednavani</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/slovicka/studium-veda</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/abstraktni-b2</loc><priority>0.6</priority></url>
+  <url><loc>https://langfanatic.eu/slovicka/pridavna-b2</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/situace</loc><priority>0.8</priority></url>
   <url><loc>https://langfanatic.eu/situace/kavarna</loc><priority>0.6</priority></url>
   <url><loc>https://langfanatic.eu/situace/restaurace</loc><priority>0.6</priority></url>
