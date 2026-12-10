@@ -2354,6 +2354,177 @@ der Studienabschluss|die Studienabschlüsse|ukončení studia|Mit dem Studienabs
 die Absolventin|die Absolventinnen|absolventka|Die Absolventinnen feiern ihren Abschluss.
 die Abschlussfeier|die Abschlussfeiern|promoce|Zur Abschlussfeier kommen die Eltern.
 `);
+X('umeni-literatura', `
+die Belletristik|-|beletrie|In der Buchhandlung steht die Belletristik vorne.
+das Sachbuch|die Sachbücher|naučná kniha|Sie liest lieber Sachbücher als Romane.
+die Biografie|die Biografien|životopis|Die Biografie des Komponisten ist spannend.
+die Autobiografie|die Autobiografien|autobiografie|Der Politiker hat seine Autobiografie geschrieben.
+die Memoiren|-|paměti|In ihren Memoiren erzählt sie von der Kindheit.
+der Krimi|die Krimis|detektivka|Im Urlaub lese ich gern Krimis.
+der Thriller|die Thriller|thriller|Der Thriller war so spannend, dass ich nicht schlafen konnte.
+der Science-Fiction-Roman|die Science-Fiction-Romane|vědeckofantastický román|Der Science-Fiction-Roman spielt im Jahr 3000.
+der historische Roman|die historischen Romane|historický román|Der historische Roman spielt im Mittelalter.
+der Liebesroman|die Liebesromane|milostný román|Liebesromane verkaufen sich gut.
+der Entwicklungsroman|die Entwicklungsromane|vývojový román|Goethes Wilhelm Meister ist ein Entwicklungsroman.
+der Briefroman|die Briefromane|román v dopisech|Die Leiden des jungen Werther ist ein Briefroman.
+die Novellensammlung|die Novellensammlungen|sbírka novel|Die Novellensammlung erschien 1890.
+die Anthologie|die Anthologien|antologie|Die Anthologie enthält Gedichte von 50 Autoren.
+der Gedichtband|die Gedichtbände|sbírka básní|Ihr erster Gedichtband war ein Erfolg.
+die Ballade|die Balladen|balada|Schiller schrieb viele Balladen.
+das Sonett|die Sonette|sonet|Ein Sonett hat vierzehn Zeilen.
+das Epos|die Epen|epos|Das Nibelungenlied ist ein mittelalterliches Epos.
+die Gattung|die Gattungen|literární druh|Lyrik, Epik und Dramatik sind die drei Gattungen.
+die Epik|-|epika|Zur Epik gehören Romane und Erzählungen.
+die Dramatik|-|dramatika|Brecht hat die Dramatik verändert.
+der Dramatiker|die Dramatiker|dramatik|Václav Havel war auch Dramatiker.
+der Lyriker|die Lyriker|lyrik, básník|Rilke ist ein bedeutender Lyriker.
+der Romancier|die Romanciers|romanopisec|Thomas Mann war ein großer Romancier.
+das Pseudonym|die Pseudonyme|pseudonym|Sie schreibt unter einem Pseudonym.
+das Debüt|die Debüts|debut|Ihr Debüt wurde von der Kritik gefeiert.
+das Manuskript|die Manuskripte|rukopis|Der Verlag hat das Manuskript abgelehnt.
+die Erstausgabe|die Erstausgaben|první vydání|Die Erstausgabe ist heute sehr wertvoll.
+die Auflage|die Auflagen|náklad, vydání|Das Buch ist in der fünften Auflage erschienen.
+die Übersetzung|die Übersetzungen|překlad|Die Übersetzung ins Tschechische ist gelungen.
+der Übersetzer|die Übersetzer|překladatel|Der Übersetzer hat den Stil gut getroffen.
+das Original|die Originale|originál|Ich lese das Buch lieber im Original.
+der Klappentext|die Klappentexte|text na obálce|Der Klappentext macht neugierig.
+das Nachwort|die Nachworte|doslov|Im Nachwort erklärt der Autor seine Absicht.
+das Buchcover|die Buchcover|obálka knihy|Das Buchcover ist sehr auffällig.
+der Literaturpreis|die Literaturpreise|literární cena|Sie hat den wichtigsten Literaturpreis gewonnen.
+der Literaturnobelpreis|-|Nobelova cena za literaturu|Hermann Hesse erhielt den Literaturnobelpreis.
+die Buchmesse|die Buchmessen|knižní veletrh|Die Frankfurter Buchmesse ist die größte der Welt.
+die Bestsellerliste|die Bestsellerlisten|žebříček bestsellerů|Das Buch steht seit Wochen auf der Bestsellerliste.
+der Leser|die Leser|čtenář|Der Roman hat viele Leser begeistert.
+die Leseprobe|die Leseproben|ukázka z knihy|Auf der Website gibt es eine Leseprobe.
+der Erzählstil|die Erzählstile|vypravěčský styl|Ihr Erzählstil ist sehr bildhaft.
+die Erzählperspektive|die Erzählperspektiven|vypravěčská perspektiva|Die Erzählperspektive wechselt oft.
+der allwissende Erzähler|-|vševědoucí vypravěč|Der allwissende Erzähler kennt alle Gedanken.
+der innere Monolog|die inneren Monologe|vnitřní monolog|Der Roman besteht fast nur aus inneren Monologen.
+die Rückblende|die Rückblenden|retrospektiva|In einer Rückblende erfahren wir die Vorgeschichte.
+der Handlungsstrang|die Handlungsstränge|dějová linie|Der Roman hat drei Handlungsstränge.
+der Schauplatz|die Schauplätze|místo děje|Schauplatz des Romans ist Prag.
+die Zeit der Handlung|-|doba děje|Die Zeit der Handlung ist das Jahr 1968.
+der Protagonist|die Protagonisten|protagonista|Der Protagonist ist ein junger Arzt.
+der Antagonist|die Antagonisten|antagonista|Der Antagonist will die Stadt zerstören.
+der Held|die Helden|hrdina|Der Held rettet am Ende die Prinzessin.
+der Antiheld|die Antihelden|antihrdina|Der Antiheld ist faul und egoistisch.
+die Charakterisierung|die Charakterisierungen|charakteristika postavy|Schreibe eine Charakterisierung der Hauptfigur.
+die Figurenkonstellation|die Figurenkonstellationen|vztahy postav|Die Figurenkonstellation ist sehr komplex.
+der Konflikt|die Konflikte|konflikt|Der zentrale Konflikt ist zwischen Vater und Sohn.
+die Wendung|die Wendungen|zvrat|Die Geschichte nimmt eine überraschende Wendung.
+die Pointe|die Pointen|pointa|Die Pointe kommt ganz am Ende.
+das Happy End|die Happy Ends|šťastný konec|Der Film hat ein Happy End.
+der Spannungsbogen|die Spannungsbögen|napětí (oblouk)|Der Spannungsbogen ist gut aufgebaut.
+die Symbolik|-|symbolika|Die Symbolik der Farben ist wichtig.
+das Symbol|die Symbole|symbol|Die Taube ist ein Symbol des Friedens.
+der Vergleich|die Vergleiche|přirovnání|Er verwendet viele Vergleiche.
+die Personifikation|die Personifikationen|personifikace|Der lachende Mond ist eine Personifikation.
+die Ironie|-|ironie|Der Text ist voller Ironie.
+ironisch|ironischer, am ironischsten|ironický|Das war ironisch gemeint.
+die Satire|die Satiren|satira|Die Satire kritisiert die Politik.
+satirisch|-|satirický|Er schreibt satirische Texte.
+die Allegorie|die Allegorien|alegorie|Die Geschichte ist eine Allegorie auf die Diktatur.
+die Groteske|die Grotesken|groteska|Kafkas Texte haben oft etwas Groteskes.
+absurd|absurder, am absurdesten|absurdní|Das absurde Theater zeigt eine sinnlose Welt.
+das Leitmotiv|die Leitmotive|leitmotiv|Das Wasser ist ein Leitmotiv im Roman.
+das Versmaß|die Versmaße|metrum|Das Gedicht hat ein regelmäßiges Versmaß.
+der Rhythmus|die Rhythmen|rytmus|Der Rhythmus des Gedichts ist sehr musikalisch.
+das lyrische Ich|-|lyrický subjekt|Das lyrische Ich spricht über seine Einsamkeit.
+die Gedichtinterpretation|die Gedichtinterpretationen|interpretace básně|In der Prüfung schreiben wir eine Gedichtinterpretation.
+die Textanalyse|die Textanalysen|rozbor textu|Die Textanalyse dauert zwei Stunden.
+die Literaturgeschichte|-|dějiny literatury|In der Literaturgeschichte lernt man die Epochen.
+die Klassik|-|klasicismus (Výmar)|Goethe und Schiller sind Vertreter der Weimarer Klassik.
+der Sturm und Drang|-|Sturm und Drang (Bouře a vzdor)|Der junge Goethe gehörte zum Sturm und Drang.
+der Realismus|-|realismus|Fontane ist ein Autor des Realismus.
+der Naturalismus|-|naturalismus|Der Naturalismus zeigt das Elend der Armen.
+die Moderne|-|moderna|In der Moderne wurden neue Formen ausprobiert.
+die Nachkriegsliteratur|-|poválečná literatura|Böll ist ein Autor der Nachkriegsliteratur.
+die Exilliteratur|-|exilová literatura|Viele Autoren schrieben während der NS-Zeit Exilliteratur.
+die Gegenwartsliteratur|-|současná literatura|Im Seminar lesen wir Gegenwartsliteratur.
+der Klassiker|die Klassiker|klasik, klasické dílo|Faust ist ein Klassiker der deutschen Literatur.
+der Kanon|-|kánon|Das Buch gehört zum literarischen Kanon.
+die bildende Kunst|-|výtvarné umění|Malerei und Bildhauerei gehören zur bildenden Kunst.
+der Maler|die Maler|malíř|Der Maler arbeitet an einem großen Bild.
+der Bildhauer|die Bildhauer|sochař|Der Bildhauer arbeitet mit Marmor.
+die Statue|die Statuen|socha|Auf dem Platz steht eine Statue des Königs.
+die Plastik|die Plastiken|plastika (socha)|Die Plastik ist aus Bronze.
+die Zeichnung|die Zeichnungen|kresba|Die Zeichnung ist mit Bleistift gemacht.
+das Aquarell|die Aquarelle|akvarel|Sie malt Landschaften in Aquarell.
+die Radierung|die Radierungen|lept|Rembrandts Radierungen sind berühmt.
+der Holzschnitt|die Holzschnitte|dřevoryt|Dürer war ein Meister des Holzschnitts.
+das Fresko|die Fresken|freska|Die Fresken in der Kirche sind 500 Jahre alt.
+das Mosaik|die Mosaike|mozaika|Der Boden ist mit einem Mosaik verziert.
+die Collage|die Collagen|koláž|Die Künstlerin macht Collagen aus Zeitungen.
+die Installation|die Installationen|instalace|Die Installation füllt den ganzen Raum.
+die Performance|die Performances|performance|Die Performance dauerte zwölf Stunden.
+die Fotografie|die Fotografien|fotografie|Die Ausstellung zeigt Fotografien aus den 60er-Jahren.
+die Videokunst|-|videoart|Videokunst ist seit den 70er-Jahren populär.
+die Konzeptkunst|-|konceptuální umění|Bei der Konzeptkunst ist die Idee wichtiger als das Objekt.
+die Gegenwartskunst|-|současné umění|Das Museum zeigt Gegenwartskunst.
+die moderne Kunst|-|moderní umění|Viele verstehen moderne Kunst nicht.
+der Impressionismus|-|impresionismus|Monet ist der bekannteste Maler des Impressionismus.
+der Kubismus|-|kubismus|Picasso begründete den Kubismus.
+der Surrealismus|-|surrealismus|Dalí ist ein Vertreter des Surrealismus.
+das Bauhaus|-|Bauhaus|Das Bauhaus prägte Design und Architektur.
+der Jugendstil|-|secese|Viele Häuser in Prag sind im Jugendstil gebaut.
+die Renaissance|-|renesance|In der Renaissance entdeckte man die Antike neu.
+die Antike|-|antika|Die Statue stammt aus der Antike.
+das Mittelalter|-|středověk|Die Burg stammt aus dem Mittelalter.
+die Komposition|die Kompositionen|kompozice|Die Komposition des Bildes ist harmonisch.
+die Perspektive|die Perspektiven|perspektiva|Der Maler spielt mit der Perspektive.
+der Vordergrund|-|popředí|Im Vordergrund sieht man einen Baum.
+der Hintergrund|die Hintergründe|pozadí|Im Hintergrund sind Berge.
+die Farbgebung|-|barevnost|Die Farbgebung ist sehr düster.
+der Kontrast|die Kontraste|kontrast|Der Kontrast zwischen Hell und Dunkel ist stark.
+das Licht und der Schatten|-|světlo a stín|Der Maler arbeitet mit Licht und Schatten.
+die Technik|die Techniken|technika|Welche Technik hat die Künstlerin verwendet?
+das Atelier|die Ateliers|ateliér|Der Künstler arbeitet in seinem Atelier.
+die Staffelei|die Staffeleien|malířský stojan|Die Leinwand steht auf der Staffelei.
+der Pinsel|die Pinsel|štětec|Sie malt mit einem feinen Pinsel.
+die Palette|die Paletten|paleta|Auf der Palette mischt er die Farben.
+der Rahmen|die Rahmen|rám|Das Bild hat einen goldenen Rahmen.
+das Selbstporträt|die Selbstporträts|autoportrét|Van Gogh malte viele Selbstporträts.
+der Akt|die Akte|akt|Der Maler ist für seine Akte bekannt.
+die Fälschung|die Fälschungen|padělek|Das Bild entpuppte sich als Fälschung.
+echt|-|pravý|Ist das Gemälde echt?
+der Kunsthändler|die Kunsthändler|obchodník s uměním|Der Kunsthändler verkaufte das Bild für Millionen.
+die Auktion|die Auktionen|aukce|Das Bild wurde auf einer Auktion versteigert.
+versteigern|versteigerte, hat versteigert|vydražit|Das Gemälde wurde für zehn Millionen versteigert.
+der Kunstmarkt|-|trh s uměním|Der Kunstmarkt boomt.
+der Kunstkritiker|die Kunstkritiker|výtvarný kritik|Der Kunstkritiker lobte die Ausstellung.
+die Kunstgeschichte|-|dějiny umění|Sie studiert Kunstgeschichte.
+der Kunsthistoriker|die Kunsthistoriker|historik umění|Der Kunsthistoriker datiert das Bild auf 1520.
+das Kunstverständnis|-|porozumění umění|Für dieses Werk braucht man Kunstverständnis.
+die Ästhetik|-|estetika|Die Ästhetik des Bildes ist ungewöhnlich.
+ästhetisch|-|estetický|Das Gebäude ist ästhetisch gelungen.
+ausdrucksstark|ausdrucksstärker, am ausdrucksstärksten|výrazný|Die Farben sind sehr ausdrucksstark.
+die Ausdruckskraft|-|výrazová síla|Die Ausdruckskraft des Bildes ist enorm.
+das Talent|die Talente|talent|Sie hat großes künstlerisches Talent.
+künstlerisch|-|umělecký|Sein künstlerisches Werk ist vielseitig.
+schöpferisch|-|tvůrčí|Er ist ein schöpferischer Mensch.
+die Kreativität|-|kreativita|Kreativität kann man trainieren.
+die Muse|die Musen|múza|Sie war seine Muse.
+das Gesamtwerk|-|celé dílo|Das Gesamtwerk umfasst 300 Gemälde.
+das Frühwerk|die Frühwerke|rané dílo|Das Frühwerk des Malers ist eher klassisch.
+das Spätwerk|die Spätwerke|pozdní dílo|Im Spätwerk wird sein Stil abstrakter.
+die Retrospektive|die Retrospektiven|retrospektiva|Das Museum zeigt eine Retrospektive der Künstlerin.
+die Leihgabe|die Leihgaben|zápůjčka|Das Bild ist eine Leihgabe aus Paris.
+die Kunsthalle|die Kunsthallen|výstavní síň|In der Kunsthalle läuft eine neue Ausstellung.
+die Finissage|die Finissagen|ukončení výstavy|Zur Finissage kommt die Künstlerin persönlich.
+der Schriftstellerverband|die Schriftstellerverbände|svaz spisovatelů|Er ist Mitglied im Schriftstellerverband.
+die Schreibblockade|die Schreibblockaden|tvůrčí blok|Seit Monaten hat sie eine Schreibblockade.
+das Lesepublikum|-|čtenářská veřejnost|Das Buch hat ein großes Lesepublikum gefunden.
+die Lesereise|die Lesereisen|autorské čtení na turné|Die Autorin ist auf Lesereise durch Deutschland.
+die Buchhandlung|die Buchhandlungen|knihkupectví|In der Buchhandlung gibt es eine Lesung.
+der Buchhändler|die Buchhändler|knihkupec|Der Buchhändler empfahl mir den Roman.
+das E-Book|die E-Books|e-kniha|Im Urlaub lese ich E-Books.
+die gebundene Ausgabe|die gebundenen Ausgaben|vázané vydání|Die gebundene Ausgabe ist teurer.
+das Hörspiel|die Hörspiele|rozhlasová hra|Kinder hören gern Hörspiele.
+die Dichtung|die Dichtungen|básnictví, poezie|Die Dichtung der Romantik ist sehr gefühlvoll.
+dichten|dichtete, hat gedichtet|básnit|Schon als Kind hat sie gedichtet.
+reimen|reimte, hat gereimt|rýmovat|Herz reimt sich auf Schmerz.
+die Märchenfigur|die Märchenfiguren|pohádková postava|Rotkäppchen ist eine bekannte Märchenfigur.
+`);
 X('veda', `
 der Forscher|die Forscher|výzkumník|Forscher haben ein neues Virus entdeckt.
 das Forschungsergebnis|die Forschungsergebnisse|výsledek výzkumu|Die Forschungsergebnisse werden nächste Woche veröffentlicht.
