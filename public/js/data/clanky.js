@@ -15,7 +15,7 @@
 <p>Duolingo a podobné aplikace jsou skvělé na každodenní návyk. Lekce trvá pár minut, aplikace tě hlídá sérií dní a slovíčka opakuje. Hodí se hlavně na začátek a na udržení kontaktu s jazykem.</p>
 <p>Slabší bývá vysvětlení gramatiky. Naučíš se věty, ale často nevíš, proč je tam zrovna <i>den</i> a ne <i>der</i>. U němčiny, kde jsou pády, členy a slovosled, to brzy začne chybět.</p>
 <h2>Weby s gramatikou vysvětlenou česky</h2>
-<p>Tady dává smysl <a href="/gramatika">LangFanatic</a>: každé téma je vysvětlené česky, s tabulkou, příklady a hned s cvičením. Je tu přes 5 500 <a href="/slovicka">slovíček podle témat</a> s výslovností, <a href="/situace">dialogy ze života</a> a <a href="/testy">testy jako u maturity</a>. Je to zdarma a jde to v mobilu i v počítači.</p>
+<p>Tady dává smysl <a href="/gramatika">LangFanatic</a>: každé téma je vysvětlené česky, s tabulkou, příklady a hned s cvičením. Je tu přes 17 000 <a href="/slovicka">slovíček podle témat</a> s výslovností, <a href="/situace">dialogy ze života</a> a <a href="/testy">testy jako u maturity</a>. Je to zdarma a jde to v mobilu i v počítači.</p>
 <h2>Videa, seriály a podcasty</h2>
 <p>Od úrovně A2 pomáhá poslouchat. Krátká videa s titulky, německé seriály nebo podcasty pro studenty. Nejde o to rozumět všemu, ale zvyknout si na rychlost a melodii jazyka.</p>
 <h2>Doučování a mluvení</h2>
@@ -27,7 +27,7 @@
   A({
     id: 'alternativa-k-duolingu',
     title: 'Alternativa k Duolingu pro Čechy: němčina vysvětlená česky',
-    desc: 'Hledáš alternativu k Duolingu na němčinu? LangFanatic je zdarma, vysvětluje gramatiku česky, má 5 500+ slovíček s výslovností, hry, testy jako u maturity a doučování.',
+    desc: 'Hledáš alternativu k Duolingu na němčinu? LangFanatic je zdarma, vysvětluje gramatiku česky, má 17 000+ slovíček s výslovností, hry, testy jako u maturity a doučování.',
     lead: 'Duolingo je fajn na návyk, ale u němčiny lidi často narazí na gramatiku. Pokud chceš rozumět tomu, proč se co říká, zkus to jinak.',
     html: `
 <h2>Proč lidi hledají něco jiného</h2>
@@ -35,7 +35,7 @@
 <h2>Co najdeš na LangFanatic</h2>
 <ul>
 <li><a href="/gramatika">Gramatika A1 až B2</a> česky: členy, pády, perfektum, slovosled, vedlejší věty a další, vždy s tabulkou a cvičením.</li>
-<li><a href="/slovicka">Přes 5 500 slovíček</a> v 90 tématech s výslovností a kartičkami.</li>
+<li><a href="/slovicka">Přes 17 000 slovíček</a> v 90 tématech s výslovností a kartičkami.</li>
 <li><a href="/situace">Situace ze života</a>: u doktora, na úřadě, v práci, v restauraci.</li>
 <li><a href="/hry">Hry</a>: pexeso, der/die/das na čas a slovní fotbal proti počítači, se žebříčkem.</li>
 <li><a href="/testy">Didaktické testy</a> s poslechem a vyhodnocením a <a href="/materialy">PDF učebnice</a> ke stažení.</li>
@@ -74,7 +74,7 @@
 <h2>Co se dá zdarma naučit online</h2>
 <ul>
 <li><b>Gramatika</b>: na LangFanatic je 59 témat od A1 do B2, česky a s cvičením. <a href="/gramatika">Přehled gramatiky</a></li>
-<li><b>Slovíčka</b>: přes 5 500 slov podle témat, s výslovností a kartičkami. <a href="/slovicka">Slovíčka</a></li>
+<li><b>Slovíčka</b>: přes 17 000 slov podle témat, s výslovností a kartičkami. <a href="/slovicka">Slovíčka</a></li>
 <li><b>Dialogy</b>: situace ze života, které si můžeš pustit nahlas. <a href="/situace">Situace</a></li>
 <li><b>Procvičování</b>: náhodné testy, opakování chyb a <a href="/slovesa">tabulka sloves</a>.</li>
 <li><b>Hry</b>: <a href="/hry">pexeso, členy na čas a slovní fotbal</a>.</li>
