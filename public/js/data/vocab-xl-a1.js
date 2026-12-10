@@ -1408,3 +1408,422 @@ das Gemüse dünsten|dünstete, hat gedünstet|dusit zeleninu|Ich dünste das Ge
 die Gemüsebrühe|-|zeleninový vývar|Ich koche Gemüsebrühe.
 der Fruchtsaft|die Fruchtsäfte|ovocná šťáva|Fruchtsaft hat viel Zucker.
 `);
+X('pozdravy', `
+Hi!|-|Ahoj!|Hi, Anna!
+Hallo, wie geht's?|-|Ahoj, jak se máš?|Hallo, Tom, wie geht's?
+Na, wie geht's?|-|Tak co, jak to jde?|Na, wie geht's dir?
+Was geht?|-|Co je? (hovor.)|Hey, was geht?
+Guten Morgen, Frau Müller!|-|Dobré ráno, paní Müllerová!|Guten Morgen, Frau Müller!
+Guten Tag, Herr Schmidt!|-|Dobrý den, pane Schmidte!|Guten Tag, Herr Schmidt!
+Morgen!|-|Dobré ráno! (krátce)|Morgen, Kollegen!
+Tag!|-|Dobrý den! (krátce)|Tag, Herr Meier!
+Tschau!|-|Čau!|Tschau, bis morgen!
+Ciao!|-|Čau!|Ciao, Leute!
+Mach's gut!|-|Měj se!|Mach's gut, bis bald!
+Machen Sie es gut!|-|Mějte se dobře!|Auf Wiedersehen, machen Sie es gut!
+Bis gleich!|-|Za chvíli!|Ich hole Kaffee, bis gleich!
+Bis Montag!|-|Do pondělí!|Schönes Wochenende, bis Montag!
+Bis zum nächsten Mal!|-|Příště na viděnou!|Danke, bis zum nächsten Mal!
+Auf Wiederhören!|-|Na slyšenou!|Danke für Ihren Anruf, auf Wiederhören!
+Grüß dich!|-|Nazdar!|Grüß dich, Peter!
+Servus!|-|Servus! (ahoj, na shledanou)|Servus, wie geht's?
+Hallo, ich bin …|-|Ahoj, já jsem…|Hallo, ich bin Jana.
+Ich bin neu hier.|-|Jsem tu nový.|Hallo, ich bin neu hier.
+Wer bist du?|-|Kdo jsi?|Hallo, wer bist du?
+Wer sind Sie?|-|Kdo jste?|Entschuldigung, wer sind Sie?
+Das ist mein Freund.|-|To je můj kamarád.|Das ist mein Freund Martin.
+Das ist meine Frau.|-|To je moje žena.|Darf ich vorstellen? Das ist meine Frau.
+Freut mich, dich kennenzulernen.|-|Rád tě poznávám.|Freut mich, dich kennenzulernen!
+Sehr erfreut.|-|Velmi mě těší.|Sehr erfreut, Frau Weber.
+Ganz meinerseits.|-|Mě také.|Freut mich! – Ganz meinerseits.
+Wie ist Ihr Name?|-|Jak se jmenujete?|Wie ist Ihr Name, bitte?
+Wie ist dein Name?|-|Jak se jmenuješ?|Wie ist dein Name?
+Mein Vorname ist …|-|Mé křestní jméno je…|Mein Vorname ist Petr.
+Mein Nachname ist …|-|Mé příjmení je…|Mein Nachname ist Dvořák.
+Woher kommen Sie?|-|Odkud jste?|Woher kommen Sie?
+Ich komme aus Tschechien.|-|Jsem z Česka.|Ich komme aus Tschechien.
+Ich wohne in …|-|Bydlím v…|Ich wohne in Prag.
+Wo wohnen Sie?|-|Kde bydlíte?|Wo wohnen Sie?
+Welche Sprachen sprichst du?|-|Jakými jazyky mluvíš?|Welche Sprachen sprichst du?
+Ich spreche Tschechisch.|-|Mluvím česky.|Ich spreche Tschechisch und Englisch.
+Ich lerne Deutsch.|-|Učím se německy.|Ich lerne seit einem Jahr Deutsch.
+Was machst du?|-|Co děláš?|Was machst du beruflich?
+Ich bin Student.|-|Jsem student.|Ich bin Student in Brno.
+Wie geht es dir?|-|Jak se máš?|Wie geht es dir heute?
+Mir geht es gut.|-|Mám se dobře.|Danke, mir geht es gut.
+Super!|-|Super!|Wie geht's? – Super!
+Es geht.|-|Ujde to.|Wie geht's? – Es geht.
+Ganz gut.|-|Docela dobře.|Mir geht es ganz gut.
+Nicht schlecht.|-|Není to špatné.|Wie geht's? – Nicht schlecht.
+Schlecht.|-|Špatně.|Mir geht es heute schlecht.
+Ich bin müde.|-|Jsem unavený.|Ich bin heute sehr müde.
+Ich bin krank.|-|Jsem nemocný.|Ich bin leider krank.
+Und selbst?|-|A ty? (hovor.)|Gut, und selbst?
+Danke, gut.|-|Díky, dobře.|Wie geht's? – Danke, gut.
+Danke schön!|-|Děkuji pěkně!|Danke schön für die Hilfe!
+Danke sehr!|-|Děkuji moc!|Danke sehr!
+Tausend Dank!|-|Tisíceré díky!|Tausend Dank für alles!
+Danke für alles!|-|Díky za všechno!|Danke für alles, du bist super!
+Nichts zu danken.|-|Není zač.|Danke! – Nichts zu danken.
+Gerne!|-|Rádo se stalo!|Danke! – Gerne!
+Keine Ursache.|-|Není zač.|Vielen Dank! – Keine Ursache.
+Bitte sehr.|-|Prosím (podávám).|Hier ist Ihr Kaffee. – Danke. – Bitte sehr.
+Entschuldigen Sie!|-|Promiňte!|Entschuldigen Sie, wo ist der Bahnhof?
+Entschuldige!|-|Promiň!|Entschuldige, ich bin zu spät.
+Sorry!|-|Sorry!|Sorry, das war ein Fehler.
+Verzeihung!|-|Pardon!|Verzeihung, ist hier frei?
+Das macht nichts.|-|To nevadí.|Entschuldigung! – Das macht nichts.
+Alles gut.|-|To je v pořádku.|Entschuldigung! – Alles gut.
+Schade!|-|Škoda!|Du kannst nicht kommen? Schade!
+Wie schön!|-|Jak hezké!|Du kommst? Wie schön!
+Toll!|-|Skvělé!|Du hast Urlaub? Toll!
+Na klar!|-|No jasně!|Kommst du mit? – Na klar!
+Gute Idee!|-|Dobrý nápad!|Wir gehen ins Kino? Gute Idee!
+Einverstanden!|-|Souhlasím!|Um acht? Einverstanden!
+Ich weiß es nicht.|-|Nevím.|Wo ist er? – Ich weiß es nicht.
+Ich verstehe.|-|Rozumím.|Ah, ich verstehe.
+Noch einmal, bitte.|-|Ještě jednou, prosím.|Noch einmal, bitte, langsam.
+Was heißt das auf Deutsch?|-|Jak se to řekne německy?|Was heißt das auf Deutsch?
+Wie sagt man …?|-|Jak se řekne…?|Wie sagt man „ahoj“ auf Deutsch?
+Ich habe eine Frage.|-|Mám otázku.|Entschuldigung, ich habe eine Frage.
+Darf ich?|-|Smím?|Darf ich mich setzen?
+Bitte, setzen Sie sich.|-|Posaďte se, prosím.|Kommen Sie herein, bitte setzen Sie sich.
+Herein!|-|Dále!|Es klopft. – Herein!
+Kommen Sie herein!|-|Pojďte dál!|Guten Tag, kommen Sie herein!
+Wie war dein Tag?|-|Jaký byl tvůj den?|Hallo Schatz, wie war dein Tag?
+Wie war das Wochenende?|-|Jaký byl víkend?|Wie war das Wochenende?
+Lange nicht gesehen!|-|Dlouho jsme se neviděli!|Hallo Paul, lange nicht gesehen!
+Schön, dich zu sehen!|-|Rád tě vidím!|Schön, dich zu sehen!
+Schön, Sie zu sehen!|-|Rád vás vidím!|Guten Tag, schön, Sie zu sehen!
+Grüße an …|-|Pozdravuj…|Grüße an deine Eltern!
+Viele Grüße!|-|Mnoho pozdravů!|Viele Grüße aus Berlin!
+Liebe Grüße!|-|Srdečné pozdravy!|Liebe Grüße, Anna
+Schöne Ferien!|-|Hezké prázdniny!|Tschüss und schöne Ferien!
+Schönen Urlaub!|-|Hezkou dovolenou!|Schönen Urlaub in Italien!
+Schönen Abend!|-|Hezký večer!|Tschüss, schönen Abend!
+Gute Fahrt!|-|Šťastnou cestu! (autem)|Gute Fahrt und bis bald!
+Pass auf dich auf!|-|Dávej na sebe pozor!|Tschüss, pass auf dich auf!
+Viel Erfolg!|-|Hodně úspěchů!|Viel Erfolg bei der Prüfung!
+Toi, toi, toi!|-|Držím palce!|Morgen ist die Prüfung? Toi, toi, toi!
+Ich drücke dir die Daumen!|-|Držím ti palce!|Ich drücke dir die Daumen!
+Frohe Ostern!|-|Veselé Velikonoce!|Frohe Ostern, liebe Familie!
+Guten Rutsch!|-|Šťastný nový rok! (před Silvestrem)|Tschüss und guten Rutsch!
+Frohes neues Jahr!|-|Šťastný nový rok!|Frohes neues Jahr!
+Alles Gute zum Geburtstag!|-|Vše nejlepší k narozeninám!|Alles Gute zum Geburtstag!
+Herzlich willkommen in …|-|Vítejte v…|Herzlich willkommen in Prag!
+du|-|ty|Wie heißt du?
+Sie|-|vy (vykání)|Wie heißen Sie?
+duzen|duzte, hat geduzt|tykat|Wir duzen uns.
+siezen|siezte, hat gesiezt|vykat|Den Chef siezen wir.
+Wollen wir uns duzen?|-|Budeme si tykat?|Wollen wir uns duzen? Ich bin Max.
+die Begrüßung|die Begrüßungen|pozdrav, uvítání|Die Begrüßung war sehr herzlich.
+begrüßen|begrüßte, hat begrüßt|přivítat|Der Lehrer begrüßt die Schüler.
+sich verabschieden|verabschiedete sich, hat sich verabschiedet|rozloučit se|Wir verabschieden uns.
+die Hand geben|gab, hat gegeben|podat ruku|Er gibt mir die Hand.
+umarmen|umarmte, hat umarmt|obejmout|Sie umarmt ihre Freundin.
+winken|winkte, hat gewinkt|mávat|Das Kind winkt.
+Hallo, Leute!|-|Ahoj, lidi!|Hallo, Leute, wie geht's?
+Moin moin!|-|Ahoj! (severní Německo)|Moin moin, Hamburg!
+Grüezi!|-|Dobrý den! (Švýcarsko)|Grüezi, wie geht es Ihnen?
+Hallo, alle zusammen!|-|Ahoj všichni!|Hallo, alle zusammen!
+Sehr geehrte Frau …|-|Vážená paní…|Sehr geehrte Frau Weber, …
+Sehr geehrter Herr …|-|Vážený pane…|Sehr geehrter Herr Braun, …
+Mit freundlichen Grüßen|-|S pozdravem|Mit freundlichen Grüßen, Jan Novák
+Wir sehen uns!|-|Uvidíme se!|Tschüss, wir sehen uns morgen!
+`);
+X('rodina', `
+die Großfamilie|die Großfamilien|velká rodina|Wir sind eine Großfamilie.
+die Kleinfamilie|die Kleinfamilien|malá rodina|Wir sind eine Kleinfamilie.
+die Mutter von|-|matka (koho)|Das ist die Mutter von Tom.
+der Vater von|-|otec (koho)|Das ist der Vater von Lisa.
+die Mutti|-|maminka|Mutti, komm mal!
+der Vati|-|tatínek|Vati arbeitet heute.
+das Elternteil|die Elternteile|rodič|Ein Elternteil muss unterschreiben.
+alleinerziehend|-|samoživitel|Sie ist alleinerziehend.
+die Alleinerziehende|die Alleinerziehenden|samoživitelka|Sie ist Alleinerziehende mit zwei Kindern.
+die Halbschwester|die Halbschwestern|nevlastní sestra|Ich habe eine Halbschwester.
+der Halbbruder|die Halbbrüder|nevlastní bratr|Mein Halbbruder wohnt in Wien.
+der Stiefsohn|die Stiefsöhne|nevlastní syn|Sein Stiefsohn ist zehn.
+die Stieftochter|die Stieftöchter|nevlastní dcera|Ihre Stieftochter ist sehr nett.
+der Schwiegersohn|die Schwiegersöhne|zeť|Der Schwiegersohn hilft im Garten.
+die Schwiegertochter|die Schwiegertöchter|snacha|Die Schwiegertochter kocht gut.
+die Schwiegereltern|-|tchán a tchyně|Am Sonntag besuchen wir die Schwiegereltern.
+der Urenkel|die Urenkel|pravnuk|Oma hat schon einen Urenkel.
+die Enkelkinder|-|vnoučata|Opa spielt mit den Enkelkindern.
+das Enkelkind|die Enkelkinder|vnouče|Das Enkelkind ist zwei Jahre alt.
+der Zwillingsbruder|die Zwillingsbrüder|bratr dvojče|Mein Zwillingsbruder sieht aus wie ich.
+die Zwillingsschwester|die Zwillingsschwestern|sestra dvojče|Sie hat eine Zwillingsschwester.
+der ältere Bruder|-|starší bratr|Mein älterer Bruder ist 30.
+die jüngere Schwester|-|mladší sestra|Meine jüngere Schwester geht noch zur Schule.
+der große Bruder|-|velký (starší) bratr|Mein großer Bruder hilft mir.
+die kleine Schwester|-|malá (mladší) sestra|Meine kleine Schwester ist fünf.
+das älteste Kind|-|nejstarší dítě|Ich bin das älteste Kind.
+das jüngste Kind|-|nejmladší dítě|Mein Bruder ist das jüngste Kind.
+der Familienname|die Familiennamen|příjmení|Unser Familienname ist Novák.
+der Familienstand|-|rodinný stav|Wie ist Ihr Familienstand?
+das Familienmitglied|die Familienmitglieder|člen rodiny|Wir haben fünf Familienmitglieder.
+der Verwandte|die Verwandten|příbuzný|Am Wochenende besuchen uns Verwandte.
+verwandt|-|příbuzný (adj.)|Wir sind nicht verwandt.
+die Familienfeier|die Familienfeiern|rodinná oslava|Am Samstag ist eine Familienfeier.
+das Familientreffen|die Familientreffen|rodinné setkání|Zum Familientreffen kommen 30 Leute.
+der Familienurlaub|-|rodinná dovolená|Der Familienurlaub geht ans Meer.
+der Familienausflug|die Familienausflüge|rodinný výlet|Am Sonntag machen wir einen Familienausflug.
+die Familie besuchen|besuchte, hat besucht|navštívit rodinu|Ich besuche meine Familie in Brno.
+haben|hatte, hat gehabt|mít|Ich habe zwei Brüder.
+Hast du Geschwister?|-|Máš sourozence?|Hast du Geschwister? – Ja, eine Schwester.
+Hast du Kinder?|-|Máš děti?|Hast du Kinder? – Nein.
+Wie viele Kinder haben Sie?|-|Kolik máte dětí?|Wie viele Kinder haben Sie? – Drei.
+Ich habe keine Geschwister.|-|Nemám sourozence.|Ich habe keine Geschwister.
+Ich bin Einzelkind.|-|Jsem jedináček.|Ich bin Einzelkind.
+Wie heißt deine Mutter?|-|Jak se jmenuje tvoje máma?|Wie heißt deine Mutter?
+Wie alt ist dein Bruder?|-|Kolik let je tvému bratrovi?|Wie alt ist dein Bruder?
+mein|-|můj|Das ist mein Vater.
+meine|-|moje|Das ist meine Mutter.
+dein|-|tvůj|Ist das dein Bruder?
+sein|-|jeho|Das ist sein Sohn.
+ihr|-|její; jejich|Das ist ihre Tochter.
+unser|-|náš|Das ist unser Haus.
+euer|-|váš|Ist das euer Hund?
+das Haustier|die Haustiere|domácí mazlíček|Wir haben ein Haustier.
+der Hund|die Hunde|pes|Unser Hund heißt Bello.
+die Katze|die Katzen|kočka|Die Katze gehört zur Familie.
+wohnen bei|wohnte, hat gewohnt|bydlet u|Ich wohne noch bei meinen Eltern.
+zusammenwohnen|wohnte zusammen, hat zusammengewohnt|bydlet spolu|Wir wohnen zusammen.
+zusammenleben|lebte zusammen, hat zusammengelebt|žít spolu|Sie leben seit fünf Jahren zusammen.
+sich verlieben|verliebte sich, hat sich verliebt|zamilovat se|Sie haben sich verliebt.
+sich trennen|trennte sich, hat sich getrennt|rozejít se|Meine Eltern haben sich getrennt.
+sich scheiden lassen|ließ sich scheiden, hat sich scheiden lassen|rozvést se|Sie lassen sich scheiden.
+die Scheidung|die Scheidungen|rozvod|Nach der Scheidung wohnt er allein.
+ein Kind bekommen|bekam, hat bekommen|mít dítě (narodit se)|Sie bekommt im Mai ein Kind.
+die Geburt|die Geburten|porod, narození|Die Geburt war im Krankenhaus.
+erziehen|erzog, hat erzogen|vychovávat|Sie erziehen die Kinder streng.
+die Erziehung|-|výchova|Die Erziehung ist nicht leicht.
+aufpassen auf|passte auf, hat aufgepasst|hlídat|Oma passt auf die Kinder auf.
+der Babysitter|die Babysitter|chůva|Heute kommt der Babysitter.
+spielen mit|spielte, hat gespielt|hrát si s|Papa spielt mit dem Sohn.
+helfen|half, hat geholfen|pomáhat|Die Kinder helfen der Mutter.
+besuchen|besuchte, hat besucht|navštívit|Wir besuchen Oma.
+anrufen|rief an, hat angerufen|zavolat|Ich rufe meine Mutter an.
+vermissen|vermisste, hat vermisst|stýskat se|Ich vermisse meine Familie.
+streiten|stritt, hat gestritten|hádat se|Die Geschwister streiten oft.
+sich vertragen|vertrug sich, hat sich vertragen|snášet se|Wir vertragen uns gut.
+der Streit|-|hádka|In der Familie gibt es manchmal Streit.
+die Liebe|-|láska|Die Liebe ist wichtig.
+der Schatz|die Schätze|miláček|Hallo, Schatz!
+der Liebling|die Lieblinge|miláček|Komm, Liebling!
+das Ehepaar|die Ehepaare|manželský pár|Das Ehepaar ist seit 40 Jahren verheiratet.
+die Braut|-|nevěsta|Die Braut trägt ein weißes Kleid.
+der Bräutigam|-|ženich|Der Bräutigam ist nervös.
+die Verlobung|-|zasnoubení|Die Verlobung war im Mai.
+die Hochzeit feiern|feierte, hat gefeiert|slavit svatbu|Wir feiern die Hochzeit im Garten.
+der Hochzeitstag|-|výročí svatby|Heute ist unser Hochzeitstag.
+der Ring|die Ringe|prsten|Sie trägt einen Ring.
+schwanger|-|těhotná|Meine Schwester ist schwanger.
+das Familienleben|-|rodinný život|Das Familienleben ist schön.
+die Kinder großziehen|zog groß, hat großgezogen|vychovat děti|Sie hat drei Kinder großgezogen.
+aufwachsen|wuchs auf, ist aufgewachsen|vyrůstat|Ich bin in Ostrava aufgewachsen.
+die Jugend|-|mládí|In meiner Jugend habe ich viel Sport gemacht.
+der Rentner|die Rentner|důchodce|Opa ist Rentner.
+sterben|starb, ist gestorben|zemřít|Mein Großvater ist gestorben.
+tot|-|mrtvý|Mein Opa ist schon tot.
+der Stammbaum|die Stammbäume|rodokmen|Wir malen einen Stammbaum.
+die Generation|die Generationen|generace|Drei Generationen wohnen im Haus.
+die Familie gründen|gründete, hat gegründet|založit rodinu|Sie möchten eine Familie gründen.
+die Mama und der Papa|-|máma a táta|Mama und Papa arbeiten.
+der Sohn von|-|syn (koho)|Er ist der Sohn von Herrn Bauer.
+die Tochter von|-|dcera (koho)|Sie ist die Tochter von Frau Bauer.
+das Patenkind|die Patenkinder|kmotřenec|Mein Patenkind ist drei.
+der Pate|die Paten|kmotr|Mein Onkel ist mein Pate.
+die Patin|die Patinnen|kmotra|Meine Tante ist meine Patin.
+der Mitbewohner|-|spolubydlící|Mein Mitbewohner ist kein Familienmitglied.
+der Lebensgefährte|die Lebensgefährten|druh|Ihr Lebensgefährte heißt Tomáš.
+die Lebensgefährtin|die Lebensgefährtinnen|družka|Er wohnt mit seiner Lebensgefährtin.
+der Ex-Mann|die Ex-Männer|bývalý manžel|Ihr Ex-Mann wohnt in Polen.
+die Ex-Frau|die Ex-Frauen|bývalá manželka|Seine Ex-Frau ist Ärztin.
+das Kinderzimmer teilen|teilte, hat geteilt|sdílet dětský pokoj|Die Brüder teilen das Kinderzimmer.
+die Familie ist mir wichtig|-|rodina je pro mě důležitá|Meine Familie ist mir sehr wichtig.
+groß|-|velký|Unsere Familie ist groß.
+klein|-|malý|Meine Familie ist klein.
+glücklich|-|šťastný|Wir sind eine glückliche Familie.
+ähnlich|-|podobný|Du bist deiner Mutter ähnlich.
+das Waisenkind|die Waisenkinder|sirotek|Das Waisenkind lebt bei der Oma.
+adoptieren|adoptierte, hat adoptiert|adoptovat|Sie haben ein Kind adoptiert.
+die Pflegefamilie|die Pflegefamilien|pěstounská rodina|Das Kind lebt in einer Pflegefamilie.
+der Familienvater|die Familienväter|otec rodiny|Er ist ein guter Familienvater.
+die Hausfrau|die Hausfrauen|žena v domácnosti|Meine Oma war Hausfrau.
+der Hausmann|die Hausmänner|muž v domácnosti|Mein Vater ist Hausmann.
+die Elternzeit|-|rodičovská dovolená|Papa ist in Elternzeit.
+der Kinderwagen|die Kinderwagen|kočárek|Das Baby schläft im Kinderwagen.
+das Kinderbett|die Kinderbetten|dětská postýlka|Das Baby schläft im Kinderbett.
+die Windel|die Windeln|plenka|Das Baby braucht eine neue Windel.
+`);
+X('skola-trida', `
+die Schule|die Schulen|škola|Ich gehe in die Schule.
+in die Schule gehen|ging, ist gegangen|chodit do školy|Mein Sohn geht in die Schule.
+die Grundschule|die Grundschulen|základní škola (1.–4. třída)|Sie geht in die Grundschule.
+das Gymnasium|die Gymnasien|gymnázium|Er geht aufs Gymnasium.
+die Realschule|die Realschulen|reálná škola|Meine Schwester geht auf die Realschule.
+die Sprachschule|die Sprachschulen|jazyková škola|Ich lerne Deutsch in einer Sprachschule.
+der Deutschkurs|die Deutschkurse|kurz němčiny|Der Deutschkurs beginnt um neun.
+der Kurs|die Kurse|kurz|Der Kurs ist am Montag.
+die Klasse|die Klassen|třída|In meiner Klasse sind 20 Schüler.
+die erste Klasse|-|první třída|Mein Sohn ist in der ersten Klasse.
+das Klassenzimmer|-|třída (místnost)|Das Klassenzimmer ist hell.
+der Kursraum|die Kursräume|učebna|Der Kursraum ist im zweiten Stock.
+der Lehrer|die Lehrer|učitel|Der Lehrer erklärt die Grammatik.
+die Lehrerin|die Lehrerinnen|učitelka|Die Lehrerin ist sehr nett.
+der Schüler|die Schüler|žák|Der Schüler macht die Hausaufgaben.
+die Schülerin|die Schülerinnen|žákyně|Die Schülerin liest einen Text.
+der Kursteilnehmer|die Kursteilnehmer|účastník kurzu|Die Kursteilnehmer kommen aus vielen Ländern.
+der Mitschüler|die Mitschüler|spolužák|Mein Mitschüler hilft mir.
+der Klassenkamerad|die Klassenkameraden|spolužák|Er ist mein Klassenkamerad.
+der Direktor|die Direktoren|ředitel|Der Direktor spricht mit den Eltern.
+der Klassenlehrer|die Klassenlehrer|třídní učitel|Unser Klassenlehrer heißt Herr Lang.
+die Tafel|die Tafeln|tabule|Der Lehrer schreibt an die Tafel.
+das Whiteboard|die Whiteboards|bílá tabule|Die Lehrerin schreibt auf das Whiteboard.
+der Beamer|die Beamer|projektor|Der Beamer funktioniert nicht.
+der Tisch|-|stůl, lavice|Die Bücher liegen auf dem Tisch.
+der Stuhl|-|židle|Setz dich auf den Stuhl.
+das Buch|die Bücher|kniha|Öffnet das Buch auf Seite 10.
+das Kursbuch|die Kursbücher|učebnice|Das Kursbuch ist neu.
+das Lehrbuch|die Lehrbücher|učebnice|Wir arbeiten mit dem Lehrbuch.
+das Arbeitsbuch|die Arbeitsbücher|pracovní sešit|Macht die Übung im Arbeitsbuch.
+das Heft|die Hefte|sešit|Schreib das ins Heft.
+der Kuli|die Kulis|propiska|Hast du einen Kuli?
+der Kugelschreiber|die Kugelschreiber|kuličkové pero|Der Kugelschreiber schreibt nicht.
+der Bleistift|die Bleistifte|tužka|Ich schreibe mit Bleistift.
+der Füller|die Füller|plnicí pero|In der Grundschule schreiben wir mit Füller.
+der Buntstift|die Buntstifte|pastelka|Die Kinder malen mit Buntstiften.
+der Filzstift|die Filzstifte|fixa|Ich habe einen roten Filzstift.
+der Textmarker|die Textmarker|zvýrazňovač|Markiere das Wort mit dem Textmarker.
+der Radiergummi|die Radiergummis|guma|Kann ich deinen Radiergummi haben?
+das Lineal|die Lineale|pravítko|Zeichne mit dem Lineal.
+das Papier|-|papír|Ich brauche ein Blatt Papier.
+das Blatt|die Blätter|list|Nehmt ein Blatt Papier.
+das Arbeitsblatt|die Arbeitsblätter|pracovní list|Die Lehrerin verteilt Arbeitsblätter.
+die Kopie|die Kopien|kopie|Hier ist eine Kopie für jeden.
+der Ordner|die Ordner|šanon|Die Arbeitsblätter kommen in den Ordner.
+die Schultasche|die Schultaschen|školní taška|Die Schultasche ist schwer.
+der Rucksack|die Rucksäcke|batoh|Mein Rucksack ist blau.
+das Federmäppchen|die Federmäppchen|penál|Die Stifte sind im Federmäppchen.
+der Taschenrechner|die Taschenrechner|kalkulačka|Im Test ist kein Taschenrechner erlaubt.
+das Wörterbuch|-|slovník|Schau im Wörterbuch nach!
+der Unterricht|-|vyučování|Der Unterricht beginnt um acht.
+die Stunde|die Stunden|hodina|Die erste Stunde ist Deutsch.
+die Deutschstunde|die Deutschstunden|hodina němčiny|In der Deutschstunde sprechen wir viel.
+das Schulfach|die Schulfächer|školní předmět|Was ist dein Lieblingsfach?
+das Lieblingsfach|die Lieblingsfächer|oblíbený předmět|Mein Lieblingsfach ist Englisch.
+Deutsch|-|němčina|Deutsch ist mein Lieblingsfach.
+Englisch|-|angličtina|Wir haben heute Englisch.
+Biologie|-|biologie|In Biologie lernen wir über Tiere.
+Chemie|-|chemie|Chemie finde ich schwer.
+Physik|-|fyzika|Physik ist interessant.
+Musik|-|hudební výchova|In Musik singen wir.
+Informatik|-|informatika|In Informatik arbeiten wir am Computer.
+die Hausaufgaben|-|domácí úkoly|Hast du die Hausaufgaben gemacht?
+die Aufgabe|die Aufgaben|úkol, úloha|Macht bitte Aufgabe 3.
+die Übung|die Übungen|cvičení|Die Übung ist einfach.
+der Test|die Tests|test|Morgen schreiben wir einen Test.
+die Klassenarbeit|die Klassenarbeiten|písemka|Die Klassenarbeit war schwer.
+die Prüfung bestehen|bestand, hat bestanden|složit zkoušku|Ich habe die Prüfung bestanden.
+durchfallen|fiel durch, ist durchgefallen|propadnout|Er ist durchgefallen.
+die gute Note|-|dobrá známka|Ich habe eine gute Note.
+das Zeugnis|die Zeugnisse|vysvědčení|Im Juli gibt es Zeugnisse.
+lernen|lernte, hat gelernt|učit se|Ich lerne Deutsch.
+lehren|lehrte, hat gelehrt|učit (koho)|Sie lehrt Mathematik.
+unterrichten|unterrichtete, hat unterrichtet|vyučovat|Er unterrichtet Deutsch.
+fragen|fragte, hat gefragt|ptát se|Fragt euren Partner!
+antworten|antwortete, hat geantwortet|odpovídat|Antworte bitte in ganzen Sätzen.
+lesen|las, hat gelesen|číst|Lest den Text.
+schreiben|schrieb, hat geschrieben|psát|Schreibt die Wörter ins Heft.
+hören|hörte, hat gehört|poslouchat|Hört den Dialog.
+sprechen|sprach, hat gesprochen|mluvit|Sprecht mit eurem Partner.
+wiederholen|wiederholte, hat wiederholt|opakovat|Wiederholt die Wörter.
+üben|übte, hat geübt|cvičit|Wir üben die Aussprache.
+verstehen|verstand, hat verstanden|rozumět|Verstehst du das?
+erklären|erklärte, hat erklärt|vysvětlit|Können Sie das erklären?
+korrigieren|korrigierte, hat korrigiert|opravit|Die Lehrerin korrigiert die Tests.
+ankreuzen|kreuzte an, hat angekreuzt|zakroužkovat, zaškrtnout|Kreuzt die richtige Antwort an.
+unterstreichen|unterstrich, hat unterstrichen|podtrhnout|Unterstreicht die Verben.
+ausfüllen|füllte aus, hat ausgefüllt|vyplnit|Füllt die Lücken aus.
+die Lücke|die Lücken|mezera|Ergänzt die Lücken.
+notieren|notierte, hat notiert|poznamenat si|Notiert die neuen Wörter.
+nachsprechen|sprach nach, hat nachgesprochen|opakovat po někom|Hört und sprecht nach.
+abschreiben|schrieb ab, hat abgeschrieben|opsat|Nicht abschreiben!
+die Gruppe|die Gruppen|skupina|Arbeitet in Gruppen.
+die Partnerarbeit|-|práce ve dvojicích|Jetzt machen wir Partnerarbeit.
+der Partner|die Partner|partner|Fragt euren Partner.
+die Lösung|die Lösungen|řešení|Die Lösung steht hinten im Buch.
+richtig|-|správně|Das ist richtig.
+falsch|-|špatně|Das ist leider falsch.
+die Aussprache|-|výslovnost|Deine Aussprache ist gut.
+das Vokabular|-|slovní zásoba|Wir lernen neues Vokabular.
+die Vokabeln|-|slovíčka|Ich lerne Vokabeln.
+die Bedeutung|die Bedeutungen|význam|Was ist die Bedeutung von „Haus“?
+der Dialog|die Dialoge|dialog|Lest den Dialog zu zweit.
+die Seite aufschlagen|schlug auf, hat aufgeschlagen|otevřít na straně|Schlagt Seite 20 auf.
+Auf Seite …|-|Na straně…|Auf Seite 15 ist die Übung.
+Ich bin fertig.|-|Jsem hotový.|Frau Lehrerin, ich bin fertig.
+Wie schreibt man das?|-|Jak se to píše?|Wie schreibt man „Tschüss“?
+Was heißt … auf Tschechisch?|-|Co znamená… česky?|Was heißt „Haus“ auf Tschechisch?
+die Schulpause|die Schulpausen|přestávka|In der Pause essen wir.
+die große Pause|-|velká přestávka|In der großen Pause spielen wir im Hof.
+der Schulhof|die Schulhöfe|školní dvůr|Die Kinder spielen auf dem Schulhof.
+die Turnhalle|die Turnhallen|tělocvična|Sport ist in der Turnhalle.
+die Mensa|die Mensen|školní jídelna|Wir essen in der Mensa.
+die Bibliothek|die Bibliotheken|knihovna|In der Bibliothek lese ich.
+das Lehrerzimmer|die Lehrerzimmer|sborovna|Die Lehrer sind im Lehrerzimmer.
+der Schulbus|die Schulbusse|školní autobus|Ich fahre mit dem Schulbus.
+der Schulweg|die Schulwege|cesta do školy|Mein Schulweg ist kurz.
+das Schuljahr|die Schuljahre|školní rok|Das Schuljahr beginnt im September.
+die Sommerferien|-|letní prázdniny|In den Sommerferien fahren wir weg.
+der Ausflug mit der Klasse|-|třídní výlet|Morgen machen wir einen Ausflug mit der Klasse.
+fehlen|fehlte, hat gefehlt|chybět|Wer fehlt heute?
+anwesend|-|přítomný|Alle sind anwesend.
+abwesend|-|nepřítomný|Tom ist heute abwesend.
+pünktlich|-|včas|Seid bitte pünktlich!
+fleißig lernen|lernte, hat gelernt|pilně se učit|Sie lernt fleißig.
+leicht|-|lehký|Die Aufgabe ist leicht.
+schwer|-|těžký|Der Test war schwer.
+der Stundenplan|die Stundenpläne|rozvrh|Wie sieht dein Stundenplan aus?
+die Schulstunde|die Schulstunden|vyučovací hodina|Eine Schulstunde dauert 45 Minuten.
+der Unterrichtsbeginn|-|začátek vyučování|Unterrichtsbeginn ist um acht.
+der Schulschluss|-|konec vyučování|Nach Schulschluss gehe ich nach Hause.
+die Note eins|-|jednička (DE)|Ich habe eine Eins in Mathe.
+die Note sechs|-|šestka (nejhorší známka v DE)|Eine Sechs ist die schlechteste Note.
+die Elternversammlung|die Elternversammlungen|třídní schůzky|Heute ist Elternversammlung.
+der Elternabend|die Elternabende|třídní schůzky (večer)|Am Mittwoch ist Elternabend.
+die Schuluniform|die Schuluniformen|školní uniforma|In Deutschland gibt es selten Schuluniformen.
+das Diktat|die Diktate|diktát|Heute schreiben wir ein Diktat.
+der Aufsatz|die Aufsätze|sloh, esej|Ich schreibe einen Aufsatz über meine Familie.
+das Referat|die Referate|referát|Morgen halte ich ein Referat.
+das Projekt|die Projekte|projekt|Wir machen ein Projekt über Berlin.
+das Plakat|die Plakate|plakát|Die Gruppe macht ein Plakat.
+der Klebestift|die Klebestifte|lepicí tyčinka|Ich brauche einen Klebestift.
+der Zirkel|die Zirkel|kružítko|Zeichne einen Kreis mit dem Zirkel.
+der Atlas|die Atlanten|atlas|Such das Land im Atlas.
+die Landkarte|die Landkarten|mapa|An der Wand hängt eine Landkarte.
+der Globus|die Globusse|glóbus|Der Globus steht im Klassenzimmer.
+der Computerraum|die Computerräume|počítačová učebna|Wir sind heute im Computerraum.
+das Tablet|die Tablets|tablet|Im Unterricht arbeiten wir mit Tablets.
+der Lernpartner|die Lernpartner|parťák na učení|Mein Lernpartner heißt Marek.
+die Lernkarte|die Lernkarten|kartička na učení|Ich lerne Vokabeln mit Lernkarten.
+auswendig lernen|lernte, hat gelernt|naučit se nazpaměť|Lernt das Gedicht auswendig.
+das Gedicht|die Gedichte|báseň|Wir lesen ein Gedicht.
+die Geschichte erzählen|erzählte, hat erzählt|vyprávět příběh|Die Lehrerin erzählt eine Geschichte.
+melden|meldete, hat gemeldet|hlásit se|Wer weiß die Antwort? Meldet euch!
+sich melden|meldete sich, hat sich gemeldet|přihlásit se (zvednout ruku)|Ich melde mich.
+aufstehen|stand auf, ist aufgestanden|vstát|Alle stehen auf.
+sich setzen|setzte sich, hat sich gesetzt|sednout si|Setzt euch bitte.
+leise sein|war, ist gewesen|být potichu|Seid bitte leise!
+aufpassen|passte auf, hat aufgepasst|dávat pozor|Passt bitte gut auf!
+zuhören|hörte zu, hat zugehört|poslouchat|Hört gut zu!
+mitschreiben|schrieb mit, hat mitgeschrieben|zapisovat si|Schreibt bitte mit.
+die Tafel wischen|wischte, hat gewischt|smazat tabuli|Wer wischt die Tafel?
+das Licht anmachen|machte an, hat angemacht|rozsvítit|Kannst du das Licht anmachen?
+das Fenster aufmachen|machte auf, hat aufgemacht|otevřít okno|Mach bitte das Fenster auf.
+Ruhe, bitte!|-|Ticho, prosím!|Ruhe, bitte! Wir beginnen.
+Seid ihr fertig?|-|Jste hotoví?|Seid ihr fertig mit der Übung?
+Gut gemacht!|-|Dobrá práce!|Super, gut gemacht!
+Hausaufgabe für morgen|-|úkol na zítra|Die Hausaufgabe für morgen ist Seite 30.
+`);
