@@ -1,4 +1,778 @@
 /* Velké rozšíření slovíček B1 (tematická témata 200+ slov) */
+X('auto', `
+das Geräusch|die Geräusche|zvuk|Hörst du dieses Geräusch?
+die Winterreifen||zimní pneumatiky|Ab Oktober fahre ich mit Winterreifen.
+die Sommerreifen||letní pneumatiky|Im April kommen die Sommerreifen drauf.
+das Reserverad|die Reserveräder|rezervní kolo|Das Reserverad ist im Kofferraum.
+der Wagenheber|die Wagenheber|zvedák|Mit dem Wagenheber hebe ich das Auto an.
+die Vollbremsung|die Vollbremsungen|prudké zabrzdění|Ich musste eine Vollbremsung machen.
+der Gang|die Gänge|rychlostní stupeň|Schalte in den zweiten Gang.
+schalten||řadit|Er schaltet zu spät.
+das Automatikgetriebe|die Automatikgetriebe|automatická převodovka|Mein Auto hat ein Automatikgetriebe.
+der Rückwärtsgang|die Rückwärtsgänge|zpátečka|Leg den Rückwärtsgang ein.
+der Blinker|die Blinker|blinkr|Du hast vergessen zu blinken.
+das Abblendlicht||potkávací světla|In Tschechien fährt man immer mit Abblendlicht.
+das Fernlicht||dálková světla|Mach das Fernlicht aus, da kommt ein Auto.
+die Hupe|die Hupen|klakson|Die Hupe ist sehr laut.
+hupen||troubit|Warum hupt der Fahrer hinter uns?
+sich anschnallen||připoutat se|Bitte schnallt euch an.
+der Airbag|die Airbags|airbag|Der Airbag hat ihn gerettet.
+der Kindersitz|die Kindersitze|dětská autosedačka|Der Kindersitz ist hinten.
+der Rückspiegel|die Rückspiegel|zpětné zrcátko|Schau in den Rückspiegel.
+der Seitenspiegel|die Seitenspiegel|boční zrcátko|Der Seitenspiegel ist abgebrochen.
+der tote Winkel||mrtvý úhel|Achte auf den toten Winkel.
+die Zapfsäule|die Zapfsäulen|stojan na benzínce|Ich habe an Zapfsäule vier getankt.
+die Reichweite|die Reichweiten|dojezd|Die Reichweite beträgt vierhundert Kilometer.
+der Hybrid|die Hybride|hybrid|Ein Hybrid verbraucht weniger.
+die Fahrstunde|die Fahrstunden|jízda v autoškole|Heute habe ich eine Fahrstunde.
+der Fahrlehrer|die Fahrlehrer|instruktor autoškoly|Der Fahrlehrer ist sehr geduldig.
+der Fahranfänger|die Fahranfänger|začínající řidič|Für Fahranfänger gilt null Promille.
+die Probezeit|die Probezeiten|zkušební doba|In der Probezeit muss man vorsichtig fahren.
+die Zulassung|die Zulassungen|registrace vozidla|Die Zulassung macht man beim Amt.
+anmelden||přihlásit (auto)|Ich muss das neue Auto anmelden.
+abmelden||odhlásit (auto)|Wir melden das alte Auto ab.
+die Hauptuntersuchung|die Hauptuntersuchungen|technická kontrola|Die Hauptuntersuchung ist alle zwei Jahre.
+die Plakette|die Plaketten|nálepka (STK, emise)|Die TÜV-Plakette ist abgelaufen.
+die Umweltplakette|die Umweltplaketten|emisní plaketa|In der Stadt brauchst du eine grüne Umweltplakette.
+die Maut|die Mauten|mýtné|Auf der Strecke muss man Maut zahlen.
+die Auffahrt|die Auffahrten|nájezd|Die Auffahrt ist gesperrt.
+die Spur|die Spuren|jízdní pruh|Bleib auf der rechten Spur.
+die Spur wechseln||změnit pruh|Er wechselt ohne zu blinken die Spur.
+das Überholverbot|die Überholverbote|zákaz předjíždění|Hier gilt ein Überholverbot.
+zu schnell fahren||jet příliš rychle|Er ist zu schnell gefahren.
+das Bußgeld|die Bußgelder|pokuta|Das Bußgeld beträgt siebzig Euro.
+der Punkt in Flensburg||trestný bod|Für das Rotlicht gibt es einen Punkt in Flensburg.
+das Fahrverbot|die Fahrverbote|zákaz řízení|Er hat einen Monat Fahrverbot.
+die Ampel|die Ampeln|semafor|Die Ampel ist rot.
+bei Rot über die Ampel fahren||projet na červenou|Er ist bei Rot über die Ampel gefahren.
+die Kreuzung|die Kreuzungen|křižovatka|An der Kreuzung links abbiegen.
+der Kreisverkehr|die Kreisverkehre|kruhový objezd|Im Kreisverkehr die zweite Ausfahrt nehmen.
+Vorfahrt achten||dej přednost v jízdě|Das Schild bedeutet Vorfahrt achten.
+rechts vor links||pravidlo pravé ruky|Hier gilt rechts vor links.
+wenden||otočit se (autem)|Hier darf man nicht wenden.
+die Einbahnstraße|die Einbahnstraßen|jednosměrka|Das ist eine Einbahnstraße.
+im Stau stehen||stát v koloně|Wir stehen seit einer Stunde im Stau.
+der Berufsverkehr||dopravní špička|Im Berufsverkehr brauche ich doppelt so lange.
+die Rushhour|die Rushhours|dopravní špička|In der Rushhour ist alles voll.
+parken||parkovat|Wo kann ich hier parken?
+der Parkplatz|die Parkplätze|parkoviště, parkovací místo|Ich finde keinen Parkplatz.
+die Parkuhr|die Parkuhren|parkovací automat|Die Parkuhr nimmt nur Münzen.
+die Parkscheibe|die Parkscheiben|parkovací hodiny|Leg die Parkscheibe hinter die Scheibe.
+das Halteverbot|die Halteverbote|zákaz zastavení|Hier ist absolutes Halteverbot.
+der Abschleppwagen|die Abschleppwagen|odtahové vozidlo|Der Abschleppwagen kommt in einer Stunde.
+der Pannendienst|die Pannendienste|asistenční služba|Ich rufe den Pannendienst an.
+die Warnblinkanlage|die Warnblinkanlagen|výstražná světla|Schalte die Warnblinkanlage ein.
+der Auffahrunfall|die Auffahrunfälle|nehoda (naražení zezadu)|Es war ein Auffahrunfall im Stau.
+zusammenstoßen||srazit se|Zwei Autos sind zusammengestoßen.
+der Blechschaden|die Blechschäden|škoda na plechu|Zum Glück nur Blechschaden.
+der Unfallbericht|die Unfallberichte|záznam o nehodě|Wir füllen den Unfallbericht zusammen aus.
+die Versicherung|die Versicherungen|pojištění, pojišťovna|Die Versicherung zahlt den Schaden.
+die Haftpflicht||povinné ručení|Die Haftpflicht ist Pflicht.
+die Vollkasko||havarijní pojištění|Für das neue Auto nehmen wir Vollkasko.
+die Kfz-Steuer||silniční daň|Die Kfz-Steuer wird einmal im Jahr abgebucht.
+der Ölwechsel|die Ölwechsel|výměna oleje|Beim Ölwechsel wird auch der Filter getauscht.
+das Öl||olej|Das Auto verliert Öl.
+das Starthilfekabel|die Starthilfekabel|startovací kabely|Hast du ein Starthilfekabel?
+die Kontrollleuchte|die Kontrollleuchten|kontrolka|Die Kontrollleuchte für das Öl leuchtet.
+der Tacho|die Tachos|tachometr|Schau mal auf den Tacho.
+das Navi|die Navis|navigace|Das Navi kennt die neue Straße nicht.
+der Neuwagen|die Neuwagen|nové auto|Ein Neuwagen ist zu teuer.
+das Autohaus|die Autohäuser|autosalon|Im Autohaus gibt es eine Probefahrt.
+der Kombi|die Kombis|kombi|Mit dem Kombi passt alles rein.
+der Kleinwagen|die Kleinwagen|malé auto|In der Stadt ist ein Kleinwagen praktisch.
+der Transporter|die Transporter|dodávka|Für den Umzug mieten wir einen Transporter.
+der Lkw|die Lkws|nákladní auto|Auf der Autobahn sind viele Lkws.
+das Carsharing||sdílení aut|In der Stadt nutze ich Carsharing.
+der Beifahrer|die Beifahrer|spolujezdec|Der Beifahrer schaut auf die Karte.
+der Fahrer|die Fahrer|řidič|Der Fahrer war müde.
+der Fußgänger|die Fußgänger|chodec|Achte auf die Fußgänger.
+der Zebrastreifen|die Zebrastreifen|přechod pro chodce|Am Zebrastreifen muss man halten.
+der Radfahrer|die Radfahrer|cyklista|Beim Abbiegen auf Radfahrer achten.
+nüchtern||střízlivý|Er ist nicht nüchtern gefahren.
+die Promillegrenze|die Promillegrenzen|limit alkoholu|In Deutschland liegt die Promillegrenze bei 0,5.
+die Verkehrskontrolle|die Verkehrskontrollen|silniční kontrola|Bei der Verkehrskontrolle wollte die Polizei den Führerschein sehen.
+die Verkehrsregeln||pravidla silničního provozu|Die Verkehrsregeln in Österreich sind ähnlich.
+das Verkehrsschild|die Verkehrsschilder|dopravní značka|Das Verkehrsschild habe ich nicht gesehen.
+die Glätte||náledí|Bei Glätte langsam fahren.
+der Abstand|die Abstände|odstup|Halte genug Abstand.
+der Spritpreis|die Spritpreise|cena pohonných hmot|Die Spritpreise steigen.
+pendeln||dojíždět|Ich pendle jeden Tag vierzig Kilometer.
+der Pendler|die Pendler|dojíždějící|Viele Pendler fahren mit dem Auto.
+das Autoradio|die Autoradios|autorádio|Mach mal das Autoradio an.
+die Klimaanlage|die Klimaanlagen|klimatizace|Die Klimaanlage im Auto funktioniert nicht.
+die Rückfahrkamera|die Rückfahrkameras|couvací kamera|Mit der Rückfahrkamera ist Einparken leicht.
+der Tempomat|die Tempomaten|tempomat|Auf der Autobahn nutze ich den Tempomat.
+das Schiebedach|die Schiebedächer|posuvná střecha|Mach das Schiebedach auf.
+die Anhängerkupplung|die Anhängerkupplungen|tažné zařízení|Für den Wohnwagen braucht man eine Anhängerkupplung.
+der Anhänger|die Anhänger|přívěs|Wir leihen uns einen Anhänger.
+der Wohnwagen|die Wohnwagen|obytný přívěs|Im Sommer fahren wir mit dem Wohnwagen.
+das Wohnmobil|die Wohnmobile|obytný vůz|Mit dem Wohnmobil durch Norwegen.
+der Dachgepäckträger|die Dachgepäckträger|střešní nosič|Die Skier kommen auf den Dachgepäckträger.
+der Auspuff|die Auspuffe|výfuk|Der Auspuff ist sehr laut.
+die Abgase||výfukové plyny|Die Abgase sind schlecht für die Umwelt.
+der Katalysator|die Katalysatoren|katalyzátor|Der Katalysator muss getauscht werden.
+die Lichtmaschine|die Lichtmaschinen|alternátor|Die Lichtmaschine lädt die Batterie nicht mehr.
+der Zahnriemen|die Zahnriemen|rozvodový řemen|Der Zahnriemen muss nach hunderttausend Kilometern gewechselt werden.
+die Stoßstange|die Stoßstangen|nárazník|Die Stoßstange hat einen Kratzer.
+der Kotflügel|die Kotflügel|blatník|Der Kotflügel ist verbeult.
+die Felge|die Felgen|ráfek, disk|Die Felgen sind aus Aluminium.
+der Reifendruck||tlak v pneumatikách|Prüf mal den Reifendruck.
+das Profil|die Profile|vzorek pneumatiky|Das Profil ist zu abgefahren.
+die Schneeketten||sněhové řetězy|Auf dem Pass braucht man Schneeketten.
+der Eiskratzer|die Eiskratzer|škrabka na led|Wo ist der Eiskratzer?
+das Frostschutzmittel|die Frostschutzmittel|nemrznoucí směs|Ins Wischwasser kommt Frostschutzmittel.
+die Waschanlage|die Waschanlagen|myčka aut|Ich fahre durch die Waschanlage.
+der Fahrradträger|die Fahrradträger|nosič kol|Der Fahrradträger ist hinten am Auto.
+der Spritverbrauch||spotřeba paliva|Der Spritverbrauch ist zu hoch.
+`);
+X('bydleni', `
+das Wohnungsportal|die Wohnungsportale|realitní portál|Die meisten Wohnungen findet man auf Wohnungsportalen.
+die Maklerprovision|die Maklerprovisionen|provize makléře|Die Maklerprovision zahlt der Vermieter.
+unterschreiben||podepsat|Wir unterschreiben den Mietvertrag morgen.
+nachzahlen||doplatit|Wir müssen zweihundert Euro nachzahlen.
+die Vermieterin|die Vermieterinnen|pronajímatelka|Die Vermieterin wohnt im Erdgeschoss.
+die Hausverwaltung|die Hausverwaltungen|správa domu|Melde den Schaden der Hausverwaltung.
+die Wohngemeinschaft|die Wohngemeinschaften|spolubydlení|Ich wohne in einer Wohngemeinschaft.
+die WG|die WGs|spolubydlení (zkratka)|In meiner WG wohnen vier Leute.
+die Mitbewohnerin|die Mitbewohnerinnen|spolubydlící (žena)|Meine Mitbewohnerin studiert Medizin.
+das WG-Zimmer|die WG-Zimmer|pokoj ve spolubydlení|Das WG-Zimmer kostet fünfhundert Euro.
+unmöbliert||nezařízený|Die Wohnung wird unmöbliert vermietet.
+die Einzimmerwohnung|die Einzimmerwohnungen|garsoniéra|Für mich reicht eine Einzimmerwohnung.
+das Mehrfamilienhaus|die Mehrfamilienhäuser|bytový dům|Im Mehrfamilienhaus wohnen acht Familien.
+das Hochhaus|die Hochhäuser|výšková budova, panelák|Wir wohnen im zehnten Stock eines Hochhauses.
+der erste Stock||první patro|Wir wohnen im ersten Stock.
+das Dachgeschoss|die Dachgeschosse|podkroví|Die Wohnung im Dachgeschoss ist im Sommer heiß.
+der Aufzug|die Aufzüge|výtah|Das Haus hat keinen Aufzug.
+der Flur|die Flure|chodba, předsíň|Die Schuhe stehen im Flur.
+die Diele|die Dielen|předsíň|In der Diele hängt die Garderobe.
+die Garderobe|die Garderoben|věšák, šatna|Häng die Jacke an die Garderobe.
+die Speisekammer|die Speisekammern|spíž|Die Kartoffeln sind in der Speisekammer.
+der Balkon|die Balkone|balkon|Auf dem Balkon frühstücken wir im Sommer.
+die Loggia|die Loggien|lodžie|Die Wohnung hat eine Loggia.
+der Garten|die Gärten|zahrada|Der Garten gehört zur Wohnung.
+das Gäste-WC|die Gäste-WCs|toaleta pro hosty|Es gibt ein Gäste-WC im Flur.
+die Badewanne|die Badewannen|vana|Das Bad hat eine Badewanne.
+die Dusche|die Duschen|sprcha|Ich hätte lieber eine Dusche.
+die Zentralheizung|die Zentralheizungen|ústřední topení|Das Haus hat Zentralheizung.
+die Gasheizung|die Gasheizungen|plynové topení|Die Gasheizung ist alt.
+die Wärmepumpe|die Wärmepumpen|tepelné čerpadlo|Im Neubau gibt es eine Wärmepumpe.
+der Stromanbieter|die Stromanbieter|dodavatel elektřiny|Wir wechseln den Stromanbieter.
+der Zählerstand|die Zählerstände|stav měřiče|Ich muss den Zählerstand ablesen.
+der Stromzähler|die Stromzähler|elektroměr|Der Stromzähler ist im Keller.
+ablesen||odečíst|Der Ableser liest den Zähler ab.
+der Rundfunkbeitrag|die Rundfunkbeiträge|poplatek za rozhlas a TV|Den Rundfunkbeitrag zahlt jeder Haushalt.
+der Haushalt|die Haushalte|domácnost|In unserem Haushalt leben drei Personen.
+packen||balit|Am Wochenende packen wir die Kartons.
+auspacken||vybalit|Wir haben noch nicht alles ausgepackt.
+die Umzugsfirma|die Umzugsfirmen|stěhovací firma|Die Umzugsfirma kommt um acht.
+das Möbelstück|die Möbelstücke|kus nábytku|Dieses Möbelstück nehmen wir nicht mit.
+die Einrichtung|die Einrichtungen|zařízení (bytu)|Die Einrichtung ist sehr modern.
+gemütlich||útulný|Das Wohnzimmer ist sehr gemütlich.
+hell||světlý|Die Wohnung ist hell und freundlich.
+dunkel||tmavý|Das Schlafzimmer ist ziemlich dunkel.
+geräumig||prostorný|Die Küche ist geräumig.
+eng||těsný, stísněný|Das Bad ist sehr eng.
+laut||hlučný|An der Hauptstraße ist es laut.
+die Umgebung|die Umgebungen|okolí|In der Umgebung gibt es viele Geschäfte.
+der Nachbar|die Nachbarn|soused|Unser Nachbar hat ein Paket für uns angenommen.
+die Nachbarin|die Nachbarinnen|sousedka|Die Nachbarin gießt unsere Blumen.
+der Stadtteil|die Stadtteile|městská čtvrť|In welchem Stadtteil wohnst du?
+der Vorort|die Vororte|předměstí|Wir wohnen in einem Vorort.
+die Innenstadt|die Innenstädte|centrum města|In der Innenstadt sind die Mieten teuer.
+auf dem Land||na venkově|Meine Eltern wohnen auf dem Land.
+die Anbindung|die Anbindungen|dopravní spojení|Die Anbindung an die U-Bahn ist gut.
+mieten||pronajmout si|Wir mieten eine Wohnung.
+vermieten||pronajímat|Sie vermieten ihre Wohnung an Studenten.
+die Untermiete||podnájem|Ich wohne zur Untermiete.
+der Untermieter|die Untermieter|podnájemník|Der Vermieter muss den Untermieter erlauben.
+die Schönheitsreparaturen||drobné opravy při odchodu|Beim Auszug muss man Schönheitsreparaturen machen.
+der Schlüssel|die Schlüssel|klíč|Wir bekommen drei Schlüssel.
+das Klingelschild|die Klingelschilder|jmenovka u zvonku|Schreib unseren Namen aufs Klingelschild.
+die Gegensprechanlage|die Gegensprechanlagen|domácí telefon|Die Gegensprechanlage ist kaputt.
+der Müll||odpad|Bring bitte den Müll runter.
+die Mülltrennung||třídění odpadu|In Deutschland ist Mülltrennung wichtig.
+die Mülltonne|die Mülltonnen|popelnice|Die Mülltonne steht im Hof.
+die Biotonne|die Biotonnen|nádoba na bioodpad|Die Essensreste kommen in die Biotonne.
+der Gelbe Sack||žlutý pytel (plasty)|Plastik kommt in den Gelben Sack.
+das Altpapier||starý papír|Das Altpapier kommt in die blaue Tonne.
+der Hof|die Höfe|dvůr|Die Kinder spielen im Hof.
+der Fahrradkeller|die Fahrradkeller|kolárna|Das Fahrrad steht im Fahrradkeller.
+der Waschkeller|die Waschkeller|prádelna ve sklepě|Die Waschmaschine steht im Waschkeller.
+die Tiefgarage|die Tiefgaragen|podzemní garáž|Der Stellplatz in der Tiefgarage kostet extra.
+die Haustür|die Haustüren|domovní dveře|Schließ bitte die Haustür ab.
+abschließen||zamknout|Hast du die Wohnung abgeschlossen?
+die Wohnungstür|die Wohnungstüren|dveře bytu|Die Wohnungstür hat zwei Schlösser.
+die Renovierung|die Renovierungen|renovace|Nach der Renovierung ist die Wohnung wie neu.
+sanierungsbedürftig||potřebující rekonstrukci|Das Haus ist sanierungsbedürftig.
+die Wohnungsnot||nedostatek bytů|In vielen Städten herrscht Wohnungsnot.
+bezahlbar||dostupný (cenově)|Bezahlbarer Wohnraum ist knapp.
+der Wohnraum||bytový prostor|In der Stadt fehlt Wohnraum.
+die Sozialwohnung|die Sozialwohnungen|sociální byt|Für eine Sozialwohnung braucht man einen Wohnberechtigungsschein.
+das Wohngeld||příspěvek na bydlení|Sie bekommt Wohngeld vom Staat.
+die Hypothek|die Hypotheken|hypotéka|Für das Haus haben wir eine Hypothek aufgenommen.
+der Kredit|die Kredite|úvěr|Der Kredit läuft dreißig Jahre.
+das Eigentum||vlastnictví|Das Haus ist unser Eigentum.
+der Eigentümer|die Eigentümer|vlastník|Der Eigentümer will die Wohnung verkaufen.
+die Eigentümerversammlung|die Eigentümerversammlungen|schůze vlastníků|Bei der Eigentümerversammlung wird abgestimmt.
+die Wohnungsbaugenossenschaft|die Wohnungsbaugenossenschaften|bytové družstvo|Wir wohnen in einer Wohnungsbaugenossenschaft.
+die Schufa-Auskunft|die Schufa-Auskünfte|výpis z registru dlužníků|Der Vermieter will eine Schufa-Auskunft sehen.
+die Gehaltsnachweise||potvrzení o příjmu|Bringen Sie bitte Ihre Gehaltsnachweise mit.
+die Mietschuldenfreiheitsbescheinigung|die Mietschuldenfreiheitsbescheinigungen|potvrzení o bezdlužnosti|Der alte Vermieter stellt eine Mietschuldenfreiheitsbescheinigung aus.
+die Selbstauskunft|die Selbstauskünfte|formulář o žadateli|Füllen Sie bitte die Selbstauskunft aus.
+der Wohnungsschlüssel|die Wohnungsschlüssel|klíč od bytu|Ich habe meinen Wohnungsschlüssel verloren.
+die Ummeldung|die Ummeldungen|přehlášení bydliště|Nach dem Umzug muss man die Ummeldung machen.
+die Wohnungsgeberbestätigung|die Wohnungsgeberbestätigungen|potvrzení od pronajímatele|Für die Anmeldung braucht man die Wohnungsgeberbestätigung.
+der Hausmeisterservice|die Hausmeisterservices|domovnická služba|Der Hausmeisterservice räumt im Winter den Schnee.
+Schnee räumen||odklízet sníh|Im Winter muss man vor dem Haus Schnee räumen.
+die Kehrwoche|die Kehrwochen|týdenní úklid schodiště (šváb.)|Diese Woche haben wir Kehrwoche.
+das Wohnzimmer|die Wohnzimmer|obývák|Im Wohnzimmer steht ein großes Sofa.
+das Arbeitszimmer|die Arbeitszimmer|pracovna|Ich brauche ein Arbeitszimmer fürs Homeoffice.
+das Gästezimmer|die Gästezimmer|pokoj pro hosty|Im Gästezimmer kann deine Mutter schlafen.
+das Schlafzimmer|die Schlafzimmer|ložnice|Das Schlafzimmer geht nach hinten raus.
+das Kinderzimmer|die Kinderzimmer|dětský pokoj|Das Kinderzimmer ist klein, aber hell.
+der Wohnungsmarkt|die Wohnungsmärkte|trh s byty|Der Wohnungsmarkt ist angespannt.
+angespannt||napjatý|Der Wohnungsmarkt in Berlin ist sehr angespannt.
+die Massenbesichtigung|die Massenbesichtigungen|hromadná prohlídka|Bei der Massenbesichtigung waren fünfzig Leute.
+die Zusage|die Zusagen|kladná odpověď|Wir haben die Zusage für die Wohnung bekommen!
+die Absage|die Absagen|zamítnutí|Leider wieder eine Absage.
+der Wohnberechtigungsschein|die Wohnberechtigungsscheine|oprávnění na sociální byt|Für die Wohnung braucht man einen Wohnberechtigungsschein.
+die Haustierhaltung||chov zvířat (v bytě)|Haustierhaltung ist nur mit Erlaubnis möglich.
+die Hausratversicherung|die Hausratversicherungen|pojištění domácnosti|Die Hausratversicherung zahlt bei Einbruch.
+der Einbruch|die Einbrüche|vloupání|Bei uns im Haus gab es einen Einbruch.
+die Sicherheitstür|die Sicherheitstüren|bezpečnostní dveře|Wir haben eine Sicherheitstür einbauen lassen.
+die Isolierung||izolace|Die Isolierung der Fenster ist schlecht.
+das Doppelfenster|die Doppelfenster|dvojité okno|Die Doppelfenster halten den Lärm ab.
+die Energieeffizienz||energetická účinnost|Die Energieeffizienz des Hauses ist gut.
+der Energieausweis|die Energieausweise|průkaz energetické náročnosti|Der Energieausweis muss bei der Besichtigung vorliegen.
+die Solaranlage|die Solaranlagen|solární panely|Auf dem Dach ist eine Solaranlage.
+die Terrasse|die Terrassen|terasa|Die Wohnung hat eine große Terrasse.
+der Wintergarten|die Wintergärten|zimní zahrada|Im Wintergarten wachsen Zitronen.
+das Gartenhaus|die Gartenhäuser|zahradní domek|Das Werkzeug ist im Gartenhaus.
+der Schrebergarten|die Schrebergärten|zahrádka v kolonii|Am Wochenende sind wir im Schrebergarten.
+die Wohnungsauflösung|die Wohnungsauflösungen|vyklizení bytu|Nach dem Tod der Oma gab es eine Wohnungsauflösung.
+der Sperrmüll||objemný odpad|Das alte Sofa kommt zum Sperrmüll.
+entrümpeln||vyklidit|Wir entrümpeln den Keller.
+die Wohnungsbesichtigung|die Wohnungsbesichtigungen|prohlídka bytu|Zur Wohnungsbesichtigung bringe ich alle Unterlagen mit.
+die Mietpreisbremse||regulace nájemného|Die Mietpreisbremse soll die Mieten begrenzen.
+`);
+X('dovolena', `
+der Urlaub|die Urlaube|dovolená|Wir fahren im August in den Urlaub.
+der Urlaubsantrag|die Urlaubsanträge|žádost o dovolenou|Ich habe den Urlaubsantrag schon abgegeben.
+die Urlaubstage||dny dovolené|Ich habe noch zehn Urlaubstage.
+die Ferien||prázdniny|In den Sommerferien fahren wir ans Meer.
+die Reise|die Reisen|cesta|Die Reise dauert zwölf Stunden.
+reisen||cestovat|Sie reist gern allein.
+die Rundreise|die Rundreisen|okružní cesta|Wir machen eine Rundreise durch Italien.
+der Kurzurlaub|die Kurzurlaube|krátká dovolená|Am Wochenende machen wir einen Kurzurlaub.
+der Strandurlaub|die Strandurlaube|dovolená u moře|Ich mag keinen Strandurlaub, mir ist das zu langweilig.
+der Aktivurlaub|die Aktivurlaube|aktivní dovolená|Beim Aktivurlaub wandern wir jeden Tag.
+der Skiurlaub|die Skiurlaube|lyžařská dovolená|Im Februar fahren wir in den Skiurlaub.
+der Campingplatz|die Campingplätze|kemp|Der Campingplatz liegt direkt am See.
+zelten||stanovat|Als Kinder haben wir oft gezeltet.
+der Schlafsack|die Schlafsäcke|spacák|Vergiss den Schlafsack nicht.
+die Isomatte|die Isomatten|karimatka|Die Isomatte ist zu dünn.
+die Jugendherberge|die Jugendherbergen|mládežnická ubytovna|Wir übernachten in der Jugendherberge.
+das Hostel|die Hostels|hostel|Das Hostel ist billig und zentral.
+das Hotel|die Hotels|hotel|Das Hotel hat vier Sterne.
+der Stern|die Sterne|hvězda|Ein Hotel mit fünf Sternen ist zu teuer.
+das Einzelzimmer|die Einzelzimmer|jednolůžkový pokoj|Ich hätte gern ein Einzelzimmer.
+das Doppelzimmer|die Doppelzimmer|dvoulůžkový pokoj|Wir haben ein Doppelzimmer gebucht.
+das Zustellbett|die Zustellbetten|přistýlka|Wir brauchen ein Zustellbett für das Kind.
+das Frühstücksbuffet|die Frühstücksbuffets|snídaňový bufet|Das Frühstücksbuffet ist von sieben bis zehn.
+die Übernachtung|die Übernachtungen|nocleh|Eine Übernachtung kostet achtzig Euro.
+die Übernachtung mit Frühstück||nocleh se snídaní|Wir nehmen Übernachtung mit Frühstück.
+buchen||rezervovat|Ich habe das Hotel online gebucht.
+die Buchung|die Buchungen|rezervace|Ich möchte meine Buchung ändern.
+reservieren||rezervovat|Können Sie für uns einen Tisch reservieren?
+die Reservierung|die Reservierungen|rezervace|Die Reservierung ist auf meinen Namen.
+die Anreise|die Anreisen|příjezd|Die Anreise ist am Samstag.
+die Abreise|die Abreisen|odjezd|Am Tag der Abreise müssen wir um zehn auschecken.
+anreisen||přicestovat|Wir reisen mit dem Zug an.
+abreisen||odcestovat|Wir reisen morgen früh ab.
+die Zimmerkarte|die Zimmerkarten|karta od pokoje|Die Zimmerkarte funktioniert nicht.
+der Aufenthalt|die Aufenthalte|pobyt|Wir wünschen Ihnen einen schönen Aufenthalt.
+der Gast|die Gäste|host|Das Hotel hat viele Gäste aus Asien.
+das Personal||personál|Das Personal war sehr freundlich.
+freundlich||přátelský, vlídný|Der Kellner war sehr freundlich.
+sauber||čistý|Das Zimmer war nicht sauber.
+die Beschwerde|die Beschwerden|stížnost|Ich habe eine Beschwerde an der Rezeption gemacht.
+die Klimaanlage funktioniert nicht||klimatizace nefunguje|Entschuldigung, die Klimaanlage funktioniert nicht.
+das WLAN-Passwort|die WLAN-Passwörter|heslo k wifi|Wie ist das WLAN-Passwort?
+der Pool|die Pools|bazén|Der Pool ist bis neunzehn Uhr geöffnet.
+das Schwimmbecken|die Schwimmbecken|bazén|Das Schwimmbecken ist beheizt.
+die Sonnenliege|die Sonnenliegen|lehátko|Alle Sonnenliegen sind schon besetzt.
+der Sonnenschirm|die Sonnenschirme|slunečník|Wir mieten einen Sonnenschirm.
+das Meer|die Meere|moře|Das Meer ist heute ruhig.
+die Küste|die Küsten|pobřeží|Wir fahren an der Küste entlang.
+die Insel|die Inseln|ostrov|Die Insel ist nur mit der Fähre erreichbar.
+die Fähre|die Fähren|trajekt|Die Fähre fährt jede Stunde.
+der Hafen|die Häfen|přístav|Im Hafen liegen viele Boote.
+die Bucht|die Buchten|zátoka|Die Bucht ist perfekt zum Schnorcheln.
+schnorcheln||šnorchlovat|Wir sind den ganzen Tag geschnorchelt.
+tauchen||potápět se|Er möchte tauchen lernen.
+die Welle|die Wellen|vlna|Die Wellen sind heute hoch.
+surfen||surfovat|Im Atlantik kann man gut surfen.
+der Sand||písek|Der Sand ist sehr heiß.
+die Muschel|die Muscheln|mušle|Die Kinder sammeln Muscheln.
+die Qualle|die Quallen|medúza|Vorsicht, im Wasser sind Quallen!
+der Rettungsschwimmer|die Rettungsschwimmer|plavčík|Der Rettungsschwimmer pfeift.
+baden||koupat se|Im Juni kann man schon im Meer baden.
+schwimmen gehen||jít plavat|Wollen wir schwimmen gehen?
+die Berge||hory|Wir fahren lieber in die Berge.
+der Gipfel|die Gipfel|vrchol|Vom Gipfel sieht man drei Länder.
+wandern||chodit na túry|Im Urlaub wandern wir viel.
+der Wanderweg|die Wanderwege|turistická stezka|Der Wanderweg ist gut markiert.
+die Wanderkarte|die Wanderkarten|turistická mapa|Hast du die Wanderkarte dabei?
+die Berghütte|die Berghütten|horská chata|Wir übernachten in einer Berghütte.
+der Sessellift|die Sessellifte|sedačková lanovka|Mit dem Sessellift geht es nach oben.
+die Skipiste|die Skipisten|sjezdovka|Die Skipiste ist heute gesperrt.
+der Skipass|die Skipässe|skipas|Der Skipass kostet sechzig Euro am Tag.
+der Skiverleih|die Skiverleihe|půjčovna lyží|Im Skiverleih bekommst du alles.
+die Sehenswürdigkeiten||pamětihodnosti|Wir besichtigen die Sehenswürdigkeiten der Stadt.
+die Altstadt|die Altstädte|staré město|Die Altstadt ist sehr schön.
+das Schloss|die Schlösser|zámek|Das Schloss kann man von innen besichtigen.
+die Burg|die Burgen|hrad|Die Burg liegt auf einem Hügel.
+die Kirche|die Kirchen|kostel|Die Kirche ist aus dem dreizehnten Jahrhundert.
+das Museum|die Museen|muzeum|Das Museum ist montags geschlossen.
+die Ausstellung|die Ausstellungen|výstava|Die Ausstellung über Picasso ist toll.
+der Eintritt||vstupné|Der Eintritt kostet zwölf Euro.
+die Eintrittskarte|die Eintrittskarten|vstupenka|Die Eintrittskarten kaufen wir online.
+die Ermäßigung|die Ermäßigungen|sleva|Studenten bekommen eine Ermäßigung.
+die Öffnungszeiten||otevírací doba|Wie sind die Öffnungszeiten?
+die Stadtführung|die Stadtführungen|prohlídka města s průvodcem|Die Stadtführung beginnt am Rathaus.
+der Fremdenführer|die Fremdenführer|průvodce|Der Fremdenführer spricht auch Tschechisch.
+der Audioguide|die Audioguides|audioprůvodce|Im Museum gibt es einen Audioguide.
+die Touristeninformation|die Touristeninformationen|turistické informační centrum|In der Touristeninformation gibt es Stadtpläne.
+der Stadtplan|die Stadtpläne|mapa města|Kannst du mir den Stadtplan geben?
+der Tourist|die Touristen|turista|Im Sommer sind hier viele Touristen.
+die Touristenfalle|die Touristenfallen|past na turisty|Das Restaurant am Platz ist eine Touristenfalle.
+das Souvenir|die Souvenirs|suvenýr|Ich kaufe ein Souvenir für meine Mutter.
+das Andenken|die Andenken|upomínka|Das Bild ist ein Andenken an Rom.
+fotografieren||fotit|Hier darf man nicht fotografieren.
+das Foto|die Fotos|fotka|Ich zeige dir die Fotos vom Urlaub.
+das Selfie|die Selfies|selfie|Wir machen ein Selfie vor dem Eiffelturm.
+der Flug|die Flüge|let|Der Flug hat zwei Stunden Verspätung.
+der Flughafen|die Flughäfen|letiště|Wir sind zwei Stunden vor dem Abflug am Flughafen.
+der Abflug|die Abflüge|odlet|Der Abflug ist um sechs Uhr.
+die Ankunft|die Ankünfte|přílet, příjezd|Die Ankunft ist um zehn Uhr Ortszeit.
+die Ortszeit||místní čas|Wir landen um vierzehn Uhr Ortszeit.
+das Handgepäck||příruční zavazadlo|Im Handgepäck sind keine Flüssigkeiten erlaubt.
+der Koffer|die Koffer|kufr|Mein Koffer ist zu schwer.
+Koffer packen||balit kufr|Ich packe heute Abend den Koffer.
+das Übergewicht||nadváha (zavazadla)|Für Übergewicht muss man extra zahlen.
+die Bordkarte|die Bordkarten|palubní lístek|Die Bordkarte habe ich auf dem Handy.
+der Ausweis|die Ausweise|průkaz|Für Europa reicht der Personalausweis.
+die Grenze|die Grenzen|hranice|An der Grenze gibt es keine Kontrollen.
+die Krankenversicherung im Ausland||cestovní zdravotní pojištění|Hast du eine Krankenversicherung im Ausland?
+die Europäische Krankenversicherungskarte||evropský průkaz zdravotního pojištění|Nimm die Europäische Krankenversicherungskarte mit.
+die Apotheke|die Apotheken|lékárna|Wo ist hier die nächste Apotheke?
+der Notfall|die Notfälle|nouzový případ|Im Notfall ruf die Nummer 112 an.
+die Botschaft|die Botschaften|velvyslanectví|Wenn der Pass weg ist, geh zur Botschaft.
+das Fundbüro|die Fundbüros|ztráty a nálezy|Ich frage im Fundbüro nach meiner Tasche.
+verlieren||ztratit|Ich habe meinen Pass verloren.
+gestohlen||ukradený|Mein Handy wurde gestohlen.
+der Taschendieb|die Taschendiebe|kapsář|Vorsicht vor Taschendieben!
+die Landessprache|die Landessprachen|úřední jazyk země|Ich spreche die Landessprache nicht.
+sich verständigen||domluvit se|Mit Englisch kann man sich überall verständigen.
+die Spezialität|die Spezialitäten|specialita|Probier mal die Spezialität der Region.
+die einheimische Küche||místní kuchyně|Ich esse gern die einheimische Küche.
+der Einheimische|die Einheimischen|místní obyvatel|Frag doch einen Einheimischen.
+der Markt|die Märkte|trh|Auf dem Markt gibt es frisches Obst.
+handeln||smlouvat|Auf dem Basar muss man handeln.
+der Mietroller|die Mietroller|půjčený skútr|Wir fahren mit dem Mietroller zum Strand.
+die Hitze||vedro|Die Hitze ist kaum auszuhalten.
+braun werden||opálit se|Ich werde im Urlaub schnell braun.
+der Lichtschutzfaktor|die Lichtschutzfaktoren|ochranný faktor|Nimm Sonnencreme mit hohem Lichtschutzfaktor.
+die Urlaubsfotos||fotky z dovolené|Wir schauen uns die Urlaubsfotos an.
+das Fernweh||touha cestovat|Im Winter habe ich immer Fernweh.
+das Heimweh||stesk po domově|Nach zwei Wochen hatte ich Heimweh.
+die Reiselust||chuť cestovat|Die Reiselust ist nach Corona zurück.
+die Reisekasse|die Reisekassen|cestovní kasa|Die Reisekasse ist schon leer.
+günstig||výhodný, levný|Wir haben eine günstige Unterkunft gefunden.
+ausgebucht||plně obsazený|Das Hotel ist leider ausgebucht.
+frei||volný|Haben Sie noch ein Zimmer frei?
+die Aussicht aufs Meer||výhled na moře|Das Zimmer hat eine Aussicht aufs Meer.
+`);
+X('kariera', `
+die Arbeit|die Arbeiten|práce|Die Arbeit macht mir Spaß.
+der Job|die Jobs|práce, job|Ich suche einen neuen Job.
+die Jobsuche||hledání práce|Die Jobsuche dauert schon drei Monate.
+das Jobportal|die Jobportale|pracovní portál|Ich suche Stellen auf Jobportalen.
+die Jobmesse|die Jobmessen|veletrh pracovních příležitostí|Auf der Jobmesse habe ich viele Firmen kennengelernt.
+das Stellenangebot|die Stellenangebote|nabídka práce|Das Stellenangebot klingt interessant.
+die offene Stelle||volné místo|Wir haben drei offene Stellen.
+die Initiativbewerbung|die Initiativbewerbungen|nevyžádaná žádost o místo|Ich schicke eine Initiativbewerbung.
+die Bewerbungsunterlagen||podklady k žádosti|Die Bewerbungsunterlagen bitte als PDF.
+das Bewerbungsfoto|die Bewerbungsfotos|fotografie do žádosti|In Deutschland gehört oft ein Bewerbungsfoto dazu.
+das Zeugnis|die Zeugnisse|vysvědčení, posudek|Legen Sie bitte Ihre Zeugnisse bei.
+das Motivationsschreiben|die Motivationsschreiben|motivační dopis|Im Motivationsschreiben erklärst du, warum du die Stelle willst.
+der Personaler|die Personaler|personalista|Der Personaler ruft mich morgen an.
+die Personalabteilung|die Personalabteilungen|personální oddělení|Schicken Sie die Unterlagen an die Personalabteilung.
+der Recruiter|die Recruiter|náborář|Ein Recruiter hat mich auf LinkedIn angeschrieben.
+das Telefoninterview|die Telefoninterviews|telefonický pohovor|Zuerst gibt es ein kurzes Telefoninterview.
+die Einladung zum Vorstellungsgespräch||pozvánka na pohovor|Ich habe eine Einladung zum Vorstellungsgespräch bekommen!
+sich vorstellen||představit se|Stellen Sie sich bitte kurz vor.
+der Probetag|die Probetage|zkušební den|Am Montag habe ich einen Probetag.
+das Assessment-Center|die Assessment-Center|výběrové řízení (assessment)|Im Assessment-Center gibt es Gruppenaufgaben.
+die Gehaltsvorstellung|die Gehaltsvorstellungen|představa o platu|Was ist Ihre Gehaltsvorstellung?
+verhandeln||vyjednávat|Ich will das Gehalt verhandeln.
+die Gehaltsverhandlung|die Gehaltsverhandlungen|vyjednávání o platu|Für die Gehaltsverhandlung habe ich mich gut vorbereitet.
+der Arbeitsvertrag|die Arbeitsverträge|pracovní smlouva|Der Arbeitsvertrag ist unbefristet.
+befristet||na dobu určitou|Der Vertrag ist auf ein Jahr befristet.
+unbefristet||na dobu neurčitou|Nach der Probezeit bekomme ich einen unbefristeten Vertrag.
+der Arbeitsbeginn||nástup do práce|Der Arbeitsbeginn ist am ersten März.
+die Einarbeitung|die Einarbeitungen|zaučení|Die Einarbeitung dauert zwei Wochen.
+einarbeiten||zaučit|Meine Kollegin arbeitet mich ein.
+der erste Arbeitstag||první pracovní den|Am ersten Arbeitstag war ich nervös.
+der Mitarbeiter|die Mitarbeiter|zaměstnanec|Die Firma hat dreihundert Mitarbeiter.
+die Mitarbeiterin|die Mitarbeiterinnen|zaměstnankyně|Sie ist eine sehr gute Mitarbeiterin.
+der Chef|die Chefs|šéf|Mein Chef ist sehr fair.
+die Chefin|die Chefinnen|šéfová|Die Chefin hat heute gute Laune.
+der Geschäftsführer|die Geschäftsführer|jednatel, ředitel|Der Geschäftsführer hält eine Rede.
+der Teamleiter|die Teamleiter|vedoucí týmu|Der Teamleiter verteilt die Aufgaben.
+die Hierarchie|die Hierarchien|hierarchie|Die Hierarchie in der Firma ist flach.
+der Arbeitsplatz|die Arbeitsplätze|pracoviště, pracovní místo|Mein Arbeitsplatz ist am Fenster.
+das Großraumbüro|die Großraumbüros|open space|Im Großraumbüro ist es oft laut.
+die Kantine|die Kantinen|závodní jídelna|Mittags essen wir in der Kantine.
+der Dienstwagen|die Dienstwagen|služební auto|Als Vertriebsleiter hat er einen Dienstwagen.
+die Dienstreise|die Dienstreisen|služební cesta|Nächste Woche bin ich auf Dienstreise.
+das Diensthandy|die Diensthandys|služební telefon|Am Wochenende mache ich das Diensthandy aus.
+die Zeiterfassung||evidence docházky|Die Zeiterfassung läuft über eine App.
+einstempeln||píchnout příchod|Ich stemple um sieben ein.
+ausstempeln||píchnout odchod|Vergiss nicht auszustempeln.
+die Kernarbeitszeit|die Kernarbeitszeiten|povinná pracovní doba|Die Kernarbeitszeit ist von zehn bis fünfzehn Uhr.
+die Teilzeit||částečný úvazek|Nach der Elternzeit arbeitet sie in Teilzeit.
+die Vollzeit||plný úvazek|Ich arbeite Vollzeit, vierzig Stunden.
+die Elternzeit||rodičovská dovolená|Er nimmt zwei Monate Elternzeit.
+der Mutterschutz||mateřská dovolená|Im Mutterschutz bekommt sie Mutterschaftsgeld.
+die Krankmeldung|die Krankmeldungen|neschopenka|Ab dem dritten Tag brauchst du eine Krankmeldung.
+sich krankmelden||hlásit se nemocný|Ich muss mich heute krankmelden.
+die Lohnfortzahlung||náhrada mzdy v nemoci|Sechs Wochen gibt es Lohnfortzahlung.
+der Lohn|die Löhne|mzda|Der Lohn kommt am Monatsende.
+die Lohnabrechnung|die Lohnabrechnungen|výplatní páska|Auf der Lohnabrechnung stehen alle Abzüge.
+der Mindestlohn|die Mindestlöhne|minimální mzda|Der Mindestlohn wurde erhöht.
+das Weihnachtsgeld||vánoční odměna|Im November gibt es Weihnachtsgeld.
+das Urlaubsgeld||příspěvek na dovolenou|Nicht jede Firma zahlt Urlaubsgeld.
+der Bonus|die Boni|bonus|Wenn wir das Ziel erreichen, gibt es einen Bonus.
+die Prämie|die Prämien|prémie|Für den Verbesserungsvorschlag bekam er eine Prämie.
+die Zusatzleistungen||benefity|Die Firma bietet gute Zusatzleistungen.
+die betriebliche Altersvorsorge||firemní penzijní připojištění|Die betriebliche Altersvorsorge ist ein wichtiger Vorteil.
+das Jobticket|die Jobtickets|zvýhodněná jízdenka od firmy|Mit dem Jobticket fahre ich günstig zur Arbeit.
+die Leistung|die Leistungen|výkon|Seine Leistung ist sehr gut.
+die Leistungsbeurteilung|die Leistungsbeurteilungen|hodnocení výkonu|Einmal im Jahr gibt es eine Leistungsbeurteilung.
+das Mitarbeitergespräch|die Mitarbeitergespräche|hodnoticí pohovor|Im Mitarbeitergespräch reden wir über Ziele.
+das Feedback|die Feedbacks|zpětná vazba|Mein Chef gibt mir oft Feedback.
+das Lob||pochvala|Ein Lob vom Chef motiviert.
+die Kritik|die Kritiken|kritika|Mit Kritik kann er schlecht umgehen.
+die Motivation||motivace|Die Motivation im Team ist hoch.
+motiviert||motivovaný|Er ist sehr motiviert.
+der Stress||stres|In der Arbeit habe ich viel Stress.
+das Burnout|die Burnouts|vyhoření|Wegen Burnout war sie drei Monate zu Hause.
+die Work-Life-Balance||rovnováha práce a života|Die Work-Life-Balance ist mir wichtig.
+überlastet||přetížený|Das ganze Team ist überlastet.
+die Frist|die Fristen|lhůta|Die Frist endet am Freitag.
+die Deadline|die Deadlines|termín odevzdání|Die Deadline ist morgen früh.
+das Projekt|die Projekte|projekt|Ich leite ein neues Projekt.
+das Ziel|die Ziele|cíl|Wir haben das Ziel erreicht.
+die Kompetenz|die Kompetenzen|kompetence|Kommunikation ist eine wichtige Kompetenz.
+die Soft Skills||měkké dovednosti|Soft Skills werden immer wichtiger.
+die Sprachkenntnisse||jazykové znalosti|Gute Deutschkenntnisse sind Voraussetzung.
+die Weiterbildung|die Weiterbildungen|další vzdělávání|Die Firma bezahlt die Weiterbildung.
+die Umschulung|die Umschulungen|rekvalifikace|Nach dem Unfall hat er eine Umschulung gemacht.
+das Praktikum|die Praktika|stáž, praxe|Im Sommer mache ich ein Praktikum.
+der Praktikant|die Praktikanten|stážista|Der Praktikant kocht Kaffee und lernt viel.
+der Werkstudent|die Werkstudenten|pracující student|Als Werkstudent arbeite ich zwanzig Stunden.
+der Quereinsteiger|die Quereinsteiger|člověk z jiného oboru|Wir suchen auch Quereinsteiger.
+der Berufswechsel|die Berufswechsel|změna profese|Mit vierzig habe ich einen Berufswechsel gewagt.
+die Kündigung einreichen||podat výpověď|Ich habe heute die Kündigung eingereicht.
+fristlos||okamžitě, bez výpovědní lhůty|Er wurde fristlos entlassen.
+die Arbeitslosmeldung|die Arbeitslosmeldungen|přihlášení na úřad práce|Die Arbeitslosmeldung muss sofort erfolgen.
+das Arbeitslosengeld||podpora v nezaměstnanosti|Er bekommt ein Jahr Arbeitslosengeld.
+die Agentur für Arbeit||úřad práce|Ich habe einen Termin bei der Agentur für Arbeit.
+das Jobcenter|die Jobcenter|úřad práce (dávky)|Das Jobcenter hilft bei der Jobsuche.
+der Fachkräftemangel||nedostatek odborníků|Wegen Fachkräftemangel suchen sie im Ausland.
+die Anerkennung|die Anerkennungen|uznání (kvalifikace)|Die Anerkennung meines Abschlusses hat ein halbes Jahr gedauert.
+der Abschluss|die Abschlüsse|absolvování, titul|Welchen Abschluss haben Sie?
+das Studium|die Studien|studium|Nach dem Studium habe ich sofort eine Stelle gefunden.
+die Arbeitserlaubnis|die Arbeitserlaubnisse|pracovní povolení|Als EU-Bürger brauche ich keine Arbeitserlaubnis.
+die Sozialversicherung||sociální pojištění|Der Arbeitgeber meldet mich zur Sozialversicherung an.
+die Steuer|die Steuern|daň|Von meinem Gehalt gehen viele Steuern ab.
+die Steuerklasse|die Steuerklassen|daňová třída|Nach der Hochzeit wechseln wir die Steuerklasse.
+die Steuer-ID|die Steuer-IDs|daňové identifikační číslo|Der Arbeitgeber braucht meine Steuer-ID.
+der Arbeitsweg|die Arbeitswege|cesta do práce|Mein Arbeitsweg dauert eine halbe Stunde.
+remote arbeiten||pracovat na dálku|Zwei Tage pro Woche arbeite ich remote.
+die Videokonferenz|die Videokonferenzen|videokonference|Die Videokonferenz beginnt um neun.
+das Meeting|die Meetings|porada, schůzka|Ich habe heute vier Meetings.
+die Präsentation|die Präsentationen|prezentace|Morgen halte ich eine Präsentation.
+präsentieren||prezentovat|Sie präsentiert die Ergebnisse.
+die Ergebnisse||výsledky|Die Ergebnisse sind besser als erwartet.
+die Netzwerkveranstaltung|die Netzwerkveranstaltungen|networkingová akce|Auf der Netzwerkveranstaltung habe ich Kontakte geknüpft.
+Kontakte knüpfen||navazovat kontakty|Auf Messen kann man gut Kontakte knüpfen.
+der Mentor|die Mentoren|mentor|Mein Mentor hilft mir bei der Karriere.
+die Aufstiegschance|die Aufstiegschancen|možnost postupu|In der Firma gibt es gute Aufstiegschancen.
+die Leitungsposition|die Leitungspositionen|vedoucí pozice|Sie strebt eine Leitungsposition an.
+anstreben||usilovat o|Er strebt eine Karriere im Ausland an.
+das Arbeitsklima||pracovní atmosféra|Das Arbeitsklima ist super.
+der Arbeitskollege|die Arbeitskollegen|spolupracovník|Mit meinen Arbeitskollegen gehe ich oft essen.
+das Mobbing||šikana na pracovišti|Mobbing am Arbeitsplatz ist ein großes Problem.
+die Gleichberechtigung||rovnoprávnost|Gleichberechtigung im Job ist wichtig.
+die Frauenquote|die Frauenquoten|kvóta pro ženy|Die Firma hat eine Frauenquote eingeführt.
+der Kündigungsschutz||ochrana před výpovědí|In Deutschland gibt es einen starken Kündigungsschutz.
+in Rente gehen||odejít do důchodu|Mein Vater geht nächstes Jahr in Rente.
+die Frührente|die Frührenten|předčasný důchod|Er ist in Frührente gegangen.
+`);
+X('media', `
+die Medien||média|Die Medien berichten über den Unfall.
+die sozialen Medien||sociální sítě|In den sozialen Medien verbreitet sich alles schnell.
+das soziale Netzwerk||sociální síť|Welches soziale Netzwerk nutzt du am meisten?
+die Plattform|die Plattformen|platforma|Auf der Plattform gibt es viele Videos.
+der Kanal|die Kanäle|kanál|Sie hat einen eigenen Kanal auf YouTube.
+das Video|die Videos|video|Das Video hat eine Million Aufrufe.
+der Aufruf|die Aufrufe|zhlédnutí|Das Video hat schon viele Aufrufe.
+viral gehen||stát se virálním|Sein Video ist viral gegangen.
+der Trend|die Trends|trend|Das ist gerade ein Trend auf TikTok.
+der Content||obsah|Sie produziert Content für Instagram.
+der Creator|die Creator|tvůrce obsahu|Viele Creator leben von Werbung.
+die Community|die Communitys|komunita|Die Community ist sehr aktiv.
+der Abonnent|die Abonnenten|odběratel|Der Kanal hat hunderttausend Abonnenten.
+folgen||sledovat (koho)|Ich folge ihr auf Instagram.
+entfolgen||přestat sledovat|Ich habe ihm entfolgt.
+blockieren||zablokovat|Ich habe den Troll blockiert.
+melden||nahlásit|Ich melde den Kommentar.
+der Troll|die Trolle|troll|Ignorier einfach die Trolle.
+der Hasskommentar|die Hasskommentare|nenávistný komentář|Unter dem Video gibt es viele Hasskommentare.
+das Cybermobbing||kyberšikana|Cybermobbing ist an Schulen ein Problem.
+die Fake News||falešné zprávy|Fake News verbreiten sich schneller als die Wahrheit.
+die Desinformation||dezinformace|Desinformation ist gefährlich für die Demokratie.
+der Faktencheck|die Faktenchecks|ověření faktů|Der Faktencheck zeigt, dass die Zahl falsch ist.
+überprüfen||ověřit|Man sollte jede Information überprüfen.
+die Informationsquelle|die Informationsquellen|informační zdroj|Was ist deine wichtigste Informationsquelle?
+zuverlässig||spolehlivý|Ist diese Quelle zuverlässig?
+die Meinungsfreiheit||svoboda projevu|Meinungsfreiheit ist ein Grundrecht.
+die Pressefreiheit||svoboda tisku|In manchen Ländern gibt es keine Pressefreiheit.
+die Zensur||cenzura|Die Regierung übt Zensur aus.
+die Presse||tisk|Die Presse war bei der Konferenz.
+der Journalist|die Journalisten|novinář|Der Journalist recherchiert seit Monaten.
+die Journalistin|die Journalistinnen|novinářka|Die Journalistin schreibt für eine Tageszeitung.
+recherchieren||pátrat, dělat rešerši|Sie recherchiert für einen Artikel.
+die Reportage|die Reportagen|reportáž|Die Reportage über Pflegekräfte war bewegend.
+die Überschrift|die Überschriften|nadpis|Die Überschrift ist sehr reißerisch.
+die Titelseite|die Titelseiten|titulní strana|Das Foto ist auf der Titelseite.
+die Boulevardzeitung|die Boulevardzeitungen|bulvární noviny|Die Boulevardzeitung schreibt über Promis.
+der Promi|die Promis|celebrita|Der Promi war in einer Talkshow.
+das Klatschmagazin|die Klatschmagazine|bulvární časopis|Beim Friseur lese ich Klatschmagazine.
+die Fachzeitschrift|die Fachzeitschriften|odborný časopis|Er liest Fachzeitschriften über Technik.
+die Ausgabe|die Ausgaben|vydání, číslo|In der neuen Ausgabe gibt es ein Interview.
+das Abo|die Abos|předplatné|Ich habe das Abo gekündigt.
+die Bezahlschranke|die Bezahlschranken|paywall|Der Artikel ist hinter einer Bezahlschranke.
+die Lokalnachrichten||místní zprávy|In den Lokalnachrichten kam unsere Schule vor.
+die Wettervorhersage|die Wettervorhersagen|předpověď počasí|Nach den Nachrichten kommt die Wettervorhersage.
+die Live-Übertragung|die Live-Übertragungen|přímý přenos|Das Spiel gibt es als Live-Übertragung.
+übertragen||přenášet, vysílat|Das Konzert wird live übertragen.
+ausstrahlen||vysílat|Die Serie wird am Sonntag ausgestrahlt.
+die Einschaltquote|die Einschaltquoten|sledovanost|Die Einschaltquote war sehr hoch.
+der Fernsehsender|die Fernsehsender|televizní stanice|Welcher Fernsehsender zeigt das Spiel?
+öffentlich-rechtlich||veřejnoprávní|ARD und ZDF sind öffentlich-rechtlich.
+privat||soukromý|Private Sender finanzieren sich durch Werbung.
+die Rundfunkgebühr|die Rundfunkgebühren|rozhlasový a televizní poplatek|Die Rundfunkgebühr zahlt jeder Haushalt.
+der Streamingdienst|die Streamingdienste|streamovací služba|Ich habe zwei Streamingdienste abonniert.
+die Staffel|die Staffeln|řada (seriálu)|Die neue Staffel kommt im Herbst.
+bingewatchen||koukat na seriál v kuse|Am Wochenende habe ich die ganze Serie gebingewatcht.
+der Spielfilm|die Spielfilme|hraný film|Heute Abend kommt ein guter Spielfilm.
+der Dokumentarfilm|die Dokumentarfilme|dokumentární film|Der Dokumentarfilm über die Arktis war toll.
+die Untertitel||titulky|Ich schaue Filme mit deutschen Untertiteln.
+synchronisiert||dabovaný|In Deutschland sind fast alle Filme synchronisiert.
+die Originalfassung|die Originalfassungen|původní znění|Ich sehe lieber die Originalfassung.
+das Hörbuch|die Hörbücher|audiokniha|Beim Autofahren höre ich Hörbücher.
+der Radiosender|die Radiosender|rozhlasová stanice|Welchen Radiosender hörst du?
+die Musik-App|die Musik-Apps|hudební aplikace|In der Musik-App habe ich eine Playlist.
+die Playlist|die Playlists|playlist|Ich mache eine Playlist für die Party.
+das Tablet|die Tablets|tablet|Die Kinder spielen auf dem Tablet.
+die Bildschirmsucht||závislost na obrazovce|Viele Jugendliche leiden unter Bildschirmsucht.
+die Handysucht||závislost na mobilu|Gegen Handysucht hilft ein Handyfreier Tag.
+der Messenger|die Messenger|messenger, chatovací aplikace|Wir schreiben uns über den Messenger.
+die Sprachnachricht|die Sprachnachrichten|hlasová zpráva|Sie schickt mir immer lange Sprachnachrichten.
+die Gruppe|die Gruppen|skupina (chat)|Ich bin in einer Gruppe mit meinen Kollegen.
+der Chat|die Chats|chat|Schreib es mir in den Chat.
+chatten||chatovat|Wir chatten jeden Abend.
+das Emoji|die Emojis|emoji|Sie antwortet nur mit Emojis.
+das Meme|die Memes|mem|Er schickt mir ständig Memes.
+der Screenshot|die Screenshots|snímek obrazovky|Ich mache einen Screenshot.
+die Nutzerdaten||uživatelská data|Die App sammelt viele Nutzerdaten.
+die Datenschutzerklärung|die Datenschutzerklärungen|prohlášení o ochraně údajů|Niemand liest die Datenschutzerklärung.
+die Cookies||cookies|Ich lehne alle Cookies ab.
+personalisierte Werbung||personalizovaná reklama|Personalisierte Werbung nervt mich.
+die Werbeanzeige|die Werbeanzeigen|reklamní inzerát|Die Werbeanzeige erscheint überall.
+der Werbespot|die Werbespots|reklamní spot|Der Werbespot läuft in der Halbzeitpause.
+das Plakat|die Plakate|plakát|An der Haltestelle hängt ein großes Plakat.
+der Sponsor|die Sponsoren|sponzor|Der Sponsor bezahlt die Sendung.
+die Kooperation|die Kooperationen|spolupráce (placená)|Das Video ist eine bezahlte Kooperation.
+die Schleichwerbung||skrytá reklama|Schleichwerbung ist verboten.
+die Manipulation|die Manipulationen|manipulace|Die Bilder sind eine Manipulation.
+manipulieren||manipulovat|Das Foto wurde manipuliert.
+der Deepfake|die Deepfakes|deepfake|Das Video ist ein Deepfake.
+die künstliche Intelligenz||umělá inteligence|Künstliche Intelligenz schreibt schon Texte.
+die Medienkompetenz||mediální gramotnost|In der Schule lernen Kinder Medienkompetenz.
+kritisch||kriticky|Man sollte Nachrichten kritisch lesen.
+die Meinung|die Meinungen|názor|Jeder hat eine eigene Meinung.
+die öffentliche Meinung||veřejné mínění|Die Medien beeinflussen die öffentliche Meinung.
+beeinflussen||ovlivňovat|Werbung beeinflusst unser Kaufverhalten.
+der Einfluss|die Einflüsse|vliv|Die sozialen Medien haben großen Einfluss.
+die Filterblase|die Filterblasen|informační bublina|In der Filterblase sieht man nur die eigene Meinung.
+der Shitstorm|die Shitstorms|vlna kritiky na internetu|Nach dem Post gab es einen Shitstorm.
+der Skandal|die Skandale|skandál|Die Zeitung hat den Skandal aufgedeckt.
+aufdecken||odhalit|Journalisten haben die Korruption aufgedeckt.
+die Pressekonferenz|die Pressekonferenzen|tisková konference|Der Minister gibt eine Pressekonferenz.
+die Pressemitteilung|die Pressemitteilungen|tisková zpráva|Die Firma hat eine Pressemitteilung veröffentlicht.
+der Korrespondent|die Korrespondenten|zpravodaj|Der Korrespondent berichtet aus Washington.
+die Eilmeldung|die Eilmeldungen|mimořádná zpráva|Gerade kam eine Eilmeldung.
+die Push-Nachricht|die Push-Nachrichten|upozornění (push)|Ich bekomme zu viele Push-Nachrichten.
+die Benachrichtigungen ausschalten||vypnout upozornění|Am Abend schalte ich die Benachrichtigungen aus.
+das Update|die Updates|aktualizace|Das Handy macht gerade ein Update.
+aktualisieren||aktualizovat|Bitte aktualisiere die App.
+die Suchergebnisse||výsledky hledání|Die ersten Suchergebnisse sind oft Werbung.
+googeln||googlit|Ich google das schnell.
+das WLAN||wifi|Das WLAN im Café ist kostenlos.
+die mobilen Daten||mobilní data|Meine mobilen Daten sind aufgebraucht.
+das Datenvolumen||objem dat|Ich habe zehn Gigabyte Datenvolumen.
+offline||offline|Im Urlaub bin ich gern offline.
+die digitale Auszeit||digitální detox|Eine digitale Auszeit tut gut.
+die Nachrichten-App|die Nachrichten-Apps|zpravodajská aplikace|Morgens lese ich die Nachrichten-App.
+das Leitmedium|die Leitmedien|hlavní médium|Das Fernsehen ist kein Leitmedium mehr.
+die Berichterstattung||zpravodajství|Die Berichterstattung war einseitig.
+einseitig||jednostranný|Der Artikel ist sehr einseitig.
+objektiv||objektivní|Ein Journalist sollte objektiv sein.
+neutral||neutrální|Die Sendung war ziemlich neutral.
+sachlich||věcný|Der Bericht ist sachlich geschrieben.
+reißerisch||senzacechtivý|Die Schlagzeile ist reißerisch.
+`);
+X('obchod-reklamace', `
+einkaufen||nakupovat|Ich gehe nach der Arbeit einkaufen.
+der Einkauf|die Einkäufe|nákup|Ich habe den Einkauf vergessen.
+die Einkaufstasche|die Einkaufstaschen|nákupní taška|Hast du eine Einkaufstasche dabei?
+der Einkaufswagen|die Einkaufswagen|nákupní vozík|Für den Einkaufswagen brauchst du einen Euro.
+das Einkaufszentrum|die Einkaufszentren|nákupní centrum|Am Samstag ist das Einkaufszentrum voll.
+das Kaufhaus|die Kaufhäuser|obchodní dům|Im Kaufhaus gibt es alles.
+das Geschäft|die Geschäfte|obchod|Das Geschäft macht um acht zu.
+der Laden|die Läden|obchod, krámek|Der kleine Laden an der Ecke hat alles.
+die Kasse|die Kassen|pokladna|Bitte zahlen Sie an der Kasse.
+die Selbstbedienungskasse|die Selbstbedienungskassen|samoobslužná pokladna|An der Selbstbedienungskasse geht es schneller.
+die Schlange|die Schlangen|fronta|An der Kasse ist eine lange Schlange.
+Schlange stehen||stát ve frontě|Wir mussten eine halbe Stunde Schlange stehen.
+bar zahlen||platit hotově|Kann ich bar zahlen?
+mit Karte zahlen||platit kartou|Ich zahle mit Karte.
+kontaktlos||bezkontaktně|Sie können auch kontaktlos zahlen.
+das Wechselgeld||drobné nazpět|Sie haben mir zu wenig Wechselgeld gegeben.
+der Preis|die Preise|cena|Der Preis ist zu hoch.
+kosten||stát (cenou)|Was kostet das?
+teuer||drahý|Die Schuhe sind zu teuer.
+billig||levný|Billig ist nicht immer gut.
+der Sonderpreis|die Sonderpreise|zvláštní cena|Heute gibt es Kaffee zum Sonderpreis.
+die Aktion|die Aktionen|akce (sleva)|Die Aktion gilt nur diese Woche.
+der Prozentsatz|die Prozentsätze|procento|Alles ist um dreißig Prozent reduziert.
+die Rabattaktion|die Rabattaktionen|slevová akce|Die Rabattaktion endet am Sonntag.
+der Black Friday||Black Friday|Am Black Friday kaufe ich einen Fernseher.
+der Rabattcode|die Rabattcodes|slevový kód|Mit dem Rabattcode bekommst du zehn Prozent.
+der Preisvergleich|die Preisvergleiche|porovnání cen|Vor dem Kauf mache ich einen Preisvergleich.
+das Preis-Leistungs-Verhältnis||poměr cena–výkon|Das Preis-Leistungs-Verhältnis ist gut.
+der Kunde|die Kunden|zákazník|Der Kunde ist König.
+die Kundin|die Kundinnen|zákaznice|Die Kundin möchte den Chef sprechen.
+die Verkäuferin|die Verkäuferinnen|prodavačka|Die Verkäuferin hat mich gut beraten.
+beraten||poradit|Kann ich Sie beraten?
+die Beratung|die Beratungen|poradenství|Die Beratung im Geschäft war super.
+die Umkleidekabine|die Umkleidekabinen|zkušební kabinka|Die Umkleidekabinen sind hinten links.
+anprobieren||vyzkoušet (oblečení)|Kann ich die Hose anprobieren?
+passen||padnout|Die Jacke passt mir nicht.
+die Größe|die Größen|velikost|Haben Sie das eine Nummer größer?
+eine Nummer kleiner||o číslo menší|Ich brauche eine Nummer kleiner.
+vorrätig||na skladě|Die Größe ist leider nicht vorrätig.
+ausverkauft||vyprodaný|Das Modell ist ausverkauft.
+auf Lager||na skladě|Wir haben das nicht mehr auf Lager.
+bestellen lassen||nechat objednat|Wir können es für Sie bestellen lassen.
+abholen||vyzvednout|Sie können das Paket morgen abholen.
+die Abholung|die Abholungen|vyzvednutí|Abholung im Geschäft ist kostenlos.
+der Lieferdienst|die Lieferdienste|doručovací služba|Der Lieferdienst kommt zwischen zehn und zwölf.
+der Paketbote|die Paketboten|kurýr|Der Paketbote hat das Paket beim Nachbarn abgegeben.
+die Benachrichtigungskarte|die Benachrichtigungskarten|oznámení o zásilce|Im Briefkasten war eine Benachrichtigungskarte.
+die Zustellung|die Zustellungen|doručení|Die Zustellung hat drei Tage gedauert.
+die Sendung|die Sendungen|zásilka|Ihre Sendung ist unterwegs.
+die Lieferadresse|die Lieferadressen|doručovací adresa|Die Lieferadresse war falsch.
+die Rechnungsadresse|die Rechnungsadressen|fakturační adresa|Die Rechnungsadresse ist anders als die Lieferadresse.
+die Zahlungsart|die Zahlungsarten|způsob platby|Welche Zahlungsarten gibt es?
+die Vorkasse||platba předem|Bei Vorkasse gibt es zwei Prozent Rabatt.
+die Überweisung|die Überweisungen|převod|Ich zahle per Überweisung.
+das Kundenkonto|die Kundenkonten|zákaznický účet|Ich habe ein Kundenkonto erstellt.
+die Bestellbestätigung|die Bestellbestätigungen|potvrzení objednávky|Die Bestellbestätigung kam per E-Mail.
+stornieren||zrušit (objednávku)|Kann ich die Bestellung noch stornieren?
+die Stornierung|die Stornierungen|storno|Die Stornierung ist kostenlos.
+die Widerrufsfrist|die Widerrufsfristen|lhůta pro odstoupení|Die Widerrufsfrist beträgt vierzehn Tage.
+widerrufen||odstoupit od smlouvy|Ich möchte den Kauf widerrufen.
+zurückschicken||poslat zpět|Ich schicke die Schuhe zurück.
+die Retoure|die Retouren|vratka|Die Retoure ist kostenlos.
+die Originalverpackung|die Originalverpackungen|originální obal|Bitte in der Originalverpackung zurückschicken.
+die Verpackung|die Verpackungen|obal|Die Verpackung war beschädigt.
+unbenutzt||nepoužitý|Die Ware muss unbenutzt sein.
+der Umtausch|die Umtausche|výměna (zboží)|Ein Umtausch ist nur mit Kassenbon möglich.
+vom Umtausch ausgeschlossen||nelze vyměnit|Reduzierte Ware ist vom Umtausch ausgeschlossen.
+das Geld zurückbekommen||dostat peníze zpět|Bekomme ich das Geld zurück?
+gutschreiben||připsat (na účet)|Der Betrag wird Ihrem Konto gutgeschrieben.
+die Gutschrift|die Gutschriften|dobropis|Sie bekommen eine Gutschrift.
+der Defekt|die Defekte|vada, závada|Das Gerät hat einen Defekt.
+der Garantiefall|die Garantiefälle|záruční případ|Ist das ein Garantiefall?
+der Garantieschein|die Garantiescheine|záruční list|Der Garantieschein liegt in der Packung.
+die Garantie ist abgelaufen||záruka vypršela|Leider ist die Garantie abgelaufen.
+einschicken||zaslat (do servisu)|Wir müssen das Gerät einschicken.
+der Hersteller|die Hersteller|výrobce|Wenden Sie sich bitte an den Hersteller.
+sich wenden an||obrátit se na|An wen kann ich mich wenden?
+der Ansprechpartner|die Ansprechpartner|kontaktní osoba|Wer ist hier mein Ansprechpartner?
+der Kundendienst|die Kundendienste|zákaznický servis|Der Kundendienst antwortet nicht.
+die Beschwerde-E-Mail|die Beschwerde-E-Mails|stížnostní e-mail|Ich schreibe eine Beschwerde-E-Mail.
+die Verbraucherzentrale|die Verbraucherzentralen|poradna pro spotřebitele|Die Verbraucherzentrale hilft bei Problemen.
+der Verbraucher|die Verbraucher|spotřebitel|Verbraucher haben ein Widerrufsrecht.
+der Verbraucherschutz||ochrana spotřebitele|Der Verbraucherschutz ist in der EU stark.
+die Frist setzen||stanovit lhůtu|Ich setze Ihnen eine Frist bis Freitag.
+der Anspruch|die Ansprüche|nárok|Sie haben Anspruch auf eine Reparatur.
+die Entschädigung|die Entschädigungen|odškodnění|Wir bekommen eine Entschädigung.
+der Betrug||podvod|Der Online-Shop war Betrug.
+der Fake-Shop|die Fake-Shops|falešný e-shop|Vorsicht vor Fake-Shops!
+seriös||důvěryhodný|Ist der Shop seriös?
+das Gütesiegel|die Gütesiegel|značka kvality|Achte auf ein Gütesiegel.
+die Bewertung|die Bewertungen|hodnocení|Die Bewertungen sind sehr gut.
+bewerten||hodnotit|Bitte bewerten Sie Ihren Einkauf.
+der Stern|die Sterne|hvězdička|Ich gebe dem Shop fünf Sterne.
+die Treuepunkte||věrnostní body|Mit der Kundenkarte sammle ich Treuepunkte.
+das Bonusprogramm|die Bonusprogramme|bonusový program|Machst du beim Bonusprogramm mit?
+der Newsletter|die Newsletter|newsletter|Mit dem Newsletter bekommst du Rabatte.
+abmelden||odhlásit|Ich melde mich vom Newsletter ab.
+die Verfügbarkeit||dostupnost|Die Verfügbarkeit wird online angezeigt.
+der Liefertermin|die Liefertermine|termín dodání|Der Liefertermin hat sich verschoben.
+sich verzögern||zpozdit se|Die Lieferung verzögert sich.
+verloren gehen||ztratit se|Das Paket ist verloren gegangen.
+die Nachforschung|die Nachforschungen|pátrání (po zásilce)|Ich stelle einen Nachforschungsauftrag.
+falsch geliefert||špatně dodaný|Sie haben mir das falsche Produkt geliefert.
+unvollständig||neúplný|Die Lieferung war unvollständig.
+fehlen||chybět|Ein Teil fehlt.
+das Zubehör||příslušenství|Das Zubehör ist nicht dabei.
+die Rücksendegebühr|die Rücksendegebühren|poplatek za vrácení|Die Rücksendegebühr zahle ich selbst.
+der Kassierer|die Kassierer|pokladní|Der Kassierer hat sich verrechnet.
+sich verrechnen||přepočítat se|Ich glaube, Sie haben sich verrechnet.
+der Kassenzettel|die Kassenzettel|účtenka|Den Kassenzettel brauche ich für den Umtausch.
+die Mehrwertsteuer||DPH|Die Mehrwertsteuer ist im Preis enthalten.
+das Pfand||záloha (na lahve)|Auf die Flasche gibt es fünfundzwanzig Cent Pfand.
+der Pfandautomat|die Pfandautomaten|automat na vratné lahve|Ich bringe die Flaschen zum Pfandautomaten.
+die Öffnungszeit|die Öffnungszeiten|otevírací doba|Die Öffnungszeiten stehen an der Tür.
+verkaufsoffener Sonntag||nákupní neděle|Am verkaufsoffenen Sonntag ist die Stadt voll.
+der Flohmarkt|die Flohmärkte|bleší trh|Auf dem Flohmarkt habe ich eine Lampe gekauft.
+gebraucht||použitý|Ich kaufe gern gebraucht.
+die Kleinanzeigen||inzeráty|Das Fahrrad habe ich über Kleinanzeigen verkauft.
+das Kassensystem|die Kassensysteme|pokladní systém|Das Kassensystem ist ausgefallen.
+der Bon|die Bons|účtenka|Möchten Sie den Bon?
+der Barcode|die Barcodes|čárový kód|Der Barcode lässt sich nicht scannen.
+scannen||naskenovat|Ich scanne die Ware selbst.
+der Ladendieb|die Ladendiebe|zloděj v obchodě|Der Ladendieb wurde erwischt.
+das Hausverbot|die Hausverbote|zákaz vstupu|Er hat jetzt Hausverbot.
+die Warteschleife|die Warteschleifen|čekání na lince|Ich hänge seit zwanzig Minuten in der Warteschleife.
+`);
 X('opravy-technika', `
 der Hammer|die Hämmer|kladivo|Gib mir bitte den Hammer.
 der Nagel|die Nägel|hřebík|Der Nagel ist krumm.
@@ -183,6 +957,255 @@ das Gerät|die Geräte|přístroj|Das Gerät ist zu alt für eine Reparatur.
 sich lohnen||vyplatit se|Die Reparatur lohnt sich nicht mehr.
 entsorgen||zlikvidovat, vyhodit|Wie entsorge ich den alten Kühlschrank?
 der Wertstoffhof|die Wertstoffhöfe|sběrný dvůr|Alte Geräte bringt man zum Wertstoffhof.
+`);
+X('penize', `
+das Geld||peníze|Geld allein macht nicht glücklich.
+der Euro|die Euro|euro|Das kostet zehn Euro.
+der Cent|die Cent|cent|Ich habe noch fünfzig Cent.
+die Krone|die Kronen|koruna|In Tschechien zahlt man mit Kronen.
+die Währung|die Währungen|měna|Welche Währung hat die Schweiz?
+der Franken|die Franken|frank|In der Schweiz zahlt man mit Franken.
+Geld wechseln||vyměnit peníze|Wo kann ich Geld wechseln?
+die Wechselstube|die Wechselstuben|směnárna|Die Wechselstube am Bahnhof ist teuer.
+der Geldschein|die Geldscheine|bankovka|Der Automat nimmt keine großen Geldscheine.
+der Zwanziger|die Zwanziger|dvacetieurovka|Kannst du mir einen Zwanziger wechseln?
+das Portemonnaie|die Portemonnaies|peněženka|Mein Portemonnaie ist leer.
+die Geldbörse|die Geldbörsen|peněženka|Ich habe meine Geldbörse verloren.
+die Brieftasche|die Brieftaschen|náprsní taška|Er steckt die Brieftasche ein.
+die Bankfiliale|die Bankfilialen|pobočka banky|Die Bankfiliale schließt um sechzehn Uhr.
+der Bankberater|die Bankberater|bankovní poradce|Der Bankberater erklärt mir den Kredit.
+die Direktbank|die Direktbanken|internetová banka|Bei der Direktbank ist das Konto kostenlos.
+die Kontoführungsgebühr|die Kontoführungsgebühren|poplatek za vedení účtu|Die Kontoführungsgebühr beträgt fünf Euro im Monat.
+kostenlos||zdarma|Das Konto ist kostenlos.
+die Girocard|die Girocards|debetní karta|Mit der Girocard zahle ich im Supermarkt.
+die Debitkarte|die Debitkarten|debetní karta|Die Debitkarte ist mit dem Konto verbunden.
+das Kartenlesegerät|die Kartenlesegeräte|čtečka karet|Das Kartenlesegerät funktioniert nicht.
+die PIN eingeben||zadat PIN|Bitte geben Sie Ihre PIN ein.
+die Karte sperren lassen||nechat zablokovat kartu|Ich muss die Karte sofort sperren lassen.
+der Sperr-Notruf||linka pro blokaci karet|Der Sperr-Notruf ist rund um die Uhr erreichbar.
+die Banking-App|die Banking-Apps|bankovní aplikace|In der Banking-App sehe ich alle Zahlungen.
+die Echtzeitüberweisung|die Echtzeitüberweisungen|okamžitá platba|Mit der Echtzeitüberweisung ist das Geld sofort da.
+die TAN|die TANs|potvrzovací kód|Für die Überweisung brauche ich eine TAN.
+bestätigen||potvrdit|Bestätige die Zahlung in der App.
+die Gutschrift|die Gutschriften|připsání na účet|Die Gutschrift kam heute.
+die Zahlung|die Zahlungen|platba|Die Zahlung ist eingegangen.
+eingehen||přijít (platba)|Das Geld ist noch nicht eingegangen.
+bezahlen||zaplatit|Hast du die Rechnung schon bezahlt?
+die Quittung|die Quittungen|stvrzenka|Brauchen Sie eine Quittung?
+die Zahlungserinnerung|die Zahlungserinnerungen|upomínka|Ich habe eine Zahlungserinnerung bekommen.
+das Inkasso||vymáhání dluhů|Die Rechnung ist beim Inkasso gelandet.
+die Mahngebühr|die Mahngebühren|poplatek z prodlení|Die Mahngebühr beträgt fünf Euro.
+die Schuld|die Schulden|dluh|Er hat Schulden bei der Bank.
+verschuldet||zadlužený|Viele junge Leute sind verschuldet.
+die Schuldnerberatung|die Schuldnerberatungen|dluhová poradna|Die Schuldnerberatung hilft kostenlos.
+der Gläubiger|die Gläubiger|věřitel|Der Gläubiger will sein Geld zurück.
+der Schuldner|die Schuldner|dlužník|Der Schuldner kann nicht zahlen.
+die Privatinsolvenz|die Privatinsolvenzen|osobní bankrot|Er musste Privatinsolvenz anmelden.
+die Schufa||registr dlužníků|Mit einem negativen Schufa-Eintrag bekommt man keinen Kredit.
+die Kreditwürdigkeit||bonita|Die Bank prüft die Kreditwürdigkeit.
+der Zinssatz|die Zinssätze|úroková sazba|Der Zinssatz liegt bei vier Prozent.
+der Kreditvertrag|die Kreditverträge|úvěrová smlouva|Lies den Kreditvertrag genau.
+die Laufzeit|die Laufzeiten|doba splatnosti|Die Laufzeit beträgt fünf Jahre.
+die monatliche Rate||měsíční splátka|Die monatliche Rate ist dreihundert Euro.
+in Raten zahlen||platit na splátky|Den Fernseher zahle ich in Raten.
+der Ratenkauf|die Ratenkäufe|nákup na splátky|Der Ratenkauf ist am Ende teurer.
+abbezahlen||splatit|Wir haben das Auto abbezahlt.
+das Darlehen|die Darlehen|půjčka|Meine Eltern geben mir ein Darlehen.
+der Bausparvertrag|die Bausparverträge|stavební spoření|Ich habe einen Bausparvertrag.
+das Tagesgeld||spořicí účet|Auf dem Tagesgeld gibt es zwei Prozent Zinsen.
+das Festgeld||termínovaný vklad|Das Festgeld ist zwei Jahre gebunden.
+anlegen||investovat|Ich lege mein Geld in Aktien an.
+investieren||investovat|Er investiert in Immobilien.
+die Investition|die Investitionen|investice|Das Haus war eine gute Investition.
+die Börse|die Börsen|burza|Die Börse ist heute gefallen.
+der Aktienkurs|die Aktienkurse|kurz akcie|Der Aktienkurs steigt.
+steigen||stoupat|Die Preise steigen jedes Jahr.
+fallen||klesat|Der Kurs ist stark gefallen.
+der ETF|die ETFs|ETF (indexový fond)|Ich spare jeden Monat in einen ETF.
+der Sparplan|die Sparpläne|spořicí plán|Ein Sparplan ist gut für Anfänger.
+die Kryptowährung|die Kryptowährungen|kryptoměna|Kryptowährungen sind sehr riskant.
+riskant||riskantní|Das ist mir zu riskant.
+sicher||bezpečný|Das Sparbuch ist sicher, bringt aber wenig.
+der Gewinn|die Gewinne|zisk|Er hat einen hohen Gewinn gemacht.
+der Verlust|die Verluste|ztráta|Mit den Aktien habe ich Verlust gemacht.
+die Altersvorsorge||zajištění na stáří|Für die Altersvorsorge muss man früh anfangen.
+die Rentenversicherung||důchodové pojištění|Die gesetzliche Rentenversicherung reicht oft nicht.
+die Lebensversicherung|die Lebensversicherungen|životní pojištění|Die Lebensversicherung läuft dreißig Jahre.
+das Vermögen||majetek, jmění|Er hat ein großes Vermögen geerbt.
+erben||zdědit|Sie hat das Haus geerbt.
+das Erbe||dědictví|Das Erbe wird unter den Kindern aufgeteilt.
+reich||bohatý|Er ist durch Glück reich geworden.
+arm||chudý|Viele Rentner sind arm.
+die Armut||chudoba|Die Armut in der Stadt wächst.
+knapp bei Kasse sein||mít málo peněz|Diesen Monat bin ich knapp bei Kasse.
+das Monatsende||konec měsíce|Am Monatsende ist das Konto immer leer.
+das Gehalt bekommen||dostat výplatu|Am Ersten bekomme ich das Gehalt.
+die Lebenshaltungskosten||životní náklady|Die Lebenshaltungskosten in München sind hoch.
+die Miete zahlen||platit nájem|Die Miete zahle ich per Dauerauftrag.
+der Abzug|die Abzüge|srážka|Nach allen Abzügen bleibt nicht viel.
+die Preiserhöhung|die Preiserhöhungen|zdražení|Schon wieder eine Preiserhöhung beim Strom.
+die Teuerung||zdražování|Die Teuerung trifft alle.
+der Sparfuchs|die Sparfüchse|šetřílek|Mein Bruder ist ein echter Sparfuchs.
+geizig||lakomý|Er ist so geizig, er gibt nie einen aus.
+großzügig||štědrý|Meine Oma ist sehr großzügig.
+einen ausgeben||pozvat (na drink)|Heute gebe ich einen aus.
+die Rechnung teilen||rozdělit účet|Wollen wir die Rechnung teilen?
+zusammen oder getrennt?||dohromady, nebo zvlášť?|Zahlen Sie zusammen oder getrennt?
+stimmt so||to je dobré (bez vrácení)|Das macht neunzehn Euro. – Stimmt so.
+das Sparschwein|die Sparschweine|prasátko (pokladnička)|Das Kind wirft Münzen ins Sparschwein.
+auf etwas sparen||šetřit na něco|Ich spare auf ein neues Fahrrad.
+die Rücklage|die Rücklagen|rezerva|Wir haben Rücklagen für Notfälle.
+der Notgroschen|die Notgroschen|rezerva na horší časy|Jeder sollte einen Notgroschen haben.
+das Kindergeld||přídavky na děti|Das Kindergeld kommt jeden Monat.
+das Bafög||studentská podpora|Viele Studenten bekommen Bafög.
+das Stipendium|die Stipendien|stipendium|Sie hat ein Stipendium bekommen.
+die Steuererstattung|die Steuererstattungen|vrácení daně|Mit der Steuererstattung fahren wir in den Urlaub.
+die Abrechnung|die Abrechnungen|vyúčtování|Die Abrechnung kommt am Jahresende.
+der Beleg|die Belege|doklad|Bewahr alle Belege auf.
+die Ausgabe|die Ausgaben|výdaj|Ich schreibe alle Ausgaben auf.
+der Überblick||přehled|Ich habe keinen Überblick über meine Finanzen.
+die Finanzen||finance|Meine Frau kümmert sich um die Finanzen.
+finanziell||finančně|Finanziell geht es uns gut.
+die Spende|die Spenden|dar|Wir geben jedes Jahr eine Spende.
+spenden||darovat|Ich spende für das Tierheim.
+die Bankverbindung|die Bankverbindungen|bankovní spojení|Schicken Sie mir bitte Ihre Bankverbindung.
+der Kontoinhaber|die Kontoinhaber|majitel účtu|Wer ist der Kontoinhaber?
+das Gemeinschaftskonto|die Gemeinschaftskonten|společný účet|Wir haben ein Gemeinschaftskonto.
+das Schließfach|die Schließfächer|bezpečnostní schránka|Den Schmuck haben wir im Schließfach.
+der Bankraub|die Bankraube|bankovní loupež|Gestern gab es einen Bankraub.
+fälschen||padělat|Der Schein ist gefälscht.
+das Falschgeld||falešné peníze|Die Polizei hat Falschgeld gefunden.
+das Phishing||phishing|Vorsicht vor Phishing-Mails von der Bank!
+der Kontoauszug drucken||vytisknout výpis z účtu|Am Automaten kann man Kontoauszüge drucken.
+der Geldbetrag|die Geldbeträge|peněžní částka|Der Geldbetrag ist zu hoch.
+die Summe|die Summen|součet, suma|Die Summe stimmt nicht.
+rund||zhruba|Das kostet rund tausend Euro.
+ungefähr||přibližně|Ich verdiene ungefähr zweitausend Euro.
+`);
+X('prostredi', `
+das Klima|die Klimata|klima|Das Klima verändert sich.
+der Klimaschutz||ochrana klimatu|Für den Klimaschutz muss jeder etwas tun.
+die Klimakrise||klimatická krize|Die Klimakrise ist eine große Herausforderung.
+der Klimaaktivist|die Klimaaktivisten|klimatický aktivista|Die Klimaaktivisten blockieren die Straße.
+die Emission|die Emissionen|emise|Die Emissionen müssen sinken.
+der CO₂-Ausstoß||emise CO₂|Der CO₂-Ausstoß von Flugzeugen ist hoch.
+reduzieren||snížit|Wir müssen den Verbrauch reduzieren.
+die Temperatur|die Temperaturen|teplota|Die Temperaturen steigen weltweit.
+der Hitzesommer|die Hitzesommer|horké léto|Nach dem Hitzesommer waren die Flüsse fast leer.
+die Hitzewelle|die Hitzewellen|vlna veder|Die Hitzewelle dauert schon zwei Wochen.
+das Unwetter|die Unwetter|bouřka, nepohoda|Das Unwetter hat viele Bäume umgeworfen.
+der Sturm|die Stürme|bouře, vichřice|Der Sturm hat das Dach beschädigt.
+das Hochwasser|die Hochwasser|povodeň|Das Hochwasser hat das Dorf überflutet.
+der Starkregen||přívalový déšť|Nach dem Starkregen war der Keller voll Wasser.
+die Trockenheit||sucho|Die Trockenheit ist schlecht für die Bauern.
+die Wasserknappheit||nedostatek vody|In Südeuropa gibt es Wasserknappheit.
+das Grundwasser||podzemní voda|Das Grundwasser sinkt.
+der Fluss|die Flüsse|řeka|Der Fluss ist verschmutzt.
+der See|die Seen|jezero|Im See kann man nicht mehr baden.
+das Abwasser||odpadní voda|Das Abwasser wird in der Kläranlage gereinigt.
+die Kläranlage|die Kläranlagen|čistička odpadních vod|Die Kläranlage ist am Rand der Stadt.
+das Mikroplastik||mikroplasty|Mikroplastik findet man sogar im Trinkwasser.
+der Plastikmüll||plastový odpad|Im Meer schwimmt viel Plastikmüll.
+die Einwegflasche|die Einwegflaschen|jednorázová lahev|Einwegflaschen sind schlecht für die Umwelt.
+die Mehrwegflasche|die Mehrwegflaschen|vratná lahev|Ich kaufe nur Mehrwegflaschen.
+der Jutebeutel|die Jutebeutel|plátěná taška|Zum Einkaufen nehme ich einen Jutebeutel mit.
+unverpackt||bez obalu|Im Unverpackt-Laden kauft man ohne Verpackung.
+der Abfall|die Abfälle|odpad|Der Abfall wird getrennt.
+der Restmüll||směsný odpad|Das kommt in den Restmüll.
+der Biomüll||bioodpad|Kaffeesatz gehört in den Biomüll.
+der Glascontainer|die Glascontainer|kontejner na sklo|Die Flaschen bringe ich zum Glascontainer.
+der Sondermüll||nebezpečný odpad|Batterien sind Sondermüll.
+die Lebensmittelverschwendung||plýtvání potravinami|Gegen Lebensmittelverschwendung kann jeder etwas tun.
+verschwenden||plýtvat|Wir verschwenden zu viel Wasser.
+das Mindesthaltbarkeitsdatum|die Mindesthaltbarkeitsdaten|datum minimální trvanlivosti|Nach dem Mindesthaltbarkeitsdatum ist vieles noch gut.
+die Energiewende||energetická transformace|Die Energiewende kostet viel Geld.
+die erneuerbaren Energien||obnovitelné zdroje energie|Deutschland setzt auf erneuerbare Energien.
+das Windrad|die Windräder|větrná elektrárna|Auf dem Hügel stehen zehn Windräder.
+der Windpark|die Windparks|větrný park|Vor der Küste wird ein Windpark gebaut.
+die Photovoltaik||fotovoltaika|Wir haben Photovoltaik auf dem Dach.
+die Wasserkraft||vodní energie|Norwegen nutzt viel Wasserkraft.
+das Wasserkraftwerk|die Wasserkraftwerke|vodní elektrárna|Das Wasserkraftwerk liegt am Fluss.
+das Kohlekraftwerk|die Kohlekraftwerke|uhelná elektrárna|Das Kohlekraftwerk soll bald schließen.
+der Kohleausstieg||konec těžby uhlí|Der Kohleausstieg ist für 2038 geplant.
+die Atomkraft||jaderná energie|Deutschland ist aus der Atomkraft ausgestiegen.
+fossile Brennstoffe||fosilní paliva|Fossile Brennstoffe sind endlich.
+das Erdöl||ropa|Der Preis für Erdöl steigt.
+das Erdgas||zemní plyn|Wir heizen mit Erdgas.
+der Stromverbrauch||spotřeba elektřiny|Unser Stromverbrauch ist zu hoch.
+das Standby||pohotovostní režim|Geräte im Standby verbrauchen auch Strom.
+die Energiesparlampe|die Energiesparlampen|úsporná žárovka|Wir haben überall Energiesparlampen.
+die LED-Lampe|die LED-Lampen|LED žárovka|LED-Lampen halten sehr lange.
+dämmen||zateplit|Wer das Haus dämmt, spart Heizkosten.
+die Heizkosten||náklady na topení|Die Heizkosten sind stark gestiegen.
+das Elektroauto|die Elektroautos|elektroauto|Elektroautos sind leiser.
+das Lastenrad|die Lastenräder|nákladní kolo|Mit dem Lastenrad bringe ich die Kinder zur Kita.
+der Nahverkehr||místní doprava|Der Nahverkehr wird ausgebaut.
+das Deutschlandticket|die Deutschlandtickets|celoněmecká jízdenka|Mit dem Deutschlandticket fahre ich günstig Zug.
+die Fahrgemeinschaft|die Fahrgemeinschaften|spolujízda|Fahrgemeinschaften sparen CO₂.
+das Fliegen||létání|Viele verzichten aufs Fliegen.
+verzichten auf||vzdát se čeho|Ich verzichte auf Fleisch.
+vegetarisch||vegetariánský|Ich ernähre mich vegetarisch.
+vegan||veganský|Veganes Essen ist gut fürs Klima.
+die Massentierhaltung||velkochov zvířat|Massentierhaltung ist schlecht für Tiere und Umwelt.
+das Pestizid|die Pestizide|pesticid|Bio-Bauern verwenden keine Pestizide.
+das Insektensterben||vymírání hmyzu|Das Insektensterben ist alarmierend.
+die Biene|die Bienen|včela|Ohne Bienen gibt es kein Obst.
+die Blumenwiese|die Blumenwiesen|květnatá louka|Wir säen eine Blumenwiese für Bienen.
+der Lebensraum|die Lebensräume|životní prostředí (druhu)|Viele Tiere verlieren ihren Lebensraum.
+bedroht||ohrožený|Der Eisbär ist bedroht.
+vom Aussterben bedroht||ohrožený vyhynutím|Viele Arten sind vom Aussterben bedroht.
+das Naturschutzgebiet|die Naturschutzgebiete|přírodní rezervace|Im Naturschutzgebiet darf man nicht zelten.
+der Nationalpark|die Nationalparks|národní park|Der Nationalpark Bayerischer Wald grenzt an Šumava.
+der Naturschutz||ochrana přírody|Naturschutz beginnt im eigenen Garten.
+die Aufforstung||zalesňování|Nach dem Sturm gab es eine Aufforstung.
+pflanzen||sázet|Die Schüler pflanzen hundert Bäume.
+der Borkenkäfer|die Borkenkäfer|kůrovec|Der Borkenkäfer zerstört die Fichten.
+die Fichte|die Fichten|smrk|Viele Fichten sind abgestorben.
+absterben||odumřít|Der Wald stirbt langsam ab.
+der Boden|die Böden|půda|Der Boden ist zu trocken.
+die Erosion||eroze|Ohne Bäume gibt es Erosion.
+die Luftqualität||kvalita ovzduší|Die Luftqualität in der Stadt ist schlecht.
+die Luftverschmutzung||znečištění ovzduší|Luftverschmutzung macht krank.
+der Lärm||hluk|Der Lärm an der Autobahn ist schlimm.
+die Lichtverschmutzung||světelné znečištění|Wegen der Lichtverschmutzung sieht man keine Sterne.
+die Umweltzone|die Umweltzonen|nízkoemisní zóna|In die Umweltzone dürfen alte Diesel nicht fahren.
+das Fahrverbot|die Fahrverbote|zákaz vjezdu|Für alte Diesel gibt es ein Fahrverbot.
+die Klimakonferenz|die Klimakonferenzen|klimatická konference|Auf der Klimakonferenz wurde ein Ziel beschlossen.
+das Klimaabkommen|die Klimaabkommen|klimatická dohoda|Das Pariser Klimaabkommen will die Erwärmung begrenzen.
+begrenzen||omezit|Die Erwärmung soll auf 1,5 Grad begrenzt werden.
+die CO₂-Steuer||uhlíková daň|Die CO₂-Steuer macht Benzin teurer.
+der Emissionshandel||obchod s emisemi|Der Emissionshandel soll Firmen zum Sparen bringen.
+die Nachhaltigkeit||udržitelnost|Nachhaltigkeit ist für junge Leute wichtig.
+ökologisch||ekologický|Das Produkt ist ökologisch hergestellt.
+das Bio-Siegel|die Bio-Siegel|značka bio|Achte auf das Bio-Siegel.
+der Ökostrom||zelená elektřina|Wir beziehen Ökostrom.
+der Fußabdruck|die Fußabdrücke|stopa|Mein ökologischer Fußabdruck ist zu groß.
+der Konsum||spotřeba|Weniger Konsum schont die Umwelt.
+die Wegwerfgesellschaft||konzumní společnost|Wir leben in einer Wegwerfgesellschaft.
+reparieren statt wegwerfen||opravit místo vyhodit|Das Motto heißt: reparieren statt wegwerfen.
+das Repair-Café|die Repair-Cafés|opravárenská kavárna|Im Repair-Café helfen Freiwillige beim Reparieren.
+der Secondhandladen|die Secondhandläden|second hand|Meine Kleidung kaufe ich im Secondhandladen.
+teilen||sdílet|Wir teilen ein Auto mit den Nachbarn.
+die Umweltbewegung|die Umweltbewegungen|ekologické hnutí|Die Umweltbewegung ist in den 80er-Jahren entstanden.
+die Demonstration|die Demonstrationen|demonstrace|Tausende kamen zur Demonstration fürs Klima.
+die Folgen||následky|Die Folgen des Klimawandels sind schon sichtbar.
+die Ursache|die Ursachen|příčina|Was ist die Ursache für das Hochwasser?
+verursachen||způsobit|Der Verkehr verursacht viel CO₂.
+die Lösung|die Lösungen|řešení|Wir brauchen schnelle Lösungen.
+die Maßnahme|die Maßnahmen|opatření|Die Regierung plant neue Maßnahmen.
+die Generation|die Generationen|generace|Wir müssen an die nächsten Generationen denken.
+langfristig||dlouhodobě|Langfristig lohnt sich die Solaranlage.
+die Umweltbelastung|die Umweltbelastungen|zátěž pro životní prostředí|Die Umweltbelastung durch Autos ist hoch.
+belasten||zatěžovat|Der Verkehr belastet die Luft.
+der Rohstoff|die Rohstoffe|surovina|Rohstoffe werden immer knapper.
+knapp||nedostatkový|Wasser wird in vielen Ländern knapp.
+der Kreislauf|die Kreisläufe|koloběh|Die Kreislaufwirtschaft vermeidet Müll.
+kompostieren||kompostovat|Gartenabfälle kann man kompostieren.
+die Regentonne|die Regentonnen|sud na dešťovou vodu|Mit der Regentonne gießen wir den Garten.
+das Regenwasser||dešťová voda|Wir sammeln Regenwasser.
+der Wasserverbrauch||spotřeba vody|Duschen statt Baden senkt den Wasserverbrauch.
+die Kurzstrecke|die Kurzstrecken|krátká trasa|Für Kurzstrecken nehme ich das Fahrrad.
+der Kurzstreckenflug|die Kurzstreckenflüge|krátký let|Kurzstreckenflüge sollte man vermeiden.
 `);
 T('B1','remesla','building','Řemesla a stavba',`
 das Handwerk|die Handwerke|řemeslo|Handwerk hat goldenen Boden.
@@ -391,4 +1414,506 @@ anfertigen||zhotovit|Der Tischler fertigt einen Schrank an.
 nach Maß||na míru|Die Möbel sind nach Maß gemacht.
 die Handarbeit|die Handarbeiten|ruční práce|Das ist echte Handarbeit.
 handwerklich||řemeslně, manuálně|Er ist handwerklich begabt.
+`);
+X('urady', `
+die Verwaltung|die Verwaltungen|správa, úřad|Die Verwaltung der Stadt ist im Rathaus.
+die Gemeinde|die Gemeinden|obec|Die Gemeinde hat fünftausend Einwohner.
+die Stadtverwaltung|die Stadtverwaltungen|městský úřad|Die Stadtverwaltung hat mir einen Brief geschickt.
+das Landratsamt|die Landratsämter|okresní úřad|Das Auto meldet man beim Landratsamt an.
+die Zulassungsstelle|die Zulassungsstellen|registr vozidel|Die Zulassungsstelle hat lange Wartezeiten.
+das Ordnungsamt|die Ordnungsämter|úřad pro veřejný pořádek|Das Ordnungsamt kontrolliert die Parkplätze.
+das Sozialamt|die Sozialämter|sociální úřad|Beim Sozialamt kann man Hilfe beantragen.
+das Jugendamt|die Jugendämter|úřad péče o mládež|Das Jugendamt kümmert sich um die Kinder.
+das Gesundheitsamt|die Gesundheitsämter|hygienická stanice|Das Gesundheitsamt kontrolliert die Restaurants.
+das Gericht|die Gerichte|soud|Der Streit landet vor Gericht.
+der Notar|die Notare|notář|Den Kaufvertrag muss ein Notar beglaubigen.
+die Krankenkasse|die Krankenkassen|zdravotní pojišťovna|Bei welcher Krankenkasse sind Sie versichert?
+die Versichertenkarte|die Versichertenkarten|průkaz pojištěnce|Bitte zeigen Sie Ihre Versichertenkarte.
+die Familienkasse||úřad pro rodinné dávky|Das Kindergeld zahlt die Familienkasse.
+die Rentenversicherungsnummer|die Rentenversicherungsnummern|číslo důchodového pojištění|Die Rentenversicherungsnummer steht auf dem Ausweis der Rentenversicherung.
+der Antragsteller|die Antragsteller|žadatel|Der Antragsteller muss persönlich erscheinen.
+persönlich erscheinen||dostavit se osobně|Sie müssen persönlich erscheinen.
+der Online-Antrag|die Online-Anträge|online žádost|Den Online-Antrag kann man von zu Hause stellen.
+einen Antrag stellen||podat žádost|Ich stelle einen Antrag auf Wohngeld.
+das Antragsformular|die Antragsformulare|formulář žádosti|Das Antragsformular gibt es im Internet.
+das Feld|die Felder|políčko|Füllen Sie alle Felder aus.
+das Pflichtfeld|die Pflichtfelder|povinné políčko|Pflichtfelder sind mit einem Stern markiert.
+die Angaben||údaje|Bitte prüfen Sie Ihre Angaben.
+angeben||uvést|Geben Sie bitte Ihre Adresse an.
+der Vorname|die Vornamen|křestní jméno|Tragen Sie hier Ihren Vornamen ein.
+der Nachname|die Nachnamen|příjmení|Wie schreibt man Ihren Nachnamen?
+der Geburtsname|die Geburtsnamen|rodné příjmení|Ihr Geburtsname ist Nováková.
+ledig||svobodný|Familienstand: ledig.
+verheiratet||ženatý, vdaná|Ich bin seit zwei Jahren verheiratet.
+geschieden||rozvedený|Sie ist geschieden.
+verwitwet||ovdovělý|Er ist seit letztem Jahr verwitwet.
+die Anschrift|die Anschriften|adresa|Bitte geben Sie Ihre aktuelle Anschrift an.
+die Postleitzahl|die Postleitzahlen|PSČ|Wie ist die Postleitzahl?
+der Wohnort|die Wohnorte|bydliště|Mein Wohnort ist Regensburg.
+der Hauptwohnsitz|die Hauptwohnsitze|trvalé bydliště|Mein Hauptwohnsitz ist in Deutschland.
+der Nebenwohnsitz|die Nebenwohnsitze|vedlejší bydliště|In Prag habe ich einen Nebenwohnsitz.
+die Staatsbürgerschaft||státní občanství|Ich habe die tschechische Staatsbürgerschaft.
+die Einbürgerung|die Einbürgerungen|naturalizace|Für die Einbürgerung braucht man einen Test.
+der Einbürgerungstest|die Einbürgerungstests|test k získání občanství|Den Einbürgerungstest habe ich bestanden.
+die Heiratsurkunde|die Heiratsurkunden|oddací list|Für den neuen Namen brauche ich die Heiratsurkunde.
+die Sterbeurkunde|die Sterbeurkunden|úmrtní list|Das Standesamt stellt die Sterbeurkunde aus.
+die Urkunde|die Urkunden|listina|Die Urkunde muss übersetzt werden.
+ausstellen||vystavit|Das Amt stellt die Bescheinigung aus.
+die beglaubigte Kopie||ověřená kopie|Bringen Sie eine beglaubigte Kopie mit.
+beglaubigen lassen||nechat ověřit|Ich lasse das Zeugnis beglaubigen.
+die beglaubigte Übersetzung||úřední překlad|Wir brauchen eine beglaubigte Übersetzung.
+der Dolmetscher|die Dolmetscher|tlumočník|Bei Gericht gibt es einen Dolmetscher.
+das Original|die Originale|originál|Bitte bringen Sie das Original mit.
+die Bestätigung|die Bestätigungen|potvrzení|Ich brauche eine Bestätigung vom Arbeitgeber.
+die Genehmigung|die Genehmigungen|povolení|Für den Umbau brauchen Sie eine Genehmigung.
+die Erlaubnis|die Erlaubnisse|povolení|Dafür brauchen Sie eine Erlaubnis.
+der Bewilligungsbescheid|die Bewilligungsbescheide|rozhodnutí o schválení|Der Bewilligungsbescheid kam nach sechs Wochen.
+der Ablehnungsbescheid|die Ablehnungsbescheide|zamítavé rozhodnutí|Leider habe ich einen Ablehnungsbescheid bekommen.
+Widerspruch einlegen||podat odvolání|Gegen den Bescheid lege ich Widerspruch ein.
+die Widerspruchsfrist|die Widerspruchsfristen|lhůta pro odvolání|Die Widerspruchsfrist beträgt einen Monat.
+die Begründung|die Begründungen|odůvodnění|Der Bescheid hat keine Begründung.
+die Rechtsbehelfsbelehrung|die Rechtsbehelfsbelehrungen|poučení o opravném prostředku|Lesen Sie die Rechtsbehelfsbelehrung.
+fristgerecht||včas, ve lhůtě|Reichen Sie die Unterlagen fristgerecht ein.
+verspätet||opožděně|Der Antrag kam verspätet.
+die Verwaltungsgebühr|die Verwaltungsgebühren|správní poplatek|Die Verwaltungsgebühr beträgt dreißig Euro.
+gebührenpflichtig||zpoplatněný|Der neue Pass ist gebührenpflichtig.
+gebührenfrei||bez poplatku|Die Anmeldung ist gebührenfrei.
+der Termin online buchen||objednat se online|Den Termin beim Bürgeramt bucht man online.
+die Terminvergabe||objednávání termínů|Die Terminvergabe ist ab acht Uhr.
+die Warteschlange|die Warteschlangen|fronta|Vor dem Amt ist eine lange Warteschlange.
+der Wartebereich|die Wartebereiche|čekárna|Bitte warten Sie im Wartebereich.
+aufrufen||vyvolat|Ihre Nummer wird gleich aufgerufen.
+der Sachbearbeiter|die Sachbearbeiter|referent, úředník|Mein Sachbearbeiter ist im Urlaub.
+die Sachbearbeiterin|die Sachbearbeiterinnen|referentka|Die Sachbearbeiterin war sehr hilfsbereit.
+die Zuständigkeit|die Zuständigkeiten|příslušnost|Das liegt nicht in meiner Zuständigkeit.
+weiterleiten||přeposlat|Ich leite Ihren Antrag weiter.
+der Ansprechpartner|die Ansprechpartner|kontaktní osoba|Wer ist mein Ansprechpartner?
+die Sprechzeiten||úřední hodiny|Die Sprechzeiten sind Montag bis Freitag.
+der Behördengang|die Behördengänge|vyřizování na úřadě|Heute habe ich drei Behördengänge.
+der Papierkram||papírování|Ich hasse den ganzen Papierkram.
+das Schreiben|die Schreiben|dopis (úřední)|Ich habe ein Schreiben vom Finanzamt bekommen.
+der Brief vom Amt||dopis z úřadu|Ein Brief vom Amt macht mich immer nervös.
+das Anliegen|die Anliegen|záležitost|Was ist Ihr Anliegen?
+die Auskunft|die Auskünfte|informace|Am Telefon bekomme ich keine Auskunft.
+der Datenschutz||ochrana osobních údajů|Aus Datenschutzgründen darf ich das nicht sagen.
+die Meldepflicht||ohlašovací povinnost|In Deutschland gibt es eine Meldepflicht.
+innerhalb von zwei Wochen||do dvou týdnů|Man muss sich innerhalb von zwei Wochen anmelden.
+das Bußgeld|die Bußgelder|pokuta|Wer sich nicht anmeldet, muss ein Bußgeld zahlen.
+der Reisepass|die Reisepässe|cestovní pas|Mein Reisepass läuft nächstes Jahr ab.
+ablaufen||vypršet|Der Ausweis ist abgelaufen.
+abholen||vyzvednout|Den neuen Ausweis können Sie in drei Wochen abholen.
+der Fingerabdruck|die Fingerabdrücke|otisk prstu|Für den Pass braucht man Fingerabdrücke.
+biometrisch||biometrický|Das Passfoto muss biometrisch sein.
+der Führerscheinumtausch||výměna řidičského průkazu|Für den Führerscheinumtausch braucht man ein Passfoto.
+der internationale Führerschein||mezinárodní řidičský průkaz|Für die USA brauche ich einen internationalen Führerschein.
+die Steuer-Identifikationsnummer|die Steuer-Identifikationsnummern|daňové identifikační číslo|Die Steuer-Identifikationsnummer kommt per Post.
+die Lohnsteuerbescheinigung|die Lohnsteuerbescheinigungen|potvrzení o zaplacené dani|Die Lohnsteuerbescheinigung brauche ich für die Steuererklärung.
+der Steuerbescheid|die Steuerbescheide|daňový výměr|Der Steuerbescheid kam heute.
+der Steuerberater|die Steuerberater|daňový poradce|Der Steuerberater macht meine Steuererklärung.
+das Gewerbe|die Gewerbe|živnost|Ich melde ein Gewerbe an.
+der Gewerbeschein|die Gewerbescheine|živnostenský list|Mit dem Gewerbeschein kann ich selbstständig arbeiten.
+das Gewerbeamt|die Gewerbeämter|živnostenský úřad|Das Gewerbe meldet man beim Gewerbeamt an.
+die Freizügigkeit||volný pohyb osob|EU-Bürger haben Freizügigkeit.
+der Aufenthaltstitel|die Aufenthaltstitel|povolení k pobytu|Nicht-EU-Bürger brauchen einen Aufenthaltstitel.
+das Visum beantragen||požádat o vízum|Er muss ein Visum beantragen.
+die Botschaft|die Botschaften|velvyslanectví|Den Pass kann man auch bei der Botschaft verlängern.
+das Konsulat|die Konsulate|konzulát|Das tschechische Konsulat ist in München.
+die Briefwahl||volba poštou|Ich wähle per Briefwahl.
+die Wahlbenachrichtigung|die Wahlbenachrichtigungen|oznámení o volbách|Die Wahlbenachrichtigung kam per Post.
+die Hundesteuer||poplatek za psa|Für den Hund zahlen wir Hundesteuer.
+das Elterngeld||rodičovský příspěvek|Das Elterngeld beantragt man nach der Geburt.
+der Kitaplatz|die Kitaplätze|místo ve školce|Wir haben endlich einen Kitaplatz bekommen.
+der Schwerbehindertenausweis|die Schwerbehindertenausweise|průkaz osoby se zdravotním postižením|Mit dem Schwerbehindertenausweis fährt er kostenlos Bus.
+der Rentenantrag|die Rentenanträge|žádost o důchod|Den Rentenantrag stellt man drei Monate vorher.
+das Bürgertelefon|die Bürgertelefone|informační linka pro občany|Beim Bürgertelefon bekommt man Auskunft.
+die Bürokratie abbauen||snížit byrokracii|Die Regierung will die Bürokratie abbauen.
+digital einreichen||podat elektronicky|Die Unterlagen kann man digital einreichen.
+die Online-Ausweisfunktion||elektronická identita|Mit der Online-Ausweisfunktion geht vieles von zu Hause.
+das Melderegister|die Melderegister|evidence obyvatel|Ich stehe noch im Melderegister.
+die Personalien||osobní údaje|Die Polizei nimmt meine Personalien auf.
+der Lichtbildausweis|die Lichtbildausweise|průkaz s fotografií|Bitte zeigen Sie einen Lichtbildausweis.
+die Kopie anfertigen||udělat kopii|Wir fertigen eine Kopie an.
+abheften||založit do šanonu|Ich hefte alle Briefe vom Amt ab.
+der Ordner|die Ordner|šanon|Alle Unterlagen sind in einem Ordner.
+die Akte|die Akten|spis|Ihre Akte liegt beim Kollegen.
+die Unterlagen vervollständigen||doplnit podklady|Bitte vervollständigen Sie die Unterlagen.
+unvollständig||neúplný|Ihr Antrag ist unvollständig.
+der Eingangsstempel|die Eingangsstempel|podací razítko|Der Brief hat einen Eingangsstempel.
+`);
+X('vzdelavani', `
+die Schule|die Schulen|škola|Die Schule beginnt um acht Uhr.
+der Kindergarten|die Kindergärten|mateřská škola|Mein Sohn geht in den Kindergarten.
+die Kita|die Kitas|školka, jesle|Die Kita schließt um sechzehn Uhr.
+die Realschule|die Realschulen|střední škola (reálka)|Nach der Realschule macht er eine Ausbildung.
+die Hauptschule|die Hauptschulen|základní škola vyššího stupně|Die Hauptschule endet nach der neunten Klasse.
+die Gesamtschule|die Gesamtschulen|souhrnná škola|An der Gesamtschule gibt es alle Abschlüsse.
+die Fachhochschule|die Fachhochschulen|vysoká škola odborná|Sie studiert an einer Fachhochschule.
+die Volkshochschule|die Volkshochschulen|lidová univerzita (kurzy)|An der Volkshochschule mache ich einen Deutschkurs.
+die Klasse|die Klassen|třída|In meiner Klasse sind fünfundzwanzig Schüler.
+der Schüler|die Schüler|žák|Der Schüler hat die Hausaufgaben vergessen.
+die Schülerin|die Schülerinnen|žákyně|Sie ist die beste Schülerin der Klasse.
+der Student|die Studenten|student|Der Student wohnt im Wohnheim.
+die Studentin|die Studentinnen|studentka|Die Studentin schreibt ihre Bachelorarbeit.
+der Lehrer|die Lehrer|učitel|Der Lehrer erklärt die Aufgabe.
+die Lehrerin|die Lehrerinnen|učitelka|Meine Deutschlehrerin ist sehr streng.
+der Dozent|die Dozenten|vyučující na VŠ|Der Dozent hält das Seminar.
+die Lehrkraft|die Lehrkräfte|pedagog|An der Schule fehlen Lehrkräfte.
+der Schulleiter|die Schulleiter|ředitel školy|Der Schulleiter hat die Eltern eingeladen.
+das Klassenzimmer|die Klassenzimmer|třída (místnost)|Das Klassenzimmer ist im zweiten Stock.
+die Tafel|die Tafeln|tabule|Der Lehrer schreibt an die Tafel.
+das Whiteboard|die Whiteboards|bílá tabule|Im Klassenzimmer gibt es ein digitales Whiteboard.
+das Heft|die Hefte|sešit|Schreibt das bitte ins Heft.
+der Block|die Blöcke|blok|Hast du einen Block für mich?
+das Arbeitsblatt|die Arbeitsblätter|pracovní list|Bitte füllt das Arbeitsblatt aus.
+die Aufgabe|die Aufgaben|úloha|Die dritte Aufgabe ist schwer.
+die Übung|die Übungen|cvičení|Macht bitte Übung fünf.
+die Lösung|die Lösungen|řešení|Die Lösungen stehen hinten im Buch.
+die Pause|die Pausen|přestávka|In der Pause essen wir ein Brot.
+der Pausenhof|die Pausenhöfe|školní dvůr|Die Kinder spielen auf dem Pausenhof.
+die Schulstunde|die Schulstunden|vyučovací hodina|Eine Schulstunde dauert fünfundvierzig Minuten.
+die Doppelstunde|die Doppelstunden|dvouhodinovka|Mathe haben wir als Doppelstunde.
+der Schulranzen|die Schulranzen|školní aktovka|Der Schulranzen ist zu schwer.
+das Mäppchen|die Mäppchen|penál|Im Mäppchen sind Stifte und ein Radiergummi.
+der Radiergummi|die Radiergummis|guma|Kann ich deinen Radiergummi haben?
+das Lineal|die Lineale|pravítko|Zeichne die Linie mit dem Lineal.
+der Taschenrechner|die Taschenrechner|kalkulačka|Im Test ist der Taschenrechner erlaubt.
+die Mathematik||matematika|Mathematik ist mein Lieblingsfach.
+die Physik||fyzika|In Physik haben wir ein Experiment gemacht.
+die Chemie||chemie|Chemie finde ich schwierig.
+die Biologie||biologie|In Biologie lernen wir über Zellen.
+die Erdkunde||zeměpis|In Erdkunde lernen wir Hauptstädte.
+die Geschichte||dějepis|Geschichte ist sehr interessant.
+der Sportunterricht||tělocvik|Im Sportunterricht spielen wir Fußball.
+die Fremdsprache|die Fremdsprachen|cizí jazyk|Er spricht drei Fremdsprachen.
+der Sprachkurs|die Sprachkurse|jazykový kurz|Ich mache einen Sprachkurs in Berlin.
+das Sprachniveau|die Sprachniveaus|jazyková úroveň|Mein Sprachniveau ist B1.
+die Sprachprüfung|die Sprachprüfungen|jazyková zkouška|Die Sprachprüfung ist im Juni.
+das Goethe-Zertifikat|die Goethe-Zertifikate|certifikát Goethe|Für die Arbeit brauche ich das Goethe-Zertifikat B2.
+der Einstufungstest|die Einstufungstests|rozřazovací test|Vor dem Kurs macht man einen Einstufungstest.
+die Note eins||jednička|Ich habe eine Eins in Deutsch.
+die gute Note||dobrá známka|Für eine gute Note muss man lernen.
+die schlechte Note||špatná známka|Er hat eine schlechte Note bekommen.
+das Notensystem|die Notensysteme|systém známkování|In Deutschland ist das Notensystem wie in Tschechien.
+die Bewertung|die Bewertungen|hodnocení|Die Bewertung ist fair.
+korrigieren||opravit|Der Lehrer korrigiert die Tests.
+der Fehler|die Fehler|chyba|Ich habe drei Fehler gemacht.
+die Prüfungsangst||strach ze zkoušek|Sie hat große Prüfungsangst.
+die Lernmethode|die Lernmethoden|metoda učení|Jeder hat eine andere Lernmethode.
+der Lernplan|die Lernpläne|studijní plán|Ich mache mir einen Lernplan für die Prüfung.
+die Karteikarte|die Karteikarten|kartička|Vokabeln lerne ich mit Karteikarten.
+die Zusammenfassung|die Zusammenfassungen|shrnutí|Ich schreibe eine Zusammenfassung des Kapitels.
+zusammenfassen||shrnout|Fass den Text in drei Sätzen zusammen.
+das Kapitel|die Kapitel|kapitola|Lies bitte Kapitel vier.
+der Stoff||učivo|Der Stoff für die Prüfung ist sehr viel.
+pauken||šprtat|Vor der Prüfung paukt er jeden Tag.
+büffeln||biflovat|Wir büffeln Vokabeln.
+die Lernapp|die Lernapps|výuková aplikace|Mit der Lernapp lerne ich jeden Tag zehn Minuten.
+das E-Learning||e-learning|Die Firma bietet E-Learning an.
+der Online-Kurs|die Online-Kurse|online kurz|Den Online-Kurs mache ich am Abend.
+der Fernunterricht||distanční výuka|Während Corona gab es Fernunterricht.
+die Fernuniversität|die Fernuniversitäten|dálková univerzita|Er studiert neben dem Job an der Fernuniversität.
+berufsbegleitend||při zaměstnání|Sie studiert berufsbegleitend.
+das Duale Studium||duální studium|Beim Dualen Studium arbeitet man und studiert.
+die Studiengebühren||školné|In Deutschland gibt es kaum Studiengebühren.
+der Semesterbeitrag|die Semesterbeiträge|semestrální poplatek|Der Semesterbeitrag kostet dreihundert Euro.
+das Semesterticket|die Semestertickets|semestrální jízdenka|Mit dem Semesterticket fahre ich kostenlos Bus.
+der Campus|die Campus|kampus|Der Campus liegt außerhalb der Stadt.
+der Hörsaal|die Hörsäle|posluchárna|Der Hörsaal ist voll.
+die Fakultät|die Fakultäten|fakulta|Er studiert an der Juristischen Fakultät.
+das Hauptfach|die Hauptfächer|hlavní obor|Mein Hauptfach ist Germanistik.
+das Nebenfach|die Nebenfächer|vedlejší obor|Als Nebenfach habe ich Geschichte.
+die Germanistik||germanistika|Sie studiert Germanistik in Prag.
+die Bachelorarbeit|die Bachelorarbeiten|bakalářská práce|Die Bachelorarbeit muss im Mai fertig sein.
+die Masterarbeit|die Masterarbeiten|diplomová práce|Er schreibt seine Masterarbeit über Energie.
+die Doktorarbeit|die Doktorarbeiten|disertační práce|Die Doktorarbeit hat vier Jahre gedauert.
+promovieren||získat doktorát|Sie promoviert in Biologie.
+der Doktortitel|die Doktortitel|doktorský titul|Er hat einen Doktortitel.
+der Betreuer|die Betreuer|vedoucí práce|Mein Betreuer hilft mir bei der Arbeit.
+die Abgabe|die Abgaben|odevzdání|Die Abgabe ist am Freitag.
+abgeben||odevzdat|Ich gebe die Hausarbeit morgen ab.
+die Quelle angeben||uvést zdroj|Man muss immer die Quelle angeben.
+das Plagiat|die Plagiate|plagiát|Die Arbeit war ein Plagiat.
+das Literaturverzeichnis|die Literaturverzeichnisse|seznam literatury|Das Literaturverzeichnis ist sehr lang.
+zitieren||citovat|Du musst richtig zitieren.
+die Forschung|die Forschungen|výzkum|Er arbeitet in der Forschung.
+das Studentenleben||studentský život|Das Studentenleben ist schön.
+die Erstsemester||prváci (na VŠ)|Die Erstsemester haben eine Einführungswoche.
+die Prüfungsphase|die Prüfungsphasen|zkouškové období|In der Prüfungsphase lerne ich in der Bibliothek.
+die Semesterferien||semestrální prázdniny|In den Semesterferien arbeite ich.
+das Erasmus-Programm||program Erasmus|Mit dem Erasmus-Programm war ich in Wien.
+der Austauschschüler|die Austauschschüler|výměnný student|Wir haben einen Austauschschüler aus Frankreich.
+der Schüleraustausch|die Schüleraustausche|výměnný pobyt|Beim Schüleraustausch war ich in Bremen.
+die Klassenfahrt|die Klassenfahrten|školní výlet|Die Klassenfahrt geht nach Berlin.
+der Ausflug|die Ausflüge|výlet|Am Freitag macht die Klasse einen Ausflug.
+der Elternabend|die Elternabende|třídní schůzky|Heute ist Elternabend.
+das Halbjahreszeugnis|die Halbjahreszeugnisse|pololetní vysvědčení|Im Februar gibt es das Halbjahreszeugnis.
+versetzt werden||postoupit do dalšího ročníku|Zum Glück wurde ich versetzt.
+die Ganztagsschule|die Ganztagsschulen|celodenní škola|In der Ganztagsschule bleiben die Kinder bis vier.
+der Hort|die Horte|družina|Nach der Schule geht sie in den Hort.
+die Ferien||prázdniny|In den Ferien schlafen die Kinder lange.
+der Lernerfolg|die Lernerfolge|studijní úspěch|Regelmäßiges Lernen bringt Lernerfolg.
+die Begabung|die Begabungen|nadání|Sie hat eine Begabung für Sprachen.
+begabt||nadaný|Er ist sehr begabt in Mathe.
+die Lernschwierigkeiten||potíže s učením|Der Junge hat Lernschwierigkeiten.
+die Legasthenie||dyslexie|Mit Legasthenie bekommt er mehr Zeit im Test.
+die Inklusion||inkluze|Inklusion ist an Schulen ein wichtiges Thema.
+das Bildungssystem|die Bildungssysteme|vzdělávací systém|Das deutsche Bildungssystem ist kompliziert.
+die Chancengleichheit||rovné příležitosti|Chancengleichheit in der Bildung ist wichtig.
+lebenslanges Lernen||celoživotní vzdělávání|Lebenslanges Lernen ist heute normal.
+der Wissensdurst||touha po vědění|Kinder haben viel Wissensdurst.
+neugierig||zvědavý|Neugierige Schüler lernen schneller.
+die Aufmerksamkeit||pozornost|Ich bitte um eure Aufmerksamkeit.
+aufpassen||dávat pozor|Pass im Unterricht besser auf!
+sich melden||přihlásit se (ve třídě)|Wer die Antwort weiß, meldet sich.
+die Frage stellen||položit otázku|Darf ich eine Frage stellen?
+`);
+X('vztahy', `
+die Freundin|die Freundinnen|přítelkyně, kamarádka|Meine Freundin wohnt in Wien.
+der Freund|die Freunde|přítel, kamarád|Er ist mein bester Freund.
+der Lebenspartner|die Lebenspartner|životní partner|Mein Lebenspartner arbeitet viel.
+die Lebensgefährtin|die Lebensgefährtinnen|družka|Er wohnt mit seiner Lebensgefährtin zusammen.
+der Ehemann|die Ehemänner|manžel|Mein Ehemann kocht besser als ich.
+die Ehefrau|die Ehefrauen|manželka|Seine Ehefrau ist Ärztin.
+das Ehepaar|die Ehepaare|manželský pár|Das Ehepaar feiert die goldene Hochzeit.
+die Familie gründen||založit rodinu|Sie möchten bald eine Familie gründen.
+schwanger||těhotná|Sie ist im fünften Monat schwanger.
+die Schwangerschaft|die Schwangerschaften|těhotenství|Die Schwangerschaft verläuft gut.
+die Geburt|die Geburten|porod, narození|Bei der Geburt war der Vater dabei.
+die Patchworkfamilie|die Patchworkfamilien|složená rodina|Wir sind eine Patchworkfamilie.
+der Stiefvater|die Stiefväter|nevlastní otec|Mein Stiefvater ist sehr nett.
+die Stiefmutter|die Stiefmütter|nevlastní matka|Sie versteht sich gut mit ihrer Stiefmutter.
+das Sorgerecht||péče o dítě (právo)|Beide Eltern haben das Sorgerecht.
+der Unterhalt||výživné|Er zahlt Unterhalt für die Kinder.
+die Erziehung||výchova|Die Erziehung der Kinder ist nicht leicht.
+erziehen||vychovávat|Sie erziehen ihre Kinder zweisprachig.
+streng||přísný|Meine Eltern waren sehr streng.
+die Großeltern||prarodiče|Am Wochenende besuchen wir die Großeltern.
+die Verwandtschaft||příbuzenstvo|Die ganze Verwandtschaft kommt zur Hochzeit.
+der Verwandte|die Verwandten|příbuzný|Er hat Verwandte in Amerika.
+die Schwiegermutter|die Schwiegermütter|tchyně|Meine Schwiegermutter kommt zu Besuch.
+der Schwiegervater|die Schwiegerväter|tchán|Mein Schwiegervater ist Rentner.
+der Schwager|die Schwager|švagr|Mein Schwager hilft beim Umzug.
+die Schwägerin|die Schwägerinnen|švagrová|Die Schwägerin ist sehr lustig.
+das Online-Dating||online seznamování|Sie haben sich beim Online-Dating kennengelernt.
+die Dating-App|die Dating-Apps|seznamovací aplikace|Auf der Dating-App habe ich viele Matches.
+das Match|die Matches|shoda (v aplikaci)|Wir hatten ein Match und haben geschrieben.
+das erste Date||první rande|Beim ersten Date war ich nervös.
+sich verabreden||domluvit si schůzku|Wir haben uns fürs Kino verabredet.
+die Verabredung|die Verabredungen|schůzka, rande|Ich habe heute Abend eine Verabredung.
+sich treffen||sejít se|Wir treffen uns um acht vor dem Kino.
+der Schwarm|die Schwärme|platonická láska|Er ist mein Schwarm.
+schwärmen für||být zblázněný do|Sie schwärmt für den neuen Kollegen.
+die Liebe auf den ersten Blick||láska na první pohled|Es war Liebe auf den ersten Blick.
+verliebt||zamilovaný|Er ist total verliebt.
+Schmetterlinge im Bauch haben||mít motýlky v břiše|Ich habe Schmetterlinge im Bauch.
+der Kuss|die Küsse|polibek|Sie gibt ihm einen Kuss.
+die Umarmung|die Umarmungen|objetí|Zum Abschied gab es eine Umarmung.
+kuscheln||mazlit se|Am Sonntag kuscheln wir auf dem Sofa.
+die Romantik||romantika|Sie mag Romantik und Kerzen.
+romantisch||romantický|Das Abendessen war sehr romantisch.
+der Valentinstag||Valentýn|Am Valentinstag bekommt sie Blumen.
+die Nähe||blízkost|Ich brauche deine Nähe.
+die Distanz||odstup, vzdálenost|In der Fernbeziehung ist die Distanz schwierig.
+die Beziehungskrise|die Beziehungskrisen|krize ve vztahu|Sie stecken in einer Beziehungskrise.
+die Paartherapie|die Paartherapien|párová terapie|Sie machen eine Paartherapie.
+reden über||mluvit o|Wir müssen über uns reden.
+die Kommunikation||komunikace|Kommunikation ist in einer Beziehung alles.
+zuhören||naslouchat|Du hörst mir nie zu!
+der Vorwurf|die Vorwürfe|výčitka|Mach mir keine Vorwürfe!
+beleidigt||uražený|Sie ist beleidigt, weil ich ihren Geburtstag vergessen habe.
+sauer sein auf||zlobit se na|Bist du sauer auf mich?
+nachtragend||nesmiřitelný|Er ist sehr nachtragend.
+sich entschuldigen bei||omluvit se komu|Ich habe mich bei ihr entschuldigt.
+die Entschuldigung|die Entschuldigungen|omluva|Er hat meine Entschuldigung angenommen.
+vergeben||odpustit|Ich kann ihm das nicht vergeben.
+die Versöhnung|die Versöhnungen|usmíření|Nach dem Streit kam die Versöhnung.
+die Harmonie||harmonie|Sie leben in Harmonie.
+die Geduld||trpělivost|In einer Beziehung braucht man Geduld.
+geduldig||trpělivý|Sie ist sehr geduldig mit ihm.
+die Rücksicht||ohleduplnost|Nimm bitte Rücksicht auf die anderen.
+rücksichtsvoll||ohleduplný|Er ist ein rücksichtsvoller Partner.
+die Freiheit||svoboda|Jeder braucht auch ein bisschen Freiheit.
+die Gemeinsamkeit|die Gemeinsamkeiten|společný rys|Wir haben viele Gemeinsamkeiten.
+der Unterschied|die Unterschiede|rozdíl|Zwischen uns gibt es große Unterschiede.
+die Gegensätze||protiklady|Gegensätze ziehen sich an.
+zusammenpassen||hodit se k sobě|Die beiden passen gut zusammen.
+die Seelenverwandtschaft||spřízněnost duší|Zwischen uns gibt es eine Seelenverwandtschaft.
+die Bindungsangst||strach ze závazku|Er hat Bindungsangst.
+die Beziehungspause|die Beziehungspausen|pauza ve vztahu|Wir machen eine Beziehungspause.
+fremdgehen||být nevěrný|Er ist fremdgegangen.
+die Affäre|die Affären|aféra, poměr|Sie hatte eine Affäre mit ihrem Chef.
+ehrlich||upřímný|Sei ehrlich zu mir.
+das Geheimnis|die Geheimnisse|tajemství|Kannst du ein Geheimnis bewahren?
+die Hochzeitsfeier|die Hochzeitsfeiern|svatební oslava|Die Hochzeitsfeier war im Schloss.
+die Braut|die Bräute|nevěsta|Die Braut trägt ein weißes Kleid.
+der Bräutigam|die Bräutigame|ženich|Der Bräutigam ist sehr nervös.
+der Trauzeuge|die Trauzeugen|svědek na svatbě|Mein Bruder ist mein Trauzeuge.
+die Flitterwochen||líbánky|Die Flitterwochen verbringen sie in Italien.
+der Ehering|die Eheringe|snubní prsten|Er trägt den Ehering am rechten Finger.
+die standesamtliche Trauung||civilní obřad|Die standesamtliche Trauung ist am Freitag.
+die kirchliche Trauung||církevní obřad|Eine kirchliche Trauung wollen sie nicht.
+die Silberhochzeit|die Silberhochzeiten|stříbrná svatba|Meine Eltern feiern Silberhochzeit.
+der Junggesellenabschied|die Junggesellenabschiede|rozlučka se svobodou|Der Junggesellenabschied war in Prag.
+der Single|die Singles|nezadaný|Ich bin seit einem Jahr Single.
+vergeben sein||být zadaný|Sorry, ich bin schon vergeben.
+die Freundschaft schließen||uzavřít přátelství|Im Urlaub habe ich Freundschaft mit einer Spanierin geschlossen.
+der Kontakt|die Kontakte|kontakt|Wir haben noch Kontakt.
+den Kontakt abbrechen||přerušit kontakt|Nach dem Streit hat sie den Kontakt abgebrochen.
+sich melden bei||ozvat se komu|Melde dich mal bei mir!
+die Brieffreundschaft|die Brieffreundschaften|dopisování (přátelství)|Aus der Brieffreundschaft wurde Liebe.
+der Nachbar|die Nachbarn|soused|Mit unseren Nachbarn verstehen wir uns gut.
+die Gastfreundschaft||pohostinnost|Die Gastfreundschaft war wunderbar.
+einladen||pozvat|Wir laden euch zum Essen ein.
+die Einladung|die Einladungen|pozvání|Danke für die Einladung!
+das Kompliment|die Komplimente|kompliment|Er macht ihr ein Kompliment.
+die Hilfsbereitschaft||ochota pomoci|Seine Hilfsbereitschaft ist toll.
+hilfsbereit||ochotný pomoci|Unsere Nachbarin ist sehr hilfsbereit.
+zuverlässig||spolehlivý|Ein guter Freund ist zuverlässig.
+die Loyalität||loajalita|Loyalität ist in einer Freundschaft wichtig.
+der Zusammenhalt||soudržnost|In unserer Familie gibt es viel Zusammenhalt.
+der Abschied|die Abschiede|rozloučení|Der Abschied am Flughafen war traurig.
+das Wiedersehen|die Wiedersehen|shledání|Auf ein baldiges Wiedersehen!
+sich freuen auf||těšit se na|Ich freue mich auf dich.
+die Sehnsucht|die Sehnsüchte|touha, stesk|Ich habe Sehnsucht nach dir.
+die Zweisamkeit||chvíle ve dvou|Wir genießen die Zweisamkeit.
+der Partnerlook||stejné oblečení páru|Sie gehen im Partnerlook spazieren.
+der Altersunterschied|die Altersunterschiede|věkový rozdíl|Der Altersunterschied ist zehn Jahre.
+die Fernbeziehung führen||mít vztah na dálku|Wir führen seit einem Jahr eine Fernbeziehung.
+anrufen||zavolat|Ich rufe dich heute Abend an.
+das Videotelefonat|die Videotelefonate|videohovor|Jeden Abend machen wir ein Videotelefonat.
+die Überraschung|die Überraschungen|překvapení|Ich habe eine Überraschung für dich.
+überraschen||překvapit|Er überrascht sie mit einer Reise.
+das Geschenk|die Geschenke|dárek|Das Geschenk hat ihr gefallen.
+der Hochzeitstag|die Hochzeitstage|výročí svatby|Heute ist unser fünfter Hochzeitstag.
+die Zukunftspläne||plány do budoucna|Wir sprechen über unsere Zukunftspläne.
+der Kinderwunsch||přání mít děti|Sie haben einen großen Kinderwunsch.
+die Großfamilie|die Großfamilien|velká rodina|Ich komme aus einer Großfamilie.
+das Einzelkind|die Einzelkinder|jedináček|Er ist ein Einzelkind.
+die Geschwister||sourozenci|Ich habe drei Geschwister.
+die Zwillinge||dvojčata|Meine Schwestern sind Zwillinge.
+`);
+X('zivotni-styl', `
+der Lebensstil|die Lebensstile|životní styl|Sein Lebensstil ist sehr gesund.
+die Routine|die Routinen|rutina|Meine Morgenroutine dauert eine Stunde.
+die Morgenroutine|die Morgenroutinen|ranní rutina|Zu meiner Morgenroutine gehört Yoga.
+der Frühaufsteher|die Frühaufsteher|ranní ptáče|Ich bin ein Frühaufsteher.
+die Nachteule|die Nachteulen|noční sova|Mein Mann ist eine echte Nachteule.
+früh ins Bett gehen||jít brzy spát|Unter der Woche gehe ich früh ins Bett.
+der Schlafrhythmus|die Schlafrhythmen|spánkový rytmus|Mein Schlafrhythmus ist durcheinander.
+schlaflos||bezesný, nespavý|Ich hatte eine schlaflose Nacht.
+müde||unavený|Nach der Arbeit bin ich immer müde.
+die Müdigkeit||únava|Gegen die Müdigkeit hilft frische Luft.
+die Energie||energie|Nach dem Sport habe ich mehr Energie.
+das Yoga||jóga|Zweimal pro Woche mache ich Yoga.
+das Pilates||pilates|Pilates ist gut für den Rücken.
+joggen||běhat|Ich jogge jeden Morgen im Park.
+das Fitnessstudio|die Fitnessstudios|posilovna|Ich gehe dreimal pro Woche ins Fitnessstudio.
+die Mitgliedschaft|die Mitgliedschaften|členství|Die Mitgliedschaft im Fitnessstudio kostet dreißig Euro.
+der Personal Trainer|die Personal Trainer|osobní trenér|Mein Personal Trainer motiviert mich.
+die Fitnessuhr|die Fitnessuhren|chytré hodinky na sport|Meine Fitnessuhr zählt die Schritte.
+die Schritte||kroky|Ich gehe zehntausend Schritte am Tag.
+sich bewegen||hýbat se|Man sollte sich jeden Tag bewegen.
+der Bewegungsmangel||nedostatek pohybu|Bewegungsmangel macht krank.
+das Sitzen||sezení|Zu viel Sitzen ist ungesund.
+der Stehschreibtisch|die Stehschreibtische|stůl na stání|Im Büro habe ich einen Stehschreibtisch.
+die Haltung||držení těla|Achte auf deine Haltung.
+die Rückenschmerzen||bolest zad|Vom vielen Sitzen bekomme ich Rückenschmerzen.
+die Mahlzeit|die Mahlzeiten|jídlo (chod dne)|Ich esse drei Mahlzeiten am Tag.
+regelmäßig||pravidelně|Iss regelmäßig und nicht zu spät.
+der Snack|die Snacks|svačina|Als Snack esse ich Nüsse.
+naschen||mlsat|Abends nasche ich gern Schokolade.
+die Süßigkeiten||sladkosti|Ich versuche, weniger Süßigkeiten zu essen.
+zuckerfrei||bez cukru|Ich trinke nur zuckerfreie Getränke.
+das Fertiggericht|die Fertiggerichte|hotové jídlo|Fertiggerichte enthalten viel Salz.
+frisch kochen||vařit z čerstvých surovin|Ich koche jeden Tag frisch.
+die Vollwertkost||plnohodnotná strava|Vollwertkost hat viele Ballaststoffe.
+das Superfood|die Superfoods|superpotravina|Chiasamen gelten als Superfood.
+das intermittierende Fasten||přerušovaný půst|Ich probiere intermittierendes Fasten.
+fasten||postit se|In der Fastenzeit fastet sie.
+der Smoothie|die Smoothies|smoothie|Zum Frühstück mache ich einen Smoothie.
+das Leitungswasser||voda z kohoutku|In Deutschland kann man Leitungswasser trinken.
+koffeinfrei||bez kofeinu|Am Abend trinke ich koffeinfreien Kaffee.
+der Kaffeekonsum||spotřeba kávy|Mein Kaffeekonsum ist zu hoch.
+der Alkoholverzicht||abstinence|Im Januar mache ich Alkoholverzicht.
+der Kater|die Kater|kocovina|Nach der Party hatte ich einen Kater.
+nüchtern||střízlivý|Ich bin heute nüchtern geblieben.
+die E-Zigarette|die E-Zigaretten|elektronická cigareta|Er raucht jetzt E-Zigarette.
+die Gesundheitsvorsorge||prevence zdraví|Gesundheitsvorsorge ist wichtig.
+die Impfung|die Impfungen|očkování|Die Grippeimpfung mache ich jeden Herbst.
+der Check-up|die Check-ups|preventivní prohlídka|Ab fünfunddreißig gibt es einen Check-up.
+die Zahnvorsorge||prevence u zubaře|Zur Zahnvorsorge gehe ich zweimal im Jahr.
+die Selbstfürsorge||péče o sebe|Selbstfürsorge ist kein Egoismus.
+die Auszeit|die Auszeiten|volno, pauza|Ich brauche eine Auszeit.
+abschalten||vypnout (odpočinout si)|Im Garten kann ich gut abschalten.
+die Ruhe||klid|Ich brauche einfach Ruhe.
+die Sauna|die Saunen|sauna|Im Winter gehe ich gern in die Sauna.
+die Massage|die Massagen|masáž|Nach der Massage fühle ich mich besser.
+das Wellness||wellness|Am Wochenende machen wir Wellness.
+das Hobby|die Hobbys|koníček|Mein Hobby ist Fotografieren.
+die Freizeit||volný čas|In meiner Freizeit lese ich viel.
+die Natur genießen||užívat si přírodu|Am Wochenende genießen wir die Natur.
+das Ehrenamt|die Ehrenämter|dobrovolnictví|Sie arbeitet im Ehrenamt im Tierheim.
+der Minimalismus||minimalismus|Minimalismus heißt, mit weniger zu leben.
+ausmisten||vytřídit, vyhodit nepotřebné|Am Wochenende miste ich den Schrank aus.
+die Ordnung||pořádek|Ordnung im Haus hilft gegen Stress.
+die Unordnung||nepořádek|In meinem Zimmer herrscht Unordnung.
+die Zeitplanung||plánování času|Mit guter Zeitplanung habe ich mehr Freizeit.
+die To-do-Liste|die To-do-Listen|seznam úkolů|Jeden Morgen schreibe ich eine To-do-Liste.
+die Prioritäten setzen||stanovit priority|Man muss Prioritäten setzen.
+der Vorsatz|die Vorsätze|předsevzetí|Mein Vorsatz fürs neue Jahr: mehr Sport.
+gute Vorsätze||dobrá předsevzetí|Gute Vorsätze halten oft nicht lange.
+durchhalten||vydržet|Ich halte das Training schon drei Monate durch.
+die Disziplin||disciplína|Für einen gesunden Lebensstil braucht man Disziplin.
+der innere Schweinehund||lenost (vnitřní)|Ich muss meinen inneren Schweinehund überwinden.
+überwinden||překonat|Er hat seine Angst überwunden.
+sich belohnen||odměnit se|Nach dem Training belohne ich mich mit einem Eis.
+die Zufriedenheit||spokojenost|Zufriedenheit ist wichtiger als Geld.
+zufrieden||spokojený|Ich bin mit meinem Leben zufrieden.
+das Glück||štěstí|Glück ist, Zeit mit der Familie zu haben.
+glücklich||šťastný|Sie wirkt sehr glücklich.
+die Dankbarkeit||vděčnost|Ein Tagebuch der Dankbarkeit hilft vielen.
+positiv denken||myslet pozitivně|Er versucht, immer positiv zu denken.
+die Psyche||psychika|Sport ist gut für die Psyche.
+die mentale Gesundheit||duševní zdraví|Über mentale Gesundheit redet man heute offener.
+die Belastung|die Belastungen|zátěž|Die Belastung im Job ist sehr hoch.
+gestresst||vystresovaný|Du siehst gestresst aus.
+die Gelassenheit||klid, vyrovnanost|Mit Gelassenheit geht alles leichter.
+die Atemübung|die Atemübungen|dechové cvičení|Eine Atemübung hilft gegen Stress.
+tief durchatmen||zhluboka se nadechnout|Atme tief durch!
+das Wochenende genießen||užít si víkend|Genieß das Wochenende!
+die Lebensfreude||radost ze života|Meine Oma hat viel Lebensfreude.
+der Genuss|die Genüsse|požitek|Ein gutes Essen ist ein Genuss.
+genießen||vychutnat si|Ich genieße meinen Kaffee am Morgen.
+die Gesellschaft||společnost (lidí)|In guter Gesellschaft schmeckt das Essen besser.
+soziale Kontakte||sociální kontakty|Soziale Kontakte sind wichtig für die Gesundheit.
+die Lebenserwartung||průměrná délka života|Die Lebenserwartung steigt.
+alt werden||zestárnout|Alle wollen alt werden, aber niemand will alt sein.
+das Altern||stárnutí|Gesunde Ernährung verlangsamt das Altern.
+jung bleiben||zůstat mladý|Sport hält jung.
+der Trend|die Trends|trend|Vegan essen ist ein Trend.
+der Lifestyle|die Lifestyles|životní styl|Er hat einen teuren Lifestyle.
+die Konsumgewohnheiten||spotřebitelské zvyky|Unsere Konsumgewohnheiten ändern sich.
+die Selbstoptimierung||sebezdokonalování|Der Trend zur Selbstoptimierung nervt mich.
+bewusst||vědomě|Ich lebe bewusster als früher.
+das Gleichgewicht||rovnováha|Man muss das Gleichgewicht finden.
+der Feierabend||konec práce, volný večer|Nach Feierabend gehe ich spazieren.
+die Bildschirmpause|die Bildschirmpausen|přestávka od obrazovky|Mach regelmäßig eine Bildschirmpause.
+einen Spaziergang machen||jít na procházku|Nach dem Essen machen wir einen Spaziergang.
+an die frische Luft gehen||jít na čerstvý vzduch|Geh mal an die frische Luft!
+das Ritual|die Rituale|rituál|Mein Abendritual ist ein Tee und ein Buch.
+das Tagebuch|die Tagebücher|deník|Ich schreibe jeden Abend in mein Tagebuch.
+die Lebensmitte||střední věk|In der Lebensmitte ändern viele ihr Leben.
+die Midlife-Crisis||krize středního věku|Er hat wohl eine Midlife-Crisis.
+der Rentner|die Rentner|důchodce|Als Rentner hat er viel Zeit.
+der Ruhestand genießen||užívat si důchod|Meine Eltern genießen den Ruhestand.
+das Gärtnern||zahradničení|Gärtnern entspannt mich.
+das Handwerkeln||kutilství|Handwerkeln ist sein Hobby.
+die Kreativität||kreativita|Malen fördert die Kreativität.
+das Musizieren||muzicírování|Gemeinsames Musizieren macht Spaß.
+das Tanzen||tanec|Tanzen ist gut für Körper und Seele.
+die Seele|die Seelen|duše|Das tut der Seele gut.
+der Körper|die Körper|tělo|Hör auf deinen Körper.
+sich wohlfühlen||cítit se dobře|In meiner neuen Wohnung fühle ich mich wohl.
+gut gelaunt||dobře naladěný|Heute bist du aber gut gelaunt!
+schlecht gelaunt||špatně naladěný|Ohne Kaffee bin ich schlecht gelaunt.
 `);
