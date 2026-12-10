@@ -229,7 +229,7 @@ function book(level) {
   const words = vo.reduce((a, v) => a + v.words.length, 0);
   const cover = `<div class="cover"><div class="brand" style="font-size:20pt">${logo}<div>lang<span>fanatic</span></div></div><div style="height:40mm"></div>
     <div class="big">${level}</div><h1>Učebnice němčiny</h1><p>${LEVEL_NAME[level]}. ${gr.length} kapitol gramatiky vysvětlených česky, ${vo.length} témat slovní zásoby (${words} slov), cvičení a klíč.</p>
-    <p style="margin-top:30mm;font-size:10pt">langfanatic.eu · zdarma pro výuku i samostudium · vydání ${new Date().toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' })}</p></div>`;
+    <p style="margin-top:30mm;font-size:10pt">langfanatic.eu · vydání ${new Date().toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' })}</p></div>`;
   const toc = `<div class="blk"><h1>Obsah</h1><h2>Gramatika</h2><div class="toc">${gr.map((g, i) => `<div>${i + 1}. ${esc(g.title)}</div>`).join('')}</div>${situ.length ? `<h2>Modelové situace</h2><div class="toc">${situ.map((x, i) => `<div>${i + 1}. ${esc(x.title)}</div>`).join('')}</div>` : ''}<h2>Slovní zásoba</h2><div class="toc">${vo.map((v, i) => `<div>${i + 1}. ${esc(v.title)}</div>`).join('')}</div><h2>Klíč ke cvičením</h2></div>`;
   const keys = [];
   const chapters = gr.map((g, i) => { const s = grammarSheet(g); keys.push([i + 1, g.title, s.key[0][2]]); return `<div class="chapter blk">${s.html.replace('<div class="blk">', '<div>').replace('<h1>', `<h1>${i + 1}. `)}</div>`; }).join('');

@@ -1136,3 +1136,292 @@ das Herzklopfen|-|bušení srdce|Vor dem Date habe ich Herzklopfen.
 wütend werden|wurde, ist geworden|rozzlobit se|Er wird schnell wütend.
 beleidigen|beleidigte, hat beleidigt|urazit|Ich wollte dich nicht beleidigen.
 `);
+X('povaha', `
+die Persönlichkeit|die Persönlichkeiten|osobnost|Sie hat eine starke Persönlichkeit.
+der Typ|die Typen|typ|Er ist ein ruhiger Typ.
+der Mensch|die Menschen|člověk|Sie ist ein netter Mensch.
+die Stärke|die Stärken|silná stránka|Was sind deine Stärken?
+die Schwäche|die Schwächen|slabá stránka|Ungeduld ist meine Schwäche.
+nett|netter, am nettesten|milý|Deine Schwester ist sehr nett.
+lieb|lieber, am liebsten|hodný|Das Kind ist sehr lieb.
+freundlich|freundlicher, am freundlichsten|přátelský|Die Verkäuferin ist freundlich.
+höflich|höflicher, am höflichsten|zdvořilý|Er ist immer höflich.
+unhöflich|unhöflicher, am unhöflichsten|nezdvořilý|Das war sehr unhöflich.
+hilfsbereit|hilfsbereiter, am hilfsbereitesten|ochotný pomoci|Meine Nachbarin ist hilfsbereit.
+ehrlich|ehrlicher, am ehrlichsten|upřímný|Sei bitte ehrlich!
+unehrlich|-|neupřímný|Er war unehrlich zu mir.
+treu|treuer, am treuesten|věrný|Ein Hund ist treu.
+untreu|-|nevěrný|Er war untreu.
+zuverlässig|zuverlässiger, am zuverlässigsten|spolehlivý|Sie ist sehr zuverlässig.
+unzuverlässig|-|nespolehlivý|Er ist leider unzuverlässig.
+pünktlich|pünktlicher, am pünktlichsten|dochvilný|Ich bin immer pünktlich.
+fleißig|fleißiger, am fleißigsten|pilný|Die Studentin ist fleißig.
+faul|fauler, am faulsten|líný|Am Sonntag bin ich faul.
+ordentlich|ordentlicher, am ordentlichsten|pořádný|Er ist sehr ordentlich.
+unordentlich|-|nepořádný|Mein Bruder ist unordentlich.
+ruhig|ruhiger, am ruhigsten|klidný|Sie ist ein ruhiger Mensch.
+laut|lauter, am lautesten|hlučný|Die Kinder sind laut.
+lebhaft|lebhafter, am lebhaftesten|živý, temperamentní|Das Kind ist sehr lebhaft.
+lustig|lustiger, am lustigsten|zábavný|Mein Onkel ist lustig.
+witzig|witziger, am witzigsten|vtipný|Er ist sehr witzig.
+langweilig|langweiliger, am langweiligsten|nudný|Er ist ein bisschen langweilig.
+interessant|interessanter, am interessantesten|zajímavý|Sie ist eine interessante Frau.
+klug|klüger, am klügsten|chytrý|Das Mädchen ist sehr klug.
+intelligent|intelligenter, am intelligentesten|inteligentní|Er ist sehr intelligent.
+schlau|schlauer, am schlausten|chytrý, mazaný|Der Fuchs ist schlau.
+dumm|dümmer, am dümmsten|hloupý|Das war eine dumme Idee.
+kreativ|kreativer, am kreativsten|kreativní|Sie ist sehr kreativ.
+neugierig|neugieriger, am neugierigsten|zvědavý|Kinder sind neugierig.
+offen|offener, am offensten|otevřený|Sie ist offen für Neues.
+schüchtern|schüchterner, am schüchternsten|stydlivý|Er ist sehr schüchtern.
+selbstbewusst|selbstbewusster, am selbstbewusstesten|sebevědomý|Sie ist selbstbewusst.
+unsicher|unsicherer, am unsichersten|nejistý|In der neuen Klasse war er unsicher.
+mutig|mutiger, am mutigsten|odvážný|Der Feuerwehrmann ist mutig.
+ängstlich|ängstlicher, am ängstlichsten|bojácný|Der Hund ist ängstlich.
+geduldig|geduldiger, am geduldigsten|trpělivý|Die Lehrerin ist sehr geduldig.
+ungeduldig|ungeduldiger, am ungeduldigsten|netrpělivý|Sei nicht so ungeduldig!
+großzügig|großzügiger, am großzügigsten|štědrý|Mein Opa ist großzügig.
+geizig|geiziger, am geizigsten|lakomý|Er ist sehr geizig.
+sparsam|sparsamer, am sparsamsten|šetrný|Sie ist sparsam.
+ehrgeizig|ehrgeiziger, am ehrgeizigsten|ctižádostivý|Er ist sehr ehrgeizig.
+ernsthaft|-|vážný|Er ist ein ernsthafter Student.
+locker|lockerer, am lockersten|uvolněný, pohodový|Unser Chef ist locker.
+entspannt|entspannter, am entspanntesten|uvolněný|Sie ist immer entspannt.
+nervös|nervöser, am nervösesten|nervózní|Er ist oft nervös.
+aggressiv|aggressiver, am aggressivsten|agresivní|Der Mann war aggressiv.
+friedlich|friedlicher, am friedlichsten|mírumilovný|Sie ist ein friedlicher Mensch.
+höflich und nett|-|zdvořilý a milý|Die Kinder sind höflich und nett.
+liebevoll|liebevoller, am liebevollsten|láskyplný|Sie ist eine liebevolle Mutter.
+zärtlich|zärtlicher, am zärtlichsten|něžný|Er ist sehr zärtlich.
+fürsorglich|fürsorglicher, am fürsorglichsten|starostlivý|Mein Vater ist fürsorglich.
+selbstständig|selbstständiger, am selbstständigsten|samostatný|Das Kind ist schon sehr selbstständig.
+unabhängig|-|nezávislý|Sie ist gern unabhängig.
+flexibel|flexibler, am flexibelsten|flexibilní|Im Job muss man flexibel sein.
+ordnungsliebend|-|milující pořádek|Meine Mutter ist ordnungsliebend.
+vorsichtig|vorsichtiger, am vorsichtigsten|opatrný|Er fährt sehr vorsichtig.
+leichtsinnig|leichtsinniger, am leichtsinnigsten|lehkomyslný|Das war leichtsinnig.
+vernünftig|vernünftiger, am vernünftigsten|rozumný|Sei doch vernünftig!
+unvernünftig|-|nerozumný|Das ist unvernünftig.
+pessimistisch|-|pesimistický|Er ist sehr pessimistisch.
+optimistisch|-|optimistický|Sie ist immer optimistisch.
+launisch|launischer, am launischsten|náladový|Er ist sehr launisch.
+nachtragend|-|zahořklý, nezapomínající křivdy|Sie ist nicht nachtragend.
+eifersüchtig|eifersüchtiger, am eifersüchtigsten|žárlivý|Er ist schnell eifersüchtig.
+neidisch|neidischer, am neidischsten|závistivý|Sei nicht neidisch!
+ehrlich gesagt|-|upřímně řečeno|Ehrlich gesagt mag ich ihn nicht.
+gemein|gemeiner, am gemeinsten|zlý, podlý|Das war gemein von dir.
+böse|böser, am bösesten|zlý|Der Hund ist nicht böse.
+brav|braver, am bravsten|hodný (dítě)|Die Kinder waren heute brav.
+unverschämt|-|nestydatý|Das ist unverschämt!
+anständig|anständiger, am anständigsten|slušný|Er ist ein anständiger Mann.
+respektvoll|-|uctivý|Sie ist immer respektvoll.
+offen und ehrlich|-|otevřený a upřímný|Sie spricht offen und ehrlich.
+direkt|direkter, am direktesten|přímý|Er ist sehr direkt.
+diplomatisch|diplomatischer, am diplomatischsten|diplomatický|Sie antwortet diplomatisch.
+die Ehrlichkeit|-|upřímnost|Ehrlichkeit ist mir wichtig.
+die Freundlichkeit|-|přívětivost|Danke für Ihre Freundlichkeit.
+die Geduld|-|trpělivost|Er hat viel Geduld.
+der Humor|-|humor|Sie hat viel Humor.
+der Fleiß|-|píle|Mit Fleiß schafft man viel.
+die Faulheit|-|lenost|Seine Faulheit ärgert mich.
+die Neugier|-|zvědavost|Die Neugier ist groß.
+die Schüchternheit|-|stydlivost|Ihre Schüchternheit ist süß.
+das Selbstbewusstsein|-|sebevědomí|Er hat wenig Selbstbewusstsein.
+das Temperament|-|temperament|Sie hat viel Temperament.
+die Laune|die Launen|nálada|Er hat gute Laune.
+der Eindruck|die Eindrücke|dojem|Sie macht einen guten Eindruck.
+wirken|wirkte, hat gewirkt|působit|Er wirkt sehr nett.
+scheinen|schien, hat geschienen|zdát se|Sie scheint müde zu sein.
+aussehen|sah aus, hat ausgesehen|vypadat|Du siehst müde aus.
+ähnlich sein|war, ist gewesen|podobat se|Du bist deinem Vater ähnlich.
+die Ähnlichkeit|die Ähnlichkeiten|podobnost|Die Ähnlichkeit ist groß.
+typisch|-|typický|Das ist typisch für ihn!
+das Verhalten|-|chování|Sein Verhalten ist komisch.
+sich verhalten|verhielt sich, hat sich verhalten|chovat se|Er verhält sich seltsam.
+seltsam|seltsamer, am seltsamsten|podivný|Er ist ein seltsamer Mensch.
+komisch|komischer, am komischsten|divný; legrační|Sie ist ein bisschen komisch.
+normal|-|normální|Er ist ganz normal.
+besonders|-|zvláštní, výjimečný|Sie ist ein besonderer Mensch.
+attraktiv|attraktiver, am attraktivsten|atraktivní|Er ist sehr attraktiv.
+hübsch|hübscher, am hübschesten|hezký|Das Mädchen ist hübsch.
+schön|schöner, am schönsten|krásný|Sie ist schön.
+hässlich|hässlicher, am hässlichsten|ošklivý|Das Bild ist hässlich.
+gutaussehend|-|pohledný|Er ist gutaussehend.
+süß|süßer, am süßesten|roztomilý|Das Baby ist so süß!
+groß|größer, am größten|vysoký|Mein Bruder ist groß.
+klein|kleiner, am kleinsten|malý|Meine Oma ist klein.
+schlank|schlanker, am schlanksten|štíhlý|Sie ist schlank.
+dick|dicker, am dicksten|tlustý|Der Kater ist dick.
+mollig|molliger, am molligsten|baculatý|Das Baby ist mollig.
+dünn|dünner, am dünnsten|hubený|Er ist sehr dünn.
+kräftig|kräftiger, am kräftigsten|silný, statný|Er ist kräftig gebaut.
+jung|jünger, am jüngsten|mladý|Sie ist noch jung.
+alt|älter, am ältesten|starý|Mein Opa ist alt.
+die Haare|-|vlasy|Sie hat lange Haare.
+blond|-|blonďatý|Sie hat blonde Haare.
+dunkelhaarig|-|tmavovlasý|Er ist dunkelhaarig.
+lockig|lockiger, am lockigsten|kudrnatý|Sie hat lockiges Haar.
+glatt|-|rovný (vlasy)|Ihr Haar ist glatt.
+die Glatze|die Glatzen|pleš|Mein Onkel hat eine Glatze.
+der Bart|die Bärte|vousy|Er trägt einen Bart.
+der Schnurrbart|die Schnurrbärte|knír|Er hat einen Schnurrbart.
+die Brille tragen|trug, hat getragen|nosit brýle|Sie trägt eine Brille.
+die Augenfarbe|die Augenfarben|barva očí|Welche Augenfarbe hast du?
+blaue Augen|-|modré oči|Sie hat blaue Augen.
+die Sommersprossen|-|pihy|Das Mädchen hat Sommersprossen.
+das Tattoo|die Tattoos|tetování|Er hat ein Tattoo am Arm.
+das Piercing|die Piercings|piercing|Sie hat ein Piercing in der Nase.
+gepflegt|gepflegter, am gepflegtesten|upravený|Er sieht immer gepflegt aus.
+die Figur|die Figuren|postava|Sie hat eine sportliche Figur.
+die Größe|die Größen|výška|Welche Größe hast du? – 1,80 Meter.
+beschreiben|beschrieb, hat beschrieben|popsat|Beschreib mir deinen Freund.
+die Beschreibung|die Beschreibungen|popis|Die Beschreibung passt genau.
+das Vorbild|die Vorbilder|vzor|Meine Mutter ist mein Vorbild.
+der Angeber|die Angeber|chlubil|Er ist ein Angeber.
+angeben|gab an, hat angegeben|vytahovat se|Er gibt immer mit seinem Auto an.
+der Besserwisser|die Besserwisser|chytrák, vševěd|Sei kein Besserwisser!
+die Schlafmütze|die Schlafmützen|spáč, ospalec|Du bist eine Schlafmütze!
+der Morgenmuffel|die Morgenmuffel|ranní mrzout|Ich bin ein Morgenmuffel.
+die Nachteule|die Nachteulen|noční sova|Ich bin eine Nachteule.
+der Frühaufsteher|die Frühaufsteher|ranní ptáče|Mein Vater ist ein Frühaufsteher.
+der Familienmensch|die Familienmenschen|rodinný typ|Er ist ein Familienmensch.
+der Teamplayer|die Teamplayer|týmový hráč|Sie ist ein guter Teamplayer.
+der Einzelgänger|die Einzelgänger|samotář|Er ist ein Einzelgänger.
+der Dickkopf|die Dickköpfe|tvrdohlavec|Du bist ein richtiger Dickkopf!
+der Pechvogel|die Pechvögel|smolař|Er ist ein echter Pechvogel.
+der Glückspilz|die Glückspilze|šťastlivec|Du Glückspilz!
+die Frohnatur|die Frohnaturen|veselá povaha|Sie ist eine echte Frohnatur.
+die Plaudertasche|die Plaudertaschen|upovídaný člověk|Meine Freundin ist eine Plaudertasche.
+der Langschläfer|die Langschläfer|dlouhý spáč|Am Wochenende bin ich ein Langschläfer.
+der Perfektionist|die Perfektionisten|perfekcionista|Er ist ein Perfektionist.
+pingelig|pingeliger, am pingeligsten|puntičkářský|Sei nicht so pingelig!
+`);
+X('prace-a2', `
+arbeiten|arbeitete, hat gearbeitet|pracovat|Ich arbeite bei einer Bank.
+der Job|die Jobs|práce, job|Ich suche einen neuen Job.
+der Beruf|die Berufe|povolání|Was sind Sie von Beruf?
+die Firma|die Firmen|firma|Die Firma hat 50 Mitarbeiter.
+das Unternehmen|die Unternehmen|podnik|Er arbeitet in einem großen Unternehmen.
+der Betrieb|die Betriebe|provoz, podnik|Der Betrieb hat zwei Werke.
+das Büro|die Büros|kancelář|Mein Büro ist im dritten Stock.
+die Fabrik|die Fabriken|továrna|Mein Vater arbeitet in einer Fabrik.
+das Geschäft|die Geschäfte|obchod|Sie arbeitet in einem Geschäft.
+die Werkstatt|die Werkstätten|dílna|Er arbeitet in einer Werkstatt.
+das Lager|die Lager|sklad|Die Ware ist im Lager.
+die Arbeitszeit|die Arbeitszeiten|pracovní doba|Meine Arbeitszeit ist von 8 bis 16 Uhr.
+der Arbeitstag|die Arbeitstage|pracovní den|Mein Arbeitstag war lang.
+die Arbeitswoche|die Arbeitswochen|pracovní týden|Die Arbeitswoche hat 40 Stunden.
+die Mittagspause|die Mittagspausen|polední pauza|In der Mittagspause gehe ich spazieren.
+anfangen|fing an, hat angefangen|začínat|Ich fange um acht Uhr an.
+aufhören|hörte auf, hat aufgehört|končit|Wann hörst du heute auf?
+Feierabend machen|machte, hat gemacht|skončit v práci|Ich mache heute früh Feierabend.
+der Frühdienst|-|ranní směna|Diese Woche habe ich Frühdienst.
+der Spätdienst|-|odpolední/večerní směna|Im Spätdienst arbeite ich bis 22 Uhr.
+die Nachtschicht|die Nachtschichten|noční směna|Er arbeitet in der Nachtschicht.
+die Teilzeitstelle|die Teilzeitstellen|částečný úvazek|Sie hat eine Teilzeitstelle.
+die Vollzeitstelle|die Vollzeitstellen|plný úvazek|Ich suche eine Vollzeitstelle.
+der Minijob|die Minijobs|brigáda (do 556 €)|Neben dem Studium hat sie einen Minijob.
+der Ferienjob|die Ferienjobs|prázdninová brigáda|Im Sommer habe ich einen Ferienjob.
+befristet|-|na dobu určitou|Mein Vertrag ist befristet.
+unbefristet|-|na dobu neurčitou|Endlich habe ich einen unbefristeten Vertrag.
+der Arbeitsvertrag|die Arbeitsverträge|pracovní smlouva|Ich unterschreibe den Arbeitsvertrag.
+die Kündigung|die Kündigungen|výpověď|Er hat die Kündigung bekommen.
+die Kündigungsfrist|die Kündigungsfristen|výpovědní lhůta|Die Kündigungsfrist ist drei Monate.
+arbeitslos|-|nezaměstnaný|Er ist seit einem Monat arbeitslos.
+die Arbeitslosigkeit|-|nezaměstnanost|Die Arbeitslosigkeit ist gesunken.
+die Agentur für Arbeit|-|úřad práce|Ich gehe zur Agentur für Arbeit.
+das Jobcenter|die Jobcenter|úřad práce (DE)|Das Jobcenter hilft bei der Suche.
+die Stellenanzeige|die Stellenanzeigen|inzerát na práci|Ich lese die Stellenanzeigen.
+die Jobsuche|-|hledání práce|Die Jobsuche ist schwer.
+suchen|suchte, hat gesucht|hledat|Wir suchen eine Verkäuferin.
+die Bewerbungsunterlagen|-|podklady k žádosti|Schicken Sie Ihre Bewerbungsunterlagen.
+das Anschreiben|die Anschreiben|motivační dopis|Das Anschreiben ist eine Seite lang.
+das Zeugnis|die Zeugnisse|vysvědčení, posudek|Bitte legen Sie Ihre Zeugnisse bei.
+die Erfahrung haben|-|mít zkušenost|Haben Sie Erfahrung im Verkauf?
+die Kenntnisse|-|znalosti|Sie hat gute Deutschkenntnisse.
+die Sprachkenntnisse|-|jazykové znalosti|Sprachkenntnisse sind von Vorteil.
+die Fähigkeit|die Fähigkeiten|schopnost|Welche Fähigkeiten haben Sie?
+die Voraussetzung|die Voraussetzungen|předpoklad|Ein Führerschein ist Voraussetzung.
+das Gespräch|die Gespräche|pohovor, rozhovor|Ich habe morgen ein Gespräch.
+einladen zum Gespräch|lud ein, hat eingeladen|pozvat na pohovor|Sie lädt mich zum Gespräch ein.
+die Zusage|die Zusagen|kladná odpověď|Ich habe eine Zusage bekommen!
+die Absage|die Absagen|zamítnutí|Leider habe ich eine Absage bekommen.
+der erste Arbeitstag|-|první pracovní den|Am ersten Arbeitstag war ich nervös.
+einarbeiten|arbeitete ein, hat eingearbeitet|zaučit|Eine Kollegin arbeitet mich ein.
+die Einarbeitung|-|zaučení|Die Einarbeitung dauert zwei Wochen.
+der Vorgesetzte|die Vorgesetzten|nadřízený|Mein Vorgesetzter ist sehr nett.
+die Chefin|die Chefinnen|šéfová|Die Chefin ist heute nicht da.
+der Teamleiter|die Teamleiter|vedoucí týmu|Der Teamleiter plant die Woche.
+der Azubi|die Azubis|učeň|Wir haben zwei neue Azubis.
+der Praktikant|die Praktikanten|praktikant|Der Praktikant hilft im Büro.
+die Belegschaft|-|zaměstnanci, osazenstvo|Die ganze Belegschaft feiert.
+das Personal|-|personál|Das Personal ist freundlich.
+die Personalabteilung|die Personalabteilungen|personální oddělení|Geben Sie die Krankmeldung in der Personalabteilung ab.
+die Buchhaltung|-|účetnictví|Die Rechnung geht an die Buchhaltung.
+der Empfang|-|recepce|Melden Sie sich am Empfang.
+die Teambesprechung|die Teambesprechungen|porada týmu|Jeden Montag ist Teambesprechung.
+das Meeting|die Meetings|schůzka, porada|Ich bin gleich im Meeting.
+die Tagesordnung|die Tagesordnungen|program jednání|Was steht auf der Tagesordnung?
+das Protokoll|die Protokolle|zápis|Wer schreibt das Protokoll?
+die Präsentation|die Präsentationen|prezentace|Ich halte morgen eine Präsentation.
+präsentieren|präsentierte, hat präsentiert|prezentovat|Sie präsentiert das neue Produkt.
+der Bericht|die Berichte|zpráva|Ich schreibe einen Bericht.
+die Notiz|die Notizen|poznámka|Ich mache mir eine Notiz.
+das Formular|die Formulare|formulář|Füllen Sie bitte das Formular aus.
+ausfüllen|füllte aus, hat ausgefüllt|vyplnit|Ich fülle den Antrag aus.
+unterschreiben|unterschrieb, hat unterschrieben|podepsat|Bitte hier unterschreiben.
+die Unterschrift|die Unterschriften|podpis|Hier fehlt noch Ihre Unterschrift.
+abgeben|gab ab, hat abgegeben|odevzdat|Bis Freitag muss ich den Bericht abgeben.
+fertig machen|machte, hat gemacht|dokončit|Ich mache das heute noch fertig.
+die Deadline|die Deadlines|termín (deadline)|Die Deadline ist morgen.
+der Stress|-|stres|Im Moment habe ich viel Stress.
+viel zu tun haben|hatte, hat gehabt|mít hodně práce|Heute habe ich viel zu tun.
+die Arbeit verteilen|verteilte, hat verteilt|rozdělit práci|Der Chef verteilt die Arbeit.
+helfen|half, hat geholfen|pomoct|Kann ich dir helfen?
+zusammenarbeiten|arbeitete zusammen, hat zusammengearbeitet|spolupracovat|Wir arbeiten gut zusammen.
+die Zusammenarbeit|-|spolupráce|Danke für die gute Zusammenarbeit.
+die Lösung|die Lösungen|řešení|Wir finden eine Lösung.
+das Problem lösen|löste, hat gelöst|vyřešit problém|Er hat das Problem gelöst.
+der Fehler|die Fehler|chyba|Mir ist ein Fehler passiert.
+das Lob|-|pochvala|Der Chef hat mich gelobt.
+loben|lobte, hat gelobt|pochválit|Die Chefin lobt das Team.
+die Kritik|-|kritika|Er kann keine Kritik vertragen.
+die Gehaltserhöhung|die Gehaltserhöhungen|zvýšení platu|Ich möchte eine Gehaltserhöhung.
+brutto|-|hrubý|Ich verdiene 3000 Euro brutto.
+netto|-|čistý|Netto bleiben 2000 Euro.
+die Gehaltsabrechnung|die Gehaltsabrechnungen|výplatní páska|Die Gehaltsabrechnung kommt per Post.
+der Stundenlohn|die Stundenlöhne|hodinová mzda|Der Stundenlohn beträgt 14 Euro.
+der Mindestlohn|-|minimální mzda|Der Mindestlohn ist gestiegen.
+das Urlaubsgeld|-|příspěvek na dovolenou|Im Juni gibt es Urlaubsgeld.
+das Weihnachtsgeld|-|vánoční prémie|Bekommst du Weihnachtsgeld?
+Urlaub nehmen|nahm, hat genommen|vzít si dovolenou|Ich nehme im August Urlaub.
+der Urlaubsantrag|die Urlaubsanträge|žádost o dovolenou|Ich stelle einen Urlaubsantrag.
+sich krankmelden|meldete sich krank, hat sich krankgemeldet|hlásit se nemocný|Ich muss mich heute krankmelden.
+die Krankschreibung|die Krankschreibungen|neschopenka|Der Arzt gibt mir eine Krankschreibung.
+der Betriebsrat|-|zaměstnanecká rada|Der Betriebsrat vertritt die Mitarbeiter.
+die Weiterbildung|die Weiterbildungen|další vzdělávání|Die Firma bezahlt eine Weiterbildung.
+die Schulung|die Schulungen|školení|Morgen habe ich eine Schulung.
+die Karriere|die Karrieren|kariéra|Sie macht Karriere.
+die Beförderung|die Beförderungen|povýšení|Er hofft auf eine Beförderung.
+der Kollegenkreis|-|okruh kolegů|Im Kollegenkreis feiern wir Geburtstage.
+die Betriebsfeier|die Betriebsfeiern|firemní večírek|Die Betriebsfeier ist im Dezember.
+der Dienstwagen|die Dienstwagen|služební auto|Er hat einen Dienstwagen.
+das Diensthandy|die Diensthandys|služební telefon|Mein Diensthandy ist aus.
+der Arbeitsweg|die Arbeitswege|cesta do práce|Mein Arbeitsweg ist kurz.
+pendeln|pendelte, ist gependelt|dojíždět|Ich pendle jeden Tag.
+die Stechuhr|die Stechuhren|píchačky|Wir haben keine Stechuhr mehr.
+die Arbeitskleidung|-|pracovní oděv|Die Arbeitskleidung bekommst du von der Firma.
+die Sicherheitsschuhe|-|bezpečnostní obuv|In der Halle trägt man Sicherheitsschuhe.
+der Kundenservice|-|zákaznický servis|Ich arbeite im Kundenservice.
+beraten|beriet, hat beraten|radit|Ich berate Kunden.
+verkaufen|verkaufte, hat verkauft|prodávat|Wir verkaufen Möbel.
+liefern|lieferte, hat geliefert|dodat|Wir liefern morgen.
+die Lieferung|die Lieferungen|dodávka|Die Lieferung kommt heute.
+bestellen|bestellte, hat bestellt|objednat|Ich bestelle neues Papier.
+der Termin vereinbaren|-|domluvit termín|Ich vereinbare einen Termin mit dem Kunden.
+der Terminkalender|die Terminkalender|diář|Mein Terminkalender ist voll.
+pünktlich sein|war, ist gewesen|být dochvilný|Im Job muss man pünktlich sein.
+sich verspäten|verspätete sich, hat sich verspätet|opozdit se|Ich verspäte mich zehn Minuten.
+der Kaffeeautomat|die Kaffeeautomaten|kávovar|Der Kaffeeautomat ist leer.
+die Teeküche|die Teeküchen|kuchyňka|Wir treffen uns in der Teeküche.
+`);
