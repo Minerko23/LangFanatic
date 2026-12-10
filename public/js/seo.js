@@ -78,6 +78,12 @@ window.LF_SEO = (() => {
       `Online rozřazovací test z němčiny zdarma: za 5 až 10 minut zjistíš, jestli jsi na úrovni A1, A2, B1 nebo B2, a hned se můžeš začít učit na své úrovni.`);
     if (page === 'hry' && !a) return r(`Hry na učení němčiny zdarma – pexeso, der/die/das, přesmyčky | ${BRAND}`,
       `Němčina hrou: pexeso se slovíčky, členová smršť der/die/das na čas, přesmyčky a kvíz pravda/lež. Zdarma, od A1 do B2.`);
+    if (page === 'nemcina' && !a) return r(`Jak se učit němčinu – aplikace, weby zdarma, maturita i práce | ${BRAND}`,
+      `Jak se naučit německy: srovnání aplikací jako Duolingo a webů zdarma, plán od nuly do B1, příprava na maturitu a němčina pro práci v Německu.`);
+    if (page === 'nemcina') {
+      const t = (LF.articles || []).find(x => x.id === a); if (!t) return null;
+      return r(`${t.title} | ${BRAND}`, t.desc, { h1: t.title });
+    }
     if (page === 'o-projektu') return r(`O projektu – proč vznikl LangFanatic | ${BRAND}`,
       `LangFanatic vznikl, aby studentům pomohl němčině skutečně rozumět. Gramatika vysvětlená česky, souvislosti místo biflování a cvičení zdarma.`);
     if (page === 'kalendar' && !a) return r(`Doučování němčiny online 1 na 1 – rezervace termínu | ${BRAND}`,

@@ -2080,6 +2080,19 @@ function pageMaterials() {
     <h3>Gramatika</h3>${tab(l, GRAMMAR.filter(g => g.level === l).map(g => dl(`/materialy/gramatika/${g.id}.pdf`, g.title, 'výklad + cvičení')))}
     <h3>Slovíčka</h3>${tab(l, VOCAB.filter(v => v.level === l).map(v => dl(`/materialy/slovicka/${v.id}.pdf`, v.title, `${v.words.length} slov + cvičení`)))}</details>`).join('')}`;
 }
+/* ---------- články: jak se učit němčinu ---------- */
+const ARTICLES = window.LF.articles || [];
+function pageArticles() {
+  app.innerHTML = `<h1 class="h-ic">${icon('bulb')} Jak se učit němčinu</h1><p class="muted test-lead">Rady a srovnání pro všechny, kdo se chtějí naučit německy: aplikace, weby zdarma, maturita i práce v Německu.</p>
+  <div class="art-list">${ARTICLES.map(a => `<a class="card art-card" href="/nemcina/${a.id}"><b>${esc(a.title)}</b><span class="muted">${esc(a.lead)}</span></a>`).join('')}</div>`;
+}
+function pageArticle(id) {
+  const a = ARTICLES.find(x => x.id === id);
+  if (!a) return notFound();
+  app.innerHTML = `<div class="crumbs"><a href="/nemcina">Jak se učit němčinu</a> › ${esc(a.title)}</div>
+  <article class="art"><h1>${esc(a.title)}</h1><p class="art-lead">${esc(a.lead)}</p>${a.html}</article>
+  <h2>Další články</h2><div class="art-list">${ARTICLES.filter(x => x !== a).map(x => `<a class="card art-card" href="/nemcina/${x.id}"><b>${esc(x.title)}</b></a>`).join('')}</div>`;
+}
 /* ---------- vyhledávání ---------- */
 const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
 let SEARCH_IDX = null;
@@ -2089,6 +2102,7 @@ function searchIndex() {
   const idx = [];
   VOCAB.forEach(t => idx.push({ g: 'Témata slovíček', icon: t.icon || 'cards', title: t.title, sub: `${t.level} · ${t.words.length} slov`, href: '/slovicka/' + t.id, key: fold(t.title + ' ' + t.id), body: '' }));
   GRAMMAR.forEach(t => idx.push({ g: 'Gramatika', icon: 'book', title: t.title, sub: `${t.level} · ${t.summary}`, href: '/gramatika/' + t.id, key: fold(t.title + ' ' + t.summary), body: fold(strip(t.html)) }));
+  ARTICLES.forEach(a => idx.push({ g: 'Jak se učit', icon: 'bulb', title: a.title, sub: a.lead, href: '/nemcina/' + a.id, key: fold(a.title + ' ' + a.desc), body: fold(strip(a.html)) }));
   SITU.forEach(t => idx.push({ g: 'Situace ze života', icon: t.icon || 'message', title: t.title, sub: `${t.level} · ${t.summary || ''}`, href: '/situace/' + t.id, key: fold(t.title + ' ' + (t.summary || '')), body: fold(t.dialog.map(d => d.de + ' ' + d.cz).join(' ')) }));
   (window.LF.tests || []).forEach(t => idx.push({ g: 'Testy', icon: 'clipboard', title: `${t.level}: ${t.title}`, sub: 'Didaktický test', href: '/testy/' + t.id, key: fold(t.title + ' test'), body: fold(t.parts.map(p => (p.text || '') + ' ' + (p.audio || '')).join(' ')) }));
   if (window.GEO) {
@@ -2250,6 +2264,7 @@ function route() {
     case 'cviceni': pageTrainers(a); break;
     case 'testy': a ? pageTest(a) : pageTestList(); break;
     case 'materialy': pageMaterials(); break;
+    case 'nemcina': a ? pageArticle(a) : pageArticles(); break;
     case 'hledat': pageSearch(); break;
     case 'hry': pageGames(a); break;
     case 'test-urovne': pagePlacement(new URLSearchParams(location.search).has('vitej')); break;

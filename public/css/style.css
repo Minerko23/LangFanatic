@@ -811,3 +811,16 @@ body.srch-lock{overflow:hidden}
 .st-bar span{width:100%;background:var(--brand);border-radius:6px 6px 2px 2px;min-height:2px}
 .st-bar small{font-size:.7rem;color:var(--muted)}
 .st-last{list-style:none;padding:0;margin:0}.st-last li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+
+/* články „Jak se učit němčinu“ */
+.art{max-width:720px}
+.art h1{margin-bottom:8px}
+.art-lead{font-size:1.15rem;color:var(--muted);margin:0 0 18px}
+.art h2{margin:28px 0 8px;font-size:1.3rem}
+.art p,.art li{line-height:1.7}
+.art a{color:var(--brand)}
+.art-cta{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 8px}
+.art-cta a.btn{color:inherit}.art-cta a.btn.primary{color:#fff}
+.art-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:12px}
+.art-card{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:inherit}
+.art-card:hover{border-color:var(--brand)}

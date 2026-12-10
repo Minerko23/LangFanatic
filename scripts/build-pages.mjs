@@ -16,8 +16,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
-const GEN_DIRS = ['gramatika', 'slovicka', 'situace', 'zemepis', 'testy'];
-const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html'];
+const GEN_DIRS = ['gramatika', 'slovicka', 'situace', 'zemepis', 'testy', 'nemcina'];
+const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html', 'nemcina.html'];
 
 /* ---------- načtení dat stejně jako v prohlížeči ---------- */
 const template = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
@@ -67,7 +67,7 @@ add([], `<section class="hero"><div class="hero-text"><span class="eyebrow">Něm
   <section class="home-sec"><h2>Slovíčka podle témat</h2>${linkList(LF.vocab, vHref, t => `${t.level}, ${t.words.length} slov`)}</section>
   <section class="home-sec"><h2>Situace ze života</h2>${linkList(SITU, sHref, t => t.level)}</section>
   <section class="home-sec"><h2>Zeměpis a reálie</h2>${linkList(GEO.countries.map(c => ({ ...c, title: c.cz })), c => `/zemepis/${c.id}`)}</section>
-  <p><a href="/slovesa">Tabulka sloves</a> · <a href="/cviceni">Procvičování</a> · <a href="/kalendar">Doučování 1 na 1</a> · <a href="/o-projektu">O projektu</a></p>`);
+  <p><a href="/slovesa">Tabulka sloves</a> · <a href="/cviceni">Procvičování</a> · <a href="/kalendar">Doučování 1 na 1</a> · <a href="/nemcina">Jak se učit němčinu</a> · <a href="/o-projektu">O projektu</a></p>`);
 
 // gramatika
 add(['gramatika'], `<h1>Německá gramatika A1–B2</h1><p class="muted">Každé téma má výklad v češtině s tabulkami a příklady a pod ním interaktivní cvičení.</p>${byLevel(LF.grammar, gHref, t => t.summary)}`, [['/gramatika', 'Gramatika']]);
@@ -170,6 +170,13 @@ add(['o-projektu'], `<h1>Němčinu chceme pochopit, ne se ji jen nazpaměť uči
   <h2>Kdo za tím stojí</h2><p>Jmenuju se David Rauk, je mi 23 let a skoro tři roky pracuju v Německu. LangFanatic jsem založil na začátku roku 2024, kdy jsem se do Německa chystal poprvé.</p>
   <h2>Doučování</h2><p>První hodina doučování je zdarma, každá další stojí 10 € / 250 Kč.</p>`, [['/o-projektu', 'O projektu']]);
 add(['kalendar'], `<h1>Doučování němčiny 1 na 1</h1><p class="muted">Chceš to probrat osobně? Vyber si volný termín v kalendáři. Doučování od A1 do B2: příprava na písemky, maturitu i konverzaci. První hodina zdarma, další 10 € / 250 Kč.</p>`, [['/kalendar', 'Doučování']]);
+
+// články: jak a kde se učit němčinu
+const ARTS = LF.articles || [];
+add(['nemcina'], `<h1>Jak se učit němčinu</h1><p class="muted">Rady a srovnání pro všechny, kdo se chtějí naučit německy: aplikace, weby zdarma, maturita i práce v Německu.</p>
+  <ul class="seo-links">${ARTS.map(a => `<li><a href="/nemcina/${a.id}">${esc(a.title)}</a></li>`).join('')}</ul>`, [['/nemcina', 'Jak se učit němčinu']]);
+for (const a of ARTS) add(['nemcina', a.id], `${crumbs(['/nemcina', 'Jak se učit němčinu'], [null, a.title])}<article class="art"><h1>${esc(a.title)}</h1><p class="art-lead">${esc(a.lead)}</p>${a.html}</article>
+  <h2>Další články</h2><ul class="seo-links">${ARTS.filter(x => x !== a).map(x => `<li><a href="/nemcina/${x.id}">${esc(x.title)}</a></li>`).join('')}</ul>`, [['/nemcina', 'Jak se učit němčinu'], ['/nemcina/' + a.id, a.title]]);
 
 /* ---------- zápis souborů ---------- */
 for (const d of GEN_DIRS) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
