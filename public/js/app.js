@@ -1317,7 +1317,7 @@ function cityG(c, i, fs, right, label) {
   return `<g class="gm-city ${c.type} t${c.tier}" transform="translate(${c.x} ${c.y})" data-k="c" data-de="${esc(c.de)}" tabindex="0"><g class="gm-pop" style="--i:${i}">
       ${c.type === 'cap' || c.type === 'home' ? `<circle r="${fs * 0.9}" class="gm-pulse"/>` : ''}<circle r="${fs * 1.1}" class="gm-hit"/>
       <circle r="${c.type ? fs * 0.42 : big ? fs * 0.3 : fs * 0.22}" class="gm-dot"/>${c.type === 'cap' ? `<path d="M0 ${-fs * 0.95}l${fs * 0.25} ${fs * 0.5}h${fs * 0.55}l-${fs * 0.45} ${fs * 0.33}l${fs * 0.18} ${fs * 0.55}l-${fs * 0.53} -${fs * 0.33}l-${fs * 0.53} ${fs * 0.33}l${fs * 0.18} -${fs * 0.55}l-${fs * 0.45} -${fs * 0.33}h${fs * 0.55}z" class="gm-star" transform="translate(0 ${-fs * 0.55})"/>` : ''}
-      ${label ? `<text x="${right ? -fs * 0.8 : fs * 0.8}" y="${fs * 0.35}" class="gm-ctext" ${right ? 'text-anchor="end"' : ''}>${esc(c.cz)}</text>` : ''}</g></g>`;
+      ${label ? `<text x="${right ? -fs * 0.8 : fs * 0.8}" y="${fs * 0.35}" class="gm-ctext" ${right ? 'text-anchor="end"' : ''}>${esc(c.de)}</text>` : ''}</g></g>`;
 }
 function drawGeoMap(fig) {
   const key = fig.dataset.map, M = window.GEO_MAPS[key]; if (!M) return;
@@ -1363,7 +1363,7 @@ function drawGeoMap(fig) {
     const placed = [], lab = new Set();
     cities.slice().sort((a, b) => (a.type ? -1 : 0) - (b.type ? -1 : 0) || (view.city === b.de) - (view.city === a.de) || (b.pop || 0) - (a.pop || 0)).forEach(c => {
       if (!showLabel(c)) return;
-      const w = c.cz.length * zfs * 0.55, r = right(c), box = [r ? c.x - w - zfs : c.x - zfs * 0.4, c.y - zfs * 0.6, r ? c.x + zfs * 0.4 : c.x + w + zfs, c.y + zfs * 0.6];
+      const w = c.de.length * zfs * 0.55, r = right(c), box = [r ? c.x - w - zfs : c.x - zfs * 0.4, c.y - zfs * 0.6, r ? c.x + zfs * 0.4 : c.x + w + zfs, c.y + zfs * 0.6];
       if (!c.type && view.city !== c.de && placed.some(q => box[0] < q[2] && box[2] > q[0] && box[1] < q[3] && box[3] > q[1])) return;
       placed.push(box); lab.add(c.de);
     });
@@ -1402,14 +1402,14 @@ function drawGeoMap(fig) {
     if (v.country) { const [x0, y0, x1, y1] = M.zoom[v.country].box; return fit(x0, y0, x1, y1, x1 - x0 < M.w * 0.05 ? 0.16 : 0.1); }
     return [0, 0, M.w, M.h];
   };
-  const chipsFor = list => list.length ? `<div class="gmap-cities">${list.map(c => `<button class="gm-cchip" data-city="${esc(c.de)}">${c.type === 'cap' ? icon('star') : ''}${esc(c.cz)}</button>`).join('')}</div>` : '';
+  const chipsFor = list => list.length ? `<div class="gmap-cities">${list.map(c => `<button class="gm-cchip" data-city="${esc(c.de)}">${c.type === 'cap' ? icon('star') : ''}${esc(c.de)}</button>`).join('')}</div>` : '';
   const backBtns = () => `<div class="gmap-btns">${stack.length ? `<button class="btn small" data-back>${icon('left')} Zpět</button>` : ''}${key === 'overview' && view.country ? `<a class="btn primary small" href="/zemepis/${view.country}">Vše o zemi →</a>` : ''}</div>`;
   const cardFor = () => {
     const cities = curCities();
     if (view.city) {
       const c = cities.find(x => x.de === view.city);
       return `<div class="gmap-kind">${c.type === 'cap' ? 'Hlavní město' : c.type === 'home' ? 'Naše hlavní město' : 'Město'}${c.stateCz ? ` · ${esc(c.stateCz)}` : ''}</div>
-        <div class="gmap-name"><b>${esc(c.cz)}</b></div><div class="muted gmap-de">německy: ${speakBtn(c.de)} <span class="de">${esc(c.de)}</span></div>
+        <div class="gmap-name">${speakBtn(c.de)} <b class="de">${esc(c.de)}</b></div>${c.cz && c.cz !== c.de ? `<div class="muted gmap-de">česky: ${esc(c.cz)}</div>` : ''}
         <div class="gmap-stats"><span>${icon('users')} ${fmtPop(c.pop)}</span>${c.state ? `<span>${icon('pin')} ${esc(c.stateCz || c.state)}${c.stateCz && c.stateCz !== c.state ? ` <i class="muted">(${esc(c.state)})</i>` : ''}</span>` : ''}</div>
         <p>${esc(c.fact)}</p>
         ${c.sights && c.sights.length ? `<div class="gmap-trivia"><b>${icon('eye')} Co tam vidět</b><ul>${c.sights.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${backBtns()}`;
@@ -1443,7 +1443,7 @@ function drawGeoMap(fig) {
   const quick = t => {
     if (card.dataset.lock) return;
     const k = t.dataset.k, de = t.dataset.de, cz = t.dataset.cz;
-    if (k === 'c') { const c = curCities().find(x => x.de === de); card.innerHTML = `<div class="gmap-kind">Město</div><div class="gmap-name"><b>${esc(c.cz)}</b></div><div class="muted gmap-de">německy: ${speakBtn(c.de)} <span class="de">${esc(c.de)}</span></div><p class="muted small">Klikni a dozvíš se víc.</p>`; }
+    if (k === 'c') { const c = curCities().find(x => x.de === de); card.innerHTML = `<div class="gmap-kind">Město</div><div class="gmap-name">${speakBtn(c.de)} <b class="de">${esc(c.de)}</b></div>${c.cz && c.cz !== c.de ? `<div class="muted gmap-de">česky: ${esc(c.cz)}</div>` : ''}<p class="muted small">Klikni a dozvíš se víc.</p>`; }
     else if (k === 'g') { const r = curRegions().find(x => x.de === de); card.innerHTML = `<div class="gmap-kind">${kindOf()}</div><div class="gmap-name"><b>${esc(r.cz)}</b></div><div class="muted gmap-de">německy: ${speakBtn(r.de)} <span class="de">${esc(r.de)}</span></div>${r.cap ? `<p>${icon('star')} Hlavní město: <b>${esc(r.cap)}</b></p>` : ''}<p class="muted small">Klikni a mapa se přiblíží.</p>`; }
     else {
       const kind = { r: 'Řeka', l: 'Jezero', n: 'Sousední země', f: 'Země' }[k];

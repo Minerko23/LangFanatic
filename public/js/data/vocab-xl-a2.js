@@ -2012,3 +2012,775 @@ der Skatepark|die Skateparks|skatepark|Die Jugendlichen treffen sich im Skatepar
 die Gymnastikmatte|die Gymnastikmatten|podložka na cvičení|Leg dich auf die Gymnastikmatte.
 die Sportschuhe|-|sportovní boty|Ich kaufe neue Sportschuhe.
 `);
+X('svatky', `
+der Geburtstag feiern|feierte, hat gefeiert|slavit narozeniny|Wir feiern meinen Geburtstag im Garten.
+die Geburtstagsfeier|die Geburtstagsfeiern|narozeninová oslava|Kommst du zu meiner Geburtstagsfeier?
+die Geburtstagstorte|die Geburtstagstorten|narozeninový dort|Die Geburtstagstorte hat 30 Kerzen.
+das Geburtstagsgeschenk|die Geburtstagsgeschenke|dárek k narozeninám|Was wünschst du dir als Geburtstagsgeschenk?
+der runde Geburtstag|die runden Geburtstage|kulaté narozeniny|Mein Vater hat einen runden Geburtstag.
+Alles Gute zum Geburtstag!|-|Všechno nejlepší k narozeninám!|Alles Gute zum Geburtstag, Anna!
+nachträglich|-|dodatečně|Alles Gute nachträglich!
+das Partyspiel|die Partyspiele|hra na večírek|Wir spielen ein Partyspiel.
+die Musik auflegen|legte auf, hat aufgelegt|pouštět hudbu|Wer legt heute Musik auf?
+die Gästeliste|die Gästelisten|seznam hostů|Die Gästeliste ist lang.
+die Feier vorbereiten|bereitete vor, hat vorbereitet|připravit oslavu|Wir bereiten die Feier vor.
+das Buffet|die Buffets|bufet|Jeder bringt etwas fürs Buffet mit.
+mitbringen|brachte mit, hat mitgebracht|přinést s sebou|Ich bringe einen Salat mit.
+die Getränke|-|nápoje|Wer kauft die Getränke?
+der Sekt|-|sekt|Zum Anstoßen gibt es Sekt.
+der Toast|die Toasts|přípitek|Er hält einen Toast auf das Paar.
+auf … anstoßen|stieß an, hat angestoßen|připít na|Lass uns auf dich anstoßen!
+die Rede|die Reden|proslov|Der Vater hält eine Rede.
+die Glückwünsche|-|blahopřání|Herzliche Glückwünsche!
+die Karte schreiben|schrieb, hat geschrieben|napsat přání|Ich schreibe ihr eine Karte.
+der Gutschein|die Gutscheine|poukaz|Ich schenke ihm einen Gutschein.
+das Geschenkpapier|-|balicí papír|Wo ist das Geschenkpapier?
+die Schleife|die Schleifen|mašle|Das Geschenk hat eine rote Schleife.
+sich bedanken für|bedankte sich, hat sich bedankt|poděkovat za|Ich bedanke mich für das Geschenk.
+sich freuen über|freute sich, hat sich gefreut|mít radost z|Sie freut sich über die Blumen.
+der Blumenstrauß|die Blumensträuße|kytice|Ich bringe einen Blumenstrauß mit.
+die Feiertage|-|svátky|Über die Feiertage fahren wir zu den Eltern.
+der gesetzliche Feiertag|die gesetzlichen Feiertage|státní svátek|Der 3. Oktober ist ein gesetzlicher Feiertag.
+der Tag der Deutschen Einheit|-|Den německé jednoty|Am Tag der Deutschen Einheit ist frei.
+der Brückentag|die Brückentage|den volna mezi svátkem a víkendem|Am Freitag nehme ich einen Brückentag.
+frei haben|hatte, hat gehabt|mít volno|An Feiertagen habe ich frei.
+die Adventszeit|-|adventní čas|In der Adventszeit backen wir Plätzchen.
+der erste Advent|-|první adventní neděle|Am ersten Advent zünden wir die erste Kerze an.
+die Weihnachtszeit|-|vánoční čas|Die Weihnachtszeit ist sehr gemütlich.
+die Weihnachtsferien|-|vánoční prázdniny|In den Weihnachtsferien fahren wir Ski.
+das Weihnachtsessen|die Weihnachtsessen|vánoční večeře|Zum Weihnachtsessen gibt es Gans.
+die Gans|die Gänse|husa|An Weihnachten essen wir Gans.
+der Karpfen|die Karpfen|kapr|In Tschechien isst man Karpfen.
+die Weihnachtsgans|die Weihnachtsgänse|vánoční husa|Die Weihnachtsgans ist im Ofen.
+der Weihnachtsbaum schmücken|schmückte, hat geschmückt|zdobit stromeček|Wir schmücken den Weihnachtsbaum.
+schmücken|schmückte, hat geschmückt|ozdobit|Wir schmücken das Zimmer.
+die Weihnachtskugel|die Weihnachtskugeln|vánoční ozdoba (koule)|Die Weihnachtskugeln sind rot.
+die Lichterkette|die Lichterketten|světelný řetěz|Am Fenster hängt eine Lichterkette.
+der Stern|die Sterne|hvězda|Oben auf dem Baum ist ein Stern.
+das Weihnachtslied|die Weihnachtslieder|koleda|Wir singen Weihnachtslieder.
+die Krippe|die Krippen|betlém|Unter dem Baum steht eine Krippe.
+der Wunschzettel|die Wunschzettel|dopis Ježíškovi, seznam přání|Die Kinder schreiben einen Wunschzettel.
+die Geschenke auspacken|packte aus, hat ausgepackt|rozbalit dárky|Am Abend packen wir die Geschenke aus.
+der erste Weihnachtsfeiertag|-|1. svátek vánoční|Am ersten Weihnachtsfeiertag besuchen wir Oma.
+der zweite Weihnachtsfeiertag|-|2. svátek vánoční|Am zweiten Weihnachtsfeiertag gehen wir spazieren.
+die Mitternachtsmesse|die Mitternachtsmessen|půlnoční mše|Wir gehen in die Mitternachtsmesse.
+die Kirche|die Kirchen|kostel|An Weihnachten gehen viele in die Kirche.
+der Silvesterabend|-|silvestrovský večer|Am Silvesterabend feiern wir mit Freunden.
+die Silvesterparty|die Silvesterpartys|silvestrovská párty|Die Silvesterparty war super.
+um Mitternacht|-|o půlnoci|Um Mitternacht gibt es Feuerwerk.
+der Countdown|die Countdowns|odpočítávání|Alle zählen den Countdown.
+die Rakete|die Raketen|raketa (ohňostroj)|Die Kinder schauen den Raketen zu.
+der Böller|die Böller|petarda|Böller sind sehr laut.
+die guten Vorsätze|-|novoroční předsevzetí|Hast du gute Vorsätze für das neue Jahr?
+der Neujahrstag|-|Nový rok|Am Neujahrstag schlafen wir lange.
+Prosit Neujahr!|-|Šťastný nový rok!|Prosit Neujahr, alle zusammen!
+die Fastenzeit|-|postní doba|Die Fastenzeit dauert 40 Tage.
+der Rosenmontag|-|růžové pondělí (karneval)|Am Rosenmontag gibt es einen großen Umzug.
+der Fasching|-|masopust|Im Fasching verkleiden sich die Kinder.
+der Umzug|die Umzüge|průvod|Wir schauen den Umzug an.
+die Maske|die Masken|maska|Er trägt eine Maske.
+die Verkleidung|die Verkleidungen|převlek|Was ist deine Verkleidung?
+der Karfreitag|-|Velký pátek|Am Karfreitag sind die Geschäfte geschlossen.
+der Ostersonntag|-|Velikonoční neděle|Am Ostersonntag suchen die Kinder Eier.
+der Ostermontag|-|Velikonoční pondělí|Am Ostermontag ist frei.
+die Osterferien|-|velikonoční prázdniny|In den Osterferien fahren wir weg.
+Ostereier bemalen|bemalte, hat bemalt|malovat vajíčka|Die Kinder bemalen Ostereier.
+Eier suchen|suchte, hat gesucht|hledat vajíčka|Die Kinder suchen Eier im Garten.
+das Osternest|die Osternester|velikonoční hnízdo|Im Osternest liegen Schokoladeneier.
+der Schokoladenhase|die Schokoladenhasen|čokoládový zajíček|Ich schenke ihm einen Schokoladenhasen.
+die Osterglocke|die Osterglocken|narcis|Im Garten blühen Osterglocken.
+der Maifeiertag|-|1. máj|Am Maifeiertag ist frei.
+der Maibaum|die Maibäume|májka|Im Dorf stellen sie einen Maibaum auf.
+Christi Himmelfahrt|-|Nanebevstoupení Páně|An Christi Himmelfahrt ist auch Vatertag.
+Fronleichnam|-|Boží tělo|Fronleichnam ist in Bayern ein Feiertag.
+Allerheiligen|-|Všech svatých|An Allerheiligen gehen wir auf den Friedhof.
+der Martinstag|-|svátek sv. Martina|Am Martinstag gibt es Gans.
+der Laternenumzug|die Laternenumzüge|lampionový průvod|Die Kinder gehen zum Laternenumzug.
+die Laterne|die Laternen|lampion|Die Kinder basteln Laternen.
+Halloween|-|Halloween|An Halloween verkleiden sich die Kinder.
+der Kürbis|die Kürbisse|dýně|Wir schnitzen einen Kürbis.
+Süßes oder Saures!|-|Koledu, nebo vám něco provedu!|Die Kinder rufen: Süßes oder Saures!
+das Volksfest|die Volksfeste|lidová slavnost|Im Sommer gibt es ein Volksfest.
+das Stadtfest|die Stadtfeste|městské slavnosti|Das Stadtfest dauert drei Tage.
+das Dorffest|die Dorffeste|vesnická slavnost|Beim Dorffest spielt eine Band.
+der Jahrmarkt|die Jahrmärkte|pouť|Auf dem Jahrmarkt gibt es ein Riesenrad.
+das Riesenrad|die Riesenräder|ruské kolo|Wir fahren mit dem Riesenrad.
+das Karussell|die Karussells|kolotoč|Die Kinder fahren Karussell.
+das Bierzelt|die Bierzelte|pivní stan|Im Bierzelt ist es sehr laut.
+die Tracht|die Trachten|kroj|Auf dem Oktoberfest tragen viele Tracht.
+das Dirndl|die Dirndl|dirndl|Sie trägt ein schönes Dirndl.
+die Lederhose|die Lederhosen|kožené kalhoty|Er trägt eine Lederhose.
+die Verlobung|die Verlobungen|zasnoubení|Wir feiern ihre Verlobung.
+sich verloben|verlobte sich, hat sich verlobt|zasnoubit se|Sie haben sich im Urlaub verlobt.
+der Heiratsantrag|die Heiratsanträge|žádost o ruku|Er hat ihr einen Heiratsantrag gemacht.
+die Trauung|die Trauungen|svatební obřad|Die Trauung ist um 14 Uhr.
+das Standesamt|die Standesämter|matrika|Sie heiraten auf dem Standesamt.
+das Brautpaar|die Brautpaare|novomanželé|Das Brautpaar tanzt den ersten Tanz.
+der Ehering|die Eheringe|snubní prsten|Die Eheringe sind aus Gold.
+die Hochzeitsfeier|die Hochzeitsfeiern|svatební hostina|Die Hochzeitsfeier war toll.
+die Hochzeitsreise|die Hochzeitsreisen|svatební cesta|Die Hochzeitsreise geht nach Italien.
+die Flitterwochen|-|líbánky|Sie sind in den Flitterwochen.
+die goldene Hochzeit|-|zlatá svatba|Meine Großeltern feiern goldene Hochzeit.
+die Geburt|die Geburten|narození|Wir feiern die Geburt des Babys.
+die Kommunion|die Kommunionen|první svaté přijímání|Am Sonntag ist ihre Kommunion.
+die Konfirmation|die Konfirmationen|konfirmace|Zur Konfirmation bekommt er Geld.
+der Schulanfang|-|začátek školy|Zum Schulanfang bekommen die Kinder eine Schultüte.
+die Schultüte|die Schultüten|kornout pro prvňáčky|Die Schultüte ist voller Süßigkeiten.
+der Abschluss|die Abschlüsse|absolvování|Wir feiern meinen Abschluss.
+die Abschlussfeier|die Abschlussfeiern|absolventská oslava|Die Abschlussfeier ist im Juni.
+der Abschied|die Abschiede|rozloučení|Zum Abschied gibt es eine kleine Feier.
+die Abschiedsfeier|die Abschiedsfeiern|rozlučková oslava|Die Kollegen machen eine Abschiedsfeier.
+die Einweihungsparty|die Einweihungspartys|kolaudační večírek|Wir machen eine Einweihungsparty in der neuen Wohnung.
+das Grillfest|die Grillfeste|grilovačka|Im Sommer machen wir ein Grillfest.
+die Gartenparty|die Gartenpartys|zahradní párty|Die Gartenparty beginnt um fünf.
+die Kerze ausblasen|blies aus, hat ausgeblasen|sfouknout svíčku|Blas die Kerzen aus!
+sich etwas wünschen|wünschte, hat gewünscht|přát si něco|Wünsch dir was!
+der Brauch|die Bräuche|zvyk|Das ist ein alter Brauch.
+traditionell feiern|feierte, hat gefeiert|slavit tradičně|Wir feiern Weihnachten traditionell.
+religiös|-|náboženský|Ostern ist ein religiöses Fest.
+das Zuckerfest|-|svátek přerušení půstu (íd al-fitr)|Unsere Nachbarn feiern das Zuckerfest.
+Chanukka|-|chanuka|Chanukka dauert acht Tage.
+`);
+X('technika-doma', `
+die Technik|-|technika|Ich verstehe nichts von Technik.
+technisch|-|technický|Ich habe ein technisches Problem.
+das elektrische Gerät|die elektrischen Geräte|elektrický spotřebič|Elektrische Geräte bitte ausschalten.
+der Strom|-|proud, elektřina|Das Gerät braucht viel Strom.
+die Steckdose|die Steckdosen|zásuvka|Die Steckdose ist hinter dem Sofa.
+einstecken|steckte ein, hat eingesteckt|zastrčit|Steck das Kabel ein.
+ausstecken|steckte aus, hat ausgesteckt|vytáhnout ze zásuvky|Steck den Toaster aus!
+der Schalter|die Schalter|vypínač|Wo ist der Schalter?
+der Knopf|die Knöpfe|tlačítko|Drück auf den roten Knopf.
+die Taste|die Tasten|klávesa, tlačítko|Drück die Taste „Start“.
+der Touchscreen|die Touchscreens|dotyková obrazovka|Der Touchscreen reagiert nicht.
+wischen|wischte, hat gewischt|přejet prstem|Wisch nach links.
+das Display|die Displays|displej|Das Display ist kaputt.
+die Handyhülle|die Handyhüllen|obal na mobil|Ich kaufe eine neue Handyhülle.
+die Schutzfolie|die Schutzfolien|ochranná fólie|Die Schutzfolie schützt das Display.
+der Handyvertrag|die Handyverträge|tarif|Mein Handyvertrag läuft bald aus.
+die SIM-Karte|die SIM-Karten|SIM karta|Ich brauche eine neue SIM-Karte.
+das Datenvolumen|-|objem dat|Mein Datenvolumen ist aufgebraucht.
+mobile Daten|-|mobilní data|Schalte die mobilen Daten aus.
+der Hotspot|die Hotspots|hotspot|Kannst du einen Hotspot machen?
+das WLAN-Passwort|die WLAN-Passwörter|heslo k Wi-Fi|Wie ist das WLAN-Passwort?
+verbinden|verband, hat verbunden|připojit|Ich verbinde das Handy mit dem WLAN.
+die Verbindung|die Verbindungen|připojení|Die Verbindung ist schlecht.
+langsam|langsamer, am langsamsten|pomalý|Das Internet ist heute langsam.
+schnell|schneller, am schnellsten|rychlý|Wir haben schnelles Internet.
+der Internetanschluss|die Internetanschlüsse|internetová přípojka|Der Internetanschluss wird morgen installiert.
+der Techniker|die Techniker|technik|Der Techniker kommt um zehn.
+das Bluetooth|-|Bluetooth|Schalte Bluetooth ein.
+kabellos|-|bezdrátový|Ich habe kabellose Kopfhörer.
+die Ohrhörer|-|sluchátka do uší|Meine Ohrhörer sind weg.
+das Mikrofon|die Mikrofone|mikrofon|Das Mikrofon ist aus.
+die Lautstärke|-|hlasitost|Mach die Lautstärke leiser.
+lauter machen|machte, hat gemacht|zesílit|Mach den Fernseher lauter.
+leiser machen|machte, hat gemacht|ztlumit|Kannst du die Musik leiser machen?
+der Ton|die Töne|zvuk|Der Ton funktioniert nicht.
+das Bild|die Bilder|obraz|Das Bild ist sehr scharf.
+der Smart-TV|die Smart-TVs|chytrá televize|Auf dem Smart-TV schauen wir Netflix.
+das Programm|die Programme|program (TV)|Was kommt im Programm?
+umschalten|schaltete um, hat umgeschaltet|přepnout|Schalt bitte um!
+der Kanal|die Kanäle|kanál|Auf welchem Kanal läuft das?
+aufnehmen|nahm auf, hat aufgenommen|nahrát|Ich nehme den Film auf.
+die Mediathek|die Mediatheken|archiv pořadů|Den Film kann man in der Mediathek sehen.
+das Abo|die Abos|předplatné|Ich habe ein Abo bei einem Streamingdienst.
+die Konsole|die Konsolen|konzole|Die Kinder spielen an der Konsole.
+das Videospiel|die Videospiele|videohra|Er spielt gern Videospiele.
+zocken|zockte, hat gezockt|hrát hry (hovor.)|Am Wochenende zocken wir.
+der Controller|die Controller|ovladač|Der Controller ist leer.
+die Batterien wechseln|wechselte, hat gewechselt|vyměnit baterie|Ich muss die Batterien wechseln.
+der Akku ist voll|-|baterie je nabitá|Der Akku ist wieder voll.
+das Netzteil|die Netzteile|napájecí adaptér|Das Netzteil vom Laptop ist heiß.
+die Powerbank|die Powerbanks|powerbanka|Ich habe immer eine Powerbank dabei.
+der PC|die PCs|počítač|Ich arbeite am PC.
+der Monitor|die Monitore|monitor|Der Monitor ist sehr groß.
+die Webcam|die Webcams|webkamera|Die Webcam ist im Laptop eingebaut.
+der Scanner|die Scanner|skener|Mit dem Scanner scanne ich Dokumente.
+scannen|scannte, hat gescannt|skenovat|Kannst du das Dokument scannen?
+ausdrucken|druckte aus, hat ausgedruckt|vytisknout|Ich drucke das Ticket aus.
+die Druckerpatrone|die Druckerpatronen|náplň do tiskárny|Die Druckerpatrone ist leer.
+das Papier|-|papír|Im Drucker ist kein Papier.
+der Papierstau|-|zaseknutý papír|Der Drucker hat einen Papierstau.
+die Software|-|software|Die Software ist veraltet.
+das Programm öffnen|öffnete, hat geöffnet|otevřít program|Öffne das Programm.
+schließen|schloss, hat geschlossen|zavřít|Schließ alle Fenster.
+der Browser|die Browser|prohlížeč|Welchen Browser benutzt du?
+die Webseite|die Webseiten|webová stránka|Die Webseite lädt nicht.
+die Suchmaschine|die Suchmaschinen|vyhledávač|Ich suche das in der Suchmaschine.
+im Internet suchen|suchte, hat gesucht|hledat na internetu|Ich suche im Internet nach einem Rezept.
+surfen|surfte, hat gesurft|surfovat|Er surft stundenlang im Internet.
+das E-Mail-Konto|die E-Mail-Konten|e-mailový účet|Ich habe zwei E-Mail-Konten.
+das Profil|die Profile|profil|Ich ändere mein Profil.
+das Benutzerkonto|die Benutzerkonten|uživatelský účet|Erstelle ein Benutzerkonto.
+registrieren|registrierte, hat registriert|registrovat|Ich registriere mich auf der Seite.
+einloggen|loggte ein, hat eingeloggt|přihlásit se|Ich kann mich nicht einloggen.
+ausloggen|loggte aus, hat ausgeloggt|odhlásit se|Vergiss nicht, dich auszuloggen.
+das Passwort vergessen|vergaß, hat vergessen|zapomenout heslo|Ich habe mein Passwort vergessen.
+sicher|sicherer, am sichersten|bezpečný|Ist das Passwort sicher?
+der Virus|die Viren|virus|Mein Computer hat einen Virus.
+das Antivirenprogramm|die Antivirenprogramme|antivir|Installiere ein Antivirenprogramm.
+die Sicherheitskopie|die Sicherheitskopien|záloha|Mach eine Sicherheitskopie!
+die Cloud|die Clouds|cloud|Die Fotos sind in der Cloud.
+der Speicher|die Speicher|úložiště, paměť|Der Speicher ist voll.
+der Speicherplatz|-|místo v paměti|Ich habe keinen Speicherplatz mehr.
+der Absturz|die Abstürze|pád (systému)|Nach dem Absturz war alles weg.
+abstürzen|stürzte ab, ist abgestürzt|spadnout (program)|Das Programm ist abgestürzt.
+hängen|hing, hat gehangen|zaseknout se|Der Computer hängt.
+neu installieren|installierte, hat installiert|přeinstalovat|Ich muss die App neu installieren.
+aktualisieren|aktualisierte, hat aktualisiert|aktualizovat|Bitte aktualisieren Sie die App.
+die Version|die Versionen|verze|Das ist die neueste Version.
+die Fehlermeldung|die Fehlermeldungen|chybové hlášení|Ich bekomme immer eine Fehlermeldung.
+das Symbol|die Symbole|ikona|Klick auf das Symbol.
+das Menü|die Menüs|menu|Im Menü findest du die Einstellungen.
+die Benachrichtigung|die Benachrichtigungen|upozornění|Ich bekomme zu viele Benachrichtigungen.
+der Kalender auf dem Handy|-|kalendář v mobilu|Ich trage den Termin in den Kalender ein.
+der Wecker|die Wecker|budík|Der Wecker klingelt um sechs.
+den Wecker stellen|stellte, hat gestellt|nastavit budík|Ich stelle den Wecker auf sieben.
+die Taschenlampe am Handy|-|svítilna v mobilu|Mach mal die Taschenlampe am Handy an.
+das Selfie|die Selfies|selfie|Wir machen ein Selfie.
+das Navi|die Navis|navigace|Das Navi zeigt den Weg.
+die Smartwatch|die Smartwatches|chytré hodinky|Die Smartwatch zählt meine Schritte.
+der Sprachassistent|die Sprachassistenten|hlasový asistent|Der Sprachassistent spielt Musik.
+die Smart-Home-App|-|aplikace chytré domácnosti|Mit der App schalte ich das Licht an.
+die Steckerleiste|die Steckerleisten|prodlužovací lišta|Die Steckerleiste ist voll.
+die Glühbirne wechseln|wechselte, hat gewechselt|vyměnit žárovku|Ich wechsle die Glühbirne.
+die Lampe|die Lampen|lampa|Die Lampe ist kaputt.
+der Staubsaugerroboter|die Staubsaugerroboter|robotický vysavač|Der Staubsaugerroboter fährt durch die Wohnung.
+die Kaffeemaschine|die Kaffeemaschinen|kávovar|Die Kaffeemaschine macht Lärm.
+der Föhn|die Föhne|fén|Der Föhn ist im Bad.
+der Rasierapparat|die Rasierapparate|holicí strojek|Mein Rasierapparat ist leer.
+die elektrische Zahnbürste|die elektrischen Zahnbürsten|elektrický zubní kartáček|Die elektrische Zahnbürste muss geladen werden.
+die Garantie|die Garantien|záruka|Das Gerät hat zwei Jahre Garantie.
+zurückschicken|schickte zurück, hat zurückgeschickt|poslat zpět|Ich schicke den Drucker zurück.
+der Kundendienst|-|zákaznický servis|Ruf den Kundendienst an.
+die Gebrauchsanweisung|die Gebrauchsanweisungen|návod|Lies die Gebrauchsanweisung.
+anschließen|schloss an, hat angeschlossen|připojit, zapojit|Ich schließe den Drucker an.
+einrichten|richtete ein, hat eingerichtet|nastavit|Ich richte das neue Handy ein.
+ausprobieren|probierte aus, hat ausprobiert|vyzkoušet|Ich probiere die neue App aus.
+praktisch|praktischer, am praktischsten|praktický|Die App ist sehr praktisch.
+modern|moderner, am modernsten|moderní|Das Handy ist sehr modern.
+veraltet|-|zastaralý|Mein Laptop ist veraltet.
+digital|-|digitální|Alles wird digital.
+der Bildschirm sperren|sperrte, hat gesperrt|zamknout obrazovku|Sperr den Bildschirm, wenn du gehst.
+der Fingerabdruck|die Fingerabdrücke|otisk prstu|Ich entsperre das Handy mit dem Fingerabdruck.
+entsperren|entsperrte, hat entsperrt|odemknout|Wie entsperre ich das Handy?
+der QR-Code|die QR-Codes|QR kód|Scann den QR-Code.
+`);
+X('telo-zdravi', `
+die Gesundheit|-|zdraví|Gesundheit ist das Wichtigste.
+Gesundheit!|-|Na zdraví! (při kýchnutí)|Hatschi! – Gesundheit!
+die Krankheit|die Krankheiten|nemoc|Die Krankheit ist nicht gefährlich.
+das Ohrläppchen|die Ohrläppchen|ušní lalůček|Sie hat ein Piercing im Ohrläppchen.
+die Augenbraue|die Augenbrauen|obočí|Er hat dicke Augenbrauen.
+die Wimper|die Wimpern|řasa|Sie hat lange Wimpern.
+das Augenlid|die Augenlider|oční víčko|Mein Augenlid zuckt.
+die Wange|die Wangen|tvář|Sie hat rote Wangen.
+das Kinn|die Kinne|brada|Er hat ein spitzes Kinn.
+der Kiefer|die Kiefer|čelist|Mein Kiefer tut weh.
+die Kehle|die Kehlen|hrdlo|Meine Kehle ist trocken.
+der Oberkörper|die Oberkörper|horní část těla|Der Oberkörper ist nackt.
+die Taille|die Taillen|pas|Sie hat eine schmale Taille.
+der Po|die Pos|zadek|Das Baby hat einen roten Po.
+die Wade|die Waden|lýtko|Ich habe einen Krampf in der Wade.
+die Ferse|die Fersen|pata|Die Schuhe drücken an der Ferse.
+die Fußsohle|die Fußsohlen|chodidlo|Meine Fußsohlen tun weh.
+der Fingernagel|die Fingernägel|nehet|Sie lackiert ihre Fingernägel.
+die Handfläche|die Handflächen|dlaň|Die Handflächen schwitzen.
+die Faust|die Fäuste|pěst|Er macht eine Faust.
+das Gehirn|die Gehirne|mozek|Das Gehirn braucht Sauerstoff.
+die Leber|die Lebern|játra|Alkohol schadet der Leber.
+der Darm|die Därme|střevo|Er hat Probleme mit dem Darm.
+die Blase|die Blasen|měchýř; puchýř|Ich habe eine Blase am Fuß.
+die Ader|die Adern|žíla|Man sieht die Adern an der Hand.
+die Wirbelsäule|die Wirbelsäulen|páteř|Die Wirbelsäule muss gerade sein.
+das Gelenk|die Gelenke|kloub|Meine Gelenke tun weh.
+die Sehne|die Sehnen|šlacha|Er hat sich eine Sehne gerissen.
+das Skelett|die Skelette|kostra|Das Skelett hat über 200 Knochen.
+der Kreislauf|-|krevní oběh|Mein Kreislauf ist schwach.
+der Blutdruck|-|krevní tlak|Der Arzt misst den Blutdruck.
+der Puls|-|tep|Ihr Puls ist normal.
+atmen|atmete, hat geatmet|dýchat|Bitte tief atmen.
+tief einatmen|atmete ein, hat eingeatmet|zhluboka se nadechnout|Atmen Sie tief ein.
+ausatmen|atmete aus, hat ausgeatmet|vydechnout|Und jetzt ausatmen.
+der Atem|-|dech|Ich bin außer Atem.
+schlucken|schluckte, hat geschluckt|polknout|Ich kann kaum schlucken.
+frieren|fror, hat gefroren|mít zimnici|Ich habe Fieber und friere.
+zittern|zitterte, hat gezittert|třást se|Er zittert am ganzen Körper.
+der Schüttelfrost|-|zimnice|Bei der Grippe hatte ich Schüttelfrost.
+der Schweiß|-|pot|Der Schweiß läuft mir übers Gesicht.
+erbrechen|erbrach, hat erbrochen|zvracet|Das Kind hat erbrochen.
+die Verstopfung|-|zácpa|Bei Verstopfung hilft Wasser.
+der Ausschlag|die Ausschläge|vyrážka|Das Kind hat einen Ausschlag.
+jucken|juckte, hat gejuckt|svědit|Der Mückenstich juckt.
+der Mückenstich|die Mückenstiche|štípnutí komárem|Ich habe viele Mückenstiche.
+der Sonnenbrand|-|spálení sluncem|Mein Rücken hat einen Sonnenbrand.
+die Verbrennung|die Verbrennungen|popálenina|Die Verbrennung ist schlimm.
+sich verbrennen|verbrannte sich, hat sich verbrannt|popálit se|Ich habe mich am Herd verbrannt.
+sich schneiden|schnitt sich, hat sich geschnitten|říznout se|Ich habe mich in den Finger geschnitten.
+der Schnitt|die Schnitte|řezná rána|Der Schnitt ist tief.
+der blaue Fleck|die blauen Flecken|modřina|Ich habe einen blauen Fleck am Bein.
+die Beule|die Beulen|boule|Er hat eine Beule am Kopf.
+geschwollen|-|oteklý|Mein Knöchel ist geschwollen.
+gebrochen|-|zlomený|Der Arm ist gebrochen.
+der Gips|-|sádra|Er hat den Arm im Gips.
+die Krücken|-|berle|Nach dem Unfall läuft sie mit Krücken.
+der Rollstuhl|die Rollstühle|invalidní vozík|Er sitzt im Rollstuhl.
+die Spritze|die Spritzen|injekce|Der Arzt gibt mir eine Spritze.
+die Impfung|die Impfungen|očkování|Die Impfung tut kaum weh.
+impfen|impfte, hat geimpft|očkovat|Das Kind wird geimpft.
+der Impfpass|die Impfpässe|očkovací průkaz|Bringen Sie Ihren Impfpass mit.
+die Untersuchung|die Untersuchungen|vyšetření|Die Untersuchung dauert zehn Minuten.
+untersuchen|untersuchte, hat untersucht|vyšetřit|Der Arzt untersucht mich.
+abhören|hörte ab, hat abgehört|poslechnout (srdce, plíce)|Der Arzt hört die Lunge ab.
+die Diagnose|die Diagnosen|diagnóza|Die Diagnose ist eine Grippe.
+die Behandlung|die Behandlungen|léčba|Die Behandlung dauert zwei Wochen.
+behandeln|behandelte, hat behandelt|léčit, ošetřit|Der Arzt behandelt die Wunde.
+heilen|heilte, ist geheilt|hojit se|Die Wunde heilt gut.
+die Operation|die Operationen|operace|Die Operation war erfolgreich.
+operieren|operierte, hat operiert|operovat|Er wird morgen operiert.
+das Krankenhaus|die Krankenhäuser|nemocnice|Sie liegt im Krankenhaus.
+die Notaufnahme|die Notaufnahmen|pohotovost|Wir fahren in die Notaufnahme.
+der Hausarzt|die Hausärzte|praktický lékař|Mein Hausarzt ist sehr nett.
+der Zahnarzt|die Zahnärzte|zubař|Ich habe Angst vor dem Zahnarzt.
+der Kinderarzt|die Kinderärzte|dětský lékař|Wir gehen zum Kinderarzt.
+der Augenarzt|die Augenärzte|oční lékař|Der Augenarzt testet meine Augen.
+der Frauenarzt|die Frauenärzte|gynekolog|Sie hat einen Termin beim Frauenarzt.
+die Sprechstunde|die Sprechstunden|ordinační hodiny|Die Sprechstunde ist bis 12 Uhr.
+die Versichertenkarte|die Versichertenkarten|kartička pojištěnce|Haben Sie Ihre Versichertenkarte dabei?
+die Überweisung|die Überweisungen|doporučení (k specialistovi)|Ich brauche eine Überweisung zum Facharzt.
+verschreiben|verschrieb, hat verschrieben|předepsat|Der Arzt verschreibt mir Tabletten.
+einnehmen|nahm ein, hat eingenommen|užívat (lék)|Nehmen Sie die Tabletten dreimal täglich ein.
+die Nebenwirkung|die Nebenwirkungen|vedlejší účinek|Das Medikament hat keine Nebenwirkungen.
+der Hustensaft|die Hustensäfte|sirup proti kašli|Der Hustensaft schmeckt schlecht.
+das Nasenspray|die Nasensprays|nosní sprej|Bei Schnupfen hilft Nasenspray.
+die Schmerztablette|die Schmerztabletten|prášek proti bolesti|Ich nehme eine Schmerztablette.
+das Antibiotikum|die Antibiotika|antibiotikum|Der Arzt verschreibt ein Antibiotikum.
+der Tee mit Honig|-|čaj s medem|Bei Halsschmerzen trinke ich Tee mit Honig.
+im Bett bleiben|blieb, ist geblieben|zůstat v posteli|Sie müssen drei Tage im Bett bleiben.
+sich ausruhen|ruhte sich aus, hat sich ausgeruht|odpočívat|Ruh dich gut aus!
+wieder gesund werden|wurde, ist geworden|uzdravit se|Ich hoffe, du wirst bald wieder gesund.
+krank werden|wurde, ist geworden|onemocnět|Im Winter werde ich oft krank.
+sich anstecken|steckte sich an, hat sich angesteckt|nakazit se|Ich habe mich bei meinem Sohn angesteckt.
+ansteckend|-|nakažlivý|Die Grippe ist ansteckend.
+die Infektion|die Infektionen|infekce|Er hat eine Infektion.
+die Entzündung|die Entzündungen|zánět|Ich habe eine Entzündung im Ohr.
+die Mandelentzündung|die Mandelentzündungen|angína|Sie hat eine Mandelentzündung.
+der Heuschnupfen|-|senná rýma|Im Frühling habe ich Heuschnupfen.
+das Asthma|-|astma|Er hat Asthma.
+der Zucker|-|cukrovka (hovor.)|Opa hat Zucker.
+der Herzinfarkt|die Herzinfarkte|infarkt|Er hatte einen Herzinfarkt.
+die Migräne|-|migréna|Ich habe Migräne.
+der Rückenschmerz|die Rückenschmerzen|bolest zad|Ich habe Rückenschmerzen.
+Zahnschmerzen|-|bolest zubů|Ich habe starke Zahnschmerzen.
+Ohrenschmerzen|-|bolest uší|Das Kind hat Ohrenschmerzen.
+die Erkältung bekommen|bekam, hat bekommen|nachladit se|Ich habe eine Erkältung bekommen.
+die verstopfte Nase|-|ucpaný nos|Ich habe eine verstopfte Nase.
+heiser|heiserer, am heisersten|chraplavý|Ich bin heiser.
+erschöpft|-|vyčerpaný|Ich bin total erschöpft.
+blass|blasser, am blassesten|bledý|Du bist so blass!
+schwach|schwächer, am schwächsten|slabý|Ich fühle mich schwach.
+das Gewicht|-|váha|Mein Gewicht ist normal.
+abnehmen|nahm ab, hat abgenommen|zhubnout|Ich habe drei Kilo abgenommen.
+zunehmen|nahm zu, hat zugenommen|přibrat|Im Urlaub habe ich zugenommen.
+gesund leben|lebte, hat gelebt|žít zdravě|Sie lebt sehr gesund.
+der Schlaf|-|spánek|Schlaf ist wichtig.
+die Brille|die Brillen|brýle|Ich brauche eine neue Brille.
+die Kontaktlinsen|-|kontaktní čočky|Sie trägt Kontaktlinsen.
+das Hörgerät|die Hörgeräte|naslouchátko|Opa trägt ein Hörgerät.
+die Zahnbürste|die Zahnbürsten|zubní kartáček|Die Zahnbürste ist alt.
+Zähne putzen|putzte, hat geputzt|čistit si zuby|Putz dir die Zähne!
+die Plombe|die Plomben|plomba|Ich brauche eine Plombe.
+das Loch im Zahn|-|díra v zubu|Ich habe ein Loch im Zahn.
+die Hygiene|-|hygiena|Hygiene ist wichtig.
+sich die Hände waschen|wusch, hat gewaschen|umýt si ruce|Wasch dir die Hände!
+`);
+X('vareni', `
+das Kochbuch|die Kochbücher|kuchařka|Ich habe ein neues Kochbuch.
+das Kochrezept|die Kochrezepte|recept|Das Kochrezept ist ganz einfach.
+die Zubereitung|-|příprava|Die Zubereitung dauert 30 Minuten.
+zubereiten|bereitete zu, hat zubereitet|připravit|Ich bereite das Abendessen zu.
+vorbereiten|bereitete vor, hat vorbereitet|připravit předem|Ich bereite alles vor.
+die Kochzeit|die Kochzeiten|doba vaření|Die Kochzeit beträgt zehn Minuten.
+die Backzeit|die Backzeiten|doba pečení|Die Backzeit ist 45 Minuten.
+der Herd|die Herde|sporák|Der Topf steht auf dem Herd.
+die Herdplatte|die Herdplatten|plotýnka|Die Herdplatte ist noch heiß.
+die Mikrowelle|-|mikrovlnka|Ich wärme die Suppe in der Mikrowelle.
+der Deckel|die Deckel|poklice|Mach den Deckel auf den Topf.
+der Kochlöffel|die Kochlöffel|vařečka|Rühr mit dem Kochlöffel.
+der Schneebesen|die Schneebesen|metla|Schlag die Sahne mit dem Schneebesen.
+das Sieb|die Siebe|cedník|Gieß die Nudeln durch das Sieb.
+die Reibe|die Reiben|struhadlo|Mit der Reibe reibe ich Käse.
+der Sparschäler|die Sparschäler|škrabka|Mit dem Sparschäler schäle ich Kartoffeln.
+das Schneidebrett|die Schneidebretter|prkénko|Leg das Gemüse auf das Schneidebrett.
+das Küchenmesser|die Küchenmesser|kuchyňský nůž|Das Küchenmesser ist sehr scharf.
+die Schüssel|die Schüsseln|mísa|Gib alles in eine Schüssel.
+die Rührschüssel|die Rührschüsseln|mísa na těsto|Die Rührschüssel ist zu klein.
+der Mixer|die Mixer|mixér|Mit dem Mixer mache ich Smoothies.
+der Pürierstab|die Pürierstäbe|tyčový mixér|Püriere die Suppe mit dem Pürierstab.
+der Messbecher|die Messbecher|odměrka|Ich messe die Milch mit dem Messbecher.
+die Küchenwaage|die Küchenwaagen|kuchyňská váha|Ich wiege das Mehl auf der Küchenwaage.
+die Backform|die Backformen|forma na pečení|Fett die Backform ein.
+das Backpapier|-|pečicí papír|Leg Backpapier auf das Blech.
+der Ofenhandschuh|die Ofenhandschuhe|chňapka|Nimm die Ofenhandschuhe!
+die Schürze|die Schürzen|zástěra|Beim Kochen trage ich eine Schürze.
+der Pfannenwender|die Pfannenwender|obracečka|Dreh das Steak mit dem Pfannenwender.
+der Mörser|die Mörser|hmoždíř|Zerstoß den Pfeffer im Mörser.
+waschen|wusch, hat gewaschen|umýt|Wasch das Gemüse gut.
+abtropfen lassen|ließ abtropfen, hat abtropfen lassen|nechat okapat|Lass den Salat abtropfen.
+klein schneiden|schnitt, hat geschnitten|nakrájet nadrobno|Schneid die Zwiebel klein.
+würfeln|würfelte, hat gewürfelt|nakrájet na kostičky|Würfle die Kartoffeln.
+in Streifen schneiden|schnitt, hat geschnitten|nakrájet na proužky|Schneid die Paprika in Streifen.
+zerkleinern|zerkleinerte, hat zerkleinert|rozmělnit|Zerkleinere die Nüsse.
+pürieren|pürierte, hat püriert|rozmixovat|Püriere die Tomaten.
+verrühren|verrührte, hat verrührt|rozmíchat|Verrühre die Eier mit Milch.
+umrühren|rührte um, hat umgerührt|zamíchat|Rühr die Soße gut um.
+verquirlen|verquirlte, hat verquirlt|rozšlehat|Verquirle zwei Eier.
+unterheben|hob unter, hat untergehoben|vmíchat|Heb die Sahne vorsichtig unter.
+aufkochen|kochte auf, hat aufgekocht|přivést k varu|Lass die Milch kurz aufkochen.
+köcheln|köchelte, hat geköchelt|zvolna vařit|Lass die Soße 20 Minuten köcheln.
+dämpfen|dämpfte, hat gedämpft|dusit v páře|Dämpf das Gemüse.
+schmoren|schmorte, hat geschmort|dusit|Das Fleisch schmort zwei Stunden.
+frittieren|frittierte, hat frittiert|fritovat|Pommes werden frittiert.
+überbacken|überbackte, hat überbacken|zapéct|Überbacke die Nudeln mit Käse.
+toasten|toastete, hat getoastet|opéct (toast)|Ich toaste das Brot.
+aufwärmen|wärmte auf, hat aufgewärmt|ohřát|Ich wärme die Reste auf.
+abkühlen lassen|ließ abkühlen, hat abkühlen lassen|nechat vychladnout|Lass den Kuchen abkühlen.
+einfrieren|fror ein, hat eingefroren|zamrazit|Ich friere die Suppe ein.
+auftauen|taute auf, hat aufgetaut|rozmrazit|Taue das Fleisch auf.
+marinieren|marinierte, hat mariniert|marinovat|Marinier das Fleisch über Nacht.
+füllen|füllte, hat gefüllt|plnit|Füll die Paprika mit Reis.
+bestreuen|bestreute, hat bestreut|posypat|Bestreu den Kuchen mit Zucker.
+einfetten|fettete ein, hat eingefettet|vymazat tukem|Fette die Form mit Butter ein.
+garnieren|garnierte, hat garniert|ozdobit (jídlo)|Garniere den Teller mit Petersilie.
+servieren|servierte, hat serviert|servírovat|Warm servieren.
+umdrehen|drehte um, hat umgedreht|obrátit|Dreh das Fleisch nach drei Minuten um.
+der Geschmack|-|chuť|Der Geschmack ist toll.
+salzen|salzte, hat gesalzen|osolit|Salz das Wasser für die Nudeln.
+pfeffern|pfefferte, hat gepfeffert|opepřit|Pfeffer die Soße.
+süßen|süßte, hat gesüßt|osladit|Süß den Tee mit Honig.
+das Salz|-|sůl|Eine Prise Salz.
+der Pfeffer|-|pepř|Etwas Pfeffer dazu.
+der Zucker|-|cukr|Wie viel Zucker brauche ich?
+das Öl|die Öle|olej|Gib etwas Öl in die Pfanne.
+die Butter|-|máslo|Schmilz die Butter.
+die Milch|-|mléko|Gib die Milch dazu.
+der Käse|-|sýr|Reib den Käse.
+der Speck|-|slanina|Brat den Speck an.
+der Schinken|-|šunka|Schneid den Schinken klein.
+die Karotte|die Karotten|mrkev|Schäl die Karotten.
+die Kartoffel|die Kartoffeln|brambora|Koch die Kartoffeln.
+der Kohl|-|zelí|Der Kohl muss lange kochen.
+das Sauerkraut|-|kysané zelí|Zum Braten gibt es Sauerkraut.
+die Zucchini|die Zucchini|cuketa|Schneid die Zucchini in Scheiben.
+die Aubergine|die Auberginen|lilek|Die Aubergine grillen wir.
+der Lauch|-|pórek|Der Lauch kommt in die Suppe.
+der Sellerie|-|celer|Sellerie gibt der Suppe Geschmack.
+die Kräuter|-|bylinky|Frische Kräuter machen alles besser.
+der Dill|-|kopr|Zum Fisch passt Dill.
+der Rosmarin|-|rozmarýn|Kartoffeln mit Rosmarin sind lecker.
+der Thymian|-|tymián|Gib etwas Thymian dazu.
+der Oregano|-|oregano|Oregano passt gut zur Pizza.
+das Lorbeerblatt|die Lorbeerblätter|bobkový list|Gib ein Lorbeerblatt in die Suppe.
+der Kümmel|-|kmín|Zum Brot gehört Kümmel.
+der Ingwer|-|zázvor|Ingwer ist scharf.
+das Curry|-|kari|Das Curry ist sehr würzig.
+die Vanille|-|vanilka|Die Soße schmeckt nach Vanille.
+der Essig|-|ocet|Salat mit Essig und Öl.
+die Zitrone|die Zitronen|citron|Ein paar Tropfen Zitrone dazu.
+der Saft einer Zitrone|-|šťáva z citronu|Gib den Saft einer Zitrone dazu.
+das Mehl sieben|siebte, hat gesiebt|prosít mouku|Sieb das Mehl in die Schüssel.
+der Zuckerguss|-|poleva|Der Kuchen hat einen Zuckerguss.
+die Schokolade schmelzen|schmolz, hat geschmolzen|rozpustit čokoládu|Schmelz die Schokolade im Wasserbad.
+der Kuchen|-|koláč|Ich backe einen Kuchen.
+der Rührteig|-|třené těsto|Für den Rührteig braucht man Butter.
+der Hefeteig|-|kynuté těsto|Der Hefeteig muss gehen.
+gehen lassen|ließ gehen, hat gehen lassen|nechat kynout|Lass den Teig eine Stunde gehen.
+ausrollen|rollte aus, hat ausgerollt|vyválet|Roll den Teig dünn aus.
+die Füllung|die Füllungen|náplň|Die Füllung ist aus Äpfeln.
+das Brötchen|die Brötchen|houska|Ich backe Brötchen.
+die Kekse|-|sušenky|Die Kinder backen Kekse.
+der Pfannkuchen|die Pfannkuchen|palačinka|Pfannkuchen mit Marmelade.
+das Omelett|die Omeletts|omeleta|Ich mache ein Omelett.
+die Gemüsesuppe|die Gemüsesuppen|zeleninová polévka|Die Gemüsesuppe ist gesund.
+der Salat anmachen|machte an, hat angemacht|připravit salát|Ich mache den Salat an.
+das Dressing|die Dressings|dresink|Das Dressing ist mit Joghurt.
+die Reste|-|zbytky|Wir essen die Reste von gestern.
+gar|-|uvařený, hotový|Sind die Kartoffeln schon gar?
+roh|-|syrový|Das Fleisch ist innen noch roh.
+weich|weicher, am weichsten|měkký|Das Gemüse ist weich.
+angebrannt|-|připálený|Der Reis ist angebrannt.
+anbrennen|brannte an, ist angebrannt|připálit se|Pass auf, dass nichts anbrennt.
+übrig|-|zbylý|Ist noch Suppe übrig?
+die Portion für vier Personen|-|porce pro čtyři osoby|Das Rezept ist für vier Personen.
+selbst gemacht|-|domácí|Die Marmelade ist selbst gemacht.
+der Kochkurs|die Kochkurse|kurz vaření|Ich mache einen Kochkurs.
+die Lieblingsspeise|die Lieblingsspeisen|oblíbené jídlo|Meine Lieblingsspeise ist Lasagne.
+den Tisch decken|deckte, hat gedeckt|prostřít stůl|Kannst du den Tisch decken?
+abräumen|räumte ab, hat abgeräumt|sklidit ze stolu|Nach dem Essen räumen wir ab.
+abwaschen|wusch ab, hat abgewaschen|umýt nádobí|Ich koche, du wäschst ab.
+Das Essen ist fertig!|-|Jídlo je hotové!|Kommt, das Essen ist fertig!
+Wie lange muss das kochen?|-|Jak dlouho se to vaří?|Wie lange muss der Reis kochen?
+Riecht gut!|-|Voní to dobře!|Hmm, riecht gut!
+`);
+X('volny-cas', `
+freie Zeit haben|hatte, hat gehabt|mít volno|Am Wochenende habe ich freie Zeit.
+die Freizeitbeschäftigung|die Freizeitbeschäftigungen|volnočasová aktivita|Was ist deine liebste Freizeitbeschäftigung?
+die Freizeitaktivität|die Freizeitaktivitäten|volnočasová aktivita|Die Stadt bietet viele Freizeitaktivitäten.
+das Wochenende|die Wochenenden|víkend|Was machst du am Wochenende?
+am Abend|-|večer|Am Abend lese ich gern.
+sich entspannen|entspannte sich, hat sich entspannt|relaxovat|Am Sonntag entspanne ich mich.
+sich erholen|erholte sich, hat sich erholt|odpočinout si|Im Garten erhole ich mich.
+nichts tun|tat, hat getan|nic nedělat|Heute will ich nichts tun.
+ausschlafen|schlief aus, hat ausgeschlafen|vyspat se|Am Samstag schlafe ich aus.
+die Lieblingsbeschäftigung|-|oblíbená činnost|Lesen ist meine Lieblingsbeschäftigung.
+das Lieblingsbuch|die Lieblingsbücher|oblíbená kniha|Was ist dein Lieblingsbuch?
+der Roman|die Romane|román|Ich lese einen spannenden Roman.
+der Krimi|die Krimis|detektivka|Im Urlaub lese ich Krimis.
+der Comic|die Comics|komiks|Mein Sohn liest gern Comics.
+die Zeitschrift|die Zeitschriften|časopis|Ich lese eine Zeitschrift.
+die Zeitung|die Zeitungen|noviny|Mein Vater liest morgens Zeitung.
+das E-Book|die E-Books|e-kniha|Ich lese E-Books auf dem Tablet.
+die Bibliothek|die Bibliotheken|knihovna|Ich leihe Bücher in der Bibliothek aus.
+ausleihen|lieh aus, hat ausgeliehen|vypůjčit si|Ich leihe mir zwei Bücher aus.
+das Malen|-|malování|Malen entspannt mich.
+das Bild|die Bilder|obraz|Sie malt ein Bild.
+die Farben|-|barvy|Ich kaufe neue Farben.
+der Pinsel|die Pinsel|štětec|Der Pinsel ist schmutzig.
+der Malkurs|die Malkurse|kurz malování|Sie besucht einen Malkurs.
+das Basteln|-|tvoření, kutění|Basteln macht den Kindern Spaß.
+die Schere|die Scheren|nůžky|Gib mir bitte die Schere.
+der Kleber|die Kleber|lepidlo|Wo ist der Kleber?
+das Fotografieren|-|fotografování|Fotografieren ist mein Hobby.
+die Kamera|die Kameras|fotoaparát|Ich habe eine neue Kamera.
+das Fotoalbum|die Fotoalben|fotoalbum|Wir schauen das Fotoalbum an.
+das Musizieren|-|muzicírování|Musizieren macht glücklich.
+die Band|die Bands|kapela|Er spielt in einer Band.
+die Musikstunde|die Musikstunden|hodina hudby|Dienstags habe ich Musikstunde.
+das Tanzen|-|tanec|Tanzen ist gut für den Körper.
+tanzen gehen|ging, ist gegangen|jít tančit|Am Freitag gehen wir tanzen.
+der Club|die Clubs|klub|Wir gehen in einen Club.
+ausgehen|ging aus, ist ausgegangen|jít ven (za zábavou)|Am Samstag gehen wir aus.
+etwas trinken gehen|ging, ist gegangen|jít na drink|Wollen wir etwas trinken gehen?
+Freunde treffen|traf, hat getroffen|potkat se s přáteli|Am Abend treffe ich Freunde.
+der Spieleabend|die Spieleabende|herní večer|Am Freitag machen wir einen Spieleabend.
+das Kartenspiel|die Kartenspiele|karetní hra|Wir spielen ein Kartenspiel.
+würfeln|würfelte, hat gewürfelt|házet kostkou|Du bist dran, würfle!
+der Würfel|die Würfel|kostka|Wo ist der Würfel?
+gewinnen|gewann, hat gewonnen|vyhrát|Wer hat gewonnen?
+verlieren|verlor, hat verloren|prohrát|Ich verliere immer.
+das Rätsel|die Rätsel|hádanka, křížovka|Opa löst gern Rätsel.
+das Kreuzworträtsel|die Kreuzworträtsel|křížovka|Sie macht jeden Tag ein Kreuzworträtsel.
+das Sudoku|die Sudokus|sudoku|Im Zug mache ich Sudoku.
+Schach spielen|spielte, hat gespielt|hrát šachy|Spielst du Schach?
+das Gesellschaftsspiel|die Gesellschaftsspiele|společenská hra|Wir haben viele Gesellschaftsspiele.
+der Spielplatz|die Spielplätze|dětské hřiště|Die Kinder sind auf dem Spielplatz.
+die Schaukel|die Schaukeln|houpačka|Das Kind sitzt auf der Schaukel.
+die Rutsche|die Rutschen|skluzavka|Die Rutsche ist sehr hoch.
+der Zoo|die Zoos|zoo|Am Sonntag gehen wir in den Zoo.
+der Tierpark|die Tierparks|zoopark|Im Tierpark gibt es Bären.
+der Vergnügungspark|die Vergnügungsparks|zábavní park|Wir fahren in den Vergnügungspark.
+die Achterbahn|die Achterbahnen|horská dráha|Die Achterbahn ist sehr schnell.
+das Aquarium|die Aquarien|akvárium|Im Aquarium gibt es Haie.
+das Schwimmbad|-|bazén|Wir gehen ins Schwimmbad.
+die Sauna|die Saunen|sauna|Im Winter gehe ich gern in die Sauna.
+das Spa|die Spas|wellness|Am Wochenende fahren wir ins Spa.
+die Massage|die Massagen|masáž|Eine Massage tut gut.
+der Ausstellungsbesuch|-|návštěva výstavy|Der Ausstellungsbesuch war interessant.
+die Galerie|die Galerien|galerie|In der Galerie gibt es moderne Kunst.
+die Kunst|-|umění|Sie interessiert sich für Kunst.
+die Oper|die Opern|opera|Wir gehen in die Oper.
+das Kabarett|die Kabaretts|kabaret|Das Kabarett war sehr lustig.
+die Lesung|die Lesungen|autorské čtení|Der Autor macht eine Lesung.
+der Flohmarkt|die Flohmärkte|bleší trh|Am Samstag gehen wir auf den Flohmarkt.
+bummeln|bummelte, ist gebummelt|courat se|Wir bummeln durch die Stadt.
+der Stadtbummel|die Stadtbummel|procházka městem|Nach dem Essen machen wir einen Stadtbummel.
+shoppen|shoppte, hat geshoppt|nakupovat (pro zábavu)|Am Samstag gehe ich shoppen.
+das Café besuchen|besuchte, hat besucht|navštívit kavárnu|Wir besuchen ein neues Café.
+grillen|grillte, hat gegrillt|grilovat|Am Abend grillen wir im Garten.
+der Grillabend|die Grillabende|grilovací večer|Kommst du zum Grillabend?
+die Radtour|die Radtouren|cyklovýlet|Am Sonntag machen wir eine Radtour.
+die Bootsfahrt|die Bootsfahrten|projížďka lodí|Wir machen eine Bootsfahrt auf dem See.
+das Tretboot|die Tretboote|šlapadlo|Wir mieten ein Tretboot.
+der Tagesausflug|die Tagesausflüge|jednodenní výlet|Wir machen einen Tagesausflug nach Dresden.
+das Ausflugsziel|die Ausflugsziele|cíl výletu|Das Schloss ist ein beliebtes Ausflugsziel.
+das Camping|-|kempování|Camping ist günstig.
+der Wohnwagen|-|karavan|Wir fahren mit dem Wohnwagen.
+das Angeln|-|rybaření|Angeln ist sehr entspannend.
+die Angel|die Angeln|rybářský prut|Opa nimmt seine Angel mit.
+die Gartenarbeit|-|práce na zahradě|Gartenarbeit macht mir Spaß.
+das Heimwerken|-|kutilství|Heimwerken ist sein Hobby.
+das Kochen|-|vaření|Kochen ist mein Hobby.
+das Backen|-|pečení|Backen macht mir Spaß.
+das Sammeln|-|sběratelství|Sammeln ist ein schönes Hobby.
+die Briefmarkensammlung|die Briefmarkensammlungen|sbírka známek|Er hat eine große Briefmarkensammlung.
+das Ehrenamt|-|dobrovolnictví|In der Freizeit macht sie ein Ehrenamt.
+der Freiwilligendienst|-|dobrovolnická služba|Er hilft in der Freizeit im Tierheim.
+der Kurs|die Kurse|kurz|Ich mache einen Yogakurs.
+die Volkshochschule|die Volkshochschulen|lidová univerzita (kurzy)|An der Volkshochschule gibt es viele Kurse.
+sich anmelden|meldete sich an, hat sich angemeldet|přihlásit se|Ich melde mich für den Kurs an.
+teilnehmen|nahm teil, hat teilgenommen|zúčastnit se|Ich nehme am Kurs teil.
+regelmäßig|-|pravidelně|Ich gehe regelmäßig schwimmen.
+ab und zu|-|občas|Ab und zu gehe ich ins Theater.
+selten|seltener, am seltensten|zřídka|Ich gehe selten ins Kino.
+oft|öfter, am öftesten|často|Wir treffen uns oft.
+die Abwechslung|-|změna, rozptýlení|Ich brauche Abwechslung.
+langweilen|langweilte, hat gelangweilt|nudit|Der Film langweilt mich.
+sich amüsieren|amüsierte sich, hat sich amüsiert|bavit se|Wir haben uns gut amüsiert.
+der Spaß|-|legrace, zábava|Das macht viel Spaß.
+toll|toller, am tollsten|skvělý|Das war ein toller Abend.
+spannend|spannender, am spannendsten|napínavý|Das Spiel war spannend.
+entspannend|-|uklidňující|Yoga ist sehr entspannend.
+gemeinsam|-|společně|Wir kochen gemeinsam.
+allein|-|sám|Ich lese gern allein.
+die Zeit verbringen|verbrachte, hat verbracht|trávit čas|Ich verbringe viel Zeit mit meiner Familie.
+die Bildschirmzeit|-|čas u obrazovky|Die Kinder haben zu viel Bildschirmzeit.
+im Internet surfen|surfte, hat gesurft|brouzdat po internetu|Abends surfe ich im Internet.
+Serien gucken|guckte, hat geguckt|koukat na seriály|Am Abend gucke ich Serien.
+der Fernsehabend|die Fernsehabende|večer u televize|Wir machen einen gemütlichen Fernsehabend.
+das Hörspiel|die Hörspiele|rozhlasová hra|Die Kinder hören ein Hörspiel.
+der Gesangsverein|die Gesangsvereine|pěvecký spolek|Opa singt im Gesangsverein.
+die Theatergruppe|die Theatergruppen|divadelní kroužek|Sie spielt in einer Theatergruppe.
+die AG|die AGs|zájmový kroužek|In der Schule gibt es eine Foto-AG.
+der Jugendclub|die Jugendclubs|klub mládeže|Die Jugendlichen treffen sich im Jugendclub.
+das Hobby ausüben|übte aus, hat ausgeübt|věnovat se koníčku|Wie oft übst du dein Hobby aus?
+die Kletterwand|die Kletterwände|lezecká stěna|In der Halle gibt es eine Kletterwand.
+der Escape Room|die Escape Rooms|únikovka|Wir gehen in einen Escape Room.
+das Minigolf|-|minigolf|Im Sommer spielen wir Minigolf.
+`);
+X('zahrada', `
+der Garten|die Gärten|zahrada|Wir haben einen kleinen Garten.
+der Gemüsegarten|die Gemüsegärten|zeleninová zahrada|Im Gemüsegarten wachsen Tomaten.
+der Obstgarten|die Obstgärten|ovocný sad|Im Obstgarten stehen Apfelbäume.
+der Vorgarten|die Vorgärten|předzahrádka|Im Vorgarten blühen Rosen.
+der Hinterhof|die Hinterhöfe|dvorek|Im Hinterhof stehen Blumentöpfe.
+die Terrasse|die Terrassen|terasa|Wir frühstücken auf der Terrasse.
+der Balkon|die Balkone|balkon|Auf dem Balkon wachsen Kräuter.
+der Balkonkasten|die Balkonkästen|truhlík|Im Balkonkasten blühen Geranien.
+der Gärtner|die Gärtner|zahradník|Der Gärtner schneidet die Bäume.
+die Gärtnerei|die Gärtnereien|zahradnictví|In der Gärtnerei kaufe ich Pflanzen.
+der Gartenmarkt|die Gartenmärkte|zahradní centrum|Im Gartenmarkt gibt es Erde.
+die Gartenarbeit|-|práce na zahradě|Die Gartenarbeit macht mich müde.
+im Garten arbeiten|arbeitete, hat gearbeitet|pracovat na zahradě|Am Samstag arbeite ich im Garten.
+gießen|goss, hat gegossen|zalévat|Im Sommer muss man jeden Tag gießen.
+das Wasser|-|voda|Die Pflanzen brauchen Wasser.
+der Rasensprenger|die Rasensprenger|zavlažovač|Der Rasensprenger läuft am Abend.
+die Regentonne|die Regentonnen|sud na dešťovou vodu|Wir sammeln Wasser in der Regentonne.
+die Erde|-|hlína, zemina|Die Erde ist trocken.
+die Blumenerde|-|zemina pro květiny|Ich kaufe einen Sack Blumenerde.
+der Kompost|-|kompost|Die Gemüsereste kommen auf den Kompost.
+der Komposthaufen|die Komposthaufen|kompostiště|Der Komposthaufen ist hinten im Garten.
+düngen|düngte, hat gedüngt|hnojit|Ich dünge die Rosen im Frühling.
+umgraben|grub um, hat umgegraben|zrýt|Im Herbst grabe ich das Beet um.
+jäten|jätete, hat gejätet|plít|Ich muss Unkraut jäten.
+harken|harkte, hat geharkt|hrabat|Ich harke das Laub zusammen.
+das Laub rechen|rechte, hat gerecht|hrabat listí|Im Herbst rechen wir das Laub.
+schneiden|schnitt, hat geschnitten|stříhat|Ich schneide die Hecke.
+die Gartenschere|die Gartenscheren|zahradnické nůžky|Mit der Gartenschere schneide ich die Rosen.
+die Heckenschere|die Heckenscheren|nůžky na živý plot|Die Heckenschere ist elektrisch.
+die Säge|die Sägen|pila|Mit der Säge schneide ich den Ast ab.
+die Hacke|die Hacken|motyka|Mit der Hacke lockere ich die Erde.
+die Gartenhandschuhe|-|zahradní rukavice|Trag Gartenhandschuhe wegen der Dornen.
+der Dorn|die Dornen|trn|Die Rose hat viele Dornen.
+der Stachel|die Stacheln|osten|Der Kaktus hat Stacheln.
+das Gartenhaus|die Gartenhäuser|zahradní domek|Die Werkzeuge sind im Gartenhaus.
+der Schuppen|die Schuppen|kůlna|Das Fahrrad steht im Schuppen.
+der Zaun|die Zäune|plot|Der Zaun ist aus Holz.
+das Gartentor|die Gartentore|branka|Mach bitte das Gartentor zu.
+der Gartenweg|die Gartenwege|zahradní cestička|Der Gartenweg ist aus Stein.
+die Gartenmöbel|-|zahradní nábytek|Die Gartenmöbel stehen auf der Terrasse.
+der Gartenstuhl|die Gartenstühle|zahradní židle|Wir brauchen noch zwei Gartenstühle.
+der Liegestuhl|-|lehátko|Ich liege im Liegestuhl.
+die Hängematte|die Hängematten|houpací síť|Zwischen den Bäumen hängt eine Hängematte.
+der Sonnenschirm|-|slunečník|Mach den Sonnenschirm auf.
+der Grill|die Grills|gril|Der Grill steht im Garten.
+der Gartenteich|die Gartenteiche|zahradní jezírko|Im Gartenteich schwimmen Fische.
+der Brunnen|die Brunnen|studna, kašna|Im Garten gibt es einen Brunnen.
+das Planschbecken|die Planschbecken|brouzdaliště|Die Kinder spielen im Planschbecken.
+der Sandkasten|die Sandkästen|pískoviště|Die Kinder spielen im Sandkasten.
+das Baumhaus|die Baumhäuser|domek na stromě|Papa baut ein Baumhaus.
+die Pflanze gießen|goss, hat gegossen|zalít rostlinu|Gieß bitte die Pflanzen.
+die Blume|die Blumen|květina|Die Blumen blühen schön.
+die Blüte|die Blüten|květ|Der Baum hat weiße Blüten.
+blühen|blühte, hat geblüht|kvést|Im Mai blüht der Flieder.
+duften|duftete, hat geduftet|vonět|Die Rosen duften.
+welk|welker, am welksten|zvadlý|Die Blumen sind welk.
+vertrocknen|vertrocknete, ist vertrocknet|uschnout|Im Urlaub sind die Pflanzen vertrocknet.
+eingehen|ging ein, ist eingegangen|uhynout (rostlina)|Meine Pflanze ist eingegangen.
+wachsen|wuchs, ist gewachsen|růst|Das Gras wächst schnell.
+die Zwiebel (Blumenzwiebel)|die Blumenzwiebeln|cibulka (květinová)|Im Herbst pflanze ich Blumenzwiebeln.
+der Keim|die Keime|klíček|Die ersten Keime sind da.
+keimen|keimte, hat gekeimt|klíčit|Die Samen keimen nach einer Woche.
+der Setzling|die Setzlinge|sazenice|Ich pflanze die Tomatensetzlinge.
+das Beet anlegen|legte an, hat angelegt|založit záhon|Wir legen ein neues Beet an.
+das Hochbeet|die Hochbeete|vyvýšený záhon|Im Hochbeet wachsen Salat und Kräuter.
+das Kräuterbeet|die Kräuterbeete|bylinkový záhon|Im Kräuterbeet wachsen Minze und Thymian.
+die Minze|-|máta|Aus Minze mache ich Tee.
+der Lavendel|-|levandule|Der Lavendel duftet herrlich.
+die Geranie|die Geranien|muškát|Auf dem Balkon blühen Geranien.
+der Flieder|-|šeřík|Der Flieder blüht lila.
+die Nelke|die Nelken|karafiát|Ich schenke ihr Nelken.
+das Veilchen|die Veilchen|fialka|Im Frühling blühen Veilchen.
+die Narzisse|die Narzissen|narcis|Die Narzissen sind gelb.
+die Hortensie|die Hortensien|hortenzie|Die Hortensien sind blau.
+die Dahlie|die Dahlien|jiřina|Im Herbst blühen Dahlien.
+der Efeu|-|břečťan|Efeu wächst an der Wand.
+das Gras|-|tráva|Das Gras ist grün.
+mähen|mähte, hat gemäht|sekat (trávu)|Ich mähe den Rasen.
+der Apfelbaum|die Apfelbäume|jabloň|Der Apfelbaum trägt viele Äpfel.
+der Kirschbaum|die Kirschbäume|třešeň|Der Kirschbaum blüht weiß.
+der Birnbaum|die Birnbäume|hrušeň|Unter dem Birnbaum ist Schatten.
+der Pflaumenbaum|die Pflaumenbäume|švestka (strom)|Der Pflaumenbaum ist alt.
+die Johannisbeere|die Johannisbeeren|rybíz|Die Johannisbeeren sind sauer.
+die Stachelbeere|die Stachelbeeren|angrešt|Oma macht Marmelade aus Stachelbeeren.
+die Himbeere|die Himbeeren|malina|Die Himbeeren sind reif.
+die Erdbeere|die Erdbeeren|jahoda|Wir pflücken Erdbeeren.
+reif|reifer, am reifsten|zralý|Die Tomaten sind reif.
+unreif|-|nezralý|Die Äpfel sind noch unreif.
+pflücken|pflückte, hat gepflückt|trhat|Ich pflücke Äpfel.
+die Leiter|die Leitern|žebřík|Für die Kirschen brauchen wir eine Leiter.
+das Gemüsebeet|die Gemüsebeete|zeleninový záhon|Im Gemüsebeet wachsen Karotten.
+die Tomatenpflanze|die Tomatenpflanzen|rajče (rostlina)|Die Tomatenpflanzen sind hoch.
+der Salatkopf|die Salatköpfe|hlávka salátu|Ich ernte einen Salatkopf.
+das Radieschen|die Radieschen|ředkvička|Radieschen wachsen schnell.
+die Bohne|die Bohnen|fazole|Die Bohnen ranken am Zaun.
+die Erbse|die Erbsen|hrách|Die Kinder essen die Erbsen roh.
+der Kürbis|-|dýně|Der Kürbis ist riesig.
+die Zucchini|-|cuketa|Wir haben zu viele Zucchini.
+die Gurke|die Gurken|okurka|Die Gurken sind klein.
+die Kartoffel anbauen|baute an, hat angebaut|pěstovat brambory|Opa baut Kartoffeln an.
+anbauen|baute an, hat angebaut|pěstovat|Wir bauen eigenes Gemüse an.
+selbst angebaut|-|vlastnoručně vypěstovaný|Das Gemüse ist selbst angebaut.
+der Schädling|die Schädlinge|škůdce|Schädlinge fressen den Salat.
+die Schnecke|-|slimák|Die Schnecken fressen alles.
+die Blattlaus|die Blattläuse|mšice|Die Rose hat Blattläuse.
+der Maulwurf|die Maulwürfe|krtek|Ein Maulwurf gräbt im Rasen.
+der Maulwurfshügel|die Maulwurfshügel|krtina|Überall sind Maulwurfshügel.
+der Vogel|die Vögel|pták|Im Garten singen Vögel.
+das Vogelhaus|die Vogelhäuser|krmítko|Im Winter füttern wir die Vögel im Vogelhaus.
+der Nistkasten|die Nistkästen|budka|Wir hängen einen Nistkasten auf.
+die Biene|-|včela|Die Bienen fliegen von Blüte zu Blüte.
+der Schmetterling|-|motýl|Ein Schmetterling sitzt auf der Blume.
+das Insektenhotel|die Insektenhotels|hmyzí hotel|Wir bauen ein Insektenhotel.
+die Gartensaison|-|zahradní sezóna|Im März beginnt die Gartensaison.
+im Frühling säen|säte, hat gesät|na jaře sít|Im Frühling säen wir Salat.
+im Herbst ernten|erntete, hat geerntet|na podzim sklízet|Im Herbst ernten wir Äpfel.
+winterfest machen|machte, hat gemacht|připravit na zimu|Im November machen wir den Garten winterfest.
+abdecken|deckte ab, hat abgedeckt|zakrýt|Wir decken die Pflanzen gegen Frost ab.
+der Frost|-|mráz|Der Frost hat die Blumen kaputt gemacht.
+die Sonne brauchen|brauchte, hat gebraucht|potřebovat slunce|Tomaten brauchen viel Sonne.
+der Schatten|-|stín|Diese Pflanze mag Schatten.
+sonnig|-|slunný|Der Garten ist sehr sonnig.
+schattig|schattiger, am schattigsten|stinný|Hinter dem Haus ist es schattig.
+der Kleingarten|die Kleingärten|zahrádka (v kolonii)|Wir haben einen Kleingarten am Stadtrand.
+die Gartenkolonie|die Gartenkolonien|zahrádkářská kolonie|Die Gartenkolonie hat 100 Gärten.
+der Nachbargarten|die Nachbargärten|sousedova zahrada|Der Ball ist im Nachbargarten.
+der Gartenzwerg|die Gartenzwerge|zahradní trpaslík|Im Garten steht ein Gartenzwerg.
+gepflegt|gepflegter, am gepflegtesten|upravený|Der Garten ist sehr gepflegt.
+verwildert|-|zarostlý|Der Garten ist ganz verwildert.
+grün|-|zelený|Im Sommer ist alles grün.
+bunt|bunter, am buntesten|barevný|Das Blumenbeet ist bunt.
+die Gartenparty|-|zahradní párty|Wir machen eine Gartenparty.
+der grüne Daumen|-|šikovnost na rostliny|Meine Mutter hat einen grünen Daumen.
+die Folie|-|fólie|Wir decken das Beet mit Folie ab.
+`);
