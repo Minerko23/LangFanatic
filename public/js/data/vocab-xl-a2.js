@@ -2783,4 +2783,198 @@ bunt|bunter, am buntesten|barevný|Das Blumenbeet ist bunt.
 die Gartenparty|-|zahradní párty|Wir machen eine Gartenparty.
 der grüne Daumen|-|šikovnost na rostliny|Meine Mutter hat einen grünen Daumen.
 die Folie|-|fólie|Wir decken das Beet mit Folie ab.
+die Rabatte|die Rabatten|květinový záhon (podél cesty)|Entlang des Weges ist eine Rabatte mit Blumen.
+die Staude|die Stauden|trvalka|Stauden blühen jedes Jahr wieder.
+der Rhabarber|-|rebarbora|Aus Rhabarber backt Oma Kuchen.
+der Schnittlauch|-|pažitka|Der Schnittlauch wächst im Topf.
+die Petersilie|-|petržel|Ich pflücke etwas Petersilie.
+das Basilikum|-|bazalka|Das Basilikum steht am Fenster.
+der Zierstrauch|die Ziersträucher|okrasný keř|Im Vorgarten stehen Ziersträucher.
+die Tanne|die Tannen|jedle|Hinter dem Haus steht eine Tanne.
+die Birke|die Birken|bříza|Die Birke hat weiße Rinde.
+das Moos|-|mech|Im Rasen wächst Moos.
+der Mulch|-|mulč|Mulch hält die Erde feucht.
+der Gartenkalender|die Gartenkalender|zahradnický kalendář|Laut Gartenkalender sät man jetzt Karotten.
+die Saat|die Saaten|setba, osivo|Die Saat ist aufgegangen.
+aufgehen|ging auf, ist aufgegangen|vzejít|Die Samen sind aufgegangen.
+die Wurzel|die Wurzeln|kořen|Die Wurzeln sind tief.
+der Ast|die Äste|větev|Der Ast ist abgebrochen.
+der Stamm|die Stämme|kmen|Der Stamm ist dick.
+die Baumkrone|die Baumkronen|koruna stromu|Die Baumkrone gibt Schatten.
+fällen|fällte, hat gefällt|pokácet|Der alte Baum muss gefällt werden.
+die Gießkanne füllen|füllte, hat gefüllt|naplnit konev|Füll bitte die Gießkanne.
+die Rasenkante|die Rasenkanten|okraj trávníku|Ich schneide die Rasenkante.
+der Rasentrimmer|die Rasentrimmer|vyžínač|Mit dem Rasentrimmer komme ich in die Ecken.
+die Pfingstrose|die Pfingstrosen|pivoňka|Die Pfingstrosen blühen im Juni.
+der Krokus|die Krokusse|krokus|Die ersten Krokusse sind da.
+das Schneeglöckchen|die Schneeglöckchen|sněženka|Schneeglöckchen blühen schon im Februar.
+der Zierkürbis|die Zierkürbisse|okrasná dýně|Im Herbst dekorieren wir mit Zierkürbissen.
+der Steingarten|die Steingärten|skalka|Im Steingarten wachsen kleine Pflanzen.
+die Gartenbank|die Gartenbänke|zahradní lavička|Wir sitzen auf der Gartenbank.
+die Pergola|die Pergolen|pergola|An der Pergola wächst Wein.
+die Weinrebe|die Weinreben|vinná réva|Die Weinrebe trägt viele Trauben.
+die Erdbeerpflanze|die Erdbeerpflanzen|jahodník|Die Erdbeerpflanzen blühen weiß.
+der Gartenabfall|-|zahradní odpad|Gartenabfall kommt in die Biotonne.
+`);
+X('zdravi-lekar', `
+der Arzt|die Ärzte|lékař|Ich gehe zum Arzt.
+die Ärztin|die Ärztinnen|lékařka|Die Ärztin ist sehr freundlich.
+zum Arzt gehen|ging, ist gegangen|jít k lékaři|Du solltest zum Arzt gehen.
+die Arztpraxis|die Arztpraxen|ordinace|Die Arztpraxis ist im ersten Stock.
+der Arzttermin|die Arzttermine|termín u lékaře|Ich habe morgen einen Arzttermin.
+einen Termin machen|machte, hat gemacht|objednat se|Ich möchte einen Termin machen.
+einen Termin absagen|sagte ab, hat abgesagt|zrušit termín|Ich muss meinen Termin absagen.
+die Arzthelferin|die Arzthelferinnen|sestra na recepci|Die Arzthelferin gibt mir einen Termin.
+die Anmeldung|-|recepce (v ordinaci)|Bitte melden Sie sich an der Anmeldung.
+das Wartezimmer|-|čekárna|Bitte nehmen Sie im Wartezimmer Platz.
+warten|wartete, hat gewartet|čekat|Ich warte schon eine Stunde.
+aufrufen|rief auf, hat aufgerufen|vyvolat|Herr Novák, bitte! – Ich werde aufgerufen.
+das Behandlungszimmer|die Behandlungszimmer|ordinace (místnost)|Kommen Sie bitte ins Behandlungszimmer.
+der Patient|die Patienten|pacient|Der Patient wartet.
+die Patientin|die Patientinnen|pacientka|Die Patientin hat Fieber.
+der Notfall|die Notfälle|naléhavý případ|Das ist ein Notfall!
+die Notfallpraxis|die Notfallpraxen|pohotovost|Am Wochenende gehe ich in die Notfallpraxis.
+der ärztliche Bereitschaftsdienst|-|lékařská pohotovostní služba|Nachts ruft man den Bereitschaftsdienst an.
+der Rettungswagen|die Rettungswagen|záchranka|Der Rettungswagen kommt sofort.
+112 anrufen|rief an, hat angerufen|zavolat 112|Bei einem Unfall ruft man 112 an.
+Was kann ich für Sie tun?|-|Co pro vás mohu udělat?|Guten Tag, was kann ich für Sie tun?
+Was haben Sie für Beschwerden?|-|Jaké máte potíže?|Was haben Sie für Beschwerden?
+die Beschwerden|-|potíže|Seit wann haben Sie die Beschwerden?
+das Symptom|die Symptome|příznak|Welche Symptome haben Sie?
+Seit wann …?|-|Od kdy…?|Seit wann haben Sie Fieber?
+seit drei Tagen|-|tři dny|Ich habe seit drei Tagen Husten.
+Mir geht es nicht gut.|-|Není mi dobře.|Mir geht es heute nicht gut.
+Ich fühle mich krank.|-|Cítím se nemocný.|Ich fühle mich krank und müde.
+Mir tut … weh.|-|Bolí mě…|Mir tut der Kopf weh.
+Ich habe Schmerzen hier.|-|Bolí mě tady.|Ich habe Schmerzen hier am Bauch.
+stark|stärker, am stärksten|silný|Die Schmerzen sind sehr stark.
+leicht|leichter, am leichtesten|mírný|Ich habe leichte Kopfschmerzen.
+stechend|-|bodavý|Ich habe stechende Schmerzen.
+ständig|-|neustále|Der Rücken tut ständig weh.
+manchmal|-|někdy|Manchmal ist mir schwindelig.
+Machen Sie bitte den Oberkörper frei.|-|Svlékněte se prosím do pasu.|Machen Sie bitte den Oberkörper frei.
+Atmen Sie tief ein.|-|Zhluboka se nadechněte.|Atmen Sie tief ein und aus.
+Machen Sie den Mund auf.|-|Otevřete ústa.|Machen Sie bitte den Mund auf.
+sich hinlegen|legte sich hin, hat sich hingelegt|lehnout si|Legen Sie sich bitte hin.
+die Liege|die Liegen|lehátko|Legen Sie sich auf die Liege.
+messen|maß, hat gemessen|měřit|Ich messe Ihr Fieber.
+Fieber messen|maß, hat gemessen|změřit teplotu|Haben Sie Fieber gemessen?
+den Blutdruck messen|maß, hat gemessen|změřit tlak|Die Ärztin misst den Blutdruck.
+Blut abnehmen|nahm ab, hat abgenommen|odebrat krev|Wir nehmen Ihnen Blut ab.
+der Bluttest|die Bluttests|krevní test|Der Bluttest ist in Ordnung.
+das Ergebnis|die Ergebnisse|výsledek|Das Ergebnis kommt in drei Tagen.
+das Labor|die Labore|laboratoř|Das Blut geht ins Labor.
+die Urinprobe|die Urinproben|vzorek moči|Wir brauchen eine Urinprobe.
+das Röntgenbild|die Röntgenbilder|rentgenový snímek|Auf dem Röntgenbild sieht man den Bruch.
+der Ultraschall|-|ultrazvuk|Die Ärztin macht einen Ultraschall.
+das EKG|die EKGs|EKG|Wir machen ein EKG.
+der Befund|die Befunde|nález, výsledek|Der Befund ist gut.
+der Facharzt|die Fachärzte|specialista|Ich überweise Sie zum Facharzt.
+überweisen|überwies, hat überwiesen|poslat (ke specialistovi)|Der Hausarzt überweist mich zum Orthopäden.
+der Zahnarzt|-|zubař|Ich muss zum Zahnarzt.
+der Hals-Nasen-Ohren-Arzt|die Hals-Nasen-Ohren-Ärzte|ušní, nosní, krční lékař|Mit Ohrenschmerzen gehe ich zum Hals-Nasen-Ohren-Arzt.
+der Psychologe|die Psychologen|psycholog|Sie spricht mit einem Psychologen.
+der Physiotherapeut|die Physiotherapeuten|fyzioterapeut|Der Physiotherapeut hilft bei Rückenschmerzen.
+die Physiotherapie|-|fyzioterapie|Ich bekomme sechsmal Physiotherapie.
+die Kur|die Kuren|lázeňská léčba|Nach der Operation fährt er zur Kur.
+das Rezept|-|recept|Hier ist Ihr Rezept.
+die Apotheke|-|lékárna|Das Medikament gibt es in der Apotheke.
+der Apotheker|die Apotheker|lékárník|Der Apotheker erklärt die Dosierung.
+rezeptfrei|-|bez receptu|Das Mittel ist rezeptfrei.
+rezeptpflichtig|-|na předpis|Antibiotika sind rezeptpflichtig.
+die Zuzahlung|die Zuzahlungen|doplatek|Die Zuzahlung beträgt fünf Euro.
+die Dosis|die Dosen|dávka|Nehmen Sie nicht mehr als die Dosis.
+dreimal täglich|-|třikrát denně|Nehmen Sie die Tabletten dreimal täglich.
+vor dem Essen|-|před jídlem|Nehmen Sie die Tropfen vor dem Essen.
+nach dem Essen|-|po jídle|Die Tablette nach dem Essen nehmen.
+auf nüchternen Magen|-|nalačno|Nicht auf nüchternen Magen nehmen!
+die Kapsel|die Kapseln|kapsle|Nehmen Sie eine Kapsel am Abend.
+die Creme|die Cremes|krém|Die Creme hilft gegen den Ausschlag.
+das Zäpfchen|die Zäpfchen|čípek|Gegen Fieber bekommt das Kind ein Zäpfchen.
+die Augentropfen|-|oční kapky|Die Augentropfen brennen ein bisschen.
+die Halstabletten|-|pastilky na krk|Halstabletten helfen gegen Halsschmerzen.
+das Fiebermittel|die Fiebermittel|lék proti horečce|Hast du ein Fiebermittel?
+das Mittel gegen|die Mittel gegen|prostředek proti|Haben Sie ein Mittel gegen Husten?
+helfen gegen|half, hat geholfen|pomáhat proti|Was hilft gegen Kopfschmerzen?
+wirken|wirkte, hat gewirkt|účinkovat|Die Tablette wirkt schnell.
+die Wirkung|die Wirkungen|účinek|Die Wirkung kommt nach einer Stunde.
+vertragen|vertrug, hat vertragen|snášet|Ich vertrage das Medikament nicht.
+allergisch gegen|-|alergický na|Ich bin allergisch gegen Penicillin.
+die Krankenversicherung|die Krankenversicherungen|zdravotní pojištění|Ich habe eine Krankenversicherung.
+versichert|-|pojištěný|Wo sind Sie versichert?
+privat versichert|-|soukromě pojištěný|Er ist privat versichert.
+gesetzlich versichert|-|státně pojištěný|Ich bin gesetzlich versichert.
+die Arbeitsunfähigkeitsbescheinigung|die Arbeitsunfähigkeitsbescheinigungen|potvrzení o pracovní neschopnosti|Der Arzt schreibt eine Arbeitsunfähigkeitsbescheinigung.
+krankschreiben|schrieb krank, hat krankgeschrieben|dát neschopenku|Die Ärztin schreibt mich drei Tage krank.
+krankgeschrieben sein|war, ist gewesen|být na neschopence|Ich bin bis Freitag krankgeschrieben.
+das Attest|die Atteste|lékařské potvrzení|Für die Schule brauche ich ein Attest.
+die Vorsorgeuntersuchung|die Vorsorgeuntersuchungen|preventivní prohlídka|Die Vorsorgeuntersuchung ist kostenlos.
+der Check-up|die Check-ups|preventivní prohlídka|Einmal im Jahr mache ich einen Check-up.
+die Kontrolle|die Kontrollen|kontrola|Kommen Sie in zwei Wochen zur Kontrolle.
+wiederkommen|kam wieder, ist wiedergekommen|přijít znovu|Kommen Sie nächste Woche wieder.
+die Besserung|-|zlepšení|Gute Besserung!
+besser|-|lépe|Geht es Ihnen schon besser?
+schlimmer|-|hůř|Es ist schlimmer geworden.
+sich schonen|schonte sich, hat sich geschont|šetřit se|Schonen Sie sich ein paar Tage.
+viel trinken|trank, hat getrunken|hodně pít|Sie müssen viel trinken.
+Bettruhe|-|klid na lůžku|Der Arzt verordnet Bettruhe.
+das Krankenhaus|-|nemocnice|Er muss ins Krankenhaus.
+ins Krankenhaus kommen|kam, ist gekommen|dostat se do nemocnice|Nach dem Unfall kam sie ins Krankenhaus.
+die Station|die Stationen|oddělení|Er liegt auf Station 3.
+das Krankenzimmer|die Krankenzimmer|nemocniční pokoj|Das Krankenzimmer ist hell.
+die Krankenschwester|die Krankenschwestern|zdravotní sestra|Die Krankenschwester bringt das Essen.
+der Pfleger|die Pfleger|ošetřovatel|Der Pfleger hilft beim Aufstehen.
+die Besuchszeit|die Besuchszeiten|návštěvní hodiny|Die Besuchszeit ist bis 19 Uhr.
+besuchen|besuchte, hat besucht|navštívit|Ich besuche Oma im Krankenhaus.
+entlassen werden|wurde, ist entlassen worden|být propuštěn|Morgen wird er entlassen.
+die Narkose|die Narkosen|narkóza|Die Operation ist unter Narkose.
+die Narbe|die Narben|jizva|Ich habe eine Narbe am Knie.
+die Fäden ziehen|zog, hat gezogen|vytáhnout stehy|Nach zehn Tagen werden die Fäden gezogen.
+nähen|nähte, hat genäht|zašít|Die Wunde muss genäht werden.
+die Schwangerschaft|die Schwangerschaften|těhotenství|Die Schwangerschaft verläuft gut.
+schwanger|-|těhotná|Sie ist im fünften Monat schwanger.
+der Zahn ziehen|zog, hat gezogen|vytrhnout zub|Der Zahnarzt muss den Zahn ziehen.
+die Betäubung|die Betäubungen|umrtvení|Sie bekommen eine Betäubung.
+die Zahnreinigung|-|dentální hygiena|Ich gehe zur Zahnreinigung.
+der Sehtest|die Sehtests|test zraku|Für den Führerschein brauche ich einen Sehtest.
+kurzsichtig|-|krátkozraký|Ich bin kurzsichtig.
+weitsichtig|-|dalekozraký|Opa ist weitsichtig.
+das Rauchen aufhören|hörte auf, hat aufgehört|přestat kouřit|Der Arzt sagt, ich soll mit dem Rauchen aufhören.
+Sie sollten …|-|Měl byste…|Sie sollten mehr schlafen.
+Ist es schlimm?|-|Je to vážné?|Herr Doktor, ist es schlimm?
+Nichts Schlimmes.|-|Nic vážného.|Keine Sorge, es ist nichts Schlimmes.
+Ich bin erkältet.|-|Jsem nachlazený.|Ich bin seit Montag erkältet.
+Ich habe mich verletzt.|-|Zranil jsem se.|Ich habe mich beim Sport verletzt.
+Ich brauche ein Rezept.|-|Potřebuju recept.|Ich brauche ein Rezept für meine Tabletten.
+Können Sie mir etwas verschreiben?|-|Můžete mi něco předepsat?|Können Sie mir etwas gegen den Husten verschreiben?
+Haben Sie einen Termin frei?|-|Máte volný termín?|Haben Sie heute noch einen Termin frei?
+Wie oft soll ich das nehmen?|-|Jak často to mám brát?|Wie oft soll ich die Tropfen nehmen?
+Gute Besserung!|-|Brzké uzdravení!|Gute Besserung und bis bald!
+das Sodbrennen|-|pálení žáhy|Nach dem Essen habe ich Sodbrennen.
+die Magenschmerzen|-|bolest žaludku|Ich habe seit gestern Magenschmerzen.
+der Krampf|die Krämpfe|křeč|Ich habe einen Krampf im Bein.
+die Schlafstörungen|-|poruchy spánku|Er leidet unter Schlafstörungen.
+schlecht schlafen|schlief, hat geschlafen|špatně spát|Ich schlafe seit Wochen schlecht.
+müde sein|war, ist gewesen|být unavený|Ich bin immer müde.
+die Kreislaufprobleme|-|problémy s oběhem|Bei Hitze habe ich Kreislaufprobleme.
+in Ohnmacht fallen|fiel, ist gefallen|omdlít|Sie ist in Ohnmacht gefallen.
+ohnmächtig|-|v bezvědomí|Er war kurz ohnmächtig.
+die Erste Hilfe|-|první pomoc|Weißt du, wie Erste Hilfe geht?
+der Erste-Hilfe-Kasten|die Erste-Hilfe-Kästen|lékárnička|Der Erste-Hilfe-Kasten ist im Auto.
+die Wunde desinfizieren|desinfizierte, hat desinfiziert|vydezinfikovat ránu|Zuerst die Wunde desinfizieren.
+kühlen|kühlte, hat gekühlt|chladit|Kühlen Sie das Knie mit Eis.
+hochlegen|legte hoch, hat hochgelegt|dát nahoru|Legen Sie das Bein hoch.
+die Spritze bekommen|bekam, hat bekommen|dostat injekci|Ich habe eine Spritze bekommen.
+die Grippeimpfung|die Grippeimpfungen|očkování proti chřipce|Im Herbst mache ich die Grippeimpfung.
+die Wartezeit|-|čekací doba|Die Wartezeit beim Facharzt ist lang.
+die Gesundheitskarte|die Gesundheitskarten|karta pojištěnce|Bitte Ihre Gesundheitskarte.
+die Krankenkasse wechseln|wechselte, hat gewechselt|změnit pojišťovnu|Ich wechsle die Krankenkasse.
+die Online-Sprechstunde|die Online-Sprechstunden|online konzultace|Heute hatte ich eine Online-Sprechstunde.
+der Hausbesuch|die Hausbesuche|návštěva lékaře doma|Der Arzt macht einen Hausbesuch.
+die Praxisgebühr|-|poplatek u lékaře|Früher gab es eine Praxisgebühr.
+die Impfung auffrischen|frischte auf, hat aufgefrischt|přeočkovat|Die Tetanusimpfung muss man auffrischen.
+die Vorerkrankung|die Vorerkrankungen|předchozí onemocnění|Haben Sie Vorerkrankungen?
+der Fragebogen|die Fragebögen|dotazník|Bitte füllen Sie den Fragebogen aus.
+regelmäßig Medikamente nehmen|nahm, hat genommen|pravidelně brát léky|Nehmen Sie regelmäßig Medikamente?
+die Blutgruppe|die Blutgruppen|krevní skupina|Welche Blutgruppe haben Sie?
 `);
