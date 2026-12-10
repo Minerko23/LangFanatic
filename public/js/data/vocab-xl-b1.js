@@ -2605,6 +2605,530 @@ sich wundern über||divit se|Ich wundere mich über sein Verhalten.
 zählen zu||patřit mezi|Er zählt zu den besten Spielern.
 zweifeln an||pochybovat o|Ich zweifle an der Geschichte.
 `);
+X('slovesa-predlozky', `
+sich freuen auf|freute sich, hat sich gefreut|těšit se na|Ich freue mich auf den Urlaub.
+sich freuen über|freute sich, hat sich gefreut|radovat se z|Sie freut sich über das Geschenk.
+sich interessieren für|interessierte sich, hat sich interessiert|zajímat se o|Ich interessiere mich für Musik.
+sich kümmern um|kümmerte sich, hat sich gekümmert|starat se o|Wer kümmert sich um den Hund?
+sich erinnern an|erinnerte sich, hat sich erinnert|vzpomínat na|Ich erinnere mich gern an die Schulzeit.
+sich gewöhnen an|gewöhnte sich, hat sich gewöhnt|zvyknout si na|Ich habe mich an das Wetter gewöhnt.
+sich beschweren über|beschwerte sich, hat sich beschwert|stěžovat si na|Er beschwert sich über den Lärm.
+sich bewerben um|bewarb sich, hat sich beworben|ucházet se o|Sie bewirbt sich um eine Stelle.
+sich bewerben bei|bewarb sich, hat sich beworben|ucházet se u|Ich habe mich bei Siemens beworben.
+sich informieren über|informierte sich, hat sich informiert|informovat se o|Ich informiere mich über den Kurs.
+sich vorbereiten auf|bereitete sich vor, hat sich vorbereitet|připravovat se na|Wir bereiten uns auf die Prüfung vor.
+sich verlieben in|verliebte sich, hat sich verliebt|zamilovat se do|Er hat sich in sie verliebt.
+sich trennen von|trennte sich, hat sich getrennt|rozejít se s|Sie hat sich von ihrem Freund getrennt.
+sich treffen mit|traf sich, hat sich getroffen|setkat se s|Ich treffe mich mit Freunden.
+sich fürchten vor|fürchtete sich, hat sich gefürchtet|bát se čeho|Das Kind fürchtet sich vor Hunden.
+Angst haben vor|hatte, hat gehabt|mít strach z|Ich habe Angst vor Spinnen.
+sich schämen für|schämte sich, hat sich geschämt|stydět se za|Er schämt sich für seinen Fehler.
+sich aufregen über|regte sich auf, hat sich aufgeregt|rozčilovat se kvůli|Reg dich nicht über ihn auf!
+sich verabschieden von|verabschiedete sich, hat sich verabschiedet|rozloučit se s|Ich verabschiede mich von allen.
+sich bemühen um|bemühte sich, hat sich bemüht|snažit se o|Er bemüht sich um eine Lösung.
+sich erkundigen nach|erkundigte sich, hat sich erkundigt|informovat se na|Sie erkundigt sich nach dem Preis.
+sich sehnen nach|sehnte sich, hat sich gesehnt|toužit po|Ich sehne mich nach Ruhe.
+sich eignen für|eignete sich, hat sich geeignet|hodit se pro|Das Buch eignet sich für Anfänger.
+sich halten an|hielt sich, hat sich gehalten|držet se čeho|Bitte halten Sie sich an die Regeln.
+sich gewöhnen an etwas|gewöhnte sich, hat sich gewöhnt|zvykat si na něco|Man gewöhnt sich an alles.
+sich engagieren für|engagierte sich, hat sich engagiert|angažovat se za|Sie engagiert sich für Tiere.
+sich einsetzen für|setzte sich ein, hat sich eingesetzt|zasazovat se o|Er setzt sich für die Umwelt ein.
+sich ärgern über etwas|ärgerte sich, hat sich geärgert|zlobit se kvůli něčemu|Ich ärgere mich über die Verspätung.
+sich wenden an|wandte sich, hat sich gewandt|obrátit se na|Wenden Sie sich bitte an die Rezeption.
+sich anmelden für|meldete sich an, hat sich angemeldet|přihlásit se na|Ich melde mich für den Kurs an.
+sich kümmern um jemanden|kümmerte sich, hat sich gekümmert|postarat se o někoho|Sie kümmert sich um ihre Mutter.
+abhängen von etwas|hing ab, hat abgehangen|záviset na něčem|Es hängt vom Wetter ab.
+anrufen bei|rief an, hat angerufen|zavolat k (někomu)|Ich rufe beim Arzt an.
+antworten auf|antwortete, hat geantwortet|odpovědět na|Bitte antworte auf meine Mail.
+arbeiten an|arbeitete, hat gearbeitet|pracovat na|Ich arbeite an einem Projekt.
+aufpassen auf|passte auf, hat aufgepasst|dávat pozor na|Pass auf die Kinder auf!
+ausgeben für|gab aus, hat ausgegeben|utratit za|Wie viel gibst du für Essen aus?
+beitragen zu|trug bei, hat beigetragen|přispět k|Jeder kann zum Umweltschutz beitragen.
+berichten über|berichtete, hat berichtet|informovat o|Die Zeitung berichtet über den Unfall.
+sich beziehen auf|bezog sich, hat sich bezogen|odvolávat se na|Ich beziehe mich auf Ihr Schreiben.
+diskutieren über|diskutierte, hat diskutiert|diskutovat o|Wir diskutieren über Politik.
+einladen zu|lud ein, hat eingeladen|pozvat na|Ich lade dich zum Essen ein.
+sich entwickeln zu|entwickelte sich, hat sich entwickelt|vyvinout se v|Er hat sich zu einem guten Spieler entwickelt.
+erfahren von|erfuhr, hat erfahren|dozvědět se o|Ich habe von dem Unfall erfahren.
+fehlen an|fehlte, hat gefehlt|chybět (čeho)|Es fehlt an Lehrern.
+fliehen vor|floh, ist geflohen|utéct před|Sie sind vor dem Krieg geflohen.
+führen zu|führte, hat geführt|vést k|Stress kann zu Krankheiten führen.
+gratulieren zu|gratulierte, hat gratuliert|blahopřát k|Ich gratuliere dir zum Geburtstag.
+hören von|hörte, hat gehört|slyšet o|Hast du von dem neuen Café gehört?
+kämpfen für|kämpfte, hat gekämpft|bojovat za|Sie kämpfen für mehr Rechte.
+kämpfen gegen|kämpfte, hat gekämpft|bojovat proti|Wir kämpfen gegen die Krankheit.
+leiden an|litt, hat gelitten|trpět (nemocí)|Er leidet an Diabetes.
+leiden unter|litt, hat gelitten|trpět čím|Sie leidet unter Stress.
+neigen zu|neigte, hat geneigt|mít sklon k|Er neigt zu Übertreibungen.
+profitieren von|profitierte, hat profitiert|těžit z|Alle profitieren von dem Projekt.
+rechnen mit|rechnete, hat gerechnet|počítat s|Mit so viel Regen habe ich nicht gerechnet.
+schützen vor|schützte, hat geschützt|chránit před|Die Creme schützt vor der Sonne.
+sorgen für|sorgte, hat gesorgt|postarat se o|Er sorgt für gute Stimmung.
+sterben an|starb, ist gestorben|zemřít na|Er ist an Krebs gestorben.
+suchen nach|suchte, hat gesucht|hledat (co)|Ich suche nach meinem Schlüssel.
+überreden zu|überredete, hat überredet|přemluvit k|Sie hat mich zum Tanzen überredet.
+überzeugen von|überzeugte, hat überzeugt|přesvědčit o|Er hat mich von seiner Idee überzeugt.
+verfügen über|verfügte, hat verfügt|disponovat čím|Das Hotel verfügt über einen Pool.
+vergleichen mit|verglich, hat verglichen|srovnávat s|Vergleich dich nicht mit anderen!
+verstehen von|verstand, hat verstanden|rozumět čemu|Er versteht viel von Autos.
+verzichten auf etwas|verzichtete, hat verzichtet|vzdát se něčeho|Ich verzichte auf Fleisch.
+sich vorstellen bei|stellte sich vor, hat sich vorgestellt|představit se u|Morgen stelle ich mich bei der Firma vor.
+warnen vor|warnte, hat gewarnt|varovat před|Die Polizei warnt vor Glätte.
+zweifeln an|zweifelte, hat gezweifelt|pochybovat o|Ich zweifle an seiner Ehrlichkeit.
+zählen zu|zählte, hat gezählt|patřit mezi|Sie zählt zu den besten Spielerinnen.
+zuständig sein für|war, ist gewesen|být zodpovědný za|Wer ist für die Kasse zuständig?
+`);
+X('spojky-prislovce', `
+weil|-|protože|Ich bleibe zu Hause, weil ich krank bin.
+da|-|jelikož|Da es regnet, nehmen wir den Bus.
+dass|-|že|Ich weiß, dass du recht hast.
+aber|-|ale|Ich bin müde, aber ich muss noch lernen.
+denn|-|neboť|Ich gehe schlafen, denn ich bin müde.
+oder|-|nebo|Willst du Tee oder Kaffee?
+sondern|-|nýbrž, ale|Das ist nicht rot, sondern orange.
+trotzdem|-|přesto|Es war kalt, trotzdem sind wir geschwommen.
+deshalb|-|proto|Ich habe verschlafen, deshalb komme ich zu spät.
+darum|-|proto|Er war krank, darum fehlte er.
+daher|-|proto, z toho důvodu|Der Zug hatte Verspätung, daher kam ich spät.
+also|-|tedy|Es ist spät, also gehen wir.
+dann|-|potom|Erst essen wir, dann gehen wir spazieren.
+danach|-|potom, poté|Danach habe ich geduscht.
+vorher|-|předtím|Vorher musst du dich anmelden.
+nachher|-|potom, pak|Wir sehen uns nachher.
+zuerst|-|nejdřív|Zuerst lese ich die Aufgabe.
+zuletzt|-|naposledy, nakonec|Zuletzt habe ich ihn im Mai gesehen.
+endlich|-|konečně|Endlich ist Wochenende!
+bald|-|brzy|Wir sehen uns bald.
+sofort|-|okamžitě|Komm sofort her!
+gleich|-|hned|Ich komme gleich.
+schon|-|už|Bist du schon fertig?
+noch|-|ještě|Ich habe noch Zeit.
+erst|-|teprve|Er ist erst 16.
+immer noch|-|pořád ještě|Es regnet immer noch.
+nicht mehr|-|už ne|Ich rauche nicht mehr.
+damals|-|tenkrát|Damals gab es noch keine Handys.
+heutzutage|-|dnes, v dnešní době|Heutzutage arbeiten viele im Homeoffice.
+neulich|-|nedávno|Neulich habe ich deinen Bruder getroffen.
+mittlerweile|-|mezitím, už|Mittlerweile spreche ich gut Deutsch.
+ab und zu|-|tu a tam|Ab und zu gehen wir ins Kino.
+manchmal|-|někdy|Manchmal koche ich selbst.
+oft|-|často|Wir telefonieren oft.
+meistens|-|většinou|Meistens fahre ich mit dem Rad.
+normalerweise|-|normálně, obvykle|Normalerweise stehe ich um sechs auf.
+nie|-|nikdy|Ich war nie in Paris.
+niemals|-|nikdy (důrazně)|Das würde ich niemals tun.
+irgendwann|-|někdy (v budoucnu)|Irgendwann fahre ich nach Japan.
+irgendwo|-|někde|Mein Schlüssel ist irgendwo hier.
+irgendwie|-|nějak|Irgendwie schaffen wir das.
+überall|-|všude|Überall liegt Schnee.
+nirgends|-|nikde|Ich finde ihn nirgends.
+woanders|-|jinde|Lass uns woanders essen.
+draußen|-|venku|Die Kinder spielen draußen.
+drinnen|-|uvnitř|Bei Regen bleiben wir drinnen.
+oben|-|nahoře|Das Bad ist oben.
+unten|-|dole|Der Keller ist unten.
+vorne|-|vepředu|Setz dich nach vorne.
+hinten|-|vzadu|Hinten ist noch Platz.
+außerdem|-|kromě toho|Außerdem habe ich keine Zeit.
+zudem|-|navíc|Zudem ist es zu teuer.
+auch|-|také|Ich komme auch mit.
+sogar|-|dokonce|Er hat sogar gekocht.
+nur|-|jen|Ich habe nur zehn Euro.
+fast|-|skoro|Ich bin fast fertig.
+kaum|-|sotva|Ich habe kaum geschlafen.
+ziemlich|-|docela|Das ist ziemlich teuer.
+ganz|-|úplně; docela|Das ist ganz einfach.
+sehr|-|velmi|Das Essen ist sehr gut.
+zu|-|příliš|Die Hose ist zu klein.
+genug|-|dost|Wir haben genug Brot.
+vielleicht|-|možná|Vielleicht komme ich später.
+wahrscheinlich|-|pravděpodobně|Wahrscheinlich regnet es morgen.
+bestimmt|-|určitě|Das klappt bestimmt.
+sicher|-|jistě|Er ist sicher schon zu Hause.
+leider|-|bohužel|Leider kann ich nicht kommen.
+zum Glück|-|naštěstí|Zum Glück ist nichts passiert.
+hoffentlich|-|snad, doufejme|Hoffentlich ist das Wetter gut.
+eigentlich|-|vlastně|Eigentlich wollte ich zu Hause bleiben.
+wirklich|-|opravdu|Das ist wirklich schön.
+gern|-|rád|Ich lese gern.
+lieber|-|raději|Ich trinke lieber Tee.
+am liebsten|-|nejraději|Am liebsten esse ich Pizza.
+zusammen|-|spolu|Wir fahren zusammen.
+allein|-|sám|Sie wohnt allein.
+genauso|-|stejně tak|Ich sehe das genauso.
+anders|-|jinak|Das mache ich anders.
+so|-|tak|Mach das bitte so.
+wie|-|jak|Wie geht das?
+als ob|-|jako by|Er tut so, als ob er nichts wüsste.
+bis|-|dokud, až|Warte, bis ich komme.
+seit|-|od (doby)|Seit ich hier wohne, bin ich glücklich.
+wo|-|kde (vztažné)|Das ist das Haus, wo ich geboren bin.
+wohin|-|kam|Ich weiß nicht, wohin er gefahren ist.
+woher|-|odkud|Weißt du, woher sie kommt?
+warum|-|proč|Ich verstehe nicht, warum er geht.
+wann|-|kdy|Sag mir, wann du kommst.
+wenn auch|-|i když|Er kam, wenn auch spät.
+sowie|-|jakož i|Wir brauchen Brot sowie Milch.
+beziehungsweise|-|respektive|Er wohnt in Wien beziehungsweise in der Nähe.
+dagegen|-|naproti tomu|Mein Bruder ist groß, ich dagegen bin klein.
+dennoch|-|přesto|Es war schwer, dennoch haben wir es geschafft.
+folglich|-|tudíž|Er hat nicht gelernt, folglich ist er durchgefallen.
+somit|-|tím pádem|Somit ist alles klar.
+ebenfalls|-|rovněž|Danke, ebenfalls!
+`);
+X('spolecnost', `
+die Gesellschaft|die Gesellschaften|společnost|Wir leben in einer offenen Gesellschaft.
+gesellschaftlich|-|společenský|Das ist ein gesellschaftliches Problem.
+der Bürger|die Bürger|občan|Alle Bürger dürfen wählen.
+die Bürgerin|die Bürgerinnen|občanka|Sie ist eine engagierte Bürgerin.
+die Staatsangehörigkeit|die Staatsangehörigkeiten|státní příslušnost|Welche Staatsangehörigkeit haben Sie?
+die Nationalität|die Nationalitäten|národnost|In der Klasse gibt es zehn Nationalitäten.
+der Einwanderer|die Einwanderer|přistěhovalec|Viele Einwanderer kamen in den 60er-Jahren.
+die Einwanderung|die Einwanderungen|přistěhovalectví|Die Einwanderung ist ein großes Thema.
+die Auswanderung|die Auswanderungen|vystěhovalectví|Die Auswanderung nach Amerika war damals häufig.
+auswandern|wanderte aus, ist ausgewandert|vystěhovat se|Meine Tante ist nach Kanada ausgewandert.
+einwandern|wanderte ein, ist eingewandert|přistěhovat se|Seine Eltern sind aus Polen eingewandert.
+die Migration|-|migrace|Migration verändert die Städte.
+der Migrant|die Migranten|migrant|Migranten brauchen oft Hilfe bei Behörden.
+der Flüchtling|die Flüchtlinge|uprchlík|Die Stadt hat viele Flüchtlinge aufgenommen.
+die Flucht|die Fluchten|útěk|Die Familie war lange auf der Flucht.
+das Asyl|-|azyl|Er hat Asyl beantragt.
+die Integration|-|integrace|Sprache ist wichtig für die Integration.
+der Integrationskurs|die Integrationskurse|integrační kurz|Sie besucht einen Integrationskurs.
+die Herkunft|-|původ|Die Herkunft spielt keine Rolle.
+die Minderheit|die Minderheiten|menšina|Minderheiten müssen geschützt werden.
+die Mehrheit|die Mehrheiten|většina|Die Mehrheit war dafür.
+die Vielfalt|-|rozmanitost|Die Vielfalt der Kulturen ist eine Chance.
+multikulturell|-|multikulturní|Berlin ist eine multikulturelle Stadt.
+die Tradition|die Traditionen|tradice|Weihnachten ist bei uns eine wichtige Tradition.
+traditionell|traditioneller, am traditionellsten|tradiční|Wir essen traditionell Karpfen.
+der Brauch|die Bräuche|zvyk|Das ist ein alter Brauch.
+die Gewohnheit|die Gewohnheiten|zvyk, návyk|Das ist eine schlechte Gewohnheit.
+das Vorurteil|die Vorurteile|předsudek|Wir sollten keine Vorurteile haben.
+das Klischee|die Klischees|klišé|Das ist doch nur ein Klischee.
+die Diskriminierung|die Diskriminierungen|diskriminace|Diskriminierung ist verboten.
+diskriminieren|diskriminierte, hat diskriminiert|diskriminovat|Niemand darf wegen seiner Herkunft diskriminiert werden.
+der Rassismus|-|rasismus|Wir sind gegen Rassismus.
+die Gleichberechtigung|-|rovnoprávnost|Die Gleichberechtigung von Mann und Frau ist wichtig.
+gleichberechtigt|-|rovnoprávný|Alle sind gleichberechtigt.
+die Gleichheit|-|rovnost|Gleichheit vor dem Gesetz ist ein Grundrecht.
+die Freiheit|die Freiheiten|svoboda|Die Freiheit der Meinung ist wichtig.
+die Menschenrechte|-|lidská práva|Die Menschenrechte gelten für alle.
+die Würde|-|důstojnost|Die Würde des Menschen ist unantastbar.
+die Gerechtigkeit|-|spravedlnost|Viele kämpfen für soziale Gerechtigkeit.
+die Ungerechtigkeit|die Ungerechtigkeiten|nespravedlnost|Das ist eine große Ungerechtigkeit.
+die Armut|-|chudoba|Armut gibt es auch in reichen Ländern.
+die Kinderarmut|-|dětská chudoba|Die Kinderarmut ist gestiegen.
+die Obdachlosigkeit|-|bezdomovectví|Die Stadt will Obdachlosigkeit bekämpfen.
+der Obdachlose|die Obdachlosen|bezdomovec|Im Winter brauchen Obdachlose warme Schlafplätze.
+die Arbeitslosigkeit|-|nezaměstnanost|Die Arbeitslosigkeit ist gesunken.
+die Sozialhilfe|-|sociální dávky|Er lebt von Sozialhilfe.
+das Bürgergeld|-|občanská dávka (DE)|Sie bekommt seit einem Jahr Bürgergeld.
+der Sozialstaat|die Sozialstaaten|sociální stát|Deutschland ist ein Sozialstaat.
+die Rente|die Renten|důchod|Die Rente reicht oft nicht.
+das Rentenalter|-|důchodový věk|Das Rentenalter steigt auf 67.
+die Versorgung|-|zajištění, péče|Die medizinische Versorgung auf dem Land ist schlecht.
+die Lebensqualität|-|kvalita života|Die Lebensqualität in der Stadt ist hoch.
+der Wohlstand|-|blahobyt|Der Wohlstand ist ungleich verteilt.
+die Mittelschicht|die Mittelschichten|střední vrstva|Die Mittelschicht wird kleiner.
+die Oberschicht|-|vyšší vrstva|Er stammt aus der Oberschicht.
+die Unterschicht|-|nižší vrstva|Kinder aus der Unterschicht haben weniger Chancen.
+die Chancengleichheit|-|rovné příležitosti|In der Schule fehlt oft Chancengleichheit.
+die Bildung|-|vzdělání|Bildung ist der Schlüssel zum Erfolg.
+der Generationenkonflikt|die Generationenkonflikte|konflikt generací|Der Generationenkonflikt zeigt sich in der Familie.
+die ältere Generation|-|starší generace|Die ältere Generation nutzt seltener Apps.
+die junge Generation|-|mladá generace|Die junge Generation sorgt sich ums Klima.
+die Jugendkultur|die Jugendkulturen|kultura mládeže|Hip-Hop ist Teil der Jugendkultur.
+der Rentner|die Rentner|důchodce|Viele Rentner arbeiten noch nebenbei.
+die Überalterung|-|stárnutí populace|Die Überalterung ist ein Problem für die Rente.
+die Geburtenrate|die Geburtenraten|porodnost|Die Geburtenrate ist niedrig.
+der demografische Wandel|-|demografická změna|Der demografische Wandel verändert den Arbeitsmarkt.
+die Großstadt|die Großstädte|velkoměsto|Immer mehr Menschen ziehen in die Großstadt.
+das Land|-|venkov|Auf dem Land ist das Leben ruhiger.
+die Landflucht|-|odliv z venkova|Die Landflucht leert viele Dörfer.
+die Nachbarschaft|die Nachbarschaften|sousedství|Wir haben eine nette Nachbarschaft.
+der Nachbar|die Nachbarn|soused|Unser Nachbar hilft uns oft.
+die Nachbarschaftshilfe|-|sousedská výpomoc|Nachbarschaftshilfe ist im Dorf normal.
+der Verein|die Vereine|spolek|Er ist in drei Vereinen Mitglied.
+das Mitglied|die Mitglieder|člen|Sie ist Mitglied im Sportverein.
+die Mitgliedschaft|die Mitgliedschaften|členství|Die Mitgliedschaft kostet 30 Euro im Jahr.
+der Freiwillige|die Freiwilligen|dobrovolník|Freiwillige verteilen Essen.
+die Freiwilligenarbeit|-|dobrovolnická práce|Freiwilligenarbeit macht mir Spaß.
+das freiwillige soziale Jahr|-|dobrovolný sociální rok|Nach dem Abi mache ich ein freiwilliges soziales Jahr.
+helfen|half, hat geholfen|pomáhat|Wir helfen im Tierheim.
+die Hilfsorganisation|die Hilfsorganisationen|humanitární organizace|Die Hilfsorganisation schickt Medikamente.
+die Tafel|die Tafeln|potravinová banka|Die Tafel gibt Lebensmittel an Bedürftige.
+bedürftig|-|potřebný|Bedürftige Familien bekommen Unterstützung.
+die Unterstützung|-|podpora|Danke für deine Unterstützung.
+unterstützen|unterstützte, hat unterstützt|podporovat|Wir unterstützen ein Kinderheim.
+die Solidarität|-|solidarita|In der Krise zeigten viele Solidarität.
+solidarisch|-|solidární|Wir müssen solidarisch sein.
+die Verantwortung|die Verantwortungen|zodpovědnost|Jeder trägt Verantwortung für die Gesellschaft.
+der Respekt|-|respekt|Wir behandeln alle mit Respekt.
+respektieren|respektierte, hat respektiert|respektovat|Ich respektiere deine Meinung.
+tolerant|toleranter, am tolerantesten|tolerantní|Sie ist sehr tolerant.
+intolerant|-|netolerantní|Intolerante Menschen machen mir Angst.
+die Rücksicht|-|ohleduplnost|Nimm bitte Rücksicht auf die anderen.
+rücksichtsvoll|-|ohleduplný|Er fährt sehr rücksichtsvoll.
+rücksichtslos|-|bezohledný|Das war rücksichtslos.
+die Höflichkeit|-|zdvořilost|Höflichkeit kostet nichts.
+das Benehmen|-|chování|Sein Benehmen war unmöglich.
+sich benehmen|benahm sich, hat sich benommen|chovat se|Benimm dich bitte!
+die Werte|-|hodnoty|Welche Werte sind dir wichtig?
+die Moral|-|morálka|Das ist eine Frage der Moral.
+der Glaube|-|víra|Der Glaube ist für sie wichtig.
+die Kirche|die Kirchen|církev; kostel|Viele treten aus der Kirche aus.
+die Moschee|die Moscheen|mešita|In der Stadt gibt es zwei Moscheen.
+die Synagoge|die Synagogen|synagoga|Die alte Synagoge ist jetzt ein Museum.
+der Feiertag|die Feiertage|svátek|Am Feiertag sind die Läden zu.
+das Fest|die Feste|slavnost|Das Stadtfest findet im Juli statt.
+feiern|feierte, hat gefeiert|slavit|Wir feiern das Zuckerfest mit den Nachbarn.
+die Demonstration|die Demonstrationen|demonstrace|Tausende kamen zur Demonstration.
+demonstrieren|demonstrierte, hat demonstriert|demonstrovat|Die Schüler demonstrieren für das Klima.
+der Protest|die Proteste|protest|Der Protest war friedlich.
+der Streik|die Streiks|stávka|Wegen des Streiks fahren keine Busse.
+streiken|streikte, hat gestreikt|stávkovat|Die Lokführer streiken heute.
+die Gewerkschaft|die Gewerkschaften|odbory|Die Gewerkschaft fordert mehr Lohn.
+die Forderung|die Forderungen|požadavek|Die Forderungen sind berechtigt.
+fordern|forderte, hat gefordert|požadovat|Die Bürger fordern mehr Radwege.
+die Meinungsfreiheit|-|svoboda projevu|Meinungsfreiheit ist ein Grundrecht.
+die Öffentlichkeit|-|veřejnost|Die Öffentlichkeit wurde informiert.
+die Umfrage|die Umfragen|průzkum|Laut einer Umfrage sind viele unzufrieden.
+die Statistik|die Statistiken|statistika|Die Statistik zeigt einen klaren Trend.
+der Anteil|die Anteile|podíl|Der Anteil der Senioren steigt.
+zunehmen|nahm zu, hat zugenommen|přibývat|Die Zahl der Singles nimmt zu.
+abnehmen|nahm ab, hat abgenommen|ubývat|Die Kriminalität hat abgenommen.
+die Entwicklung|die Entwicklungen|vývoj|Das ist eine positive Entwicklung.
+sich verändern|veränderte sich, hat sich verändert|změnit se|Die Gesellschaft hat sich stark verändert.
+der Wandel|-|změna, proměna|Wir erleben einen gesellschaftlichen Wandel.
+die Gewalt|-|násilí|Gewalt ist keine Lösung.
+gewalttätig|-|násilný|Er wurde gewalttätig.
+die häusliche Gewalt|-|domácí násilí|Häusliche Gewalt ist ein großes Problem.
+das Frauenhaus|die Frauenhäuser|azylový dům pro ženy|Sie hat Schutz im Frauenhaus gefunden.
+der Täter|die Täter|pachatel|Der Täter wurde gefasst.
+das Opfer|die Opfer|oběť|Die Opfer bekommen Hilfe.
+der Diebstahl|die Diebstähle|krádež|Der Diebstahl wurde angezeigt.
+der Einbruch|die Einbrüche|vloupání|Im Winter gibt es mehr Einbrüche.
+die Polizei|-|policie|Ruf sofort die Polizei!
+das Gesetz|die Gesetze|zákon|Das neue Gesetz gilt ab Januar.
+gesetzlich|-|zákonný|Das ist gesetzlich vorgeschrieben.
+illegal|-|nelegální|Schwarzarbeit ist illegal.
+legal|-|legální|Ist das überhaupt legal?
+die Sucht|die Süchte|závislost|Spielsucht zerstört Familien.
+die Drogen|-|drogy|Er hat Probleme mit Drogen.
+der Alkoholismus|-|alkoholismus|Alkoholismus ist eine Krankheit.
+die Einsamkeit|-|osamělost|Viele ältere Menschen leiden unter Einsamkeit.
+einsam|einsamer, am einsamsten|osamělý|Seit dem Umzug fühlt er sich einsam.
+die Familie|die Familien|rodina|Die Familie ist für viele das Wichtigste.
+die Patchworkfamilie|die Patchworkfamilien|složená rodina|Wir sind eine Patchworkfamilie.
+der Single|die Singles|nezadaný člověk|In Großstädten leben viele Singles.
+die Ehe|die Ehen|manželství|Die Ehe für alle gibt es seit 2017.
+die Lebensgemeinschaft|die Lebensgemeinschaften|životní partnerství|Sie leben in einer Lebensgemeinschaft.
+die Rolle|die Rollen|role|Die Rolle der Frau hat sich verändert.
+die Elternzeit|-|rodičovská dovolená|Er nimmt sechs Monate Elternzeit.
+das Kindergeld|-|přídavky na děti|Das Kindergeld wird monatlich gezahlt.
+die Inklusion|-|inkluze|Inklusion bedeutet, dass alle dabei sind.
+die Behinderung|die Behinderungen|postižení|Menschen mit Behinderung brauchen barrierefreie Wege.
+barrierefrei|-|bezbariérový|Der Bahnhof ist jetzt barrierefrei.
+die Digitalisierung|-|digitalizace|Die Digitalisierung verändert die Arbeit.
+die sozialen Medien|-|sociální sítě|Junge Leute verbringen viel Zeit in sozialen Medien.
+der Konsum|-|spotřeba|Unser Konsum schadet der Umwelt.
+die Konsumgesellschaft|-|konzumní společnost|Wir leben in einer Konsumgesellschaft.
+der Lebensstandard|-|životní úroveň|Der Lebensstandard ist hier hoch.
+die Lebenshaltungskosten|-|životní náklady|Die Lebenshaltungskosten steigen.
+die Wohnungsnot|-|nedostatek bytů|In München herrscht Wohnungsnot.
+die Mieterhöhung|die Mieterhöhungen|zvýšení nájemného|Viele können die Mieterhöhung nicht zahlen.
+die Bürgerinitiative|die Bürgerinitiativen|občanská iniciativa|Eine Bürgerinitiative kämpft für den Park.
+die Petition|die Petitionen|petice|Über 10 000 Menschen haben die Petition unterschrieben.
+unterschreiben|unterschrieb, hat unterschrieben|podepsat|Hast du die Petition schon unterschrieben?
+mitbestimmen|bestimmte mit, hat mitbestimmt|spolurozhodovat|Die Bürger wollen mitbestimmen.
+die Teilhabe|-|účast, zapojení|Soziale Teilhabe ist wichtig für alle.
+ausgeschlossen|-|vyloučený|Er fühlt sich von der Gesellschaft ausgeschlossen.
+das Zusammengehörigkeitsgefühl|-|pocit sounáležitosti|Das Fest stärkt das Zusammengehörigkeitsgefühl.
+der Zusammenhalt|-|soudržnost|Der Zusammenhalt im Dorf ist stark.
+die Spaltung|die Spaltungen|rozdělení, rozkol|Die Gesellschaft droht eine Spaltung.
+der Konflikt|die Konflikte|konflikt|Der Konflikt wurde friedlich gelöst.
+der Kompromiss|die Kompromisse|kompromis|Wir haben einen Kompromiss gefunden.
+`);
+X('sport-fitness', `
+der Sport|-|sport|Sport ist gut für die Gesundheit.
+sportlich|sportlicher, am sportlichsten|sportovní|Sie ist sehr sportlich.
+Sport treiben|trieb, hat getrieben|sportovat|Ich treibe dreimal pro Woche Sport.
+die Sportart|die Sportarten|druh sportu|Welche Sportart magst du?
+der Sportverein|die Sportvereine|sportovní klub|Er ist seit Jahren im Sportverein.
+das Fitnessstudio|die Fitnessstudios|posilovna|Ich gehe abends ins Fitnessstudio.
+der Personal Trainer|die Personal Trainer|osobní trenér|Sie hat einen Personal Trainer.
+der Trainer|die Trainer|trenér|Der Trainer ist sehr streng.
+trainieren|trainierte, hat trainiert|trénovat|Wir trainieren jeden Dienstag.
+die Trainingseinheit|die Trainingseinheiten|tréninková jednotka|Eine Trainingseinheit dauert 90 Minuten.
+der Trainingsplan|die Trainingspläne|tréninkový plán|Ich halte mich an meinen Trainingsplan.
+die Übung|die Übungen|cvik|Diese Übung ist gut für den Rücken.
+die Wiederholung|die Wiederholungen|opakování|Mach drei Sätze mit zehn Wiederholungen.
+der Satz|die Sätze|série (cviků)|Nach jedem Satz eine Minute Pause.
+die Liegestütze|die Liegestütze|klik|Ich schaffe zwanzig Liegestütze.
+der Klimmzug|die Klimmzüge|shyb|Klimmzüge sind sehr anstrengend.
+die Kniebeuge|die Kniebeugen|dřep|Mach bitte 15 Kniebeugen.
+der Ausfallschritt|die Ausfallschritte|výpad|Ausfallschritte trainieren die Beine.
+der Sit-up|die Sit-ups|sed-leh|Sit-ups sind gut für den Bauch.
+das Plank|-|prkno (plank)|Halte das Plank eine Minute.
+sich dehnen|dehnte sich, hat sich gedehnt|protahovat se|Nach dem Laufen solltest du dich dehnen.
+das Dehnen|-|strečink|Dehnen beugt Verletzungen vor.
+die Muskeln|-|svaly|Meine Muskeln tun weh.
+der Muskelkater|-|svalovice|Ich habe heute Muskelkater.
+die Ausdauer|-|vytrvalost|Laufen verbessert die Ausdauer.
+die Kraft|die Kräfte|síla|Für Klettern braucht man viel Kraft.
+das Krafttraining|-|silový trénink|Krafttraining mache ich zweimal pro Woche.
+das Ausdauertraining|-|vytrvalostní trénink|Ausdauertraining ist gut fürs Herz.
+die Beweglichkeit|-|pohyblivost|Yoga fördert die Beweglichkeit.
+das Gleichgewicht|-|rovnováha|Bei dieser Übung braucht man Gleichgewicht.
+der Puls|-|tep|Mein Puls ist nach dem Lauf bei 160.
+die Pulsuhr|die Pulsuhren|sporttester|Die Pulsuhr misst meinen Herzschlag.
+schwitzen|schwitzte, hat geschwitzt|potit se|Beim Spinning schwitze ich sehr.
+außer Atem sein|war, ist gewesen|být bez dechu|Nach der Treppe bin ich außer Atem.
+sich verletzen|verletzte sich, hat sich verletzt|zranit se|Er hat sich beim Fußball verletzt.
+die Verletzung|die Verletzungen|zranění|Die Verletzung heilt langsam.
+die Zerrung|die Zerrungen|natažený sval|Ich habe eine Zerrung im Oberschenkel.
+sich den Fuß verstauchen|verstauchte, hat verstaucht|vymknout si kotník|Beim Basketball habe ich mir den Fuß verstaucht.
+der Kreuzbandriss|die Kreuzbandrisse|přetržený křížový vaz|Nach dem Kreuzbandriss pausiert sie ein halbes Jahr.
+die Pause|die Pausen|přestávka|Mach mal eine Pause!
+sich erholen|erholte sich, hat sich erholt|zotavit se|Der Körper muss sich erholen.
+die Regeneration|-|regenerace|Schlaf ist wichtig für die Regeneration.
+joggen|joggte, ist gejoggt|běhat (jogging)|Ich jogge jeden Morgen im Park.
+der Läufer|die Läufer|běžec|Der Läufer hat das Rennen gewonnen.
+der Marathon|die Marathons|maraton|Sie läuft im April ihren ersten Marathon.
+der Halbmarathon|die Halbmarathons|půlmaraton|Der Halbmarathon ist 21 Kilometer lang.
+der Wettkampf|die Wettkämpfe|závod, soutěž|Am Sonntag hat er einen Wettkampf.
+das Rennen|die Rennen|závod|Das Rennen beginnt um neun.
+der Start|die Starts|start|Am Start waren 500 Läufer.
+das Ziel|die Ziele|cíl|Sie kam als Erste ins Ziel.
+die Strecke|die Strecken|trať|Die Strecke ist sehr hügelig.
+die Runde|die Runden|kolo|Wir laufen noch zwei Runden.
+die Medaille|die Medaillen|medaile|Sie hat eine Goldmedaille gewonnen.
+der Rekord|die Rekorde|rekord|Er hat einen neuen Rekord aufgestellt.
+der Weltmeister|die Weltmeister|mistr světa|Deutschland war viermal Weltmeister.
+die Weltmeisterschaft|die Weltmeisterschaften|mistrovství světa|Die Weltmeisterschaft findet in Amerika statt.
+die Olympischen Spiele|-|olympijské hry|Die Olympischen Spiele sind alle vier Jahre.
+der Sportler|die Sportler|sportovec|Der Sportler trainiert täglich.
+der Profi|die Profis|profesionál|Er spielt jetzt bei den Profis.
+der Amateur|die Amateure|amatér|Wir spielen nur als Amateure.
+der Fan|die Fans|fanoušek|Die Fans singen im Stadion.
+das Stadion|die Stadien|stadion|Das Stadion war ausverkauft.
+die Halle|die Hallen|hala|Im Winter spielen wir in der Halle.
+der Sportplatz|die Sportplätze|hřiště|Wir treffen uns am Sportplatz.
+das Schwimmbad|die Schwimmbäder|plavecký bazén|Das Schwimmbad ist im Sommer voll.
+das Hallenbad|die Hallenbäder|krytý bazén|Im Winter gehen wir ins Hallenbad.
+die Bahn ziehen|zog, hat gezogen|plavat bazény|Sie zieht jeden Morgen ihre Bahnen.
+schwimmen|schwamm, ist geschwommen|plavat|Ich schwimme 1000 Meter.
+das Brustschwimmen|-|prsa|Brustschwimmen kann jeder.
+das Kraulen|-|kraul|Kraulen ist schneller als Brustschwimmen.
+tauchen|tauchte, ist getaucht|potápět se|Im Urlaub gehen wir tauchen.
+der Mannschaftssport|-|kolektivní sport|Fußball ist ein Mannschaftssport.
+die Mannschaft|die Mannschaften|tým, mužstvo|Unsere Mannschaft hat gewonnen.
+der Mitspieler|die Mitspieler|spoluhráč|Er passt den Ball zu seinem Mitspieler.
+der Gegner|die Gegner|soupeř|Der Gegner war sehr stark.
+gegen|-|proti|Wir spielen heute gegen Bayern.
+gewinnen|gewann, hat gewonnen|vyhrát|Wer hat gewonnen?
+verlieren|verlor, hat verloren|prohrát|Wir haben 1:3 verloren.
+der Sieger|die Sieger|vítěz|Der Sieger bekommt einen Pokal.
+der Verlierer|die Verlierer|poražený|Niemand ist gern der Verlierer.
+das Ergebnis|die Ergebnisse|výsledek|Wie ist das Ergebnis?
+der Punkt|die Punkte|bod|Wir brauchen noch drei Punkte.
+die Halbzeit|die Halbzeiten|poločas|In der Halbzeit steht es 0:0.
+die Verlängerung|die Verlängerungen|prodloužení|Das Spiel geht in die Verlängerung.
+das Elfmeterschießen|-|penaltový rozstřel|Das Elfmeterschießen war spannend.
+der Schiedsrichter|die Schiedsrichter|rozhodčí|Der Schiedsrichter pfeift ab.
+das Foul|die Fouls|faul|Das war ein klares Foul.
+die gelbe Karte|die gelben Karten|žlutá karta|Er bekam die gelbe Karte.
+die rote Karte|die roten Karten|červená karta|Nach der roten Karte musste er vom Platz.
+der Torwart|die Torwarte|brankář|Der Torwart hat super gehalten.
+der Stürmer|die Stürmer|útočník|Der Stürmer hat zwei Tore geschossen.
+der Verteidiger|die Verteidiger|obránce|Der Verteidiger hat den Ball verloren.
+der Kapitän|die Kapitäne|kapitán|Der Kapitän trägt die Binde.
+die Liga|die Ligen|liga|Die Mannschaft spielt in der dritten Liga.
+die Meisterschaft|die Meisterschaften|mistrovství, titul|Sie haben die Meisterschaft gewonnen.
+aufsteigen|stieg auf, ist aufgestiegen|postoupit|Der Verein ist in die erste Liga aufgestiegen.
+absteigen|stieg ab, ist abgestiegen|sestoupit|Leider sind wir abgestiegen.
+der Handball|-|házená|Handball ist in Deutschland sehr beliebt.
+der Volleyball|-|volejbal|Am Strand spielen wir Volleyball.
+der Basketball|-|basketbal|Er spielt Basketball in der Schulmannschaft.
+das Eishockey|-|lední hokej|Tschechien ist stark im Eishockey.
+das Tischtennis|-|stolní tenis|Im Keller spielen wir Tischtennis.
+das Badminton|-|badminton|Badminton ist schneller, als man denkt.
+der Schläger|die Schläger|raketa, hokejka|Ich brauche einen neuen Tennisschläger.
+der Ball|die Bälle|míč|Der Ball ist im Aus.
+das Netz|die Netze|síť|Der Ball ging ins Netz.
+das Radfahren|-|cyklistika|Radfahren ist mein Hobby.
+das Mountainbike|die Mountainbikes|horské kolo|Mit dem Mountainbike fahren wir in die Berge.
+der Helm|die Helme|helma|Ohne Helm fahre ich nicht.
+das Wandern|-|turistika|Wandern ist gut für Körper und Seele.
+die Wanderung|die Wanderungen|túra|Die Wanderung dauert fünf Stunden.
+das Bergsteigen|-|horolezectví|Bergsteigen ist nicht ungefährlich.
+die Kletterhalle|die Kletterhallen|lezecká stěna|Wir gehen heute in die Kletterhalle.
+das Skifahren|-|lyžování|Im Winter fahren wir Ski in Österreich.
+der Langlauf|-|běžky|Langlauf ist ein gutes Ausdauertraining.
+das Snowboard|die Snowboards|snowboard|Er fährt lieber Snowboard als Ski.
+der Eislauf|-|bruslení|Im Park gibt es eine Eislaufbahn.
+das Rudern|-|veslování|Rudern trainiert den ganzen Körper.
+das Segeln|-|plachtění|Segeln habe ich auf der Ostsee gelernt.
+das Surfen|-|surfování|Surfen ist schwerer als es aussieht.
+der Kampfsport|die Kampfsportarten|bojové sporty|Judo ist ein Kampfsport.
+das Boxen|-|box|Boxen ist ein hartes Training.
+die Gymnastik|-|gymnastika|Morgens mache ich zehn Minuten Gymnastik.
+das Turnen|-|gymnastika (sportovní)|Turnen hatten wir in der Schule.
+das Pilates|-|pilates|Pilates stärkt die Körpermitte.
+der Yogakurs|die Yogakurse|kurz jógy|Sie macht einen Yogakurs.
+die Yogamatte|die Yogamatten|podložka na jógu|Vergiss deine Yogamatte nicht.
+der Zumba-Kurs|die Zumba-Kurse|kurz zumby|Der Zumba-Kurs macht richtig Spaß.
+das Spinning|-|spinning|Spinning ist sehr intensiv.
+das Hanteltraining|-|cvičení s činkami|Hanteltraining baut Muskeln auf.
+das Gerät|die Geräte|stroj, nářadí|Kannst du mir das Gerät erklären?
+der Crosstrainer|die Crosstrainer|eliptický trenažér|Ich wärme mich auf dem Crosstrainer auf.
+das Rudergerät|die Rudergeräte|veslovací trenažér|Das Rudergerät ist besetzt.
+die Umkleidekabine|die Umkleidekabinen|šatna|Die Umkleidekabine ist unten.
+der Spind|die Spinde|skříňka|Schließ deinen Spind ab.
+die Sporttasche|die Sporttaschen|sportovní taška|Meine Sporttasche ist schon gepackt.
+die Sportkleidung|-|sportovní oblečení|Bring Sportkleidung mit.
+die Laufschuhe|-|běžecké boty|Ich brauche neue Laufschuhe.
+das Probetraining|die Probetrainings|zkušební trénink|Das Probetraining ist kostenlos.
+den Vertrag kündigen|kündigte, hat gekündigt|vypovědět smlouvu|Ich habe meinen Vertrag im Fitnessstudio gekündigt.
+sich anmelden|meldete sich an, hat sich angemeldet|přihlásit se|Ich habe mich für den Lauf angemeldet.
+motiviert|motivierter, am motiviertesten|motivovaný|Heute bin ich richtig motiviert.
+der innere Schweinehund|-|lenost, vnitřní odpor|Ich muss meinen inneren Schweinehund überwinden.
+sich bewegen|bewegte sich, hat sich bewegt|hýbat se|Du solltest dich mehr bewegen.
+die Bewegung|-|pohyb|Bewegung an der frischen Luft tut gut.
+der Bewegungsmangel|-|nedostatek pohybu|Bewegungsmangel macht krank.
+abnehmen|nahm ab, hat abgenommen|zhubnout|Ich will fünf Kilo abnehmen.
+zunehmen|nahm zu, hat zugenommen|přibrat|Im Winter habe ich zugenommen.
+in Form sein|war, ist gewesen|být ve formě|Nach dem Urlaub bin ich gar nicht in Form.
+die Fitness|-|kondice|Für meine Fitness tue ich viel.
+gesund bleiben|blieb, ist geblieben|zůstat zdravý|Sport hilft, gesund zu bleiben.
+der Schrittzähler|die Schrittzähler|krokoměr|Mein Schrittzähler zeigt 10 000 Schritte.
+die Fitness-App|die Fitness-Apps|fitness aplikace|Die Fitness-App zählt die Kalorien.
+der Kalorienverbrauch|-|spotřeba kalorií|Beim Schwimmen ist der Kalorienverbrauch hoch.
+anstrengend|anstrengender, am anstrengendsten|namáhavý|Das Training war sehr anstrengend.
+erschöpft|-|vyčerpaný|Nach dem Marathon war ich völlig erschöpft.
+der Ehrgeiz|-|ctižádost|Ihr Ehrgeiz ist enorm.
+die Leistung|die Leistungen|výkon|Seine Leistung war heute super.
+der Leistungssport|-|vrcholový sport|Leistungssport ist ein harter Job.
+der Breitensport|-|rekreační sport|Der Verein fördert den Breitensport.
+der Schulsport|-|tělocvik|Im Schulsport spielen wir oft Völkerball.
+anfeuern|feuerte an, hat angefeuert|povzbuzovat|Die Zuschauer feuern die Läufer an.
+der Zuschauer|die Zuschauer|divák|Über 50 000 Zuschauer waren im Stadion.
+übertragen|übertrug, hat übertragen|přenášet (vysílat)|Das Spiel wird live übertragen.
+die Sportschau|-|sportovní zpravodajství|Samstags schauen wir die Sportschau.
+der Sportunfall|die Sportunfälle|sportovní úraz|Sportunfälle passieren oft beim Fußball.
+das Aufwärmen|-|rozcvička|Ohne Aufwärmen fange ich nicht an.
+das Abwärmen|-|vyklusání, zklidnění|Nach dem Training kommt das Abwärmen.
+die Sportverletzung|die Sportverletzungen|sportovní zranění|Er ist auf Sportverletzungen spezialisiert.
+die Bandage|die Bandagen|bandáž|Ich trage eine Bandage am Knie.
+der Eisbeutel|die Eisbeutel|sáček s ledem|Leg einen Eisbeutel auf das Knie.
+der Wassersport|-|vodní sporty|Am See kann man viel Wassersport machen.
+der Wintersport|-|zimní sporty|Wintersport ist teuer geworden.
+der Extremsport|-|extrémní sport|Fallschirmspringen ist ein Extremsport.
+das Fallschirmspringen|-|seskok padákem|Zum Geburtstag hat er Fallschirmspringen geschenkt bekommen.
+die Kondition aufbauen|baute auf, hat aufgebaut|budovat kondici|Langsam baue ich meine Kondition auf.
+der Sportlehrer|die Sportlehrer|učitel tělocviku|Unser Sportlehrer war sehr streng.
+`);
 X('urady', `
 die Verwaltung|die Verwaltungen|správa, úřad|Die Verwaltung der Stadt ist im Rathaus.
 die Gemeinde|die Gemeinden|obec|Die Gemeinde hat fünftausend Einwohner.
@@ -2729,6 +3253,177 @@ die Akte|die Akten|spis|Ihre Akte liegt beim Kollegen.
 die Unterlagen vervollständigen||doplnit podklady|Bitte vervollständigen Sie die Unterlagen.
 unvollständig||neúplný|Ihr Antrag ist unvollständig.
 der Eingangsstempel|die Eingangsstempel|podací razítko|Der Brief hat einen Eingangsstempel.
+`);
+X('vyziva', `
+die Ernährung|-|výživa, stravování|Eine gesunde Ernährung ist wichtig.
+sich ernähren|ernährte sich, hat sich ernährt|stravovat se|Sie ernährt sich vegan.
+gesund essen|aß, hat gegessen|jíst zdravě|Ich versuche, gesund zu essen.
+ausgewogen|ausgewogener, am ausgewogensten|vyvážený|Ausgewogene Ernährung hält fit.
+die Ernährungsweise|die Ernährungsweisen|způsob stravování|Er hat seine Ernährungsweise umgestellt.
+umstellen|stellte um, hat umgestellt|změnit (stravu)|Ich habe meine Ernährung umgestellt.
+die Diät|die Diäten|dieta|Ich mache gerade eine Diät.
+eine Diät machen|machte, hat gemacht|držet dietu|Sie macht schon wieder eine Diät.
+der Veganer|die Veganer|vegan|Als Veganer isst er keine Eier.
+vegan|-|veganský|Gibt es hier ein veganes Gericht?
+vegetarisch|-|vegetariánský|Ich esse seit drei Jahren vegetarisch.
+das Fleisch|-|maso|Ich esse wenig Fleisch.
+der Fisch|die Fische|ryba|Fisch ist reich an Omega-3.
+das Geflügel|-|drůbež|Geflügel ist mager.
+das Rindfleisch|-|hovězí|Rindfleisch ist teuer.
+das Schweinefleisch|-|vepřové|Er isst kein Schweinefleisch.
+die Wurst|die Würste|uzenina|Zu viel Wurst ist ungesund.
+das Ei|die Eier|vejce|Ein Ei hat viel Eiweiß.
+die Milchprodukte|-|mléčné výrobky|Milchprodukte enthalten Kalzium.
+der Joghurt|die Joghurts|jogurt|Zum Frühstück esse ich Joghurt mit Obst.
+der Quark|-|tvaroh|Quark ist reich an Eiweiß.
+der Käse|-|sýr|Käse hat viel Fett.
+das Vollkornbrot|die Vollkornbrote|celozrnný chléb|Vollkornbrot macht lange satt.
+die Vollkornprodukte|-|celozrnné výrobky|Vollkornprodukte enthalten Ballaststoffe.
+das Weißmehl|-|bílá mouka|Weißmehl hat wenig Nährstoffe.
+die Nudeln|-|těstoviny|Heute gibt es Nudeln mit Tomatensoße.
+der Reis|-|rýže|Reis passt gut zu Gemüse.
+die Kartoffel|die Kartoffeln|brambora|Kartoffeln sind gesünder als Pommes.
+das Gemüse|-|zelenina|Iss mehr Gemüse!
+das Obst|-|ovoce|Obst ist ein guter Snack.
+die Beeren|-|bobule|Beeren haben viele Antioxidantien.
+die Nüsse|-|ořechy|Eine Handvoll Nüsse am Tag ist gesund.
+die Samen|-|semínka|Ich gebe Samen ins Müsli.
+das Müsli|die Müslis|müsli|Mein Müsli mache ich selbst.
+die Bohnen|-|fazole|Bohnen sind eine gute Eiweißquelle.
+der Tofu|-|tofu|Tofu brate ich mit Gemüse.
+das Eiweiß|-|bílkovina|Sportler brauchen viel Eiweiß.
+das Protein|die Proteine|protein|Nach dem Training trinke ich einen Proteinshake.
+die Kohlenhydrate|-|sacharidy|Nudeln haben viele Kohlenhydrate.
+das Fett|die Fette|tuk|Gesunde Fette sind wichtig.
+die Ballaststoffe|-|vláknina|Ballaststoffe sind gut für die Verdauung.
+der Zucker|-|cukr|Limonade enthält viel Zucker.
+das Salz|-|sůl|Zu viel Salz erhöht den Blutdruck.
+die Kalorie|die Kalorien|kalorie|Wie viele Kalorien hat das?
+Kalorien zählen|zählte, hat gezählt|počítat kalorie|Ich zähle keine Kalorien.
+der Kaloriengehalt|-|obsah kalorií|Der Kaloriengehalt steht auf der Packung.
+der Energiebedarf|-|energetická potřeba|Der Energiebedarf ist bei jedem anders.
+der Grundumsatz|-|bazální metabolismus|Der Grundumsatz sinkt im Alter.
+der Stoffwechsel|-|metabolismus|Sport regt den Stoffwechsel an.
+die Verdauung|-|trávení|Joghurt ist gut für die Verdauung.
+verdauen|verdaute, hat verdaut|trávit|Fettes Essen ist schwer zu verdauen.
+der Magen|die Mägen|žaludek|Mir liegt das Essen schwer im Magen.
+der Darm|die Därme|střevo|Ein gesunder Darm stärkt das Immunsystem.
+das Immunsystem|-|imunitní systém|Vitamin C stärkt das Immunsystem.
+stärken|stärkte, hat gestärkt|posílit|Obst stärkt die Abwehrkräfte.
+das Kalzium|-|vápník|Milch enthält Kalzium.
+das Eisen|-|železo|Spinat enthält Eisen.
+das Magnesium|-|hořčík|Bei Krämpfen hilft Magnesium.
+das Vitamin D|-|vitamín D|Im Winter fehlt oft Vitamin D.
+der Mangel|die Mängel|nedostatek|Sie hat einen Eisenmangel.
+das Nahrungsergänzungsmittel|die Nahrungsergänzungsmittel|doplněk stravy|Ich nehme keine Nahrungsergänzungsmittel.
+das Übergewicht|-|nadváha|Übergewicht ist ein Risiko fürs Herz.
+übergewichtig|-|s nadváhou|Viele Kinder sind übergewichtig.
+das Normalgewicht|-|normální váha|Sie hat Normalgewicht.
+der BMI|-|BMI|Mein BMI liegt bei 23.
+die Waage|die Waagen|váha (přístroj)|Ich stelle mich jeden Morgen auf die Waage.
+schlank|schlanker, am schlanksten|štíhlý|Sie ist schlank und sportlich.
+dick|dicker, am dicksten|tlustý|Ich fühle mich zu dick.
+der Jo-Jo-Effekt|-|jojo efekt|Nach der Diät kam der Jo-Jo-Effekt.
+das Fasten|-|půst|Intervallfasten ist gerade modern.
+das Intervallfasten|-|přerušovaný půst|Beim Intervallfasten isst man nur acht Stunden am Tag.
+verzichten auf|verzichtete, hat verzichtet|vzdát se|Ich verzichte auf Süßigkeiten.
+der Verzicht|-|odříkání|Der Verzicht auf Zucker fällt mir schwer.
+die Allergie|die Allergien|alergie|Sie hat eine Allergie gegen Nüsse.
+allergisch|-|alergický|Ich bin allergisch gegen Erdnüsse.
+die Unverträglichkeit|die Unverträglichkeiten|nesnášenlivost|Er hat eine Laktoseunverträglichkeit.
+vertragen|vertrug, hat vertragen|snášet|Ich vertrage keine Milch.
+die Zutat|die Zutaten|přísada|Welche Zutaten brauchen wir?
+die Zutatenliste|die Zutatenlisten|seznam složení|Lies die Zutatenliste genau.
+die Nährwerte|-|nutriční hodnoty|Die Nährwerte stehen auf der Rückseite.
+die Packung|die Packungen|balení|Auf der Packung steht der Zuckergehalt.
+das Bio-Produkt|die Bio-Produkte|biopotravina|Wir kaufen oft Bio-Produkte.
+biologisch|-|biologický, bio|Das Gemüse ist biologisch angebaut.
+regional|-|regionální|Ich kaufe regionales Obst.
+saisonal|-|sezónní|Saisonales Gemüse schmeckt besser.
+frisch|frischer, am frischesten|čerstvý|Frisches Gemüse ist am besten.
+verarbeitet|-|zpracovaný|Stark verarbeitete Lebensmittel sind ungesund.
+der Konservierungsstoff|die Konservierungsstoffe|konzervant|Das Produkt hat keine Konservierungsstoffe.
+künstlich|-|umělý|Künstliche Aromen mag ich nicht.
+natürlich|-|přírodní|Das Getränk ist ganz natürlich.
+selbst kochen|kochte, hat gekocht|vařit si sám|Ich koche jeden Tag selbst.
+das Rezept|die Rezepte|recept|Hast du ein gutes Rezept für Linsensuppe?
+die Portion|die Portionen|porce|Die Portion war zu groß.
+die Portionsgröße|die Portionsgrößen|velikost porce|Achte auf die Portionsgröße.
+braten|briet, hat gebraten|smažit, péct na pánvi|Ich brate das Fleisch ohne Öl.
+frittieren|frittierte, hat frittiert|fritovat|Frittiertes Essen ist ungesund.
+backen|backte, hat gebacken|péct|Am Sonntag backe ich Brot.
+kochen|kochte, hat gekocht|vařit|Das Gemüse nur kurz kochen.
+grillen|grillte, hat gegrillt|grilovat|Im Sommer grillen wir oft.
+roh|-|syrový|Möhren esse ich gern roh.
+das Olivenöl|-|olivový olej|Ich koche mit Olivenöl.
+die Butter|-|máslo|Etwas Butter aufs Brot.
+die Margarine|-|margarín|Margarine ist pflanzlich.
+der Süßstoff|die Süßstoffe|sladidlo|Im Kaffee nehme ich Süßstoff.
+der Honig|-|med|Honig statt Zucker.
+die Limonade|die Limonaden|limonáda|Limonade hat zu viel Zucker.
+der Saft|die Säfte|džus|Saft ist nicht so gesund, wie viele denken.
+das Mineralwasser|-|minerální voda|Ich trinke zwei Liter Mineralwasser am Tag.
+genug trinken|trank, hat getrunken|pít dostatečně|Im Sommer musst du genug trinken.
+der Kaffee|-|káva|Mehr als vier Tassen Kaffee sind zu viel.
+das Koffein|-|kofein|Koffein macht wach.
+der Alkohol|-|alkohol|Alkohol hat viele Kalorien.
+das Frühstück|die Frühstücke|snídaně|Das Frühstück ist die wichtigste Mahlzeit.
+das Mittagessen|die Mittagessen|oběd|Mittags esse ich in der Kantine.
+das Abendessen|die Abendessen|večeře|Abends esse ich nur leicht.
+spät essen|aß, hat gegessen|jíst pozdě|Ich esse nicht gern spät.
+naschen|naschte, hat genascht|mlsat|Abends nasche ich gern Schokolade.
+die Schokolade|die Schokoladen|čokoláda|Dunkle Schokolade ist gesünder.
+die Chips|-|brambůrky|Chips sind voller Fett und Salz.
+der Heißhunger auf|-|chuť na|Ich habe Heißhunger auf Süßes.
+das Sättigungsgefühl|-|pocit sytosti|Ballaststoffe sorgen für ein Sättigungsgefühl.
+satt machen|machte, hat gemacht|zasytit|Haferflocken machen lange satt.
+hungrig|hungriger, am hungrigsten|hladový|Ich bin schon wieder hungrig.
+die Essgewohnheiten|-|stravovací návyky|Unsere Essgewohnheiten haben sich geändert.
+die Essstörung|die Essstörungen|porucha příjmu potravy|Essstörungen sind gefährlich.
+die Ernährungsberatung|-|výživové poradenství|Sie geht zur Ernährungsberatung.
+der Ernährungsberater|die Ernährungsberater|výživový poradce|Der Ernährungsberater hat mir einen Plan gemacht.
+der Ernährungsplan|die Ernährungspläne|jídelníček (plán)|Mein Ernährungsplan ist streng.
+der Speiseplan|die Speisepläne|jídelníček|Der Speiseplan der Kantine hängt aus.
+abwechslungsreich|abwechslungsreicher, am abwechslungsreichsten|pestrý|Iss abwechslungsreich!
+einseitig|-|jednostranný|Einseitige Ernährung macht krank.
+die Lebensmittelpyramide|-|potravinová pyramida|Die Lebensmittelpyramide zeigt, was man oft essen soll.
+der Blutzucker|-|hladina cukru v krvi|Weißbrot lässt den Blutzucker steigen.
+der Cholesterinspiegel|-|hladina cholesterolu|Mein Cholesterinspiegel ist zu hoch.
+der Blutdruck|-|krevní tlak|Salz erhöht den Blutdruck.
+die Zuckerkrankheit|-|cukrovka|Zu viel Zucker kann zur Zuckerkrankheit führen.
+der Diabetiker|die Diabetiker|diabetik|Als Diabetiker muss er aufpassen.
+der Smoothie|die Smoothies|smoothie|Zum Frühstück mache ich einen Smoothie.
+der Salat|die Salate|salát|Mittags esse ich einen großen Salat.
+die Suppe|die Suppen|polévka|Eine warme Suppe tut gut.
+das Superfood|-|superpotravina|Chiasamen gelten als Superfood.
+die Avocado|die Avocados|avokádo|Avocados haben gesunde Fette.
+die Lebensmittelverschwendung|-|plýtvání potravinami|Lebensmittelverschwendung ist ein großes Problem.
+wegwerfen|warf weg, hat weggeworfen|vyhodit|Wir werfen zu viele Lebensmittel weg.
+das Mindesthaltbarkeitsdatum|-|datum minimální trvanlivosti|Das Mindesthaltbarkeitsdatum ist kein Verfallsdatum.
+schimmelig|-|plesnivý|Das Brot ist schimmelig.
+verdorben|-|zkažený|Die Milch ist verdorben.
+haltbar|haltbarer, am haltbarsten|trvanlivý|Nudeln sind lange haltbar.
+einfrieren|fror ein, hat eingefroren|zamrazit|Ich friere das Brot ein.
+auftauen|taute auf, hat aufgetaut|rozmrazit|Das Fleisch muss noch auftauen.
+das Meal Prep|-|příprava jídla dopředu|Am Sonntag mache ich Meal Prep für die Woche.
+die Brotdose|die Brotdosen|svačinový box|Ich nehme meine Brotdose mit zur Arbeit.
+der Lieferdienst|die Lieferdienste|rozvoz jídla|Zu oft bestellen wir beim Lieferdienst.
+die Gemüsesorte|die Gemüsesorten|druh zeleniny|Probier mal eine neue Gemüsesorte.
+der Brokkoli|-|brokolice|Brokkoli dämpfe ich nur kurz.
+der Spinat|-|špenát|Spinat enthält nicht so viel Eisen, wie man denkt.
+die Möhre|die Möhren|mrkev|Möhren sind gut für die Augen.
+die Paprika|die Paprikas|paprika|Rote Paprika hat viel Vitamin C.
+der Lachs|die Lachse|losos|Lachs ist reich an gesunden Fetten.
+die Hühnerbrust|die Hühnerbrüste|kuřecí prsa|Zu Mittag gibt es Hühnerbrust mit Reis.
+der Hüttenkäse|-|cottage sýr|Hüttenkäse ist mager.
+die Haferflocken|-|ovesné vločky|Haferflocken esse ich jeden Morgen.
+der Vollkornreis|-|natural rýže|Vollkornreis braucht länger zum Kochen.
+die Pflanzenmilch|-|rostlinné mléko|Ich trinke Pflanzenmilch aus Hafer.
+der Fleischersatz|-|náhražka masa|Fleischersatz gibt es jetzt in jedem Supermarkt.
+fettig|fettiger, am fettigsten|mastný|Das Essen war mir zu fettig.
+scharf|schärfer, am schärfsten|pálivý|Ich esse gern scharf.
+mild|milder, am mildesten|jemný (chuť)|Die Soße ist ganz mild.
+bekömmlich|bekömmlicher, am bekömmlichsten|lehce stravitelný|Gedämpftes Gemüse ist bekömmlich.
 `);
 X('vzdelavani', `
 die Schule|die Schulen|škola|Die Schule beginnt um acht Uhr.
