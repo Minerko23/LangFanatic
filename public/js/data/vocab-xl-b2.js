@@ -1664,3 +1664,240 @@ der Justizminister|die Justizminister|ministr spravedlnosti|Der Justizminister p
 der Schöffe|die Schöffen|přísedící|Zwei Schöffen entscheiden mit.
 die Selbstjustiz|-|svépomoc, lynč|Selbstjustiz ist verboten.
 `);
+X('pridavna-b2', `
+wesentlich|-|podstatný|Das ist ein wesentlicher Unterschied.
+unwesentlich|-|nepodstatný|Die Änderung ist unwesentlich.
+entscheidend|-|rozhodující|Der Preis war entscheidend.
+grundlegend|-|zásadní|Wir brauchen grundlegende Reformen.
+zentral|-|ústřední|Das ist die zentrale Frage.
+nebensächlich|-|vedlejší, podružný|Das Aussehen ist nebensächlich.
+vorrangig|-|prioritní|Die Sicherheit ist vorrangig.
+dringend|dringender, am dringendsten|naléhavý|Ich habe eine dringende Bitte.
+akut|-|akutní|Es besteht akute Gefahr.
+offensichtlich|-|zjevný|Das ist ein offensichtlicher Fehler.
+eindeutig|-|jednoznačný|Die Antwort ist eindeutig.
+mehrdeutig|-|víceznačný|Der Satz ist mehrdeutig.
+zweideutig|-|dvojsmyslný|Er machte eine zweideutige Bemerkung.
+unmissverständlich|-|nedvojznačný|Sie hat es unmissverständlich gesagt.
+präzise|präziser, am präzisesten|přesný|Bitte formulieren Sie präziser.
+vage|vager, am vagsten|vágní, mlhavý|Seine Antwort blieb vage.
+ungenau|ungenauer, am ungenauesten|nepřesný|Die Angaben sind ungenau.
+fundiert|-|podložený|Sie hat fundierte Kenntnisse.
+stichhaltig|-|pádný|Er hat stichhaltige Argumente.
+plausibel|plausibler, am plausibelsten|věrohodný, přijatelný|Die Erklärung klingt plausibel.
+nachvollziehbar|-|pochopitelný|Ihre Entscheidung ist nachvollziehbar.
+verständlich|verständlicher, am verständlichsten|srozumitelný|Er erklärt alles sehr verständlich.
+unverständlich|-|nesrozumitelný|Der Text ist völlig unverständlich.
+komplex|komplexer, am komplexesten|složitý, komplexní|Das Thema ist sehr komplex.
+vielschichtig|-|mnohovrstevný|Das Problem ist vielschichtig.
+differenziert|-|diferencovaný|Sie hat eine differenzierte Meinung.
+pauschal|-|paušální|Man sollte nicht pauschal urteilen.
+einseitig|-|jednostranný|Der Bericht ist sehr einseitig.
+ausgewogen|-|vyvážený|Die Ernährung sollte ausgewogen sein.
+objektiv|objektiver, am objektivsten|objektivní|Versuch, objektiv zu bleiben.
+subjektiv|-|subjektivní|Das ist nur mein subjektiver Eindruck.
+neutral|-|neutrální|Der Journalist sollte neutral berichten.
+parteiisch|-|stranický, zaujatý|Der Schiedsrichter war parteiisch.
+unparteiisch|-|nestranný|Wir brauchen einen unparteiischen Vermittler.
+kritisch|kritischer, am kritischsten|kritický|Sie sieht die Entwicklung kritisch.
+skeptisch|skeptischer, am skeptischsten|skeptický|Ich bin da eher skeptisch.
+zuversichtlich|zuversichtlicher, am zuversichtlichsten|optimistický, důvěřivý|Wir sind zuversichtlich, dass es klappt.
+optimistisch|optimistischer, am optimistischsten|optimistický|Er ist immer optimistisch.
+pessimistisch|-|pesimistický|Die Prognose ist pessimistisch.
+realistisch|realistischer, am realistischsten|realistický|Ist das Ziel realistisch?
+utopisch|-|utopický|Diese Pläne sind utopisch.
+pragmatisch|pragmatischer, am pragmatischsten|pragmatický|Wir brauchen eine pragmatische Lösung.
+konstruktiv|-|konstruktivní|Danke für die konstruktive Kritik.
+destruktiv|-|destruktivní|Seine Kritik war destruktiv.
+effektiv|effektiver, am effektivsten|účinný|Die Maßnahme ist sehr effektiv.
+wirksam|wirksamer, am wirksamsten|účinný|Das Medikament ist wirksam.
+wirkungslos|-|neúčinný|Die Sanktionen blieben wirkungslos.
+nützlich|nützlicher, am nützlichsten|užitečný|Das ist ein nützlicher Tipp.
+sinnvoll|sinnvoller, am sinnvollsten|smysluplný|Es wäre sinnvoll, früher anzufangen.
+sinnlos|-|nesmyslný|Es ist sinnlos zu warten.
+überflüssig|-|zbytečný|Diese Diskussion ist überflüssig.
+erforderlich|-|nutný, potřebný|Ein Visum ist erforderlich.
+notwendig|-|nezbytný|Ist das wirklich notwendig?
+unerlässlich|-|nezbytný|Gute Planung ist unerlässlich.
+verbindlich|-|závazný|Die Anmeldung ist verbindlich.
+freiwillig|-|dobrovolný|Die Teilnahme ist freiwillig.
+obligatorisch|-|povinný|Der Kurs ist obligatorisch.
+vorläufig|-|předběžný, prozatímní|Das ist nur ein vorläufiges Ergebnis.
+endgültig|-|definitivní|Die Entscheidung ist endgültig.
+befristet|-|na dobu určitou|Sie hat einen befristeten Vertrag.
+unbefristet|-|na dobu neurčitou|Er hat endlich eine unbefristete Stelle.
+kurzfristig|-|krátkodobý|Kurzfristig ändert sich nichts.
+langfristig|-|dlouhodobý|Langfristig lohnt sich die Investition.
+mittelfristig|-|střednědobý|Mittelfristig wollen wir expandieren.
+allmählich|-|postupný|Es gab eine allmähliche Verbesserung.
+schrittweise|-|postupný|Die Reform wird schrittweise umgesetzt.
+abrupt|-|náhlý|Das Gespräch endete abrupt.
+rasant|rasanter, am rasantesten|prudký, rychlý|Die Technik entwickelt sich rasant.
+stetig|-|stálý, plynulý|Die Zahl wächst stetig.
+konstant|-|konstantní|Die Temperatur bleibt konstant.
+schwankend|-|kolísavý|Die Preise sind schwankend.
+stabil|stabiler, am stabilsten|stabilní|Die Lage ist stabil.
+labil|-|labilní|Er ist psychisch labil.
+robust|robuster, am robustesten|robustní|Das Gerät ist sehr robust.
+anfällig|anfälliger, am anfälligsten|náchylný|Das System ist anfällig für Fehler.
+empfindlich|empfindlicher, am empfindlichsten|citlivý|Meine Haut ist sehr empfindlich.
+widerstandsfähig|-|odolný|Die Pflanze ist widerstandsfähig.
+nachhaltig|nachhaltiger, am nachhaltigsten|udržitelný, trvalý|Das hat einen nachhaltigen Eindruck hinterlassen.
+vergänglich|-|pomíjivý|Ruhm ist vergänglich.
+beständig|-|stálý, trvanlivý|Das Wetter ist nicht beständig.
+herkömmlich|-|běžný, tradiční|Herkömmliche Methoden reichen nicht.
+konventionell|-|konvenční|Er bevorzugt konventionelle Lösungen.
+unkonventionell|-|nekonvenční|Sie hat unkonventionelle Ideen.
+neuartig|-|nového druhu|Das ist ein neuartiges Verfahren.
+fortschrittlich|fortschrittlicher, am fortschrittlichsten|pokrokový|Das Land ist sehr fortschrittlich.
+rückständig|-|zaostalý|Die Region gilt als rückständig.
+veraltet|-|zastaralý|Die Software ist veraltet.
+überholt|-|překonaný|Diese Ansicht ist überholt.
+aktuell|aktueller, am aktuellsten|aktuální|Das ist ein aktuelles Thema.
+gegenwärtig|-|současný|Die gegenwärtige Lage ist schwierig.
+ehemalig|-|bývalý|Er ist ein ehemaliger Kollege.
+bisherig|-|dosavadní|Die bisherigen Ergebnisse sind gut.
+künftig|-|budoucí|Künftige Generationen werden es uns danken.
+bevorstehend|-|nadcházející|Die bevorstehende Wahl ist wichtig.
+jeweilig|-|příslušný|Wenden Sie sich an die jeweilige Abteilung.
+zuständig|-|příslušný, kompetentní|Wer ist dafür zuständig?
+betreffend|-|dotyčný|Die betreffende Person wurde informiert.
+sogenannt|-|takzvaný|Die sogenannten Experten lagen falsch.
+vermeintlich|-|domnělý|Der vermeintliche Täter war unschuldig.
+mutmaßlich|-|údajný|Der mutmaßliche Mörder wurde festgenommen.
+angeblich|-|údajný|Der angebliche Zeuge war gar nicht dort.
+tatsächlich|-|skutečný|Die tatsächlichen Kosten waren höher.
+wahrscheinlich|-|pravděpodobný|Das ist die wahrscheinlichste Erklärung.
+unwahrscheinlich|-|nepravděpodobný|Ein Sieg ist unwahrscheinlich.
+denkbar|-|myslitelný|Eine Lösung ist durchaus denkbar.
+undenkbar|-|nemyslitelný|Vor zehn Jahren war das undenkbar.
+erstaunlich|erstaunlicher, am erstaunlichsten|udivující|Das Ergebnis ist erstaunlich.
+bemerkenswert|-|pozoruhodný|Sie hat eine bemerkenswerte Leistung gezeigt.
+beachtlich|-|pozoruhodný, značný|Er hat beachtliche Erfolge erzielt.
+herausragend|-|vynikající|Die Schülerin hat herausragende Noten.
+mangelhaft|-|nedostatečný|Die Arbeit war mangelhaft.
+unzureichend|-|nedostatečný|Die Informationen sind unzureichend.
+ausreichend|-|dostatečný|Wir haben ausreichend Zeit.
+überdurchschnittlich|-|nadprůměrný|Er verdient überdurchschnittlich.
+unterdurchschnittlich|-|podprůměrný|Die Ergebnisse sind unterdurchschnittlich.
+außergewöhnlich|-|mimořádný|Das war eine außergewöhnliche Situation.
+alltäglich|-|všední|Das ist ein alltägliches Problem.
+gewöhnungsbedürftig|-|na který je třeba si zvyknout|Der Geschmack ist gewöhnungsbedürftig.
+umstritten|-|sporný|Das Gesetz ist sehr umstritten.
+unumstritten|-|nesporný|Ihr Talent ist unumstritten.
+fragwürdig|fragwürdiger, am fragwürdigsten|pochybný|Seine Methoden sind fragwürdig.
+zweifelhaft|-|pochybný|Der Erfolg ist zweifelhaft.
+unbestritten|-|nepopiratelný|Er ist der unbestrittene Experte.
+berechtigt|-|oprávněný|Ihre Kritik ist berechtigt.
+unberechtigt|-|neoprávněný|Die Vorwürfe sind unberechtigt.
+gerechtfertigt|-|odůvodněný|Die Preiserhöhung ist nicht gerechtfertigt.
+willkürlich|-|svévolný|Die Entscheidung wirkt willkürlich.
+systematisch|-|systematický|Sie arbeitet sehr systematisch.
+gezielt|-|cílený|Wir brauchen gezielte Maßnahmen.
+planmäßig|-|plánovaný, podle plánu|Alles verlief planmäßig.
+spontan|spontaner, am spontansten|spontánní|Wir haben uns spontan getroffen.
+zufällig|-|náhodný|Das war ein zufälliges Treffen.
+gezwungen|-|nucený|Sein Lächeln wirkte gezwungen.
+selbstverständlich|-|samozřejmý|Das ist doch selbstverständlich.
+verlässlich|verlässlicher, am verlässlichsten|spolehlivý|Sie ist eine verlässliche Partnerin.
+glaubwürdig|glaubwürdiger, am glaubwürdigsten|věrohodný|Die Quelle ist glaubwürdig.
+seriös|seriöser, am seriösesten|seriózní|Das Angebot wirkt seriös.
+unseriös|-|neseriózní|Die Firma ist unseriös.
+transparent|transparenter, am transparentesten|transparentní|Der Prozess soll transparent sein.
+undurchsichtig|-|neprůhledný|Die Finanzen sind undurchsichtig.
+übersichtlich|übersichtlicher, am übersichtlichsten|přehledný|Die Tabelle ist übersichtlich.
+unübersichtlich|-|nepřehledný|Die Lage ist unübersichtlich.
+überschaubar|-|zvládnutelný, přehledný|Das Risiko ist überschaubar.
+immens|-|nesmírný|Die Kosten sind immens.
+enorm|-|enormní|Der Druck ist enorm.
+marginal|-|okrajový|Der Unterschied ist marginal.
+minimal|-|minimální|Die Änderungen sind minimal.
+maximal|-|maximální|Die maximale Geschwindigkeit ist 130.
+relativ|-|relativní|Das ist relativ einfach.
+absolut|-|absolutní|Das ist absoluter Unsinn.
+potenziell|-|potenciální|Das ist ein potenzieller Kunde.
+latent|-|skrytý, latentní|Es gibt eine latente Unzufriedenheit.
+explizit|-|výslovný|Er hat das explizit verboten.
+implizit|-|implicitní|Die Kritik war implizit.
+ausdrücklich|-|výslovný|Sie hat ausdrücklich darum gebeten.
+stillschweigend|-|mlčky|Es gab eine stillschweigende Vereinbarung.
+förmlich|-|formální|Die Einladung war sehr förmlich.
+salopp|-|ledabylý, hovorový|Er drückt sich salopp aus.
+taktvoll|-|taktní|Sie hat taktvoll reagiert.
+taktlos|-|netaktní|Seine Bemerkung war taktlos.
+zwiespältig|-|rozporuplný|Ich habe zwiespältige Gefühle.
+eigenwillig|-|svérázný|Sie hat einen eigenwilligen Stil.
+`);
+X('prislovce-b2', `
+keineswegs|-|nikterak, vůbec ne|Das ist keineswegs sicher.
+schließlich|-|nakonec, přece|Schließlich hat er doch zugestimmt.
+inzwischen|-|mezitím|Inzwischen ist es dunkel geworden.
+zunächst|-|nejprve|Zunächst müssen wir die Fakten prüfen.
+anschließend|-|následně|Anschließend gehen wir essen.
+daraufhin|-|načež, v reakci na to|Daraufhin trat der Minister zurück.
+infolgedessen|-|v důsledku toho|Infolgedessen stiegen die Preise.
+dennoch|-|přesto|Es regnete, dennoch gingen wir spazieren.
+trotzdem|-|přesto|Er war krank und kam trotzdem.
+allerdings|-|ovšem|Das Hotel ist schön, allerdings teuer.
+jedoch|-|avšak|Er wollte kommen, jedoch fehlte ihm die Zeit.
+andernfalls|-|jinak, v opačném případě|Zahlen Sie rechtzeitig, andernfalls droht eine Mahnung.
+ansonsten|-|jinak|Ansonsten ist alles in Ordnung.
+gleichwohl|-|nicméně|Gleichwohl bleibt ein Risiko.
+vielmehr|-|spíše|Es geht nicht um Geld, vielmehr um Respekt.
+geschweige denn|-|natož|Er kann kaum laufen, geschweige denn rennen.
+ausgerechnet|-|zrovna, právě|Ausgerechnet heute regnet es.
+eben|-|právě, prostě|Das ist eben so.
+ohnedies|-|beztak|Ohnedies wäre es zu spät gewesen.
+freilich|-|ovšem|Freilich gibt es Ausnahmen.
+gewissermaßen|-|do jisté míry|Das ist gewissermaßen ein Neuanfang.
+einigermaßen|-|docela, poměrně|Ich bin einigermaßen zufrieden.
+halbwegs|-|napůl, jakž takž|Das Wetter war halbwegs gut.
+weitaus|-|daleko, mnohem|Das ist weitaus besser.
+bei Weitem|-|zdaleka|Das ist bei Weitem nicht genug.
+äußerst|-|krajně, nanejvýš|Die Lage ist äußerst ernst.
+höchst|-|vysoce|Das ist höchst ungewöhnlich.
+überaus|-|nadmíru|Sie war überaus freundlich.
+ziemlich|-|dost, docela|Das ist ziemlich schwierig.
+durchweg|-|veskrze|Die Kritiken waren durchweg positiv.
+ausnahmslos|-|bez výjimky|Alle haben ausnahmslos bestanden.
+vorwiegend|-|převážně|Das Publikum war vorwiegend jung.
+überwiegend|-|převážně|Die Antworten waren überwiegend positiv.
+hauptsächlich|-|hlavně|Ich lese hauptsächlich Krimis.
+insbesondere|-|zejména|Insbesondere ältere Menschen sind betroffen.
+vor allem|-|především|Vor allem brauchen wir Geduld.
+zumeist|-|většinou|Zumeist kommt er zu spät.
+mitunter|-|někdy, občas|Mitunter dauert es länger.
+zuweilen|-|občas|Zuweilen ist er etwas launisch.
+ab und zu|-|tu a tam|Ab und zu gehe ich ins Kino.
+hin und wieder|-|občas|Hin und wieder ruft sie an.
+fortwährend|-|neustále|Er unterbricht fortwährend.
+unentwegt|-|neúnavně|Sie arbeitet unentwegt.
+seither|-|od té doby|Seither haben wir uns nicht gesehen.
+fortan|-|od nynějška|Fortan gilt eine neue Regel.
+vorerst|-|prozatím|Vorerst bleibt alles beim Alten.
+vorläufig|-|prozatím|Vorläufig wohnen wir bei meinen Eltern.
+zuvor|-|předtím|Zuvor hatte er in Wien gelebt.
+nachträglich|-|dodatečně|Herzlichen Glückwunsch nachträglich!
+rechtzeitig|-|včas|Bitte melden Sie sich rechtzeitig an.
+umgehend|-|obratem|Wir antworten umgehend.
+schlagartig|-|náhle|Schlagartig wurde es still.
+allmählich|-|pozvolna|Allmählich wird es besser.
+nach und nach|-|postupně|Nach und nach verstand ich alles.
+zusehends|-|viditelně, zjevně|Sein Zustand verschlechtert sich zusehends.
+merklich|-|znatelně|Die Temperaturen sind merklich gesunken.
+zweifellos|-|nepochybně|Sie ist zweifellos die Beste.
+zweifelsohne|-|bezpochyby|Das ist zweifelsohne richtig.
+gewiss|-|jistě|Er wird gewiss kommen.
+schwerlich|-|stěží|Das wird schwerlich funktionieren.
+womöglich|-|možná, snad|Womöglich hat er den Zug verpasst.
+eventuell|-|případně|Eventuell komme ich später.
+notfalls|-|v nejhorším případě|Notfalls nehmen wir ein Taxi.
+nötigenfalls|-|v případě potřeby|Nötigenfalls rufen Sie den Arzt.
+erforderlichenfalls|-|je-li to nutné|Erforderlichenfalls wird der Termin verschoben.
+dementsprechend|-|odpovídajícím způsobem|Er war müde und sah dementsprechend aus.
+hingegen|-|naproti tomu|Sie ist ruhig, er hingegen sehr laut.
+indessen|-|mezitím, avšak|Indessen hatte sich die Lage beruhigt.
+mithin|-|tudíž|Er war nicht anwesend, mithin kann er nichts wissen.
+sozusagen|-|takříkajíc|Das war sozusagen ein Test.
+gleichsam|-|jaksi, takřka|Er wurde gleichsam über Nacht berühmt.
+`);
