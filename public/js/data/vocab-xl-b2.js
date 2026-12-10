@@ -2480,3 +2480,404 @@ die Lösung|die Lösungen|roztok|Die Lösung wird erhitzt.
 die Temperatur|die Temperaturen|teplota|Die Temperatur muss konstant bleiben.
 der Siedepunkt|die Siedepunkte|bod varu|Der Siedepunkt von Wasser liegt bei 100 Grad.
 `);
+X('vyjednavani', `
+die Verhandlung|die Verhandlungen|vyjednávání|Die Verhandlung dauerte den ganzen Tag.
+verhandeln|verhandelte, hat verhandelt|vyjednávat|Wir verhandeln noch über den Preis.
+das Verhandlungsgeschick|-|vyjednávací dovednost|Sie hat großes Verhandlungsgeschick.
+die Verhandlungstaktik|die Verhandlungstaktiken|vyjednávací taktika|Seine Verhandlungstaktik ist aggressiv.
+die Verhandlungsrunde|die Verhandlungsrunden|kolo jednání|Die nächste Verhandlungsrunde ist im Mai.
+der Verhandlungstisch|-|jednací stůl|Beide Seiten kehren an den Verhandlungstisch zurück.
+das Verhandlungsziel|die Verhandlungsziele|cíl vyjednávání|Unser Verhandlungsziel ist ein Rabatt von zehn Prozent.
+die Ausgangslage|-|výchozí situace|Die Ausgangslage ist für uns günstig.
+die Vorbereitung|die Vorbereitungen|příprava|Eine gute Vorbereitung ist das halbe Spiel.
+die Strategie|die Strategien|strategie|Wir brauchen eine klare Strategie.
+das Angebot|die Angebote|nabídka|Wir haben Ihr Angebot geprüft.
+ein Angebot unterbreiten|unterbreitete, hat unterbreitet|předložit nabídku|Wir möchten Ihnen ein Angebot unterbreiten.
+das Erstangebot|die Erstangebote|první nabídka|Das Erstangebot war viel zu hoch.
+der Kostenvoranschlag|die Kostenvoranschläge|cenový odhad|Bitte schicken Sie uns einen Kostenvoranschlag.
+das Preisangebot|die Preisangebote|cenová nabídka|Das Preisangebot gilt 30 Tage.
+die Preisvorstellung|die Preisvorstellungen|cenová představa|Was ist Ihre Preisvorstellung?
+der Festpreis|die Festpreise|pevná cena|Wir vereinbaren einen Festpreis.
+der Rabatt|die Rabatte|sleva|Bei größeren Mengen gibt es Rabatt.
+der Mengenrabatt|die Mengenrabatte|množstevní sleva|Ab 100 Stück gewähren wir einen Mengenrabatt.
+das Skonto|die Skonti|skonto|Bei Zahlung innerhalb von zehn Tagen gibt es zwei Prozent Skonto.
+die Anzahlung|die Anzahlungen|záloha|Wir verlangen eine Anzahlung von 30 Prozent.
+die Ratenzahlung|die Ratenzahlungen|splátky|Ratenzahlung ist möglich.
+das Zahlungsziel|die Zahlungsziele|splatnost|Das Zahlungsziel beträgt 30 Tage.
+die Lieferbedingungen|-|dodací podmínky|Die Lieferbedingungen stehen im Vertrag.
+die Garantie|die Garantien|záruka|Wir geben zwei Jahre Garantie.
+die Gewährleistung|-|odpovědnost za vady|Die Gewährleistung ist gesetzlich geregelt.
+die Vertragsstrafe|die Vertragsstrafen|smluvní pokuta|Bei Verspätung droht eine Vertragsstrafe.
+die Exklusivität|-|exkluzivita|Der Kunde verlangt Exklusivität.
+der Rahmenvertrag|die Rahmenverträge|rámcová smlouva|Wir haben einen Rahmenvertrag für drei Jahre.
+der Vertragsentwurf|die Vertragsentwürfe|návrh smlouvy|Den Vertragsentwurf schicke ich Ihnen morgen.
+die Absichtserklärung|die Absichtserklärungen|prohlášení o záměru|Beide Firmen unterzeichneten eine Absichtserklärung.
+der Handschlag|die Handschläge|podání ruky|Der Deal wurde per Handschlag besiegelt.
+besiegeln|besiegelte, hat besiegelt|zpečetit|Der Vertrag wurde gestern besiegelt.
+der Abschluss|die Abschlüsse|uzavření (obchodu)|Wir stehen kurz vor dem Abschluss.
+der Deal|die Deals|obchod, dohoda|Das ist ein guter Deal.
+das Geschäft|die Geschäfte|obchod|Das Geschäft ist geplatzt.
+platzen|platzte, ist geplatzt|zkrachovat (dohoda)|Der Deal ist in letzter Minute geplatzt.
+die Interessen|-|zájmy|Wir müssen beide Interessen berücksichtigen.
+die gemeinsame Basis|-|společný základ|Wir haben eine gemeinsame Basis gefunden.
+der Interessenkonflikt|die Interessenkonflikte|střet zájmů|Hier besteht ein Interessenkonflikt.
+die Priorität|die Prioritäten|priorita|Unsere Priorität ist die Qualität.
+das Ziel verfolgen|verfolgte, hat verfolgt|sledovat cíl|Wir verfolgen das gleiche Ziel.
+die Alternative|die Alternativen|alternativa|Haben Sie eine Alternative?
+die beste Alternative|-|nejlepší alternativa (BATNA)|Kennen Sie Ihre beste Alternative zur Einigung?
+das Druckmittel|die Druckmittel|páka, nátlakový prostředek|Wir haben kein Druckmittel.
+die Verhandlungsmacht|-|vyjednávací síla|Der große Kunde hat viel Verhandlungsmacht.
+der Kompromiss|die Kompromisse|kompromis|Wir müssen einen Kompromiss finden.
+kompromissbereit|-|ochotný ke kompromisu|Beide Seiten zeigten sich kompromissbereit.
+die Gegenleistung|die Gegenleistungen|protislužba|Was bieten Sie als Gegenleistung?
+im Gegenzug|-|výměnou za to|Im Gegenzug verlangen wir eine längere Laufzeit.
+das Paket|die Pakete|balíček|Wir bieten Ihnen ein Gesamtpaket an.
+die Konzession|die Konzessionen|ústupek|Wir sind zu Konzessionen bereit.
+einlenken|lenkte ein, hat eingelenkt|ustoupit|Nach langem Streit lenkte er ein.
+hart bleiben|blieb, ist geblieben|zůstat neoblomný|In diesem Punkt bleiben wir hart.
+die rote Linie|die roten Linien|červená čára|Das ist für uns eine rote Linie.
+nicht verhandelbar|-|nepřípustné k jednání|Der Preis ist nicht verhandelbar.
+die Sackgasse|die Sackgassen|slepá ulička|Die Verhandlungen sind in einer Sackgasse.
+festgefahren|-|zablokovaný|Die Gespräche sind festgefahren.
+der Durchbruch|die Durchbrüche|průlom|Nach zwölf Stunden gab es einen Durchbruch.
+die Pattsituation|die Pattsituationen|patová situace|Es herrscht eine Pattsituation.
+der Vermittler|die Vermittler|zprostředkovatel|Ein neutraler Vermittler soll helfen.
+die Mediation|die Mediationen|mediace|Die Mediation führte zu einer Einigung.
+die Schlichtung|die Schlichtungen|smírčí řízení|Die Schlichtung ist gescheitert.
+das Zugeständnis machen|machte, hat gemacht|udělat ústupek|Wir haben bereits viele Zugeständnisse gemacht.
+abweichen von|wich ab, ist abgewichen|odchýlit se od|Wir können nicht von unserem Angebot abweichen.
+bestehen auf|bestand, hat bestanden|trvat na|Der Kunde besteht auf einem Rabatt.
+ablehnen|lehnte ab, hat abgelehnt|odmítnout|Wir müssen Ihr Angebot leider ablehnen.
+annehmen|nahm an, hat angenommen|přijmout|Wir nehmen Ihr Angebot gerne an.
+überdenken|überdachte, hat überdacht|přehodnotit|Bitte überdenken Sie Ihr Angebot noch einmal.
+in Erwägung ziehen|zog, hat gezogen|zvážit|Wir ziehen Ihren Vorschlag in Erwägung.
+der Vorschlag|die Vorschläge|návrh|Was halten Sie von meinem Vorschlag?
+vorschlagen|schlug vor, hat vorgeschlagen|navrhnout|Ich schlage vor, wir machen eine Pause.
+die Bedingung|die Bedingungen|podmínka|Unter dieser Bedingung sind wir einverstanden.
+unter der Bedingung, dass|-|pod podmínkou, že|Wir stimmen zu, unter der Bedingung, dass die Lieferung pünktlich ist.
+einverstanden sein|war, ist gewesen|souhlasit|Sind Sie damit einverstanden?
+der Konsens|-|shoda|Wir haben einen Konsens erreicht.
+die Zusage|die Zusagen|příslib, souhlas|Wir warten noch auf die Zusage.
+die Absage|die Absagen|odmítnutí|Leider haben wir eine Absage bekommen.
+das Missverständnis|die Missverständnisse|nedorozumění|Das war ein Missverständnis.
+klären|klärte, hat geklärt|vyjasnit|Wir müssen noch ein paar Punkte klären.
+präzisieren|präzisierte, hat präzisiert|upřesnit|Könnten Sie das bitte präzisieren?
+zusammenfassen|fasste zusammen, hat zusammengefasst|shrnout|Lassen Sie mich kurz zusammenfassen.
+die Rückfrage|die Rückfragen|doplňující dotaz|Ich habe noch eine Rückfrage.
+die Bedenkzeit|-|čas na rozmyšlenou|Wir brauchen etwas Bedenkzeit.
+sich beraten|beriet sich, hat sich beraten|poradit se|Wir müssen uns intern beraten.
+das Entgegenkommen|-|vstřícnost|Vielen Dank für Ihr Entgegenkommen.
+die Kulanz|-|vstřícnost (bez nároku)|Aus Kulanz übernehmen wir die Kosten.
+die Fairness|-|férovost|Es geht hier um Fairness.
+die Augenhöhe|-|rovnocennost|Wir verhandeln auf Augenhöhe.
+der Ton|-|tón|Der Ton der Verhandlung war freundlich.
+sachlich bleiben|blieb, ist geblieben|zůstat věcný|Bitte bleiben wir sachlich.
+die Körpersprache|-|řeč těla|Achten Sie auf die Körpersprache.
+das Pokerface|-|kamenná tvář|Er behielt sein Pokerface.
+bluffen|bluffte, hat geblufft|blufovat|Ich glaube, er blufft nur.
+die Drohung|die Drohungen|výhrůžka|Das war eine versteckte Drohung.
+drohen|drohte, hat gedroht|vyhrožovat|Er drohte mit dem Abbruch der Gespräche.
+das Ultimatum|die Ultimaten|ultimátum|Sie stellten uns ein Ultimatum.
+die Frist setzen|setzte, hat gesetzt|stanovit lhůtu|Wir setzen Ihnen eine Frist bis Freitag.
+der Zeitdruck|-|časový tlak|Unter Zeitdruck macht man Fehler.
+die Geschäftsbeziehung|die Geschäftsbeziehungen|obchodní vztah|Wir legen Wert auf eine langfristige Geschäftsbeziehung.
+die Partnerschaft|die Partnerschaften|partnerství|Wir freuen uns auf eine gute Partnerschaft.
+vertrauensvoll|-|důvěryhodný, založený na důvěře|Wir hoffen auf eine vertrauensvolle Zusammenarbeit.
+Was halten Sie davon, wenn …?|-|Co byste říkal tomu, kdyby …?|Was halten Sie davon, wenn wir den Preis teilen?
+Da muss ich Ihnen widersprechen.|-|Tady vám musím oponovat.|Da muss ich Ihnen widersprechen, die Qualität ist sehr gut.
+Ich verstehe Ihren Standpunkt, aber …|-|Chápu váš postoj, ale …|Ich verstehe Ihren Standpunkt, aber der Preis ist zu hoch.
+Können wir uns in der Mitte treffen?|-|Můžeme se sejít uprostřed?|Sie wollen 100, wir 80. Können wir uns in der Mitte treffen?
+Das ist unser letztes Angebot.|-|To je naše poslední nabídka.|Das ist unser letztes Angebot, mehr geht nicht.
+Lassen Sie uns das festhalten.|-|Zaznamenejme si to.|Gut, lassen Sie uns das schriftlich festhalten.
+Unter diesen Umständen …|-|Za těchto okolností …|Unter diesen Umständen können wir nicht zustimmen.
+Ich muss das mit meinem Chef besprechen.|-|Musím to probrat se šéfem.|Das klingt gut, aber ich muss das mit meinem Chef besprechen.
+Wir sind uns also einig.|-|Takže jsme se shodli.|Wir sind uns also einig: Lieferung im März.
+Das ist ein faires Angebot.|-|To je férová nabídka.|Ich denke, das ist ein faires Angebot für beide Seiten.
+Da kommen wir Ihnen gerne entgegen.|-|V tom vám rádi vyjdeme vstříc.|Bei der Lieferzeit kommen wir Ihnen gerne entgegen.
+Das übersteigt unser Budget.|-|To přesahuje náš rozpočet.|Leider übersteigt das unser Budget.
+Ich fürchte, das ist nicht möglich.|-|Obávám se, že to není možné.|Ich fürchte, das ist nicht möglich.
+Lassen Sie uns einen Schritt zurücktreten.|-|Udělejme krok zpět.|Lassen Sie uns einen Schritt zurücktreten und die Ziele ansehen.
+Wo liegt für Sie das Problem?|-|Kde vidíte problém?|Wo liegt für Sie das eigentliche Problem?
+die Verhandlungsbasis (VB)|-|cena k jednání|Das Auto kostet 5000 Euro, Verhandlungsbasis.
+feilschen|feilschte, hat gefeilscht|smlouvat|Auf dem Markt wird gefeilscht.
+handeln|handelte, hat gehandelt|smlouvat, obchodovat|Kann man beim Preis noch handeln?
+den Preis drücken|drückte, hat gedrückt|stlačit cenu|Der Kunde versucht, den Preis zu drücken.
+die Marge|die Margen|marže|Unsere Marge ist sehr gering.
+kostendeckend|-|pokrývající náklady|Zu diesem Preis arbeiten wir nicht kostendeckend.
+die Kalkulation offenlegen|legte offen, hat offengelegt|odkrýt kalkulaci|Wir können unsere Kalkulation nicht offenlegen.
+die Tagesordnung festlegen|legte fest, hat festgelegt|stanovit program|Zuerst legen wir die Tagesordnung fest.
+der Gesprächspartner|die Gesprächspartner|partner v rozhovoru|Hören Sie Ihrem Gesprächspartner genau zu.
+aktiv zuhören|hörte zu, hat zugehört|aktivně naslouchat|Gute Verhandler hören aktiv zu.
+die Gemeinsamkeit|die Gemeinsamkeiten|společný bod|Suchen wir zuerst die Gemeinsamkeiten.
+der Streitpunkt|die Streitpunkte|sporný bod|Der größte Streitpunkt ist der Preis.
+der offene Punkt|die offenen Punkte|otevřený bod|Es gibt noch zwei offene Punkte.
+der Kompromissvorschlag|die Kompromissvorschläge|kompromisní návrh|Der Kompromissvorschlag kam von der Gegenseite.
+die Gegenseite|-|protistrana|Die Gegenseite hat neue Forderungen gestellt.
+das Ergebnis festhalten|hielt fest, hat festgehalten|zaznamenat výsledek|Wir halten das Ergebnis im Protokoll fest.
+die Nachverhandlung|die Nachverhandlungen|dodatečné jednání|Eine Nachverhandlung ist nicht möglich.
+die Vertragsverlängerung|die Vertragsverlängerungen|prodloužení smlouvy|Wir sprechen über eine Vertragsverlängerung.
+kündigen|kündigte, hat gekündigt|vypovědět|Wir können den Vertrag jederzeit kündigen.
+die Kündigungsfrist|die Kündigungsfristen|výpovědní lhůta|Die Kündigungsfrist beträgt drei Monate.
+die Laufzeit verkürzen|verkürzte, hat verkürzt|zkrátit dobu trvání|Können wir die Laufzeit verkürzen?
+der Preisvergleich|die Preisvergleiche|porovnání cen|Nach einem Preisvergleich haben wir uns entschieden.
+die Ausschreibung|die Ausschreibungen|výběrové řízení|Wir nehmen an der Ausschreibung teil.
+den Zuschlag erhalten|erhielt, hat erhalten|vyhrát zakázku|Unsere Firma hat den Zuschlag erhalten.
+das Preis-Leistungs-Verhältnis|-|poměr cena-výkon|Das Preis-Leistungs-Verhältnis stimmt.
+die Mindestabnahme|-|minimální odběr|Die Mindestabnahme liegt bei 500 Stück.
+die Probelieferung|die Probelieferungen|zkušební dodávka|Zuerst bestellen wir eine Probelieferung.
+überzeugen|überzeugte, hat überzeugt|přesvědčit|Ihr Angebot hat uns überzeugt.
+die Überzeugungskraft|-|přesvědčivost|Sie verhandelt mit viel Überzeugungskraft.
+`);
+X('zdravotnictvi', `
+das Krankenhaus|die Krankenhäuser|nemocnice|Sie wurde ins Krankenhaus eingeliefert.
+die Klinik|die Kliniken|klinika|Die Klinik ist auf Herzchirurgie spezialisiert.
+die Uniklinik|die Unikliniken|fakultní nemocnice|In der Uniklinik arbeiten viele Spezialisten.
+die Station|die Stationen|oddělení|Er liegt auf der Station 3.
+die Ambulanz|die Ambulanzen|ambulance|In der Ambulanz musste ich lange warten.
+ambulant|-|ambulantní|Die Operation wird ambulant durchgeführt.
+stationär|-|hospitalizační, lůžkový|Sie muss stationär behandelt werden.
+einliefern|lieferte ein, hat eingeliefert|převézt do nemocnice|Er wurde mit Verdacht auf Herzinfarkt eingeliefert.
+entlassen|entließ, hat entlassen|propustit|Sie wird morgen aus dem Krankenhaus entlassen.
+die Aufnahme|die Aufnahmen|příjem (pacienta)|Bei der Aufnahme muss man Formulare ausfüllen.
+die Visite|die Visiten|vizita|Die Visite ist um acht Uhr.
+der Oberarzt|die Oberärzte|primář, vedoucí lékař|Der Oberarzt erklärt die Diagnose.
+der Chefarzt|die Chefärzte|primář|Der Chefarzt operiert selbst.
+der Assistenzarzt|die Assistenzärzte|sekundář|Assistenzärzte arbeiten oft 60 Stunden pro Woche.
+die Pflegekraft|die Pflegekräfte|ošetřovatel(ka)|Es fehlen tausende Pflegekräfte.
+die Krankenschwester|die Krankenschwestern|zdravotní sestra|Die Krankenschwester misst das Fieber.
+der Sanitäter|die Sanitäter|záchranář|Die Sanitäter leisteten Erste Hilfe.
+der Notarzt|die Notärzte|lékař záchranné služby|Der Notarzt war nach zehn Minuten da.
+der Rettungsdienst|die Rettungsdienste|záchranná služba|Rufen Sie sofort den Rettungsdienst!
+der Rettungshubschrauber|die Rettungshubschrauber|záchranný vrtulník|Der Verletzte wurde mit dem Rettungshubschrauber gebracht.
+die Erste Hilfe|-|první pomoc|Jeder sollte Erste Hilfe leisten können.
+die Wiederbelebung|-|resuscitace|Die Wiederbelebung war erfolgreich.
+der Defibrillator|die Defibrillatoren|defibrilátor|Im Bahnhof hängt ein Defibrillator.
+der Bereitschaftsdienst|die Bereitschaftsdienste|pohotovost|Am Wochenende hat die Praxis Bereitschaftsdienst.
+der ärztliche Notdienst|-|lékařská pohotovost|Nachts ruft man den ärztlichen Notdienst an.
+die Arztpraxis|die Arztpraxen|ordinace|Die Arztpraxis ist heute geschlossen.
+die Wartezeit|die Wartezeiten|čekací doba|Die Wartezeit auf einen Termin beträgt drei Monate.
+der Termin beim Facharzt|-|termín u specialisty|Einen Termin beim Facharzt bekommt man schwer.
+der Kardiologe|die Kardiologen|kardiolog|Der Kardiologe hat ein EKG gemacht.
+der Orthopäde|die Orthopäden|ortoped|Wegen der Rückenschmerzen gehe ich zum Orthopäden.
+der Hautarzt|die Hautärzte|kožní lékař|Der Hautarzt hat das Muttermal untersucht.
+der Frauenarzt|die Frauenärzte|gynekolog|Sie geht einmal im Jahr zum Frauenarzt.
+der Kinderarzt|die Kinderärzte|pediatr|Der Kinderarzt impft das Baby.
+der Augenarzt|die Augenärzte|oční lékař|Der Augenarzt hat mir eine Brille verschrieben.
+der Zahnarzt|die Zahnärzte|zubař|Ich habe Angst vor dem Zahnarzt.
+der Neurologe|die Neurologen|neurolog|Der Neurologe untersucht die Nerven.
+der Onkologe|die Onkologen|onkolog|Der Onkologe bespricht die Therapie.
+der Anästhesist|die Anästhesisten|anesteziolog|Der Anästhesist erklärt die Narkose.
+der Apotheker|die Apotheker|lékárník|Der Apotheker berät mich zu den Nebenwirkungen.
+die Apotheke|die Apotheken|lékárna|Die Apotheke hat Notdienst.
+das Medikament|die Medikamente|lék|Nehmen Sie das Medikament nach dem Essen.
+die Arznei|die Arzneien|lék|Diese Arznei hilft gegen Husten.
+das Arzneimittel|die Arzneimittel|léčivo|Arzneimittel müssen zugelassen werden.
+das Generikum|die Generika|generikum|Das Generikum ist viel billiger.
+der Beipackzettel|die Beipackzettel|příbalový leták|Lesen Sie den Beipackzettel genau.
+die Wechselwirkung|die Wechselwirkungen|interakce (léků)|Es gibt gefährliche Wechselwirkungen.
+die Einnahme|-|užívání (léku)|Die Einnahme erfolgt dreimal täglich.
+einnehmen|nahm ein, hat eingenommen|užívat|Nehmen Sie die Tabletten regelmäßig ein.
+die Tablette|die Tabletten|tableta|Die Tablette muss man mit Wasser schlucken.
+die Salbe|die Salben|mast|Tragen Sie die Salbe zweimal täglich auf.
+die Tropfen|-|kapky|Die Tropfen sind für die Augen.
+die Infusion|die Infusionen|infuze|Der Patient bekommt eine Infusion.
+die Bluttransfusion|die Bluttransfusionen|krevní transfuze|Nach dem Unfall brauchte er eine Bluttransfusion.
+die Blutspende|die Blutspenden|darování krve|Blutspenden rettet Leben.
+die Blutgruppe|die Blutgruppen|krevní skupina|Welche Blutgruppe haben Sie?
+der Blutzucker|-|hladina cukru v krvi|Der Blutzucker ist zu hoch.
+der Puls|-|tep|Der Puls ist normal.
+das EKG|die EKGs|EKG|Das EKG zeigt keine Auffälligkeiten.
+die Computertomographie (CT)|-|počítačová tomografie|Die CT zeigte eine Blutung.
+die Biopsie|die Biopsien|biopsie|Die Biopsie ergab einen gutartigen Tumor.
+der Tumor|die Tumore|nádor|Der Tumor wurde entfernt.
+gutartig|-|nezhoubný|Zum Glück ist der Tumor gutartig.
+bösartig|-|zhoubný|Der Tumor ist leider bösartig.
+die Chemotherapie|die Chemotherapien|chemoterapie|Nach der Operation folgt eine Chemotherapie.
+die Strahlentherapie|die Strahlentherapien|radioterapie|Die Strahlentherapie dauert sechs Wochen.
+die Früherkennung|-|včasná diagnostika|Früherkennung kann Leben retten.
+die Vorsorgeuntersuchung|die Vorsorgeuntersuchungen|preventivní prohlídka|Die Vorsorgeuntersuchung zahlt die Krankenkasse.
+der Check-up|die Check-ups|preventivní prohlídka|Ab 35 gibt es alle drei Jahre einen Check-up.
+die Prävention|-|prevence|Prävention ist günstiger als Behandlung.
+die Gesundheitsförderung|-|podpora zdraví|Die Firma investiert in Gesundheitsförderung.
+die Gesundheitspolitik|-|zdravotní politika|Die Gesundheitspolitik muss reformiert werden.
+der Gesundheitsminister|die Gesundheitsminister|ministr zdravotnictví|Der Gesundheitsminister kündigt eine Reform an.
+die Gesundheitsreform|die Gesundheitsreformen|reforma zdravotnictví|Die Gesundheitsreform ist umstritten.
+die Krankenhausreform|-|reforma nemocnic|Durch die Krankenhausreform schließen kleine Kliniken.
+die Versorgung|-|péče, zaopatření|Die medizinische Versorgung auf dem Land ist schlecht.
+die Unterversorgung|-|nedostatečná péče|In ländlichen Regionen herrscht Unterversorgung.
+der Ärztemangel|-|nedostatek lékařů|Der Ärztemangel ist auf dem Land besonders groß.
+der Fachkräftemangel in der Pflege|-|nedostatek pracovníků v ošetřovatelství|Der Fachkräftemangel in der Pflege verschärft sich.
+die Zweiklassenmedizin|-|dvourychlostní zdravotnictví|Kritiker sprechen von einer Zweiklassenmedizin.
+der Kassenpatient|die Kassenpatienten|pacient veřejného pojištění|Kassenpatienten warten länger auf Termine.
+der Privatpatient|die Privatpatienten|soukromě pojištěný pacient|Privatpatienten bekommen schneller Termine.
+der Krankenkassenbeitrag|die Krankenkassenbeiträge|příspěvek na zdravotní pojištění|Der Krankenkassenbeitrag steigt nächstes Jahr.
+die Versichertenkarte|die Versichertenkarten|kartička pojištěnce|Bitte zeigen Sie Ihre Versichertenkarte.
+die Kostenübernahme|-|úhrada nákladů|Die Krankenkasse hat die Kostenübernahme abgelehnt.
+das elektronische Rezept|-|elektronický recept|Das elektronische Rezept wird mit der Karte eingelöst.
+die elektronische Patientenakte|-|elektronická zdravotní dokumentace|Die elektronische Patientenakte soll alles vereinfachen.
+die Telemedizin|-|telemedicína|Telemedizin hilft auf dem Land.
+die Videosprechstunde|die Videosprechstunden|online konzultace s lékařem|Die Videosprechstunde spart Zeit.
+die Krankmeldung|die Krankmeldungen|nemocenská, omluvenka|Die Krankmeldung muss am dritten Tag vorliegen.
+arbeitsunfähig|-|práce neschopný|Der Arzt hat mich für eine Woche arbeitsunfähig geschrieben.
+das Krankengeld|-|nemocenské|Nach sechs Wochen zahlt die Kasse Krankengeld.
+die Kur|die Kuren|lázeňská léčba|Sie fährt zur Kur an die Ostsee.
+die Physiotherapie|-|fyzioterapie|Nach der Operation braucht er Physiotherapie.
+der Physiotherapeut|die Physiotherapeuten|fyzioterapeut|Der Physiotherapeut zeigt mir Übungen.
+die Pflegebedürftigkeit|-|odkázanost na péči|Die Pflegebedürftigkeit nimmt im Alter zu.
+pflegebedürftig|-|odkázaný na péči|Ihre Mutter ist pflegebedürftig.
+der Pflegegrad|die Pflegegrade|stupeň závislosti|Er hat Pflegegrad 3.
+die Pflegeversicherung|-|pojištění pro případ péče|Die Pflegeversicherung zahlt einen Teil.
+die häusliche Pflege|-|domácí péče|Die meisten Pflegebedürftigen werden zu Hause gepflegt.
+der ambulante Pflegedienst|die ambulanten Pflegedienste|domácí ošetřovatelská služba|Der ambulante Pflegedienst kommt zweimal täglich.
+das Hospiz|die Hospize|hospic|Er verbrachte seine letzten Wochen im Hospiz.
+die Palliativmedizin|-|paliativní medicína|Die Palliativmedizin lindert Schmerzen.
+lindern|linderte, hat gelindert|zmírnit|Das Medikament lindert die Schmerzen.
+die Epidemie|die Epidemien|epidemie|Die Epidemie breitete sich schnell aus.
+die Quarantäne|-|karanténa|Er musste zwei Wochen in Quarantäne.
+die Inzidenz|die Inzidenzen|incidence|Die Inzidenz ist wieder gestiegen.
+die Herdenimmunität|-|kolektivní imunita|Für Herdenimmunität müssen viele geimpft sein.
+die Impfquote|die Impfquoten|proočkovanost|Die Impfquote liegt bei 80 Prozent.
+die Impfpflicht|-|povinné očkování|Über eine Impfpflicht wurde heftig gestritten.
+die Auffrischungsimpfung|die Auffrischungsimpfungen|přeočkování|Die Auffrischungsimpfung ist nach zehn Jahren fällig.
+der Erreger|die Erreger|původce (nemoci)|Der Erreger wurde im Labor nachgewiesen.
+die Resistenz|die Resistenzen|rezistence|Antibiotika-Resistenzen sind ein großes Problem.
+der Krankenhauskeim|die Krankenhauskeime|nemocniční infekce|Krankenhauskeime sind gefährlich.
+die Hygiene|-|hygiena|Hygiene ist im Krankenhaus besonders wichtig.
+desinfizieren|desinfizierte, hat desinfiziert|dezinfikovat|Bitte desinfizieren Sie Ihre Hände.
+der Behandlungsfehler|die Behandlungsfehler|zanedbání lékařské péče|Die Familie klagt wegen eines Behandlungsfehlers.
+die Aufklärung|-|poučení (pacienta)|Vor der Operation erfolgt die Aufklärung.
+die Einverständniserklärung|die Einverständniserklärungen|informovaný souhlas|Bitte unterschreiben Sie die Einverständniserklärung.
+die ärztliche Schweigepflicht|-|lékařské tajemství|Die ärztliche Schweigepflicht gilt auch nach dem Tod.
+die Prognose|die Prognosen|prognóza|Die Prognose ist gut.
+die Genesung|-|uzdravení|Wir wünschen Ihnen eine schnelle Genesung!
+die Nachsorge|-|následná péče|Die Nachsorge ist genauso wichtig wie die Operation.
+die Lebenserwartung|-|střední délka života|Die Lebenserwartung ist gestiegen.
+die Volkskrankheit|die Volkskrankheiten|civilizační choroba|Rückenschmerzen sind eine Volkskrankheit.
+`);
+X('zurnalistika', `
+der Journalismus|-|žurnalistika|Guter Journalismus kostet Geld.
+journalistisch|-|novinářský|Er hat eine journalistische Ausbildung.
+die Journalistenschule|die Journalistenschulen|novinářská škola|Sie hat die Journalistenschule in München besucht.
+das Volontariat|die Volontariate|novinářská stáž|Nach dem Studium machte er ein Volontariat.
+der Volontär|die Volontäre|stážista v redakci|Der Volontär schreibt seinen ersten Artikel.
+der freie Journalist|die freien Journalisten|novinář na volné noze|Als freier Journalist verdient er wenig.
+der Reporter|die Reporter|reportér|Der Reporter berichtet live vom Unfallort.
+der Auslandskorrespondent|die Auslandskorrespondenten|zahraniční zpravodaj|Die Auslandskorrespondentin lebt in Peking.
+der Kriegsreporter|die Kriegsreporter|válečný zpravodaj|Kriegsreporter riskieren ihr Leben.
+der Fotograf|die Fotografen|fotograf|Der Fotograf hat das Titelbild gemacht.
+der Pressefotograf|die Pressefotografen|fotoreportér|Die Pressefotografen warten vor dem Gericht.
+der Kolumnist|die Kolumnisten|komentátor, sloupkař|Der Kolumnist schreibt jede Woche.
+der Kommentator|die Kommentatoren|komentátor|Der Kommentator kritisiert die Regierung.
+der Herausgeber|die Herausgeber|vydavatel|Der Herausgeber der Zeitung ist ein Verlag.
+der Verleger|die Verleger|vydavatel, nakladatel|Der Verleger besitzt mehrere Zeitungen.
+das Medienhaus|die Medienhäuser|mediální dům|Das Medienhaus hat Stellen gestrichen.
+der Medienkonzern|die Medienkonzerne|mediální koncern|Ein großer Medienkonzern kaufte den Sender.
+die Medienkonzentration|-|koncentrace médií|Die Medienkonzentration gefährdet die Vielfalt.
+die Medienvielfalt|-|pluralita médií|Medienvielfalt ist wichtig für die Demokratie.
+die Tageszeitung|die Tageszeitungen|deník|Die Tageszeitung erscheint sechsmal pro Woche.
+die Wochenzeitung|die Wochenzeitungen|týdeník|Die Zeit ist eine Wochenzeitung.
+das Nachrichtenmagazin|die Nachrichtenmagazine|zpravodajský magazín|Der Spiegel ist ein Nachrichtenmagazin.
+die Regionalzeitung|die Regionalzeitungen|regionální noviny|Die Regionalzeitung berichtet über lokale Themen.
+das Lokalblatt|die Lokalblätter|místní plátek|Im Lokalblatt stand ein Artikel über unser Dorf.
+die Fachzeitschrift|die Fachzeitschriften|odborný časopis|Er liest eine Fachzeitschrift für Ärzte.
+die Printausgabe|die Printausgaben|tištěné vydání|Die Printausgabe wird eingestellt.
+die Onlineausgabe|die Onlineausgaben|online vydání|Die Onlineausgabe ist kostenlos.
+das Nachrichtenportal|die Nachrichtenportale|zpravodajský portál|Ich lese die Nachrichten auf einem Nachrichtenportal.
+der Newsletter|die Newsletter|newsletter|Den Newsletter bekomme ich jeden Morgen.
+der Podcast|die Podcasts|podcast|Ich höre einen Podcast über Politik.
+der Rundfunk|-|rozhlas a televize|Der Rundfunk ist staatsfern organisiert.
+der Sender|die Sender|stanice|Der Sender zeigt die Debatte live.
+das Privatfernsehen|-|soukromá televize|Im Privatfernsehen gibt es viel Werbung.
+die Nachrichtensendung|die Nachrichtensendungen|zpravodajský pořad|Die Tagesschau ist eine bekannte Nachrichtensendung.
+die Talkshow|die Talkshows|talk show|In der Talkshow wurde heftig gestritten.
+die Sondersendung|die Sondersendungen|mimořádné vysílání|Wegen der Wahl gibt es eine Sondersendung.
+die Live-Übertragung|die Live-Übertragungen|přímý přenos|Die Live-Übertragung beginnt um 20 Uhr.
+der Nachrichtensprecher|die Nachrichtensprecher|hlasatel zpráv|Die Nachrichtensprecherin liest die Meldungen.
+der Artikel|die Artikel|článek|Hast du den Artikel gelesen?
+der Bericht|die Berichte|zpráva|Der Bericht ist sehr ausführlich.
+der Kommentar|die Kommentare|komentář|Im Kommentar äußert der Autor seine Meinung.
+der Beitrag|die Beiträge|příspěvek|Der Beitrag dauert drei Minuten.
+das Porträt|die Porträts|portrét|Die Zeitung brachte ein Porträt der Ministerin.
+die Glosse|die Glossen|glosa|Die Glosse ist ironisch geschrieben.
+die Nachricht|die Nachrichten|zpráva|Die Nachricht verbreitete sich schnell.
+die Kurzmeldung|die Kurzmeldungen|krátká zpráva|Auf Seite 3 stehen die Kurzmeldungen.
+der Aufmacher|die Aufmacher|hlavní článek|Der Aufmacher handelt von der Wahl.
+die Überschrift|die Überschriften|titulek|Die Überschrift ist sehr reißerisch.
+der Untertitel|die Untertitel|podtitulek|Der Untertitel erklärt das Thema genauer.
+der Vorspann|die Vorspanne|perex|Der Vorspann fasst den Artikel zusammen.
+die Bildunterschrift|die Bildunterschriften|popisek k obrázku|In der Bildunterschrift steht der Name.
+die Rubrik|die Rubriken|rubrika|Die Rubrik Wirtschaft ist auf Seite 10.
+die Sonderausgabe|die Sonderausgaben|zvláštní vydání|Zur Wahl erscheint eine Sonderausgabe.
+der Redaktionsschluss|-|uzávěrka|Der Redaktionsschluss ist um 18 Uhr.
+die Redaktionskonferenz|die Redaktionskonferenzen|redakční porada|In der Redaktionskonferenz werden die Themen festgelegt.
+redigieren|redigierte, hat redigiert|redigovat|Die Redakteurin redigiert den Text.
+das Lektorat|-|korektura, redakce textu|Der Text geht noch ins Lektorat.
+die Recherche|die Recherchen|rešerše, pátrání|Die Recherche dauerte ein halbes Jahr.
+der investigative Journalismus|-|investigativní žurnalistika|Investigativer Journalismus deckt Missstände auf.
+der Missstand|die Missstände|nešvar|Die Reporterin deckte Missstände in Pflegeheimen auf.
+der Quellenschutz|-|ochrana zdrojů|Der Quellenschutz ist für Journalisten heilig.
+der Hinweisgeber|die Hinweisgeber|informátor|Der Hinweisgeber bleibt anonym.
+vertraulich|-|důvěrný|Die Dokumente sind vertraulich.
+das Leak|die Leaks|únik informací|Das Leak brachte den Minister in Bedrängnis.
+durchsickern|sickerte durch, ist durchgesickert|uniknout (informace)|Die Pläne sind an die Presse durchgesickert.
+die Exklusivität|-|exkluzivita|Die Zeitung hat die Exklusivität für das Interview.
+die Pressefreiheit einschränken|schränkte ein, hat eingeschränkt|omezit svobodu tisku|Die Regierung will die Pressefreiheit einschränken.
+die Rangliste der Pressefreiheit|-|žebříček svobody tisku|In der Rangliste der Pressefreiheit liegt das Land weit hinten.
+die Selbstzensur|-|autocenzura|Aus Angst üben viele Journalisten Selbstzensur.
+der Pressekodex|-|novinářský kodex|Der Artikel verstößt gegen den Pressekodex.
+der Presserat|-|tisková rada|Der Presserat hat eine Rüge erteilt.
+die Rüge|die Rügen|důtka|Die Zeitung bekam eine Rüge vom Presserat.
+die Sorgfaltspflicht|-|povinnost pečlivosti|Journalisten haben eine Sorgfaltspflicht.
+die Richtigstellung|die Richtigstellungen|oprava (informace)|Die Zeitung druckte eine Richtigstellung.
+die Persönlichkeitsrechte|-|osobnostní práva|Das Foto verletzt die Persönlichkeitsrechte.
+die Privatsphäre verletzen|verletzte, hat verletzt|narušit soukromí|Paparazzi verletzen oft die Privatsphäre.
+die Fake News|-|falešné zprávy|Fake News verbreiten sich im Netz schneller als die Wahrheit.
+der Faktenchecker|die Faktenchecker|ověřovatel faktů|Die Faktenchecker haben die Behauptung widerlegt.
+die Lügenpresse|-|lživý tisk (pejor.)|Der Begriff Lügenpresse wird von Populisten benutzt.
+das Vertrauen in die Medien|-|důvěra v média|Das Vertrauen in die Medien ist gesunken.
+die Medienkritik|-|kritika médií|Medienkritik ist wichtig, aber sie muss fair sein.
+der Sensationsjournalismus|-|senzační žurnalistika|Sensationsjournalismus verkauft sich gut.
+die Sensation|die Sensationen|senzace|Die Zeitung sucht immer nach Sensationen.
+die Schlagzeilen machen|machte, hat gemacht|plnit titulky|Der Fall machte Schlagzeilen.
+in die Schlagzeilen geraten|geriet, ist geraten|dostat se do titulků|Der Politiker geriet wegen einer Affäre in die Schlagzeilen.
+die Berichterstattung über|-|zpravodajství o|Die Berichterstattung über den Krieg war einseitig.
+ausgewogen berichten|berichtete, hat berichtet|vyváženě informovat|Die Zeitung berichtet ausgewogen.
+die Meinungsmache|-|manipulace veřejným míněním|Das ist keine Information, das ist Meinungsmache.
+die Meinungsbildung|-|utváření názoru|Die Medien spielen eine wichtige Rolle bei der Meinungsbildung.
+die vierte Gewalt|-|čtvrtá velmoc (média)|Die Presse gilt als vierte Gewalt im Staat.
+die Agenda|die Agenden|agenda|Die Medien bestimmen die politische Agenda.
+die Reichweite|die Reichweiten|dosah|Der Kanal hat eine große Reichweite.
+die Leserschaft|-|čtenářstvo|Die Leserschaft wird immer älter.
+der Leserbrief|die Leserbriefe|dopis čtenáře|Ich habe einen Leserbrief an die Zeitung geschrieben.
+die Klickzahlen|-|počet kliknutí|Klickzahlen sind für Onlinemedien entscheidend.
+die Werbeeinnahmen|-|příjmy z reklamy|Die Werbeeinnahmen der Zeitungen sinken.
+das Zeitungssterben|-|zánik novin|Das Zeitungssterben betrifft vor allem Regionalblätter.
+der Influencer|die Influencer|influencer|Viele Jugendliche informieren sich bei Influencern.
+die sozialen Medien|-|sociální sítě|In den sozialen Medien wird viel diskutiert.
+viral gehen|ging, ist gegangen|stát se virálním|Das Video ist viral gegangen.
+der Shitstorm|die Shitstorms|vlna kritiky na internetu|Nach dem Kommentar gab es einen Shitstorm.
+die Echokammer|die Echokammern|ozvěnová komora|In Echokammern hört man nur die eigene Meinung.
+der Algorithmus|die Algorithmen|algoritmus|Der Algorithmus entscheidet, was wir sehen.
+der Deepfake|die Deepfakes|deepfake|Das Video war ein Deepfake.
+die Bildmanipulation|die Bildmanipulationen|manipulace s obrázky|Die Bildmanipulation wurde schnell entdeckt.
+die Presseakkreditierung|die Presseakkreditierungen|novinářská akreditace|Für den Gipfel braucht man eine Presseakkreditierung.
+der Presseausweis|die Presseausweise|novinářský průkaz|Er zeigte seinen Presseausweis.
+das Presseamt|die Presseämter|tiskový úřad|Das Presseamt hat eine Erklärung veröffentlicht.
+der Regierungssprecher|die Regierungssprecher|mluvčí vlády|Der Regierungssprecher beantwortet Fragen.
+das Hintergrundgespräch|die Hintergrundgespräche|neoficiální rozhovor|Im Hintergrundgespräch gab es mehr Informationen.
+die Sperrfrist|die Sperrfristen|embargo (na zprávu)|Die Meldung hat eine Sperrfrist bis 10 Uhr.
+off the record|-|mimo záznam|Das sage ich Ihnen off the record.
+die Ente|die Enten|kachna (falešná zpráva)|Die Meldung war eine Zeitungsente.
+übertreiben|übertrieb, hat übertrieben|přehánět|Die Boulevardpresse übertreibt maßlos.
+herunterspielen|spielte herunter, hat heruntergespielt|zlehčovat|Die Regierung spielt das Problem herunter.
+aufbauschen|bauschte auf, hat aufgebauscht|nafouknout (zprávu)|Die Medien haben die Geschichte aufgebauscht.
+die Hetzkampagne|die Hetzkampagnen|štvavá kampaň|Gegen die Politikerin läuft eine Hetzkampagne.
+die Regenbogenpresse|-|bulvární tisk o celebritách|Die Regenbogenpresse berichtet über Prinzessinnen.
+der Klatsch|-|drby|In der Zeitschrift steht nur Klatsch.
+die Zeitungsente|die Zeitungsenten|novinářská kachna|Die Meldung war eine Zeitungsente.
+die Titelgeschichte|die Titelgeschichten|titulní příběh|Die Titelgeschichte handelt vom Klimawandel.
+der Ressortleiter|die Ressortleiter|vedoucí rubriky|Der Ressortleiter Politik entscheidet über die Themen.
+die Nachrichtenredaktion|die Nachrichtenredaktionen|zpravodajská redakce|In der Nachrichtenredaktion herrscht Hektik.
+der Pressespiegel|die Pressespiegel|přehled tisku|Jeden Morgen gibt es einen Pressespiegel.
+die Schlagzeile des Tages|-|titulek dne|Die Schlagzeile des Tages betrifft die Wahl.
+`);
