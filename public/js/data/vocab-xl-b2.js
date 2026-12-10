@@ -1901,3 +1901,285 @@ mithin|-|tudíž|Er war nicht anwesend, mithin kann er nichts wissen.
 sozusagen|-|takříkajíc|Das war sozusagen ein Test.
 gleichsam|-|jaksi, takřka|Er wurde gleichsam über Nacht berühmt.
 `);
+X('psychologie', `
+die Psyche|die Psychen|psychika|Stress belastet die Psyche.
+psychisch|-|psychický|Psychische Erkrankungen nehmen zu.
+die psychische Gesundheit|-|duševní zdraví|Die psychische Gesundheit ist genauso wichtig wie die körperliche.
+die Psychotherapie|die Psychotherapien|psychoterapie|Sie macht seit einem Jahr eine Psychotherapie.
+der Psychiater|die Psychiater|psychiatr|Der Psychiater verschrieb ihr Medikamente.
+die Psychiatrie|die Psychiatrien|psychiatrie|Er war drei Wochen in der Psychiatrie.
+die Sitzung|die Sitzungen|sezení|Die Sitzung beim Therapeuten dauert 50 Minuten.
+die Verhaltenstherapie|die Verhaltenstherapien|behaviorální terapie|Die Verhaltenstherapie hilft bei Ängsten.
+die Gesprächstherapie|die Gesprächstherapien|rozhovorová terapie|In der Gesprächstherapie redet man über Probleme.
+die Diagnose|die Diagnosen|diagnóza|Die Diagnose lautet Depression.
+das Symptom|die Symptome|příznak|Schlaflosigkeit ist ein typisches Symptom.
+die Störung|die Störungen|porucha|Sie leidet an einer Schlafstörung.
+die Erkrankung|die Erkrankungen|onemocnění|Depression ist eine ernste Erkrankung.
+das Antidepressivum|die Antidepressiva|antidepresivum|Er nimmt seit Monaten ein Antidepressivum.
+die Angst|die Ängste|úzkost, strach|Sie hat Angst vor engen Räumen.
+die Phobie|die Phobien|fobie|Er hat eine Phobie vor Spinnen.
+die Höhenangst|-|strach z výšek|Wegen seiner Höhenangst fährt er nicht Seilbahn.
+die Prüfungsangst|-|strach ze zkoušek|Gegen Prüfungsangst gibt es spezielle Kurse.
+die soziale Angst|-|sociální úzkost|Soziale Angst macht Partys zur Qual.
+die Panik|-|panika|Er geriet in Panik.
+der Stress|-|stres|Ich habe im Moment viel Stress.
+gestresst|-|vystresovaný|Sie ist ständig gestresst.
+der Stressabbau|-|odbourávání stresu|Sport hilft beim Stressabbau.
+die Überforderung|-|přetížení|Überforderung kann krank machen.
+die Erschöpfung|-|vyčerpání|Nach Monaten Arbeit kam die Erschöpfung.
+erschöpft|-|vyčerpaný|Ich bin völlig erschöpft.
+ausgebrannt|-|vyhořelý|Er fühlt sich ausgebrannt.
+die Niedergeschlagenheit|-|sklíčenost|Die Niedergeschlagenheit hält seit Wochen an.
+niedergeschlagen|-|sklíčený|Nach der Absage war sie niedergeschlagen.
+die Antriebslosigkeit|-|ztráta motivace|Antriebslosigkeit ist ein Zeichen von Depression.
+die Hoffnungslosigkeit|-|beznaděj|Er beschrieb ein Gefühl der Hoffnungslosigkeit.
+die Suizidgedanken|-|sebevražedné myšlenky|Bei Suizidgedanken sollte man sofort Hilfe suchen.
+die Krisenhotline|die Krisenhotlines|krizová linka|Die Krisenhotline ist rund um die Uhr erreichbar.
+die Seelsorge|-|duchovní péče, linka důvěry|Die Telefonseelsorge hilft anonym.
+die Emotion|die Emotionen|emoce|Er kann seine Emotionen schlecht zeigen.
+emotional|emotionaler, am emotionalsten|emocionální|Das Gespräch war sehr emotional.
+das Gefühl|die Gefühle|pocit|Sie spricht offen über ihre Gefühle.
+die Gefühlslage|-|citové rozpoložení|Seine Gefühlslage ist schwer einzuschätzen.
+die Laune|die Launen|nálada|Er hat heute schlechte Laune.
+die Stimmung|die Stimmungen|nálada|Die Stimmung im Team ist gedrückt.
+die Wut|-|vztek|Er konnte seine Wut kaum kontrollieren.
+der Ärger|-|zlost|Sie schluckt ihren Ärger herunter.
+die Frustration|die Frustrationen|frustrace|Die Frustration im Job wächst.
+frustriert|-|frustrovaný|Viele Lehrer sind frustriert.
+die Eifersucht|-|žárlivost|Eifersucht zerstört Beziehungen.
+eifersüchtig|eifersüchtiger, am eifersüchtigsten|žárlivý|Er ist sehr eifersüchtig.
+die Trauer|-|smutek, zármutek|Die Trauer um ihre Mutter war groß.
+trauern|trauerte, hat getrauert|truchlit|Er trauert um seinen Freund.
+die Trauerarbeit|-|zpracování zármutku|Trauerarbeit braucht Zeit.
+der Verlust|die Verluste|ztráta|Der Verlust hat sie tief getroffen.
+die Freude|die Freuden|radost|Ihre Freude war ansteckend.
+die Begeisterung|-|nadšení|Mit Begeisterung erzählt er von der Reise.
+die Dankbarkeit|-|vděčnost|Dankbarkeit macht glücklich.
+die Hoffnung|die Hoffnungen|naděje|Die Hoffnung stirbt zuletzt.
+die Sehnsucht|die Sehnsüchte|touha, stesk|Sie hat Sehnsucht nach ihrer Heimat.
+die Zuneigung|-|náklonnost|Er zeigt seine Zuneigung durch kleine Gesten.
+die Abneigung|die Abneigungen|odpor, antipatie|Sie hat eine Abneigung gegen Lügen.
+die Sympathie|die Sympathien|sympatie|Sie hat viel Sympathie für ihn.
+die Antipathie|-|antipatie|Die Antipathie war gegenseitig.
+das Selbstbild|die Selbstbilder|sebeobraz|Ihr Selbstbild ist sehr negativ.
+das Fremdbild|die Fremdbilder|obraz očima druhých|Selbstbild und Fremdbild unterscheiden sich oft.
+die Selbstwahrnehmung|-|sebevnímání|Seine Selbstwahrnehmung ist verzerrt.
+das Selbstvertrauen|-|sebedůvěra|Sport stärkt das Selbstvertrauen.
+selbstsicher|selbstsicherer, am selbstsichersten|sebejistý|Sie tritt sehr selbstsicher auf.
+unsicher|unsicherer, am unsichersten|nejistý|Er wirkt oft unsicher.
+die Minderwertigkeitskomplexe|-|komplexy méněcennosti|Er leidet unter Minderwertigkeitskomplexen.
+der Komplex|die Komplexe|komplex|Wegen seiner Größe hat er einen Komplex.
+schüchtern|schüchterner, am schüchternsten|stydlivý|Das Kind ist sehr schüchtern.
+die Schüchternheit|-|stydlivost|Er versucht, seine Schüchternheit zu überwinden.
+der Charakter|die Charaktere|charakter|Sie hat einen starken Charakter.
+der Charakterzug|die Charakterzüge|povahový rys|Ehrgeiz ist ein typischer Charakterzug von ihm.
+das Temperament|die Temperamente|temperament|Sie hat viel Temperament.
+die Veranlagung|die Veranlagungen|vloha, sklon|Das ist eine genetische Veranlagung.
+angeboren|-|vrozený|Ist Intelligenz angeboren?
+erlernt|-|naučený|Hilflosigkeit kann erlernt sein.
+die Gewohnheit|die Gewohnheiten|zvyk|Alte Gewohnheiten sind schwer zu ändern.
+das Verhaltensmuster|die Verhaltensmuster|vzorec chování|Wir wiederholen oft alte Verhaltensmuster.
+die Verhaltensänderung|die Verhaltensänderungen|změna chování|Eine Verhaltensänderung braucht Zeit.
+die Konditionierung|-|podmiňování|Die Konditionierung wurde an Hunden erforscht.
+die Belohnung|die Belohnungen|odměna|Belohnung wirkt besser als Strafe.
+die Bestrafung|die Bestrafungen|potrestání|Bestrafung ändert das Verhalten oft nicht.
+die Entwicklungspsychologie|-|vývojová psychologie|Die Entwicklungspsychologie untersucht Kinder.
+die Pubertät|-|puberta|In der Pubertät ändert sich viel.
+die Midlife-Crisis|-|krize středního věku|Mit 45 hatte er eine Midlife-Crisis.
+die Identitätskrise|die Identitätskrisen|krize identity|Nach dem Umzug hatte sie eine Identitätskrise.
+das Urvertrauen|-|základní důvěra|Kinder brauchen Urvertrauen.
+die Bezugsperson|die Bezugspersonen|blízká osoba|Die Mutter ist die wichtigste Bezugsperson.
+die Geborgenheit|-|pocit bezpečí|Kinder brauchen Geborgenheit.
+die Vernachlässigung|-|zanedbávání|Vernachlässigung prägt Kinder ein Leben lang.
+die Gehirnwäsche|-|vymývání mozku|Die Sekte betreibt Gehirnwäsche.
+die Manipulation|die Manipulationen|manipulace|Er erkannte die Manipulation nicht.
+der Narzisst|die Narzissten|narcis|Ihr Ex-Freund war ein Narzisst.
+narzisstisch|-|narcistní|Er zeigt narzisstische Züge.
+das Gaslighting|-|gaslighting|Gaslighting ist eine Form psychischer Gewalt.
+die psychische Gewalt|-|psychické násilí|Psychische Gewalt hinterlässt keine sichtbaren Spuren.
+das Mobbing|-|šikana|Mobbing am Arbeitsplatz macht krank.
+die Abhängigkeit|die Abhängigkeiten|závislost|Die Abhängigkeit vom Handy ist ein Problem.
+süchtig|süchtiger, am süchtigsten|závislý|Er ist spielsüchtig.
+der Entzug|-|odvykání|Der Entzug war sehr schwer.
+die Selbsthilfegruppe|die Selbsthilfegruppen|svépomocná skupina|Sie geht zu einer Selbsthilfegruppe.
+die Achtsamkeitsübung|die Achtsamkeitsübungen|cvičení všímavosti|Achtsamkeitsübungen helfen gegen Stress.
+die Meditation|die Meditationen|meditace|Meditation beruhigt den Geist.
+die Entspannung|-|uvolnění|Zur Entspannung höre ich Musik.
+die Atemübung|die Atemübungen|dechové cvičení|Atemübungen helfen bei Panik.
+die Work-Life-Balance|-|rovnováha práce a života|Eine gute Work-Life-Balance ist wichtig.
+die Kognition|-|kognice|Schlaf ist wichtig für die Kognition.
+kognitiv|-|kognitivní|Kognitive Fähigkeiten lassen im Alter nach.
+das Gedächtnis|die Gedächtnisse|paměť|Er hat ein gutes Gedächtnis.
+die Konzentration|-|soustředění|Die Konzentration lässt nach.
+die Aufmerksamkeit|-|pozornost|Kinder brauchen Aufmerksamkeit.
+das ADHS|-|ADHD|Bei dem Jungen wurde ADHS festgestellt.
+die Intelligenz|-|inteligence|Intelligenz lässt sich messen.
+die emotionale Intelligenz|-|emoční inteligence|Führungskräfte brauchen emotionale Intelligenz.
+die Intuition|-|intuice|Vertrau deiner Intuition!
+das Bauchgefühl|-|intuice, vnitřní hlas|Mein Bauchgefühl sagt Nein.
+der Instinkt|die Instinkte|instinkt|Sie folgte ihrem Instinkt.
+der Trieb|die Triebe|pud|Freud sprach viel über Triebe.
+der Abwehrmechanismus|die Abwehrmechanismen|obranný mechanismus|Verdrängung ist ein Abwehrmechanismus.
+die Projektion|die Projektionen|projekce|Seine Kritik ist eine Projektion.
+die Verdrängung|-|vytěsnění|Verdrängung hilft nur kurzfristig.
+der Zwang|die Zwänge|nutkání|Er hat den Zwang, ständig die Hände zu waschen.
+die Wahnvorstellung|die Wahnvorstellungen|blud|Der Patient leidet unter Wahnvorstellungen.
+die Halluzination|die Halluzinationen|halucinace|Fieber kann Halluzinationen auslösen.
+die Schizophrenie|-|schizofrenie|Schizophrenie ist gut behandelbar.
+bipolar|-|bipolární|Bei ihr wurde eine bipolare Störung diagnostiziert.
+das Stigma|die Stigmata|stigma|Psychische Krankheiten sind oft noch ein Stigma.
+die Entstigmatisierung|-|destigmatizace|Die Kampagne dient der Entstigmatisierung.
+die Lebenskrise|die Lebenskrisen|životní krize|In einer Lebenskrise hilft professionelle Beratung.
+die Krisenintervention|-|krizová intervence|Nach dem Unfall gab es eine Krisenintervention.
+die posttraumatische Belastungsstörung|-|posttraumatická stresová porucha|Viele Soldaten leiden an einer posttraumatischen Belastungsstörung.
+die Psychosomatik|-|psychosomatika|Rückenschmerzen können psychosomatisch sein.
+psychosomatisch|-|psychosomatický|Die Beschwerden sind psychosomatisch.
+das Wohlbefinden|-|pohoda|Bewegung steigert das Wohlbefinden.
+`);
+X('slovesa-b2', `
+abbauen|baute ab, hat abgebaut|odbourat, snížit|Die Firma will Stellen abbauen.
+abgrenzen|grenzte ab, hat abgegrenzt|vymezit|Man muss die Begriffe klar abgrenzen.
+ablehnen|lehnte ab, hat abgelehnt|odmítnout|Der Antrag wurde abgelehnt.
+ableiten|leitete ab, hat abgeleitet|odvodit|Daraus lässt sich eine Regel ableiten.
+abschätzen|schätzte ab, hat abgeschätzt|odhadnout|Die Folgen sind schwer abzuschätzen.
+absehen von|sah ab, hat abgesehen|upustit od|Wir sehen von einer Anzeige ab.
+abweichen|wich ab, ist abgewichen|odchylovat se|Das Ergebnis weicht stark ab.
+anerkennen|erkannte an, hat anerkannt|uznat|Er hat seinen Fehler anerkannt.
+angehen|ging an, hat angegangen|řešit, pustit se do|Wir müssen das Problem endlich angehen.
+anknüpfen an|knüpfte an, hat angeknüpft|navázat na|Ich möchte an das letzte Gespräch anknüpfen.
+annehmen|nahm an, hat angenommen|předpokládat, přijmout|Ich nehme an, dass er recht hat.
+anordnen|ordnete an, hat angeordnet|nařídit|Der Arzt hat Bettruhe angeordnet.
+anregen|regte an, hat angeregt|podnítit|Der Film regt zum Nachdenken an.
+ansprechen|sprach an, hat angesprochen|zmínit, oslovit|Sie hat das Problem offen angesprochen.
+aufdecken|deckte auf, hat aufgedeckt|odhalit|Journalisten haben den Skandal aufgedeckt.
+aufgreifen|griff auf, hat aufgegriffen|ujmout se (tématu)|Die Zeitung hat das Thema aufgegriffen.
+aufheben|hob auf, hat aufgehoben|zrušit|Das Verbot wurde aufgehoben.
+aufrechterhalten|erhielt aufrecht, hat aufrechterhalten|udržovat|Der Betrieb muss aufrechterhalten werden.
+aufwerfen|warf auf, hat aufgeworfen|vznést (otázku)|Der Bericht wirft viele Fragen auf.
+ausblenden|blendete aus, hat ausgeblendet|vytěsnit, ignorovat|Er blendet die Risiken einfach aus.
+ausgleichen|glich aus, hat ausgeglichen|vyrovnat|Wir müssen den Verlust ausgleichen.
+ausloten|lotete aus, hat ausgelotet|prozkoumat (možnosti)|Wir loten die Möglichkeiten aus.
+ausschließen|schloss aus, hat ausgeschlossen|vyloučit|Ein Fehler ist nicht auszuschließen.
+äußern|äußerte, hat geäußert|vyjádřit|Er äußerte seine Bedenken.
+bearbeiten|bearbeitete, hat bearbeitet|zpracovat, vyřídit|Ihr Antrag wird bearbeitet.
+bedingen|bedingte, hat bedingt|podmiňovat|Die Probleme sind durch die Krise bedingt.
+befolgen|befolgte, hat befolgt|dodržovat|Bitte befolgen Sie die Anweisungen.
+befürworten|befürwortete, hat befürwortet|podporovat, schvalovat|Die Mehrheit befürwortet das Gesetz.
+begründen|begründete, hat begründet|zdůvodnit|Bitte begründen Sie Ihre Meinung.
+behaupten|behauptete, hat behauptet|tvrdit|Er behauptet, nichts gewusst zu haben.
+beheben|behob, hat behoben|odstranit (závadu)|Der Fehler wurde behoben.
+beimessen|maß bei, hat beigemessen|přikládat (význam)|Man sollte dem keine Bedeutung beimessen.
+beitreten|trat bei, ist beigetreten|vstoupit (do organizace)|Tschechien trat 2004 der EU bei.
+belegen|belegte, hat belegt|doložit|Die Studie belegt den Zusammenhang.
+bemerken|bemerkte, hat bemerkt|poznamenat, všimnout si|Sie bemerkte, dass etwas fehlte.
+benachteiligen|benachteiligte, hat benachteiligt|znevýhodnit|Frauen werden oft benachteiligt.
+berücksichtigen|berücksichtigte, hat berücksichtigt|zohlednit|Wir berücksichtigen Ihre Wünsche.
+beruhen auf|beruhte, hat beruht|zakládat se na|Der Film beruht auf einer wahren Geschichte.
+beschränken|beschränkte, hat beschränkt|omezit|Die Teilnehmerzahl ist beschränkt.
+besagen|besagte, hat besagt|říkat, znamenat|Die Regel besagt, dass man pünktlich sein muss.
+bestätigen|bestätigte, hat bestätigt|potvrdit|Die Polizei bestätigte den Unfall.
+bestreiten|bestritt, hat bestritten|popírat|Er bestreitet die Vorwürfe.
+betonen|betonte, hat betont|zdůraznit|Sie betonte die Bedeutung der Bildung.
+beurteilen|beurteilte, hat beurteilt|posoudit|Das kann ich nicht beurteilen.
+bevorzugen|bevorzugte, hat bevorzugt|upřednostňovat|Ich bevorzuge Tee.
+bewältigen|bewältigte, hat bewältigt|zvládnout|Wir haben die Krise bewältigt.
+bewerten|bewertete, hat bewertet|hodnotit|Die Arbeit wird nach Kriterien bewertet.
+bezweifeln|bezweifelte, hat bezweifelt|pochybovat|Ich bezweifle, dass das stimmt.
+darlegen|legte dar, hat dargelegt|vyložit, objasnit|Er hat seine Gründe ausführlich dargelegt.
+eingehen auf|ging ein, ist eingegangen|reagovat na, zabývat se|Sie ist auf meine Frage nicht eingegangen.
+eingreifen|griff ein, hat eingegriffen|zasáhnout|Die Polizei musste eingreifen.
+einhalten|hielt ein, hat eingehalten|dodržet|Wir müssen die Frist einhalten.
+einräumen|räumte ein, hat eingeräumt|připustit|Er räumte ein, einen Fehler gemacht zu haben.
+einschränken|schränkte ein, hat eingeschränkt|omezit|Die Freiheit wurde eingeschränkt.
+einsetzen|setzte ein, hat eingesetzt|nasadit|Die Firma setzt neue Technik ein.
+einwenden|wandte ein, hat eingewandt|namítnout|Er wandte ein, dass es zu teuer sei.
+entfallen|entfiel, ist entfallen|odpadnout|Die Gebühr entfällt.
+entgehen|entging, ist entgangen|uniknout|Mir ist nichts entgangen.
+entlasten|entlastete, hat entlastet|odlehčit|Die Reform soll die Familien entlasten.
+entsprechen|entsprach, hat entsprochen|odpovídat|Das entspricht nicht der Wahrheit.
+erarbeiten|erarbeitete, hat erarbeitet|vypracovat|Das Team hat ein Konzept erarbeitet.
+erfassen|erfasste, hat erfasst|zachytit, pochopit|Die Daten werden elektronisch erfasst.
+erheben|erhob, hat erhoben|vybírat, vznést|Die Stadt erhebt eine neue Steuer.
+erkennen|erkannte, hat erkannt|rozpoznat|Er hat das Problem rechtzeitig erkannt.
+erlangen|erlangte, hat erlangt|získat|Sie erlangte große Bekanntheit.
+ermitteln|ermittelte, hat ermittelt|zjistit|Die Ursache wurde noch nicht ermittelt.
+erörtern|erörterte, hat erörtert|projednat|Wir erörtern das Thema morgen.
+erscheinen|erschien, ist erschienen|vyjít, zdát se|Das Buch erscheint im Mai.
+erweisen sich als|erwies sich, hat sich erwiesen|ukázat se jako|Die Idee erwies sich als falsch.
+erzielen|erzielte, hat erzielt|dosáhnout|Wir haben gute Ergebnisse erzielt.
+festlegen|legte fest, hat festgelegt|stanovit|Der Termin wurde festgelegt.
+feststellen|stellte fest, hat festgestellt|zjistit, konstatovat|Der Arzt stellte eine Entzündung fest.
+folgern|folgerte, hat gefolgert|vyvodit|Daraus folgere ich, dass er lügt.
+gelten als|galt, hat gegolten|platit za|Er gilt als bester Spieler.
+gestalten|gestaltete, hat gestaltet|utvářet|Wir gestalten die Zukunft mit.
+gewähren|gewährte, hat gewährt|poskytnout|Die Bank gewährt einen Kredit.
+hervorheben|hob hervor, hat hervorgehoben|vyzdvihnout|Sie hob seine Verdienste hervor.
+hindeuten auf|deutete hin, hat hingedeutet|naznačovat|Alles deutet auf einen Unfall hin.
+hinweisen auf|wies hin, hat hingewiesen|upozornit na|Ich weise darauf hin, dass Rauchen verboten ist.
+infrage stellen|stellte, hat gestellt|zpochybnit|Er stellt alles infrage.
+klarstellen|stellte klar, hat klargestellt|vyjasnit|Ich möchte etwas klarstellen.
+leisten|leistete, hat geleistet|vykonat, dovolit si|Das kann ich mir nicht leisten.
+mitwirken|wirkte mit, hat mitgewirkt|podílet se|Viele haben an dem Projekt mitgewirkt.
+nachgehen|ging nach, ist nachgegangen|sledovat, prověřit|Die Polizei geht jedem Hinweis nach.
+nachweisen|wies nach, hat nachgewiesen|prokázat|Man konnte ihm nichts nachweisen.
+nahelegen|legte nahe, hat nahegelegt|doporučit, naznačit|Man legte ihm den Rücktritt nahe.
+offenlegen|legte offen, hat offengelegt|zveřejnit|Die Firma muss ihre Zahlen offenlegen.
+plädieren für|plädierte, hat plädiert|přimlouvat se za|Sie plädiert für mehr Klimaschutz.
+prägen|prägte, hat geprägt|formovat|Die Kindheit prägt den Menschen.
+regeln|regelte, hat geregelt|upravit, vyřídit|Das Gesetz regelt die Details.
+resultieren aus|resultierte, hat resultiert|vyplývat z|Die Probleme resultieren aus der Krise.
+schildern|schilderte, hat geschildert|vylíčit|Er schilderte den Unfall genau.
+schlussfolgern|schlussfolgerte, hat geschlussfolgert|vyvodit závěr|Was können wir daraus schlussfolgern?
+sich abzeichnen|zeichnete sich ab, hat sich abgezeichnet|rýsovat se|Eine Lösung zeichnet sich ab.
+sich aneignen|eignete sich an, hat sich angeeignet|osvojit si|Sie hat sich viel Wissen angeeignet.
+sich auseinandersetzen mit|setzte sich auseinander, hat sich auseinandergesetzt|zabývat se|Wir müssen uns mit dem Thema auseinandersetzen.
+sich beschränken auf|beschränkte sich, hat sich beschränkt|omezit se na|Ich beschränke mich auf das Wichtigste.
+sich beziehen auf|bezog sich, hat sich bezogen|vztahovat se k|Worauf beziehen Sie sich?
+sich einigen auf|einigte sich, hat sich geeinigt|dohodnout se na|Wir haben uns auf einen Kompromiss geeinigt.
+sich einsetzen für|setzte sich ein, hat sich eingesetzt|zasazovat se o|Sie setzt sich für Kinder ein.
+sich entwickeln|entwickelte sich, hat sich entwickelt|vyvíjet se|Die Stadt hat sich stark entwickelt.
+sich niederschlagen in|schlug sich nieder, hat sich niedergeschlagen|projevit se v|Die Krise schlägt sich in den Zahlen nieder.
+sich verlassen auf|verließ sich, hat sich verlassen|spolehnout se na|Du kannst dich auf mich verlassen.
+sich vergewissern|vergewisserte sich, hat sich vergewissert|ujistit se|Sie vergewisserte sich, dass die Tür zu war.
+sich weigern|weigerte sich, hat sich geweigert|zdráhat se, odmítnout|Er weigert sich zu zahlen.
+stattgeben|gab statt, hat stattgegeben|vyhovět|Das Gericht gab der Klage statt.
+stoßen auf|stieß, ist gestoßen|narazit na|Wir sind auf Widerstand gestoßen.
+übereinstimmen|stimmte überein, hat übereingestimmt|shodovat se|Die Aussagen stimmen nicht überein.
+überprüfen|überprüfte, hat überprüft|přezkoumat|Wir müssen die Zahlen überprüfen.
+überwinden|überwand, hat überwunden|překonat|Sie hat ihre Angst überwunden.
+umgehen mit|ging um, ist umgegangen|zacházet s|Er kann gut mit Kritik umgehen.
+umsetzen|setzte um, hat umgesetzt|realizovat|Der Plan wurde schnell umgesetzt.
+unterbinden|unterband, hat unterbunden|zamezit|Die Polizei hat den Handel unterbunden.
+unterliegen|unterlag, ist unterlegen|podléhat|Die Daten unterliegen dem Datenschutz.
+unternehmen|unternahm, hat unternommen|podniknout|Wir müssen etwas dagegen unternehmen.
+untersagen|untersagte, hat untersagt|zakázat|Das Rauchen ist hier untersagt.
+untersuchen|untersuchte, hat untersucht|zkoumat|Die Studie untersucht die Ursachen.
+veranschaulichen|veranschaulichte, hat veranschaulicht|názorně ukázat|Die Grafik veranschaulicht die Entwicklung.
+verdeutlichen|verdeutlichte, hat verdeutlicht|objasnit|Ein Beispiel verdeutlicht das Problem.
+vereinbaren|vereinbarte, hat vereinbart|dohodnout|Wir haben einen Termin vereinbart.
+verfolgen|verfolgte, hat verfolgt|sledovat|Wir verfolgen ein klares Ziel.
+verlagern|verlagerte, hat verlagert|přesunout|Die Produktion wurde ins Ausland verlagert.
+vermitteln|vermittelte, hat vermittelt|zprostředkovat|Er vermittelt zwischen den Parteien.
+vermuten|vermutete, hat vermutet|domnívat se|Ich vermute, er ist krank.
+verschärfen|verschärfte, hat verschärft|zostřit, zhoršit|Die Krise hat sich verschärft.
+verschieben|verschob, hat verschoben|odložit|Das Treffen wurde verschoben.
+versichern|versicherte, hat versichert|ujistit|Er versicherte mir, dass alles gut sei.
+vertreten|vertrat, hat vertreten|zastávat, zastupovat|Sie vertritt eine klare Meinung.
+verweisen auf|verwies, hat verwiesen|odkázat na|Der Autor verweist auf frühere Studien.
+verzichten auf|verzichtete, hat verzichtet|vzdát se|Er verzichtet auf sein Gehalt.
+vorantreiben|trieb voran, hat vorangetrieben|posouvat vpřed|Die Regierung treibt die Digitalisierung voran.
+vorbeugen|beugte vor, hat vorgebeugt|předcházet|Sport beugt Krankheiten vor.
+vorgehen|ging vor, ist vorgegangen|postupovat|Wie sollen wir vorgehen?
+vorlegen|legte vor, hat vorgelegt|předložit|Bitte legen Sie Ihren Ausweis vor.
+wahren|wahrte, hat gewahrt|zachovat|Er wahrte die Ruhe.
+widerlegen|widerlegte, hat widerlegt|vyvrátit|Die These wurde widerlegt.
+widersprechen|widersprach, hat widersprochen|odporovat|Ich muss Ihnen widersprechen.
+zugestehen|gestand zu, hat zugestanden|přiznat, povolit|Man muss ihm zugestehen, dass er sich bemüht.
+zukommen auf|kam zu, ist zugekommen|čekat (koho co)|Auf uns kommen hohe Kosten zu.
+zusichern|sicherte zu, hat zugesichert|zaručit, slíbit|Man hat uns Unterstützung zugesichert.
+zustimmen|stimmte zu, hat zugestimmt|souhlasit|Ich stimme Ihnen völlig zu.
+zuweisen|wies zu, hat zugewiesen|přidělit|Jedem wurde eine Aufgabe zugewiesen.
+abwägen|wog ab, hat abgewogen|zvážit|Man muss Vor- und Nachteile abwägen.
+aufklären|klärte auf, hat aufgeklärt|objasnit, osvětlit|Der Fall wurde aufgeklärt.
+bestehen auf|bestand, hat bestanden|trvat na|Sie besteht auf einer Entschuldigung.
+`);
