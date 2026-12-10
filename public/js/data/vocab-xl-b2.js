@@ -855,3 +855,279 @@ Schnee von gestern|-|minulost, stará věc|Das ist doch Schnee von gestern.
 etwas auf dem Herzen haben|-|mít něco na srdci|Hast du etwas auf dem Herzen?
 jemandem einen Strich durch die Rechnung machen|-|udělat někomu čáru přes rozpočet|Der Regen hat uns einen Strich durch die Rechnung gemacht.
 `);
+X('klima-energie', `
+der Klimawandel|-|změna klimatu|Der Klimawandel betrifft uns alle.
+die Klimakrise|die Klimakrisen|klimatická krize|Die Klimakrise verlangt schnelles Handeln.
+die Erderwärmung|-|globální oteplování|Die Erderwärmung soll auf 1,5 Grad begrenzt werden.
+die Durchschnittstemperatur|die Durchschnittstemperaturen|průměrná teplota|Die Durchschnittstemperatur steigt weiter.
+der Treibhauseffekt|-|skleníkový efekt|Der Treibhauseffekt wird durch CO₂ verstärkt.
+das Kohlendioxid|-|oxid uhličitý|Autos stoßen viel Kohlendioxid aus.
+das Methan|-|metan|Rinder produzieren große Mengen Methan.
+ausstoßen|stieß aus, hat ausgestoßen|vypouštět|Kohlekraftwerke stoßen viel CO₂ aus.
+der Schadstoff|die Schadstoffe|škodlivina|Der Filter reduziert die Schadstoffe.
+die Luftverschmutzung|-|znečištění ovzduší|Die Luftverschmutzung in Städten ist gefährlich.
+der Feinstaub|-|jemný prach|Der Feinstaub ist an Kreuzungen besonders hoch.
+der Smog|-|smog|Wegen Smog wurden die Schulen geschlossen.
+die Dürre|die Dürren|sucho|Die Dürre hat die Ernte vernichtet.
+die Hitzewelle|die Hitzewellen|vlna veder|Die Hitzewelle dauerte zwei Wochen.
+der Waldbrand|die Waldbrände|lesní požár|Der Waldbrand konnte erst nach Tagen gelöscht werden.
+die Überschwemmung|die Überschwemmungen|záplava|Die Überschwemmung zerstörte viele Häuser.
+der Meeresspiegel|-|hladina moře|Der Meeresspiegel steigt jedes Jahr.
+das Abschmelzen|-|tání|Das Abschmelzen der Gletscher beschleunigt sich.
+der Gletscher|die Gletscher|ledovec|Die Gletscher in den Alpen schrumpfen.
+das Polareis|-|polární led|Das Polareis schmilzt schneller als erwartet.
+der Permafrost|-|permafrost|Wenn der Permafrost taut, wird Methan frei.
+der Kipppunkt|die Kipppunkte|bod zvratu|Forscher warnen vor klimatischen Kipppunkten.
+das Ökosystem|die Ökosysteme|ekosystém|Das Ökosystem im Meer ist bedroht.
+die Artenvielfalt|-|biodiverzita|Die Artenvielfalt nimmt dramatisch ab.
+der Regenwald|die Regenwälder|deštný prales|Der Regenwald ist die Lunge der Erde.
+die Versteppung|-|stepnění|In Südeuropa droht eine Versteppung.
+die Wüstenbildung|-|dezertifikace|Die Wüstenbildung bedroht Millionen Menschen.
+der Klimaflüchtling|die Klimaflüchtlinge|klimatický uprchlík|Es wird immer mehr Klimaflüchtlinge geben.
+die Anpassung|die Anpassungen|přizpůsobení|Die Anpassung an den Klimawandel kostet Milliarden.
+die Klimaanpassung|-|adaptace na změnu klimatu|Städte investieren in Klimaanpassung.
+das Klimaziel|die Klimaziele|klimatický cíl|Deutschland verfehlt seine Klimaziele.
+der Klimagipfel|die Klimagipfel|klimatický summit|Auf dem Klimagipfel wurde lange verhandelt.
+der Klimarat|-|klimatická rada (IPCC)|Der Weltklimarat hat einen neuen Bericht vorgelegt.
+der Klimaforscher|die Klimaforscher|klimatolog|Klimaforscher sind besorgt.
+die Klimapolitik|-|klimatická politika|Die Klimapolitik ist ein Wahlkampfthema.
+klimafreundlich|klimafreundlicher, am klimafreundlichsten|šetrný ke klimatu|Bahnfahren ist klimafreundlicher als Fliegen.
+klimaschädlich|klimaschädlicher, am klimaschädlichsten|škodlivý pro klima|Kurzstreckenflüge sind besonders klimaschädlich.
+klimaneutral|-|klimaticky neutrální|Die Stadt will bis 2035 klimaneutral sein.
+CO₂-neutral|-|uhlíkově neutrální|Das Unternehmen produziert CO₂-neutral.
+die Dekarbonisierung|-|dekarbonizace|Die Dekarbonisierung der Industrie ist teuer.
+der Ausstoß|-|vypouštění, emise|Der Ausstoß von Treibhausgasen muss sinken.
+die Senke|die Senken|propad (uhlíku)|Wälder sind wichtige CO₂-Senken.
+die erneuerbaren Energien|-|obnovitelné zdroje energie|Der Anteil der erneuerbaren Energien wächst.
+die Windenergie|-|větrná energie|Norddeutschland setzt auf Windenergie.
+der Windpark|die Windparks|větrná farma|Vor der Küste entsteht ein neuer Windpark.
+der Offshore-Windpark|die Offshore-Windparks|mořská větrná farma|Offshore-Windparks liefern viel Strom.
+die Solaranlage|die Solaranlagen|solární elektrárna|Wir haben eine Solaranlage auf dem Dach.
+das Solarmodul|die Solarmodule|solární panel|Die Solarmodule kommen meist aus China.
+die Bioenergie|-|bioenergie|Bioenergie wird aus Pflanzen gewonnen.
+das Biogas|-|bioplyn|Der Bauer produziert Biogas aus Gülle.
+die Geothermie|-|geotermální energie|In Island nutzt man viel Geothermie.
+das Wasserkraftwerk|die Wasserkraftwerke|vodní elektrárna|Das Wasserkraftwerk liegt an der Donau.
+das Kohlekraftwerk|die Kohlekraftwerke|uhelná elektrárna|Das letzte Kohlekraftwerk soll 2038 schließen.
+das Atomkraftwerk|die Atomkraftwerke|jaderná elektrárna|Tschechien baut neue Atomkraftwerke.
+der Atommüll|-|jaderný odpad|Wohin mit dem Atommüll?
+das Endlager|die Endlager|úložiště (jaderného odpadu)|Ein Endlager wird seit Jahrzehnten gesucht.
+die Braunkohle|-|hnědé uhlí|Braunkohle ist besonders klimaschädlich.
+der Tagebau|die Tagebaue|povrchový důl|Für den Tagebau mussten Dörfer weichen.
+das Erdöl|-|ropa|Der Preis für Erdöl ist gestiegen.
+die Pipeline|die Pipelines|plynovod, ropovod|Die Pipeline führt durch die Ostsee.
+das Flüssiggas|-|zkapalněný plyn (LNG)|Deutschland importiert jetzt Flüssiggas.
+der Wasserstoff|-|vodík|Grüner Wasserstoff gilt als Hoffnungsträger.
+die Brennstoffzelle|die Brennstoffzellen|palivový článek|Der Bus fährt mit einer Brennstoffzelle.
+der Speicher|die Speicher|úložiště (energie)|Für Solarstrom braucht man gute Speicher.
+der Stromspeicher|die Stromspeicher|bateriové úložiště|Der Stromspeicher im Keller speichert Solarstrom.
+die Versorgungssicherheit|-|bezpečnost dodávek|Die Versorgungssicherheit hat Vorrang.
+der Stromausfall|die Stromausfälle|výpadek proudu|Nach dem Sturm gab es einen Stromausfall.
+die Stromleitung|die Stromleitungen|elektrické vedení|Neue Stromleitungen sollen den Windstrom transportieren.
+der Netzausbau|-|rozšiřování sítě|Der Netzausbau kommt nur langsam voran.
+die Energiekrise|die Energiekrisen|energetická krize|In der Energiekrise stiegen die Preise stark.
+die Energiepreise|-|ceny energií|Die Energiepreise belasten viele Familien.
+die Strompreisbremse|-|zastropování cen elektřiny|Die Strompreisbremse entlastet die Haushalte.
+die Abhängigkeit|die Abhängigkeiten|závislost|Die Abhängigkeit von russischem Gas war ein Fehler.
+die Energieunabhängigkeit|-|energetická nezávislost|Ziel ist mehr Energieunabhängigkeit.
+die Wärmepumpe|die Wärmepumpen|tepelné čerpadlo|Wir haben die Ölheizung durch eine Wärmepumpe ersetzt.
+die Ölheizung|die Ölheizungen|olejové topení|Neue Ölheizungen sind bald verboten.
+die Fernwärme|-|dálkové vytápění|Unsere Wohnung wird mit Fernwärme beheizt.
+das Heizungsgesetz|-|zákon o vytápění|Das Heizungsgesetz sorgte für viel Streit.
+die energetische Sanierung|-|energetická renovace|Die energetische Sanierung wird staatlich gefördert.
+das Passivhaus|die Passivhäuser|pasivní dům|Ein Passivhaus braucht kaum Heizenergie.
+der Energieausweis|die Energieausweise|energetický štítek budovy|Beim Verkauf muss ein Energieausweis vorliegen.
+das Elektroauto|die Elektroautos|elektromobil|Elektroautos werden immer billiger.
+die Reichweite|die Reichweiten|dojezd|Die Reichweite des Autos beträgt 400 Kilometer.
+der Verbrenner|die Verbrenner|auto se spalovacím motorem|Ab 2035 dürfen keine neuen Verbrenner verkauft werden.
+das Tempolimit|die Tempolimits|rychlostní limit|Ein Tempolimit würde CO₂ sparen.
+der Nahverkehr|-|městská hromadná doprava|Der Nahverkehr soll ausgebaut werden.
+das Lastenrad|die Lastenräder|nákladní kolo|Mit dem Lastenrad bringe ich die Kinder zur Kita.
+der Flugverkehr|-|letecká doprava|Der Flugverkehr verursacht viele Emissionen.
+die Flugscham|-|stud za létání|Aus Flugscham fährt sie mit dem Zug.
+der ökologische Fußabdruck|-|ekologická stopa|Jeder kann seinen ökologischen Fußabdruck verkleinern.
+der Verzicht auf|-|zřeknutí se čeho|Der Verzicht auf Fleisch schont das Klima.
+regional|-|regionální|Ich kaufe möglichst regional ein.
+saisonal|-|sezónní|Saisonales Obst hat eine bessere Klimabilanz.
+die Klimabilanz|die Klimabilanzen|klimatická bilance|Die Klimabilanz von Rindfleisch ist schlecht.
+die Ressource|die Ressourcen|zdroj|Wir verbrauchen zu viele Ressourcen.
+ressourcenschonend|-|šetrný ke zdrojům|Die Firma produziert ressourcenschonend.
+die Kreislaufwirtschaft|-|oběhové hospodářství|Die Kreislaufwirtschaft vermeidet Abfall.
+wiederverwerten|verwertete wieder, hat wiederverwertet|recyklovat|Altes Glas wird wiederverwertet.
+der Müll|-|odpad|Wir produzieren zu viel Müll.
+die Mülltrennung|-|třídění odpadu|In Deutschland ist Mülltrennung Pflicht.
+das Plastik|-|plast|Plastik im Meer ist ein großes Problem.
+das Mikroplastik|-|mikroplasty|Mikroplastik findet man sogar im Trinkwasser.
+die Einwegflasche|die Einwegflaschen|jednorázová lahev|Einwegflaschen sind schlecht für die Umwelt.
+das Pfand|-|záloha (na lahve)|Auf die Flasche gibt es 25 Cent Pfand.
+der Umweltschutz|-|ochrana životního prostředí|Umweltschutz beginnt im Alltag.
+der Naturschutz|-|ochrana přírody|Das Gebiet steht unter Naturschutz.
+das Naturschutzgebiet|die Naturschutzgebiete|chráněná oblast|Im Naturschutzgebiet ist Zelten verboten.
+die Aufforstung|die Aufforstungen|zalesňování|Die Aufforstung soll CO₂ binden.
+das Waldsterben|-|odumírání lesů|Das Waldsterben hat durch die Dürre zugenommen.
+der Borkenkäfer|die Borkenkäfer|kůrovec|Der Borkenkäfer hat ganze Wälder zerstört.
+die Landwirtschaft|-|zemědělství|Die Landwirtschaft muss klimafreundlicher werden.
+der Dünger|die Dünger|hnojivo|Zu viel Dünger belastet das Grundwasser.
+das Grundwasser|-|podzemní voda|Der Grundwasserspiegel sinkt.
+die Wasserversorgung|-|zásobování vodou|Die Wasserversorgung wird in Zukunft schwieriger.
+die Bodenversiegelung|-|zastavování půdy|Bodenversiegelung verstärkt Hochwasser.
+die Schwammstadt|die Schwammstädte|houbové město|Die Schwammstadt speichert Regenwasser.
+die Begrünung|-|ozelenění|Die Begrünung von Dächern kühlt die Stadt.
+die Hitzeinsel|die Hitzeinseln|tepelný ostrov|Innenstädte sind im Sommer Hitzeinseln.
+der Klimastreik|die Klimastreiks|klimatická stávka|Tausende Schüler nahmen am Klimastreik teil.
+demonstrieren|demonstrierte, hat demonstriert|demonstrovat|Junge Menschen demonstrieren für mehr Klimaschutz.
+die Klimagerechtigkeit|-|klimatická spravedlnost|Klimagerechtigkeit bedeutet, dass Verursacher zahlen.
+der Verursacher|die Verursacher|původce|Die Industrieländer sind die Hauptverursacher.
+die Klimafinanzierung|-|klimatické financování|Arme Länder fordern mehr Klimafinanzierung.
+der Grenzwert|die Grenzwerte|limitní hodnota|Die Grenzwerte für Stickoxide wurden überschritten.
+das Stickoxid|die Stickoxide|oxid dusíku|Dieselautos stoßen viel Stickoxid aus.
+die Umweltzone|die Umweltzonen|nízkoemisní zóna|In die Umweltzone dürfen nur Autos mit Plakette.
+die Ökobilanz|die Ökobilanzen|ekologická bilance|Die Ökobilanz des Produkts ist gut.
+das Greenwashing|-|greenwashing|Viele Werbeversprechen sind reines Greenwashing.
+umweltbewusst|umweltbewusster, am umweltbewusstesten|ekologicky uvědomělý|Sie lebt sehr umweltbewusst.
+der Energiesparmodus|-|úsporný režim|Der Laptop läuft im Energiesparmodus.
+die Energiesparlampe|die Energiesparlampen|úsporná žárovka|Energiesparlampen wurden durch LEDs ersetzt.
+der Standby-Modus|-|pohotovostní režim|Geräte im Standby-Modus verbrauchen Strom.
+abschalten|schaltete ab, hat abgeschaltet|vypnout, odstavit|Das Atomkraftwerk wurde abgeschaltet.
+der Ökostrom|-|zelená elektřina|Wir beziehen Ökostrom von den Stadtwerken.
+das Balkonkraftwerk|die Balkonkraftwerke|balkonová elektrárna|Mit dem Balkonkraftwerk spare ich Stromkosten.
+einspeisen|speiste ein, hat eingespeist|dodávat do sítě|Überschüssigen Strom speisen wir ins Netz ein.
+die Einspeisevergütung|-|výkupní cena|Die Einspeisevergütung ist gesunken.
+die Wetterextreme|-|extrémní počasí|Wetterextreme nehmen weltweit zu.
+der Starkregen|-|přívalový déšť|Nach dem Starkregen standen Keller unter Wasser.
+die Kohle|-|uhlí|Polen produziert noch viel Strom aus Kohle.
+das Kraftwerk|die Kraftwerke|elektrárna|Das Kraftwerk versorgt die ganze Region.
+der Sturm|die Stürme|bouře|Der Sturm hat viele Bäume umgeworfen.
+die Ernte|die Ernten|sklizeň|Wegen der Trockenheit fiel die Ernte schlecht aus.
+die Trockenheit|-|sucho|Die Trockenheit macht den Bauern zu schaffen.
+der Klimaschützer|die Klimaschützer|ochránce klimatu|Klimaschützer kritisieren das neue Gesetz.
+die Erwärmung|-|oteplení|Die Erwärmung der Ozeane ist messbar.
+der Ozean|die Ozeane|oceán|Die Ozeane nehmen viel CO₂ auf.
+die Versauerung|-|okyselování|Die Versauerung der Meere bedroht Korallen.
+das Korallenriff|die Korallenriffe|korálový útes|Viele Korallenriffe sterben ab.
+`);
+X('kultura', `
+die Kultur|die Kulturen|kultura|Jede Kultur hat ihre eigenen Feste.
+kulturell|-|kulturní|Berlin bietet ein reiches kulturelles Leben.
+die Hochkultur|-|vysoká kultura|Oper gilt als Hochkultur.
+die Popkultur|-|popkultura|Superhelden sind ein Teil der Popkultur.
+die Subkultur|die Subkulturen|subkultura|Punk war eine wichtige Subkultur.
+die Kulturpolitik|-|kulturní politika|Die Kulturpolitik ist Sache der Länder.
+die Kulturförderung|-|podpora kultury|Ohne Kulturförderung müssten viele Theater schließen.
+der Kulturbetrieb|-|kulturní provoz|Der Kulturbetrieb litt stark unter der Pandemie.
+die Kultureinrichtung|die Kultureinrichtungen|kulturní instituce|Die Stadt hat viele Kultureinrichtungen.
+das Kulturzentrum|die Kulturzentren|kulturní centrum|Im Kulturzentrum gibt es heute ein Konzert.
+die Kulturhauptstadt|die Kulturhauptstädte|hlavní město kultury|Chemnitz war Europäische Kulturhauptstadt 2025.
+das Museum|die Museen|muzeum|Das Museum ist montags geschlossen.
+der Museumsbesuch|die Museumsbesuche|návštěva muzea|Ein Museumsbesuch lohnt sich auch für Kinder.
+die Sammlung|die Sammlungen|sbírka|Die Sammlung umfasst über 3000 Werke.
+die Dauerausstellung|die Dauerausstellungen|stálá expozice|Die Dauerausstellung zeigt Kunst aus dem Mittelalter.
+die Sonderausstellung|die Sonderausstellungen|speciální výstava|Die Sonderausstellung läuft bis März.
+das Exponat|die Exponate|exponát|Die Exponate dürfen nicht berührt werden.
+die Führung|die Führungen|prohlídka s průvodcem|Die Führung beginnt um 14 Uhr.
+der Audioguide|die Audioguides|audioprůvodce|Den Audioguide gibt es auch auf Tschechisch.
+das Theater|die Theater|divadlo|Wir gehen heute Abend ins Theater.
+das Schauspielhaus|die Schauspielhäuser|činohra (budova)|Das Schauspielhaus wurde renoviert.
+das Ensemble|die Ensembles|soubor|Das Ensemble spielt seit 20 Jahren zusammen.
+die Probe|die Proben|zkouška|Die Schauspieler sind seit Wochen bei den Proben.
+proben|probte, hat geprobt|zkoušet (hru)|Das Orchester probt jeden Dienstag.
+das Bühnenbild|die Bühnenbilder|scéna|Das Bühnenbild war sehr modern.
+das Kostüm|die Kostüme|kostým|Die Kostüme wurden extra angefertigt.
+der Vorhang|die Vorhänge|opona|Der Vorhang fällt, das Publikum klatscht.
+die Pause|die Pausen|přestávka|In der Pause trinken wir ein Glas Sekt.
+die Spielzeit|die Spielzeiten|sezóna (divadelní)|Die neue Spielzeit beginnt im September.
+der Spielplan|die Spielpläne|program, repertoár|Was steht diesen Monat auf dem Spielplan?
+das Abonnement|die Abonnements|předplatné|Wir haben ein Abonnement für die Oper.
+die Eintrittskarte|die Eintrittskarten|vstupenka|Die Eintrittskarten sind online erhältlich.
+der Vorverkauf|-|předprodej|Der Vorverkauf beginnt nächste Woche.
+die Abendkasse|die Abendkassen|pokladna před představením|Restkarten gibt es an der Abendkasse.
+die Vorstellung|die Vorstellungen|představení|Die Vorstellung dauert drei Stunden.
+die Uraufführung|die Uraufführungen|světová premiéra|Die Uraufführung fand 1791 in Wien statt.
+das Ballett|die Ballette|balet|Das Ballett tanzt heute den Nussknacker.
+der Tänzer|die Tänzer|tanečník|Die Tänzer trainieren täglich sechs Stunden.
+die Choreografie|die Choreografien|choreografie|Die Choreografie war atemberaubend.
+das Kabarett|die Kabaretts|kabaret|Im Kabarett wird über Politik gelacht.
+das Konzert|die Konzerte|koncert|Das Konzert war ausverkauft.
+der Konzertsaal|die Konzertsäle|koncertní sál|Die Elbphilharmonie ist ein berühmter Konzertsaal.
+die Sinfonie|die Sinfonien|symfonie|Beethoven schrieb neun Sinfonien.
+das Streichquartett|die Streichquartette|smyčcový kvartet|Das Streichquartett spielt Mozart.
+der Solist|die Solisten|sólista|Die Solistin bekam stehende Ovationen.
+der Chor|die Chöre|sbor|Sie singt im Kirchenchor.
+die Arie|die Arien|árie|Die Sopranistin sang eine berühmte Arie.
+die Operette|die Operetten|opereta|Wien ist die Stadt der Operette.
+die Klassik|-|klasická hudba|Er hört gern Klassik zum Entspannen.
+das Festival|die Festivals|festival|Im Sommer gibt es viele Musikfestivals.
+die Festspiele|-|slavnosti, festival|Die Salzburger Festspiele sind weltberühmt.
+das Kino|die Kinos|kino|Das Programmkino zeigt Filme im Original.
+der Dokumentarfilm|die Dokumentarfilme|dokumentární film|Der Dokumentarfilm zeigt das Leben in Grönland.
+der Spielfilm|die Spielfilme|hraný film|Der Spielfilm basiert auf einem Roman.
+die Verfilmung|die Verfilmungen|filmové zpracování|Die Verfilmung ist besser als das Buch.
+das Drehbuch|die Drehbücher|scénář|Sie schreibt gerade an einem Drehbuch.
+die Filmmusik|-|filmová hudba|Die Filmmusik wurde mit einem Oscar ausgezeichnet.
+die Auszeichnung|die Auszeichnungen|ocenění|Der Film erhielt mehrere Auszeichnungen.
+der Preisträger|die Preisträger|laureát|Die Preisträgerin bedankte sich bei ihrem Team.
+nominiert|-|nominovaný|Der Schauspieler ist für den Oscar nominiert.
+die Berlinale|-|Berlinale|Auf der Berlinale laufen Filme aus aller Welt.
+die Kulturlandschaft|die Kulturlandschaften|kulturní krajina|Die Wachau ist eine einzigartige Kulturlandschaft.
+das Weltkulturerbe|-|světové kulturní dědictví|Die Altstadt gehört zum Weltkulturerbe.
+das Baudenkmal|die Baudenkmäler|stavební památka|Das Rathaus ist ein Baudenkmal.
+der Denkmalschutz|-|památková péče|Das Haus steht unter Denkmalschutz.
+die Restaurierung|die Restaurierungen|restaurování|Die Restaurierung des Doms dauerte zehn Jahre.
+restaurieren|restaurierte, hat restauriert|restaurovat|Das Gemälde wurde sorgfältig restauriert.
+das Schloss|die Schlösser|zámek|Das Schloss kann man besichtigen.
+die Burg|die Burgen|hrad|Auf dem Hügel steht eine alte Burg.
+der Dom|die Dome|dóm, katedrála|Der Kölner Dom ist ein Wahrzeichen.
+das Wahrzeichen|die Wahrzeichen|symbol, dominanta|Das Brandenburger Tor ist ein Wahrzeichen Berlins.
+die Identität|die Identitäten|identita|Sprache ist ein wichtiger Teil der kulturellen Identität.
+die Herkunft|-|původ|Seine Herkunft prägt seine Kunst.
+die Sitte|die Sitten|mrav, zvyk|Andere Länder, andere Sitten.
+der Volksbrauch|die Volksbräuche|lidový zvyk|Das Maibaumaufstellen ist ein alter Volksbrauch.
+das Volkslied|die Volkslieder|lidová píseň|Die Großmutter singt alte Volkslieder.
+die Tracht|die Trachten|kroj|Auf dem Oktoberfest tragen viele eine Tracht.
+das Volksfest|die Volksfeste|lidová slavnost|Das größte Volksfest der Welt ist das Oktoberfest.
+der Karneval|-|karneval|Im Rheinland wird Karneval groß gefeiert.
+die Fastnacht|-|masopust|In Süddeutschland heißt Karneval Fastnacht.
+die Mundart|die Mundarten|nářečí|Das Theaterstück wird in Mundart gespielt.
+der Dialekt|die Dialekte|dialekt|In Bayern spricht man starken Dialekt.
+die Muttersprache|die Muttersprachen|mateřský jazyk|Ihre Muttersprache ist Tschechisch.
+die Mehrsprachigkeit|-|mnohojazyčnost|Mehrsprachigkeit ist eine kulturelle Bereicherung.
+die Bereicherung|-|obohacení|Die Begegnung war eine große Bereicherung.
+der Kulturaustausch|-|kulturní výměna|Der Kulturaustausch zwischen beiden Ländern wächst.
+die Völkerverständigung|-|porozumění mezi národy|Musik dient der Völkerverständigung.
+interkulturell|-|interkulturní|Interkulturelle Kompetenz ist im Beruf wichtig.
+der Kulturschock|die Kulturschocks|kulturní šok|In Japan hatte ich einen Kulturschock.
+das Klischee|die Klischees|klišé|Nicht alle Deutschen sind pünktlich, das ist ein Klischee.
+die Mentalität|die Mentalitäten|mentalita|Die Mentalität im Norden ist anders.
+die Gepflogenheit|die Gepflogenheiten|zvyklost|Man sollte die örtlichen Gepflogenheiten kennen.
+der Kulturbeutel|die Kulturbeutel|toaletní taška|Vergiss deinen Kulturbeutel nicht!
+das Feuilleton|die Feuilletons|kulturní rubrika|Im Feuilleton stand eine Rezension.
+der Kulturjournalist|die Kulturjournalisten|kulturní novinář|Der Kulturjournalist lobte die Inszenierung.
+loben|lobte, hat gelobt|chválit|Die Kritiker loben den neuen Roman.
+verreißen|verriss, hat verrissen|strhat (kritikou)|Die Kritiker haben das Stück verrissen.
+der Verriss|die Verrisse|zdrcující kritika|Der Film bekam einen bösen Verriss.
+gelungen|gelungener, am gelungensten|zdařilý|Die Aufführung war rundum gelungen.
+mittelmäßig|-|průměrný|Der Film war eher mittelmäßig.
+kitschig|kitschiger, am kitschigsten|kýčovitý|Das Ende war mir zu kitschig.
+der Kitsch|-|kýč|Ist das Kunst oder Kitsch?
+provokant|provokanter, am provokantesten|provokativní|Die Inszenierung war bewusst provokant.
+avantgardistisch|-|avantgardní|Das avantgardistische Stück verwirrte das Publikum.
+experimentell|-|experimentální|Die Band macht experimentelle Musik.
+das Genre|die Genres|žánr|Krimis sind ein beliebtes Genre.
+der Geschmack|die Geschmäcker|vkus|Über Geschmack lässt sich streiten.
+der Kulturinteressierte|die Kulturinteressierten|zájemce o kulturu|Die Stadt lockt viele Kulturinteressierte an.
+das Kulturprogramm|die Kulturprogramme|kulturní program|Das Hotel bietet ein Kulturprogramm an.
+die Nacht der Museen|-|muzejní noc|Zur Nacht der Museen sind alle Häuser bis Mitternacht offen.
+das Stadtfest|die Stadtfeste|městské slavnosti|Am Wochenende ist Stadtfest.
+die Straßenkunst|-|pouliční umění|In Berlin gibt es viel Straßenkunst.
+der Straßenmusiker|die Straßenmusiker|pouliční muzikant|Ein Straßenmusiker spielt Geige.
+das Graffiti|die Graffiti|graffiti|Die Wand ist voller Graffiti.
+die Kleinkunst|-|kabaretní umění|Das Café ist eine Bühne für Kleinkunst.
+die Kunstfreiheit|-|svoboda umění|Die Kunstfreiheit ist im Grundgesetz geschützt.
+der Mäzen|die Mäzene|mecenáš|Ein reicher Mäzen finanzierte das Museum.
+das Sponsoring|-|sponzoring|Ohne Sponsoring wäre das Festival nicht möglich.
+das Kulturgut|die Kulturgüter|kulturní statek|Die Bücher sind ein wertvolles Kulturgut.
+die Raubkunst|-|uloupené umění|Das Museum gibt Raubkunst an die Erben zurück.
+die Rückgabe|die Rückgaben|navrácení|Die Rückgabe der Bronzen wurde gefeiert.
+die Erinnerungskultur|-|kultura vzpomínání|Die Erinnerungskultur in Deutschland ist sehr ausgeprägt.
+die Gedenkstätte|die Gedenkstätten|památník|Die Klasse besucht die Gedenkstätte Dachau.
+`);
