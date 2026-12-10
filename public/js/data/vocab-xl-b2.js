@@ -1406,3 +1406,261 @@ die Personenfreizügigkeit|-|volný pohyb osob|Die Personenfreizügigkeit gilt f
 der EU-Bürger|die EU-Bürger|občan EU|EU-Bürger brauchen keine Arbeitserlaubnis.
 der Drittstaat|die Drittstaaten|třetí země|Bürger aus Drittstaaten brauchen ein Visum.
 `);
+X('politika', `
+die Bundesregierung|-|spolková vláda|Die Bundesregierung hat das Paket beschlossen.
+der Bundesrat|-|Spolková rada|Der Bundesrat muss dem Gesetz zustimmen.
+der Bundespräsident|die Bundespräsidenten|spolkový prezident|Der Bundespräsident hat vor allem repräsentative Aufgaben.
+der Ministerpräsident|die Ministerpräsidenten|ministerský předseda (spolkové země)|Der Ministerpräsident von Bayern sitzt in München.
+der Premierminister|die Premierminister|premiér|Der tschechische Premierminister besucht Berlin.
+das Kabinett|die Kabinette|kabinet, vláda|Das Kabinett tagt jeden Mittwoch.
+der Regierungschef|die Regierungschefs|předseda vlády|Die Regierungschefs der EU treffen sich in Brüssel.
+das Staatsoberhaupt|die Staatsoberhäupter|hlava státu|Der König ist das Staatsoberhaupt.
+die Monarchie|die Monarchien|monarchie|Großbritannien ist eine Monarchie.
+die Republik|die Republiken|republika|Die Tschechische Republik wurde 1993 gegründet.
+der Bundestagsabgeordnete|die Bundestagsabgeordneten|poslanec Spolkového sněmu|Die Bundestagsabgeordnete spricht im Plenum.
+die Fraktion|die Fraktionen|poslanecký klub|Die Fraktion stimmt geschlossen dagegen.
+der Fraktionszwang|-|stranická disciplína při hlasování|Bei Gewissensfragen gibt es keinen Fraktionszwang.
+die Regierungspartei|die Regierungsparteien|vládní strana|Die Regierungsparteien haben die Mehrheit.
+die Oppositionspartei|die Oppositionsparteien|opoziční strana|Die Oppositionsparteien kritisieren den Haushalt.
+der Koalitionsvertrag|die Koalitionsverträge|koaliční smlouva|Im Koalitionsvertrag steht ein Tempolimit.
+die Koalitionsverhandlungen|-|koaliční vyjednávání|Die Koalitionsverhandlungen dauerten Monate.
+die Regierungsbildung|-|sestavování vlády|Die Regierungsbildung ist schwierig.
+der Rücktritt|die Rücktritte|odstoupení, demise|Die Opposition fordert den Rücktritt des Ministers.
+das Misstrauensvotum|die Misstrauensvoten|hlasování o nedůvěře|Die Regierung hat das Misstrauensvotum überstanden.
+die Neuwahl|die Neuwahlen|předčasné volby|Es wird Neuwahlen geben.
+die Bundestagswahl|die Bundestagswahlen|volby do Spolkového sněmu|Die nächste Bundestagswahl ist im Herbst.
+die Landtagswahl|die Landtagswahlen|zemské volby|Bei der Landtagswahl hat die Partei verloren.
+die Europawahl|die Europawahlen|volby do Evropského parlamentu|Die Europawahl findet alle fünf Jahre statt.
+der Wähler|die Wähler|volič|Viele Wähler sind unentschlossen.
+der Nichtwähler|die Nichtwähler|nevolič|Die Zahl der Nichtwähler ist gestiegen.
+der Stimmzettel|die Stimmzettel|hlasovací lístek|Auf dem Stimmzettel stehen zwölf Parteien.
+das Wahllokal|die Wahllokale|volební místnost|Das Wahllokal öffnet um 8 Uhr.
+die Briefwahl|-|korespondenční volba|Immer mehr Menschen nutzen die Briefwahl.
+die Erststimme|die Erststimmen|první hlas|Mit der Erststimme wählt man einen Kandidaten.
+die Zweitstimme|die Zweitstimmen|druhý hlas|Die Zweitstimme ist für die Partei.
+die Fünfprozenthürde|-|pětiprocentní hranice|Die Partei scheiterte an der Fünfprozenthürde.
+das Wahlergebnis|die Wahlergebnisse|výsledek voleb|Das Wahlergebnis war eine Überraschung.
+die Hochrechnung|die Hochrechnungen|průběžný odhad výsledků|Nach der ersten Hochrechnung liegt die SPD vorn.
+die Umfrage|die Umfragen|průzkum|In den Umfragen liegt die Partei bei 20 Prozent.
+das Wahlprogramm|die Wahlprogramme|volební program|Im Wahlprogramm stehen Steuersenkungen.
+das Wahlversprechen|die Wahlversprechen|volební slib|Er hat seine Wahlversprechen nicht gehalten.
+der Spitzenkandidat|die Spitzenkandidaten|lídr kandidátky|Die Spitzenkandidatin gibt ein Interview.
+der Parteitag|die Parteitage|sjezd strany|Auf dem Parteitag wurde der Vorsitzende gewählt.
+der Parteivorsitzende|die Parteivorsitzenden|předseda strany|Der Parteivorsitzende tritt zurück.
+das Parteimitglied|die Parteimitglieder|člen strany|Die Partei hat 400 000 Parteimitglieder.
+links|-|levicový|Die Partei steht politisch links.
+rechts|-|pravicový|Rechte Parteien gewinnen an Zustimmung.
+die Mitte|-|střed|Die Partei will die politische Mitte erreichen.
+sozialdemokratisch|-|sociálně demokratický|Die sozialdemokratische Partei regiert seit Jahren.
+grün|-|zelený|Die Grünen setzen sich für Klimaschutz ein.
+rechtsextrem|-|pravicově extremistický|Rechtsextreme Gruppen werden beobachtet.
+linksextrem|-|levicově extremistický|Linksextreme haben Autos angezündet.
+der Extremismus|-|extremismus|Der Staat geht gegen Extremismus vor.
+radikal|radikaler, am radikalsten|radikální|Seine Ansichten sind sehr radikal.
+gemäßigt|-|umírněný|Sie gehört zum gemäßigten Flügel der Partei.
+der Flügel|die Flügel|křídlo|Der linke Flügel der Partei ist unzufrieden.
+die Ideologie|die Ideologien|ideologie|Ideologie sollte nicht über Fakten stehen.
+der Konservatismus|-|konzervatismus|Der Konservatismus betont Tradition.
+der Liberalismus|-|liberalismus|Der Liberalismus betont die Freiheit des Einzelnen.
+der Sozialismus|-|socialismus|In der DDR herrschte Sozialismus.
+der Nationalismus|-|nacionalismus|Der Nationalismus nimmt in Europa zu.
+der Populist|die Populisten|populista|Populisten bieten einfache Lösungen an.
+populistisch|-|populistický|Seine Rede war sehr populistisch.
+die Polarisierung|-|polarizace|Die Polarisierung der Gesellschaft nimmt zu.
+die Spaltung|die Spaltungen|rozdělení|Die Spaltung des Landes macht Sorgen.
+der Konsens|-|konsenzus|Über das Ziel gibt es einen breiten Konsens.
+die Debatte|die Debatten|debata|Die Debatte im Bundestag war hitzig.
+debattieren|debattierte, hat debattiert|debatovat|Das Parlament debattiert über das Rentengesetz.
+die Rede|die Reden|projev|Die Kanzlerin hielt eine Rede.
+die Regierungserklärung|die Regierungserklärungen|vládní prohlášení|In der Regierungserklärung ging es um die Krise.
+das Plenum|-|plénum|Im Plenum sind heute nur wenige Abgeordnete.
+der Ausschuss|die Ausschüsse|výbor|Der Ausschuss berät den Gesetzentwurf.
+der Untersuchungsausschuss|die Untersuchungsausschüsse|vyšetřovací výbor|Ein Untersuchungsausschuss soll den Skandal aufklären.
+die Lesung|die Lesungen|čtení (zákona)|Das Gesetz wurde in dritter Lesung angenommen.
+der Antrag|die Anträge|návrh|Der Antrag der Opposition wurde abgelehnt.
+die Gesetzgebung|-|zákonodárství|Die Gesetzgebung liegt beim Parlament.
+die Legislative|-|zákonodárná moc|Die Legislative beschließt die Gesetze.
+die Exekutive|-|výkonná moc|Die Regierung ist die Exekutive.
+die Judikative|-|soudní moc|Die Judikative ist unabhängig.
+die Verwaltung|die Verwaltungen|správa, administrativa|Die Verwaltung soll digitaler werden.
+die Kommune|die Kommunen|obec|Die Kommunen haben zu wenig Geld.
+der Gemeinderat|die Gemeinderäte|obecní zastupitelstvo|Der Gemeinderat hat den Bau genehmigt.
+der Stadtrat|die Stadträte|městská rada|Der Stadtrat stimmt über das Projekt ab.
+die Bürgerbeteiligung|-|participace občanů|Bei der Planung gibt es Bürgerbeteiligung.
+das Bürgerbegehren|die Bürgerbegehren|občanská iniciativa (k referendu)|Ein Bürgerbegehren will den Bau stoppen.
+die Petition|die Petitionen|petice|Über 100 000 Menschen unterschrieben die Petition.
+unterschreiben|unterschrieb, hat unterschrieben|podepsat|Ich habe die Petition online unterschrieben.
+der Protest|die Proteste|protest|Die Proteste dauern seit Wochen an.
+der Demonstrant|die Demonstranten|demonstrant|Tausende Demonstranten zogen durch die Stadt.
+die Kundgebung|die Kundgebungen|shromáždění|Auf dem Marktplatz findet eine Kundgebung statt.
+der zivile Ungehorsam|-|občanská neposlušnost|Die Aktivisten setzen auf zivilen Ungehorsam.
+die Pressefreiheit|-|svoboda tisku|Die Pressefreiheit ist in Gefahr.
+der Rechtsruck|-|posun doprava|Bei der Wahl gab es einen Rechtsruck.
+die Machtübernahme|die Machtübernahmen|převzetí moci|Nach der Machtübernahme wurden Gegner verfolgt.
+der Putsch|die Putsche|puč|Das Militär hat einen Putsch versucht.
+das Regime|die Regime|režim|Das Regime unterdrückt die Opposition.
+autoritär|autoritärer, am autoritärsten|autoritářský|Das Land wird zunehmend autoritär regiert.
+der Diktator|die Diktatoren|diktátor|Der Diktator regierte 30 Jahre.
+unterdrücken|unterdrückte, hat unterdrückt|potlačovat|Das Regime unterdrückt jede Kritik.
+der Dissident|die Dissidenten|disident|Havel war ein bekannter Dissident.
+die Wende|-|převrat 1989|Nach der Wende änderte sich alles.
+die Wiedervereinigung|-|znovusjednocení|Die Wiedervereinigung fand 1990 statt.
+der Mauerfall|-|pád zdi|Der Mauerfall war am 9. November 1989.
+der Kalte Krieg|-|studená válka|Im Kalten Krieg war Europa geteilt.
+die Außenministerin|die Außenministerinnen|ministryně zahraničí|Die Außenministerin reist nach Prag.
+die Diplomatie|-|diplomacie|Der Konflikt soll durch Diplomatie gelöst werden.
+diplomatisch|diplomatischer, am diplomatischsten|diplomatický|Sie hat sehr diplomatisch geantwortet.
+die Beziehungen|-|vztahy|Die Beziehungen zwischen den Ländern sind gut.
+der Staatsbesuch|die Staatsbesuche|státní návštěva|Der Präsident ist auf Staatsbesuch in Japan.
+das Bündnis|die Bündnisse|spojenectví|Die NATO ist ein militärisches Bündnis.
+der Verbündete|die Verbündeten|spojenec|Die USA sind ein wichtiger Verbündeter.
+die Verteidigungspolitik|-|obranná politika|Die Verteidigungspolitik wird neu ausgerichtet.
+die Bundeswehr|-|německá armáda|Die Bundeswehr soll modernisiert werden.
+die Aufrüstung|-|zbrojení|Viele Länder setzen auf Aufrüstung.
+die Abrüstung|-|odzbrojení|Abrüstung ist ein Ziel der UNO.
+der Waffenstillstand|die Waffenstillstände|příměří|Der Waffenstillstand hält seit einer Woche.
+der Friedensvertrag|die Friedensverträge|mírová smlouva|Ein Friedensvertrag ist noch nicht in Sicht.
+die Vereinten Nationen (UNO)|-|Organizace spojených národů|Die Vereinten Nationen haben ihren Sitz in New York.
+der Sicherheitsrat|-|Rada bezpečnosti|Der Sicherheitsrat tagt in einer Sondersitzung.
+die Europäische Kommission|-|Evropská komise|Die Europäische Kommission schlägt Gesetze vor.
+das Europäische Parlament|-|Evropský parlament|Das Europäische Parlament sitzt in Straßburg.
+die Richtlinie|die Richtlinien|směrnice|Die EU-Richtlinie muss umgesetzt werden.
+die Verordnung|die Verordnungen|nařízení|Die Verordnung gilt direkt in allen Mitgliedstaaten.
+die Souveränität|-|suverenita|Das Land verteidigt seine Souveränität.
+der Austritt|die Austritte|vystoupení|Der Austritt Großbritanniens aus der EU heißt Brexit.
+die Erweiterung|die Erweiterungen|rozšíření|Die EU-Erweiterung 2004 betraf auch Tschechien.
+die Regierungskrise|die Regierungskrisen|vládní krize|Die Regierungskrise wurde durch einen Kompromiss gelöst.
+der Skandal|die Skandale|skandál|Der Skandal kostete ihn das Amt.
+die Affäre|die Affären|aféra|Die Affäre beschäftigt die Presse seit Wochen.
+der Lobbyismus|-|lobbismus|Lobbyismus muss transparent sein.
+die Transparenz|-|transparentnost|Die Bürger fordern mehr Transparenz.
+die Politikverdrossenheit|-|znechucení politikou|Die Politikverdrossenheit unter jungen Leuten wächst.
+das Amt|die Ämter|úřad, funkce|Sie wurde im Amt bestätigt.
+amtierend|-|úřadující|Der amtierende Präsident tritt wieder an.
+vereidigen|vereidigte, hat vereidigt|složit přísahu, vzít přísahu|Die neuen Minister wurden vereidigt.
+`);
+X('pravo', `
+das Zivilrecht|-|občanské právo|Der Streit fällt unter das Zivilrecht.
+das Arbeitsrecht|-|pracovní právo|Sie ist Anwältin für Arbeitsrecht.
+das Mietrecht|-|nájemní právo|Das Mietrecht schützt die Mieter.
+das Familienrecht|-|rodinné právo|Scheidungen regelt das Familienrecht.
+das Erbrecht|-|dědické právo|Das Erbrecht ist kompliziert.
+das Verwaltungsrecht|-|správní právo|Gegen den Bescheid hilft das Verwaltungsrecht.
+das Völkerrecht|-|mezinárodní právo|Der Angriff verstößt gegen das Völkerrecht.
+das Verfassungsrecht|-|ústavní právo|Das ist eine Frage des Verfassungsrechts.
+das Amtsgericht|die Amtsgerichte|okresní soud|Der Fall wird vor dem Amtsgericht verhandelt.
+das Landgericht|die Landgerichte|krajský soud|Das Landgericht hat das Urteil bestätigt.
+das Oberlandesgericht|die Oberlandesgerichte|vrchní zemský soud|Die Berufung geht ans Oberlandesgericht.
+der Bundesgerichtshof|-|Spolkový soudní dvůr|Der Bundesgerichtshof hat das Urteil aufgehoben.
+der Europäische Gerichtshof|-|Soudní dvůr EU|Der Europäische Gerichtshof hat entschieden.
+die Instanz|die Instanzen|instance|In erster Instanz wurde er freigesprochen.
+der Gerichtssaal|die Gerichtssäle|soudní síň|Im Gerichtssaal war es still.
+die Gerichtsverhandlung|die Gerichtsverhandlungen|soudní jednání|Die Gerichtsverhandlung ist öffentlich.
+der Prozessbeginn|-|zahájení procesu|Der Prozessbeginn wurde verschoben.
+das Verfahren|die Verfahren|řízení|Das Verfahren wurde eingestellt.
+ein Verfahren einstellen|stellte ein, hat eingestellt|zastavit řízení|Die Staatsanwaltschaft hat das Verfahren eingestellt.
+die Staatsanwaltschaft|die Staatsanwaltschaften|státní zastupitelství|Die Staatsanwaltschaft ermittelt gegen ihn.
+Anklage erheben|erhob, hat erhoben|podat obžalobu|Die Staatsanwaltschaft hat Anklage erhoben.
+anklagen|klagte an, hat angeklagt|obžalovat|Er wurde wegen Betrugs angeklagt.
+die Anklageschrift|die Anklageschriften|obžaloba (spis)|Die Anklageschrift umfasst 200 Seiten.
+der Nebenkläger|die Nebenkläger|vedlejší účastník (žalobce)|Die Familie tritt als Nebenkläger auf.
+das Plädoyer|die Plädoyers|závěrečná řeč|Im Plädoyer forderte der Anwalt Freispruch.
+der Freispruch|die Freisprüche|zproštění viny|Das Gericht entschied auf Freispruch.
+die Verurteilung|die Verurteilungen|odsouzení|Die Verurteilung ist noch nicht rechtskräftig.
+rechtskräftig|-|pravomocný|Das Urteil ist rechtskräftig.
+das Strafmaß|-|výše trestu|Das Strafmaß lag bei drei Jahren.
+die Bewährungsstrafe|die Bewährungsstrafen|podmíněný trest|Er bekam eine Bewährungsstrafe.
+die Haftstrafe|die Haftstrafen|trest odnětí svobody|Die Haftstrafe beträgt fünf Jahre.
+lebenslang|-|doživotní|Der Mörder wurde zu lebenslanger Haft verurteilt.
+der Häftling|die Häftlinge|vězeň|Der Häftling ist geflohen.
+die Justizvollzugsanstalt (JVA)|die Justizvollzugsanstalten|věznice|Er sitzt in der JVA Stadelheim.
+die Resozialisierung|-|resocializace|Ziel der Haft ist die Resozialisierung.
+vorbestraft|-|trestaný|Der Angeklagte ist bereits vorbestraft.
+das Vorstrafenregister|-|rejstřík trestů|Sein Vorstrafenregister ist lang.
+das Führungszeugnis|die Führungszeugnisse|výpis z rejstříku trestů|Für die Stelle braucht man ein Führungszeugnis.
+der Haftbefehl|die Haftbefehle|zatykač|Gegen ihn liegt ein Haftbefehl vor.
+die Festnahme|die Festnahmen|zadržení|Bei der Festnahme leistete er Widerstand.
+die Durchsuchung|die Durchsuchungen|domovní prohlídka|Die Polizei führte eine Durchsuchung durch.
+der Durchsuchungsbeschluss|die Durchsuchungsbeschlüsse|příkaz k prohlídce|Für die Wohnung braucht man einen Durchsuchungsbeschluss.
+beschlagnahmen|beschlagnahmte, hat beschlagnahmt|zabavit|Die Polizei hat Drogen beschlagnahmt.
+das Beweismittel|die Beweismittel|důkazní prostředek|Das Messer ist ein wichtiges Beweismittel.
+die Beweislage|-|důkazní situace|Die Beweislage ist dünn.
+beweisen|bewies, hat bewiesen|dokázat|Man konnte ihm nichts beweisen.
+der Tatort|die Tatorte|místo činu|Die Polizei hat den Tatort abgesperrt.
+die Tatwaffe|die Tatwaffen|vražedná zbraň|Die Tatwaffe wurde im Fluss gefunden.
+das Motiv|die Motive|motiv|Das Motiv ist noch unklar.
+das Geständnis|die Geständnisse|přiznání|Der Täter legte ein Geständnis ab.
+gestehen|gestand, hat gestanden|přiznat se|Er hat die Tat gestanden.
+leugnen|leugnete, hat geleugnet|popírat|Sie leugnet jede Schuld.
+das Verhör|die Verhöre|výslech|Das Verhör dauerte sechs Stunden.
+vernehmen|vernahm, hat vernommen|vyslechnout|Die Zeugen werden morgen vernommen.
+der Meineid|die Meineide|křivá přísaha|Er wurde wegen Meineids angeklagt.
+die Falschaussage|die Falschaussagen|křivá výpověď|Eine Falschaussage ist strafbar.
+das Zeugnisverweigerungsrecht|-|právo odepřít výpověď|Als Ehefrau hat sie ein Zeugnisverweigerungsrecht.
+die Schweigepflicht|-|povinnost mlčenlivosti|Ärzte unterliegen der Schweigepflicht.
+der Raub|-|loupež|Der Raub geschah am helllichten Tag.
+der Totschlag|-|zabití|Er wurde wegen Totschlags verurteilt.
+die Brandstiftung|die Brandstiftungen|žhářství|Die Polizei vermutet Brandstiftung.
+die Unterschlagung|die Unterschlagungen|zpronevěra|Der Kassierer wurde wegen Unterschlagung angezeigt.
+die Bestechung|die Bestechungen|úplatkářství|Der Beamte wurde wegen Bestechung verurteilt.
+die Geldwäsche|-|praní špinavých peněz|Die Bank wurde der Geldwäsche verdächtigt.
+der Drogenhandel|-|obchod s drogami|Drogenhandel wird hart bestraft.
+die Sachbeschädigung|die Sachbeschädigungen|poškození cizí věci|Graffiti gilt als Sachbeschädigung.
+die Beleidigung|die Beleidigungen|urážka|Er wurde wegen Beleidigung angezeigt.
+die Verleumdung|die Verleumdungen|pomluva|Das ist Verleumdung!
+die Nötigung|-|nátlak|Drängeln auf der Autobahn kann Nötigung sein.
+der Hausfriedensbruch|-|porušování domovní svobody|Die Aktivisten begingen Hausfriedensbruch.
+die Fahrerflucht|-|ujetí z místa nehody|Nach dem Unfall beging er Fahrerflucht.
+die Trunkenheit am Steuer|-|řízení pod vlivem alkoholu|Wegen Trunkenheit am Steuer verlor er den Führerschein.
+die Cyberkriminalität|-|kyberkriminalita|Cyberkriminalität nimmt stark zu.
+die Kriminalität|-|kriminalita|Die Kriminalität in der Stadt ist gesunken.
+kriminell|krimineller, am kriminellsten|kriminální|Er hat kriminelle Freunde.
+der Straftäter|die Straftäter|pachatel trestného činu|Jugendliche Straftäter kommen vor das Jugendgericht.
+das Jugendstrafrecht|-|trestní právo mladistvých|Er wird nach Jugendstrafrecht verurteilt.
+strafmündig|-|trestně odpovědný|In Deutschland ist man ab 14 strafmündig.
+die Notwehr|-|nutná obrana|Er hat in Notwehr gehandelt.
+der Vorsatz|-|úmysl|Die Tat geschah mit Vorsatz.
+vorsätzlich|-|úmyslný|Das war vorsätzliche Körperverletzung.
+die Fahrlässigkeit|-|nedbalost|Ihm wird grobe Fahrlässigkeit vorgeworfen.
+die Unschuldsvermutung|-|presumpce neviny|Es gilt die Unschuldsvermutung.
+der Rechtsweg|-|soudní cesta|Der Rechtsweg ist ausgeschlossen.
+der Rechtsschutz|-|právní ochrana|Die Rechtsschutzversicherung zahlt den Anwalt.
+die Rechtsberatung|-|právní poradenství|Die Verbraucherzentrale bietet Rechtsberatung an.
+die Vollmacht|die Vollmachten|plná moc|Ich gebe meinem Anwalt eine Vollmacht.
+der Mandant|die Mandanten|klient (advokáta)|Der Anwalt verteidigt seinen Mandanten.
+das Honorar|die Honorare|honorář|Das Honorar des Anwalts ist hoch.
+die Gerichtskosten|-|soudní náklady|Der Verlierer trägt die Gerichtskosten.
+die Prozesskostenhilfe|-|bezplatná právní pomoc|Wer wenig verdient, bekommt Prozesskostenhilfe.
+der Vertrag|die Verträge|smlouva|Der Vertrag ist rechtlich bindend.
+der Vertragsbruch|die Vertragsbrüche|porušení smlouvy|Das ist ein klarer Vertragsbruch.
+die Klausel|die Klauseln|doložka|Die Klausel im Vertrag ist unwirksam.
+das Kleingedruckte|-|drobné písmo (podmínky)|Lies immer das Kleingedruckte!
+die Allgemeinen Geschäftsbedingungen (AGB)|-|všeobecné obchodní podmínky|Mit dem Kauf akzeptieren Sie die AGB.
+unwirksam|-|neplatný|Die Kündigung ist unwirksam.
+anfechten|focht an, hat angefochten|napadnout (soudně)|Er will das Testament anfechten.
+die Frist versäumen|versäumte, hat versäumt|zmeškat lhůtu|Sie hat die Frist für den Widerspruch versäumt.
+die Haftung|-|ručení, odpovědnost|Die Haftung ist auf 10 000 Euro begrenzt.
+der Schaden|die Schäden|škoda|Wer kommt für den Schaden auf?
+das Schmerzensgeld|-|odškodné|Das Opfer bekommt 5000 Euro Schmerzensgeld.
+die Entschädigung|die Entschädigungen|odškodnění|Die Anwohner fordern eine Entschädigung.
+die einstweilige Verfügung|-|předběžné opatření|Das Gericht erließ eine einstweilige Verfügung.
+die Unterlassungsklage|die Unterlassungsklagen|žaloba na zdržení se jednání|Die Firma hat eine Unterlassungsklage eingereicht.
+das Urheberrecht|-|autorské právo|Das Foto ist durch das Urheberrecht geschützt.
+das Patent|die Patente|patent|Die Firma hat ein Patent angemeldet.
+die Markenrechtsverletzung|die Markenrechtsverletzungen|porušení ochranné známky|Gefälschte Taschen sind eine Markenrechtsverletzung.
+die Scheidung|die Scheidungen|rozvod|Die Scheidung wurde nach einem Jahr rechtskräftig.
+das Sorgerecht|-|péče o dítě (právo)|Beide Eltern haben das Sorgerecht.
+der Unterhalt|-|výživné|Er muss Unterhalt für die Kinder zahlen.
+die Vormundschaft|die Vormundschaften|poručnictví|Die Großmutter hat die Vormundschaft übernommen.
+der Erbe|die Erben|dědic|Die Kinder sind die gesetzlichen Erben.
+das Erbe|-|dědictví|Sie hat das Erbe ausgeschlagen.
+der Pflichtteil|die Pflichtteile|povinný díl|Auch enterbte Kinder haben Anspruch auf den Pflichtteil.
+beglaubigen|beglaubigte, hat beglaubigt|ověřit|Die Kopie muss beglaubigt werden.
+die Beglaubigung|die Beglaubigungen|ověření|Die Beglaubigung kostet zehn Euro.
+die Rechtsstaatlichkeit|-|právní stát (princip)|Die EU prüft die Rechtsstaatlichkeit in Ungarn.
+die Unabhängigkeit der Justiz|-|nezávislost justice|Die Unabhängigkeit der Justiz ist ein Grundpfeiler.
+die Justiz|-|justice|Die Justiz ist überlastet.
+der Justizminister|die Justizminister|ministr spravedlnosti|Der Justizminister plant eine Reform.
+der Schöffe|die Schöffen|přísedící|Zwei Schöffen entscheiden mit.
+die Selbstjustiz|-|svépomoc, lynč|Selbstjustiz ist verboten.
+`);
