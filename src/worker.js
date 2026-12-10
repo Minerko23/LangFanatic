@@ -213,6 +213,21 @@ async function handleApi(req, env, url, ctx) {
       const errors = await sendBookingMails(env, { start: pragueNow().slice(0, 11) + '16:00', duration: 60, name: 'Ukázkový student', email: admins[0], level: 'B1', note: 'Toto je testovací e-mail – žádná rezervace nevznikla.' });
       return errors.length ? err('Odeslání selhalo: ' + errors.join('; '), 502) : json({ ok: true, to: admins });
     }
+    // Statistiky registrací (jen pro lektora)
+    if (path === '/api/admin/stats' && m === 'GET') {
+      await ensureSchema(env);
+      const one = q => env.DB.prepare(q).first();
+      const [tot, d1, d7, d30, g, act] = await Promise.all([
+        one(`SELECT COUNT(*) AS n FROM users`),
+        one(`SELECT COUNT(*) AS n FROM users WHERE created_at >= datetime('now', '-1 day')`),
+        one(`SELECT COUNT(*) AS n FROM users WHERE created_at >= datetime('now', '-7 days')`),
+        one(`SELECT COUNT(*) AS n FROM users WHERE created_at >= datetime('now', '-30 days')`),
+        one(`SELECT COUNT(*) AS n FROM users WHERE google_sub IS NOT NULL`),
+        one(`SELECT COUNT(*) AS n FROM users WHERE xp > 0`)]);
+      const { results: days } = await env.DB.prepare(`SELECT date(created_at, '+1 hour') AS d, COUNT(*) AS n FROM users WHERE created_at >= datetime('now', '-14 days') GROUP BY d ORDER BY d`).all();
+      const { results: last } = await env.DB.prepare(`SELECT name, created_at, google_sub IS NOT NULL AS google FROM users ORDER BY id DESC LIMIT 8`).all();
+      return json({ total: tot.n, day: d1.n, week: d7.n, month: d30.n, google: g.n, active: act.n, days, last });
+    }
     if (path === '/api/admin/slots' && m === 'GET') {
       const r = range(url); if (!r) return err('Chybí rozsah from/to.');
       const { results } = await env.DB.prepare(`SELECT * FROM slots WHERE start BETWEEN ?1 AND ?2 ORDER BY start`).bind(r[0], r[1]).all();

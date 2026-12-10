@@ -801,3 +801,13 @@ body.srch-lock{overflow:hidden}
 .gate-bg .lock-card { margin: 0; background: var(--card); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
 .gate-x { position: absolute; top: 8px; right: 12px; background: none; border: 0; font-size: 26px; line-height: 1; color: inherit; opacity: .6; cursor: pointer; }
 .gate-x:hover { opacity: 1; }
+
+/* statistiky registrací (lektor) */
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.st-grid .pstat{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.st-grid .pstat b{font-size:1.5rem}
+.st-bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin:6px 0 10px}
+.st-bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.st-bar span{width:100%;background:var(--brand);border-radius:6px 6px 2px 2px;min-height:2px}
+.st-bar small{font-size:.7rem;color:var(--muted)}
+.st-last{list-style:none;padding:0;margin:0}.st-last li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}

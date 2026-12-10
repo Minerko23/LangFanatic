@@ -1023,7 +1023,8 @@ async function pageAdmin() {
   <div class="cal-nav"><button class="btn" id="prev">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next">${icon('right')}</button>
     <label class="dur">Délka lekce <select id="dur">${[30, 45, 60, 90].map(d => `<option ${d === adminDur ? 'selected' : ''}>${d}</option>`).join('')}</select> min</label>
     <button class="btn" id="copy">${icon('refresh')} Zkopírovat na další týden</button>${sessionStorage.getItem(ADMIN_KEY) ? '<button class="btn" id="logout">Odhlásit</button>' : ''}</div>
-  <div id="grid"><p class="muted">Načítám…</p></div><div id="detail"></div><div id="list"></div>`;
+  <div id="grid"><p class="muted">Načítám…</p></div><div id="detail"></div><div id="list"></div><h2 class="h-ic">${icon('users')} Registrace na webu</h2><div id="admstats" class="card"><p class="muted">Načítám…</p></div>`;
+  loadAdminStats($('#admstats'), adminHeaders());
   $('#prev').onclick = () => { adminWeek = addDays(mon, -7); pageAdmin(); };
   $('#next').onclick = () => { adminWeek = addDays(mon, 7); pageAdmin(); };
   $('#dur').onchange = e => { adminDur = Number(e.target.value); };
@@ -1174,6 +1175,18 @@ function pageAccount() {
     } catch (err) { msg.innerHTML = `<div class="feedback bad">${icon('x')} ${esc(err.message)}</div>`; btn.disabled = false; }
   };
 }
+async function loadAdminStats(box, headers = {}) {
+  if (!box) return;
+  try {
+    const d = await api('/api/admin/stats', { headers });
+    const max = Math.max(1, ...d.days.map(x => x.n));
+    const days = [...Array(14)].map((_, k) => { const dt = addDays(new Date(), k - 13), key = ymd(dt); return { key, dt, n: (d.days.find(x => x.d === key) || {}).n || 0 }; });
+    box.innerHTML = `<div class="st-grid">${[['users', d.total, 'registrovaných celkem'], ['star', d.day, 'za posledních 24 h'], ['calendar', d.week, 'za 7 dní'], ['chart', d.month, 'za 30 dní']].map(([i, n, t]) => `<div class="pstat">${icon(i)}<div><b>${n}</b><div class="muted">${t}</div></div></div>`).join('')}</div>
+      <div class="st-bars" aria-label="Registrace za posledních 14 dní">${days.map(x => `<div class="st-bar" title="${x.dt.getDate()}. ${x.dt.getMonth() + 1}.: ${x.n}"><span style="height:${Math.max(x.n ? 8 : 2, x.n / max * 100)}%"></span><small>${x.dt.getDate()}.</small></div>`).join('')}</div>
+      <p class="muted small">Přes Google: ${d.google} · s nějakým XP (opravdu se učí): ${d.active}</p>
+      ${d.last.length ? `<h3>Poslední registrace</h3><ul class="st-last">${d.last.map(u => `<li><b>${esc(u.name)}</b><span class="muted">${esc(new Date(u.created_at.replace(' ', 'T') + 'Z').toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }))}${u.google ? ' · Google' : ''}</span></li>`).join('')}</ul>` : ''}`;
+  } catch (e) { box.innerHTML = `<p class="muted">Statistiky se nepodařilo načíst. ${esc(e.message || '')}</p>`; }
+}
 async function loadAdminBookings() {
   const box = $('#admbook'); if (!box) return;
   const from = new Date(), to = addDays(from, 180);
@@ -1203,6 +1216,7 @@ async function pageProfile(welcome) {
     <div><h1>${esc(ME.name)}</h1><p class="muted">${esc(ME.email)} · ${ME.google ? 'přihlášení přes Google' : 'přihlášení e-mailem'}</p></div>
     <button class="btn" id="logout">${icon('left')} Odhlásit se</button>
   </section>
+  ${ME.admin ? `<section class="adm-bk"><h2 class="h-ic">${icon('users')} Registrace na webu</h2><div id="admstats" class="card"><p class="muted">Načítám…</p></div></section>` : ''}
   ${ME.admin ? `<section class="adm-bk"><h2 class="h-ic">${icon('key')} Rezervace studentů</h2><div id="admbook" class="card"><p class="muted">Načítám…</p></div></section>` : ''}
   <div class="stats" style="margin:18px 0">${[['star', S.xp, 'XP'], ['flame', streak(), 'dní v řadě'], ['bookmark', knownN, 'naučených slovíček'], ['target', (S.answered ? Math.round(S.correct / S.answered * 100) : 0) + ' %', 'úspěšnost']].map(([i, b, s]) => `<div class="card pstat">${icon(i)}<div><b>${b}</b><div class="muted">${s}</div></div></div>`).join('')}</div>
   <section class="my-level card"><div><h2 class="h-ic">${icon('target')} Moje úroveň: ${S.level}</h2><p class="muted">${S.placed && S.placed.scores ? 'Podle rozřazovacího testu' : S.placed ? 'Nastaveno ručně' : 'Ještě jsi nedělal(a) rozřazovací test.'}. Podle úrovně ti web vybírá látku, slovíčka a hry.</p></div>
@@ -1219,7 +1233,7 @@ async function pageProfile(welcome) {
     ME = null; S = defaults(); save(); renderAccountBtn(); renderLevelSwitch(); go('/ucet');
   };
   try {
-    if (ME.admin) loadAdminBookings();
+    if (ME.admin) loadAdminStats($('#admstats')); loadAdminBookings();
     const [bk, lb] = await Promise.all([jfetch('/api/me/bookings'), jfetch('/api/leaderboard')]);
     const now = nowLocal(), up = (bk.bookings || []).filter(b => b.start > now), past = (bk.bookings || []).filter(b => b.start <= now);
     $('#mybook').innerHTML = (up.length ? `<ul class="mybook">${up.map(b => `<li><b>${esc(fmtStart(b.start))}</b><span class="muted">${b.duration} min${b.note ? ' · ' + esc(b.note) : ''}</span></li>`).join('')}</ul>` : '<p class="muted">Nemáš žádný nadcházející termín.</p>')
