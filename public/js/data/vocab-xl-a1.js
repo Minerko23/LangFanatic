@@ -1408,6 +1408,131 @@ das Gemüse dünsten|dünstete, hat gedünstet|dusit zeleninu|Ich dünste das Ge
 die Gemüsebrühe|-|zeleninový vývar|Ich koche Gemüsebrühe.
 der Fruchtsaft|die Fruchtsäfte|ovocná šťáva|Fruchtsaft hat viel Zucker.
 `);
+X('povolani', `
+die Arbeit suchen|suchte, hat gesucht|hledat práci|Ich suche Arbeit.
+die Arbeit finden|fand, hat gefunden|najít práci|Er hat Arbeit gefunden.
+arbeiten als|arbeitete, hat gearbeitet|pracovat jako|Ich arbeite als Kellner.
+arbeiten bei|arbeitete, hat gearbeitet|pracovat u|Sie arbeitet bei Škoda.
+Was machst du beruflich?|-|Co děláš za práci?|Was machst du beruflich?
+Ich bin Lehrerin.|-|Jsem učitelka.|Ich bin Lehrerin an einer Grundschule.
+der Traumberuf|die Traumberufe|vysněné povolání|Mein Traumberuf ist Pilot.
+werden|wurde, ist geworden|stát se|Ich möchte Ärztin werden.
+die Krankenpflegerin|die Krankenpflegerinnen|zdravotní sestra|Sie ist Krankenpflegerin.
+der Krankenpfleger|die Krankenpfleger|ošetřovatel|Mein Bruder ist Krankenpfleger.
+die Verkäuferin|die Verkäuferinnen|prodavačka|Die Verkäuferin ist freundlich.
+die Kellnerin|die Kellnerinnen|servírka|Die Kellnerin bringt das Essen.
+die Köchin|die Köchinnen|kuchařka|Die Köchin kocht Suppe.
+die Bäckerin|die Bäckerinnen|pekařka|Die Bäckerin backt Brot.
+die Friseurin|die Friseurinnen|kadeřnice|Die Friseurin schneidet die Haare.
+die Ingenieurin|die Ingenieurinnen|inženýrka|Sie ist Ingenieurin.
+die Programmiererin|die Programmiererinnen|programátorka|Sie arbeitet als Programmiererin.
+die Architektin|die Architektinnen|architektka|Die Architektin plant ein Haus.
+die Anwältin|die Anwältinnen|advokátka|Die Anwältin hilft mir.
+die Journalistin|die Journalistinnen|novinářka|Die Journalistin schreibt einen Artikel.
+die Zahnärztin|die Zahnärztinnen|zubařka|Die Zahnärztin ist nett.
+die Tierärztin|die Tierärztinnen|veterinářka|Die Tierärztin hilft dem Hund.
+der Tierarzt|die Tierärzte|veterinář|Der Tierarzt untersucht die Katze.
+der Busfahrer|die Busfahrer|řidič autobusu|Der Busfahrer ist pünktlich.
+der Taxifahrer|die Taxifahrer|taxikář|Der Taxifahrer kennt die Stadt.
+der Lkw-Fahrer|die Lkw-Fahrer|řidič kamionu|Er ist Lkw-Fahrer.
+der Lokführer|die Lokführer|strojvůdce|Der Lokführer fährt den Zug.
+der Postbote|die Postboten|pošťák|Der Postbote bringt Briefe.
+der Fotograf|die Fotografen|fotograf|Der Fotograf macht Fotos.
+der Schauspieler|die Schauspieler|herec|Der Schauspieler ist berühmt.
+die Schauspielerin|die Schauspielerinnen|herečka|Die Schauspielerin spielt im Theater.
+der Sänger|die Sänger|zpěvák|Der Sänger singt gut.
+der Künstler|die Künstler|umělec|Der Künstler malt Bilder.
+der Schriftsteller|die Schriftsteller|spisovatel|Der Schriftsteller schreibt ein Buch.
+der Sportler|die Sportler|sportovec|Der Sportler trainiert viel.
+der Fußballspieler|die Fußballspieler|fotbalista|Er ist Fußballspieler.
+der Trainer|die Trainer|trenér|Der Trainer ist streng.
+der Soldat|die Soldaten|voják|Der Soldat trägt eine Uniform.
+der Wissenschaftler|die Wissenschaftler|vědec|Der Wissenschaftler arbeitet im Labor.
+der Professor|die Professoren|profesor|Der Professor hält eine Vorlesung.
+der Erzieher|die Erzieher|vychovatel|Der Erzieher spielt mit den Kindern.
+die Erzieherin|die Erzieherinnen|vychovatelka|Die Erzieherin arbeitet im Kindergarten.
+der Altenpfleger|die Altenpfleger|pečovatel o seniory|Der Altenpfleger hilft alten Menschen.
+die Putzfrau|die Putzfrauen|uklízečka|Die Putzfrau kommt am Montag.
+die Reinigungskraft|die Reinigungskräfte|uklízeč(ka)|Die Reinigungskraft putzt das Büro.
+der Hausmeister|die Hausmeister|domovník|Der Hausmeister repariert die Lampe.
+die Kassiererin|die Kassiererinnen|pokladní|Die Kassiererin sagt den Preis.
+der Bankangestellte|die Bankangestellten|bankovní úředník|Der Bankangestellte hilft mir.
+der Beamte|die Beamten|úředník (státní)|Der Beamte arbeitet im Rathaus.
+der Angestellte|die Angestellten|zaměstnanec|Er ist Angestellter bei einer Firma.
+der Arbeiter|die Arbeiter|dělník|Die Arbeiter bauen ein Haus.
+der Bauarbeiter|die Bauarbeiter|stavební dělník|Der Bauarbeiter trägt einen Helm.
+der Maurer|die Maurer|zedník|Der Maurer baut eine Wand.
+der Klempner|die Klempner|instalatér|Der Klempner repariert die Toilette.
+der Fleischer|die Fleischer|řezník|Der Fleischer verkauft Wurst.
+der Landwirt|die Landwirte|zemědělec|Der Landwirt hat viele Kühe.
+der Fischer|die Fischer|rybář|Der Fischer fährt aufs Meer.
+der Kapitän|die Kapitäne|kapitán|Der Kapitän steuert das Schiff.
+der Pfarrer|die Pfarrer|farář|Der Pfarrer ist in der Kirche.
+der Rezeptionist|die Rezeptionisten|recepční|Der Rezeptionist gibt mir den Schlüssel.
+der Reiseleiter|die Reiseleiter|průvodce|Der Reiseleiter zeigt uns die Stadt.
+der Dolmetscher|die Dolmetscher|tlumočník|Der Dolmetscher übersetzt.
+die Übersetzerin|die Übersetzerinnen|překladatelka|Die Übersetzerin übersetzt Bücher.
+der Informatiker|die Informatiker|informatik|Der Informatiker arbeitet am Computer.
+der Manager|die Manager|manažer|Der Manager hat viele Termine.
+der Unternehmer|die Unternehmer|podnikatel|Er ist Unternehmer.
+der Selbstständige|die Selbstständigen|OSVČ|Er ist Selbstständiger.
+der Mitarbeiter|die Mitarbeiter|spolupracovník|Die Firma hat 20 Mitarbeiter.
+die Chefin|die Chefinnen|šéfová|Die Chefin ist im Büro.
+der Kollege|die Kollegen|kolega|Mein Kollege ist nett.
+die Kollegin|die Kolleginnen|kolegyně|Meine Kollegin heißt Petra.
+der Arbeitsplatz|die Arbeitsplätze|pracoviště|Mein Arbeitsplatz ist im Büro.
+die Werkstatt|die Werkstätten|dílna|Der Mechaniker ist in der Werkstatt.
+das Geschäft|-|obchod|Sie arbeitet in einem Geschäft.
+das Krankenhaus|-|nemocnice|Er arbeitet im Krankenhaus.
+die Praxis|die Praxen|ordinace|Die Ärztin hat eine Praxis.
+die Fabrik|-|továrna|Er arbeitet in einer Fabrik.
+das Restaurant|-|restaurace|Der Koch arbeitet im Restaurant.
+die Arbeitszeit|-|pracovní doba|Meine Arbeitszeit ist von 8 bis 16 Uhr.
+die Vollzeit|-|plný úvazek|Ich arbeite Vollzeit.
+die Teilzeit|-|částečný úvazek|Sie arbeitet Teilzeit.
+der Lohn|-|mzda|Der Lohn ist gut.
+das Gehalt|-|plat|Mein Gehalt ist niedrig.
+verdienen|verdiente, hat verdient|vydělávat|Er verdient viel Geld.
+der Feierabend|-|konec pracovní doby|Endlich Feierabend!
+der Urlaub|-|dovolená|Ich habe zwei Wochen Urlaub.
+frei haben|hatte, hat gehabt|mít volno|Am Montag habe ich frei.
+die Uniform|die Uniformen|uniforma|Der Polizist trägt eine Uniform.
+der Kittel|die Kittel|plášť|Der Arzt trägt einen weißen Kittel.
+die Ausbildung|-|vyučení, vzdělání|Er macht eine Ausbildung als Koch.
+der Azubi|die Azubis|učeň|Der Azubi lernt viel.
+die Lehre|die Lehren|učňovský obor|Sie macht eine Lehre.
+das Studium|die Studien|studium|Das Studium dauert fünf Jahre.
+der Abschluss|die Abschlüsse|absolvování|Nach dem Abschluss suche ich Arbeit.
+die Stelle|die Stellen|místo|Ich habe eine neue Stelle.
+die Bewerbung|die Bewerbungen|žádost o místo|Ich schreibe eine Bewerbung.
+das Vorstellungsgespräch|die Vorstellungsgespräche|pohovor|Morgen habe ich ein Vorstellungsgespräch.
+interessant|-|zajímavý|Mein Beruf ist interessant.
+anstrengend|-|náročný|Die Arbeit ist anstrengend.
+gut bezahlt|-|dobře placený|Der Job ist gut bezahlt.
+stressig|stressiger, am stressigsten|stresující|Mein Job ist stressig.
+helfen|half, hat geholfen|pomáhat|Ärzte helfen kranken Menschen.
+verkaufen|verkaufte, hat verkauft|prodávat|Der Verkäufer verkauft Schuhe.
+reparieren|reparierte, hat repariert|opravovat|Der Mechaniker repariert Autos.
+unterrichten|unterrichtete, hat unterrichtet|vyučovat|Die Lehrerin unterrichtet Deutsch.
+pflegen|pflegte, hat gepflegt|pečovat|Die Krankenschwester pflegt Patienten.
+die Polizei|-|policie|Mein Vater arbeitet bei der Polizei.
+der Bürojob|die Bürojobs|kancelářská práce|Ich habe einen Bürojob.
+die Schicht|die Schichten|směna|Er arbeitet in drei Schichten.
+die Nachtschicht|die Nachtschichten|noční směna|Die Krankenschwester hat Nachtschicht.
+der Kunde|die Kunden|zákazník|Der Kunde ist zufrieden.
+der Patient|die Patienten|pacient|Der Arzt spricht mit dem Patienten.
+der Gast|die Gäste|host|Der Kellner bedient die Gäste.
+bedienen|bediente, hat bedient|obsluhovat|Die Kellnerin bedient die Gäste.
+der Job als|-|práce jako|Ich habe einen Job als Fahrer.
+der Nebenjob|die Nebenjobs|brigáda|Am Wochenende habe ich einen Nebenjob.
+der Ferienjob|die Ferienjobs|prázdninová brigáda|Im Sommer habe ich einen Ferienjob.
+die Rente|die Renten|důchod|Opa ist in Rente.
+in Rente gehen|ging, ist gegangen|jít do důchodu|Mein Vater geht bald in Rente.
+die Mechanikerin|die Mechanikerinnen|mechanička|Die Mechanikerin repariert das Auto.
+die Pilotin|die Pilotinnen|pilotka|Sie ist Pilotin.
+die Fotografin|die Fotografinnen|fotografka|Die Fotografin macht Hochzeitsfotos.
+die Sängerin|die Sängerinnen|zpěvačka|Die Sängerin ist berühmt.
+`);
 X('pozdravy', `
 Hi!|-|Ahoj!|Hi, Anna!
 Hallo, wie geht's?|-|Ahoj, jak se máš?|Hallo, Tom, wie geht's?
@@ -1826,4 +1951,374 @@ Ruhe, bitte!|-|Ticho, prosím!|Ruhe, bitte! Wir beginnen.
 Seid ihr fertig?|-|Jste hotoví?|Seid ihr fertig mit der Übung?
 Gut gemacht!|-|Dobrá práce!|Super, gut gemacht!
 Hausaufgabe für morgen|-|úkol na zítra|Die Hausaufgabe für morgen ist Seite 30.
+`);
+X('slovesa-a1', `
+heißen|hieß, hat geheißen|jmenovat se|Ich heiße Anna.
+kosten|kostete, hat gekostet|stát (cena)|Was kostet das?
+gefallen|gefiel, hat gefallen|líbit se|Das Bild gefällt mir.
+schmecken|schmeckte, hat geschmeckt|chutnat|Die Suppe schmeckt gut.
+studieren|studierte, hat studiert|studovat|Ich studiere in Prag.
+lehren|lehrte, hat gelehrt|vyučovat|Sie lehrt an der Uni.
+zählen|zählte, hat gezählt|počítat|Das Kind zählt bis zehn.
+rechnen|rechnete, hat gerechnet|počítat (matem.)|Ich rechne gern.
+buchstabieren|buchstabierte, hat buchstabiert|hláskovat|Buchstabieren Sie bitte!
+übersetzen|übersetzte, hat übersetzt|přeložit|Kannst du das übersetzen?
+markieren|markierte, hat markiert|označit|Markiere das Wort.
+ergänzen|ergänzte, hat ergänzt|doplnit|Ergänze den Satz.
+lösen|löste, hat gelöst|vyřešit|Ich löse die Aufgabe.
+üben|übte, hat geübt|cvičit|Ich übe jeden Tag.
+aufstehen|stand auf, ist aufgestanden|vstát|Ich stehe um sieben auf.
+aufwachen|wachte auf, ist aufgewacht|probudit se|Ich wache früh auf.
+einschlafen|schlief ein, ist eingeschlafen|usnout|Ich schlafe schnell ein.
+duschen|duschte, hat geduscht|sprchovat se|Ich dusche am Morgen.
+frühstücken|frühstückte, hat gefrühstückt|snídat|Wir frühstücken um acht.
+einkaufen|kaufte ein, hat eingekauft|nakupovat|Ich kaufe heute ein.
+aufräumen|räumte auf, hat aufgeräumt|uklidit|Ich räume mein Zimmer auf.
+anfangen|fing an, hat angefangen|začít|Der Kurs fängt um neun an.
+aufhören|hörte auf, hat aufgehört|přestat|Hör auf!
+mitkommen|kam mit, ist mitgekommen|jít s|Kommst du mit?
+mitbringen|brachte mit, hat mitgebracht|přinést s sebou|Ich bringe Kuchen mit.
+mitnehmen|nahm mit, hat mitgenommen|vzít s sebou|Nimm einen Schirm mit!
+abholen|holte ab, hat abgeholt|vyzvednout|Ich hole dich ab.
+ankommen|kam an, ist angekommen|přijet|Der Zug kommt um zehn an.
+abfahren|fuhr ab, ist abgefahren|odjet|Der Bus fährt um acht ab.
+einsteigen|stieg ein, ist eingestiegen|nastoupit|Wir steigen in den Bus ein.
+aussteigen|stieg aus, ist ausgestiegen|vystoupit|Hier steigen wir aus.
+umsteigen|stieg um, ist umgestiegen|přestoupit|In Berlin steigen wir um.
+zurückkommen|kam zurück, ist zurückgekommen|vrátit se|Ich komme um sechs zurück.
+fernsehen|sah fern, hat ferngesehen|dívat se na televizi|Wir sehen am Abend fern.
+anziehen|zog an, hat angezogen|obléct|Ich ziehe die Jacke an.
+ausziehen|zog aus, hat ausgezogen|svléct|Zieh die Schuhe aus!
+aufmachen|machte auf, hat aufgemacht|otevřít|Mach das Fenster auf!
+zumachen|machte zu, hat zugemacht|zavřít|Mach die Tür zu!
+anmachen|machte an, hat angemacht|zapnout|Mach das Licht an.
+ausmachen|machte aus, hat ausgemacht|vypnout|Mach den Fernseher aus.
+schließen|schloss, hat geschlossen|zavřít|Bitte schließen Sie die Tür.
+ausfüllen|füllte aus, hat ausgefüllt|vyplnit|Füllen Sie das Formular aus.
+unterschreiben|unterschrieb, hat unterschrieben|podepsat|Unterschreiben Sie hier.
+gehören|gehörte, hat gehört|patřit|Das Buch gehört mir.
+passen|passte, hat gepasst|hodit se, padnout|Die Hose passt.
+fehlen|fehlte, hat gefehlt|chybět|Was fehlt?
+klingeln|klingelte, hat geklingelt|zvonit|Es klingelt.
+regnen|regnete, hat geregnet|pršet|Es regnet.
+schneien|schneite, hat geschneit|sněžit|Es schneit.
+scheinen|schien, hat geschienen|svítit|Die Sonne scheint.
+fliegen|flog, ist geflogen|letět|Wir fliegen nach Spanien.
+rennen|rannte, ist gerannt|běžet|Das Kind rennt.
+springen|sprang, ist gesprungen|skákat|Der Hund springt.
+fallen|fiel, ist gefallen|padat|Das Glas fällt.
+werfen|warf, hat geworfen|hodit|Wirf den Ball!
+fangen|fing, hat gefangen|chytit|Fang!
+tragen|trug, hat getragen|nést; nosit|Ich trage die Tasche.
+ziehen|zog, hat gezogen|táhnout|Bitte ziehen!
+drücken|drückte, hat gedrückt|tlačit|Bitte drücken!
+legen|legte, hat gelegt|položit|Leg das Buch auf den Tisch.
+stellen|stellte, hat gestellt|postavit|Stell die Flasche in den Kühlschrank.
+setzen|setzte, hat gesetzt|posadit|Setz dich!
+hängen|hängte, hat gehängt|pověsit|Ich hänge das Bild an die Wand.
+schneiden|schnitt, hat geschnitten|krájet|Ich schneide das Brot.
+backen|backte, hat gebacken|péct|Wir backen einen Kuchen.
+braten|briet, hat gebraten|smažit|Ich brate ein Ei.
+spülen|spülte, hat gespült|mýt nádobí|Ich spüle das Geschirr.
+gießen|goss, hat gegossen|zalévat|Ich gieße die Blumen.
+reparieren|reparierte, hat repariert|opravit|Papa repariert das Fahrrad.
+bauen|baute, hat gebaut|stavět|Wir bauen ein Haus.
+zeichnen|zeichnete, hat gezeichnet|kreslit|Das Kind zeichnet ein Haus.
+basteln|bastelte, hat gebastelt|vyrábět|Wir basteln Sterne.
+sammeln|sammelte, hat gesammelt|sbírat|Er sammelt Briefmarken.
+lächeln|lächelte, hat gelächelt|usmívat se|Sie lächelt.
+rufen|rief, hat gerufen|volat|Ruf den Hund!
+grüßen|grüßte, hat gegrüßt|pozdravit|Er grüßt die Nachbarin.
+danken|dankte, hat gedankt|děkovat|Ich danke dir.
+gratulieren|gratulierte, hat gratuliert|gratulovat|Ich gratuliere dir!
+einladen|lud ein, hat eingeladen|pozvat|Ich lade dich ein.
+feiern|feierte, hat gefeiert|slavit|Wir feiern Geburtstag.
+heiraten|heiratete, hat geheiratet|vzít se|Sie heiraten im Juni.
+küssen|küsste, hat geküsst|líbat|Er küsst seine Frau.
+streiten|stritt, hat gestritten|hádat se|Die Kinder streiten.
+schreien|schrie, hat geschrien|křičet|Das Baby schreit.
+lügen|log, hat gelogen|lhát|Du lügst!
+erzählen|erzählte, hat erzählt|vyprávět|Erzähl mal!
+berichten|berichtete, hat berichtet|informovat|Er berichtet von der Reise.
+meinen|meinte, hat gemeint|myslet, mínit|Was meinst du?
+kennenlernen|lernte kennen, hat kennengelernt|seznámit se|Ich möchte dich kennenlernen.
+vorstellen|stellte vor, hat vorgestellt|představit|Ich stelle mich vor.
+probieren|probierte, hat probiert|ochutnat, zkusit|Probier mal!
+versuchen|versuchte, hat versucht|zkusit|Ich versuche es.
+verlieren|verlor, hat verloren|ztratit|Ich habe meinen Schlüssel verloren.
+leihen|lieh, hat geliehen|půjčit|Kannst du mir das Buch leihen?
+verkaufen|verkaufte, hat verkauft|prodat|Er verkauft sein Auto.
+sparen|sparte, hat gespart|šetřit|Ich spare Geld.
+verdienen|verdiente, hat verdient|vydělávat|Sie verdient gut.
+parken|parkte, hat geparkt|parkovat|Wo kann ich parken?
+tanken|tankte, hat getankt|tankovat|Ich muss tanken.
+wandern|wanderte, ist gewandert|chodit na túry|Wir wandern gern.
+reiten|ritt, ist geritten|jezdit na koni|Sie reitet gern.
+joggen|joggte, ist gejoggt|běhat|Ich jogge im Park.
+klettern|kletterte, ist geklettert|lézt|Die Kinder klettern auf den Baum.
+Rad fahren|fuhr Rad, ist Rad gefahren|jezdit na kole|Ich fahre gern Rad.
+Ski fahren|fuhr Ski, ist Ski gefahren|lyžovat|Im Winter fahren wir Ski.
+spazieren gehen|ging spazieren, ist spazieren gegangen|jít na procházku|Wir gehen spazieren.
+sich freuen|freute sich, hat sich gefreut|těšit se, mít radost|Ich freue mich!
+sich waschen|wusch sich, hat sich gewaschen|mýt se|Ich wasche mich.
+sich setzen|setzte sich, hat sich gesetzt|sednout si|Setz dich bitte.
+sich beeilen|beeilte sich, hat sich beeilt|spěchat|Beeil dich!
+sich ausruhen|ruhte sich aus, hat sich ausgeruht|odpočinout si|Ich ruhe mich aus.
+sich treffen|traf sich, hat sich getroffen|sejít se|Wir treffen uns um acht.
+sich fühlen|fühlte sich, hat sich gefühlt|cítit se|Ich fühle mich gut.
+sich interessieren|interessierte sich, hat sich interessiert|zajímat se|Ich interessiere mich für Musik.
+dauern|dauerte, hat gedauert|trvat|Der Film dauert zwei Stunden.
+passieren|passierte, ist passiert|stát se|Was ist passiert?
+klappen|klappte, hat geklappt|vyjít|Das hat geklappt!
+stimmen|stimmte, hat gestimmt|souhlasit, být správně|Das stimmt.
+`);
+X('zeme-jazyky', `
+Liechtenstein|-|Lichtenštejnsko|Liechtenstein ist sehr klein.
+Luxemburg|-|Lucembursko|In Luxemburg spricht man auch Deutsch.
+Litauen|-|Litva|Vilnius ist die Hauptstadt von Litauen.
+Lettland|-|Lotyšsko|Riga liegt in Lettland.
+Estland|-|Estonsko|Estland ist sehr digital.
+Serbien|-|Srbsko|Belgrad ist die Hauptstadt von Serbien.
+Bosnien und Herzegowina|-|Bosna a Hercegovina|Sarajevo liegt in Bosnien und Herzegowina.
+Albanien|-|Albánie|Albanien liegt am Meer.
+Montenegro|-|Černá Hora|In Montenegro gibt es schöne Strände.
+Nordmazedonien|-|Severní Makedonie|Skopje ist die Hauptstadt von Nordmazedonien.
+Moldau|-|Moldavsko|Moldau liegt neben Rumänien.
+Belarus|-|Bělorusko|Belarus liegt neben Polen.
+Island|-|Island|In Island gibt es Vulkane.
+Zypern|-|Kypr|Zypern ist eine Insel.
+Malta|-|Malta|Auf Malta spricht man Englisch.
+Großbritannien|-|Velká Británie|London ist in Großbritannien.
+Schottland|-|Skotsko|In Schottland regnet es oft.
+Ägypten|-|Egypt|In Ägypten gibt es Pyramiden.
+Marokko|-|Maroko|Marokko liegt in Afrika.
+Tunesien|-|Tunisko|Wir machen Urlaub in Tunesien.
+Südafrika|-|Jižní Afrika|Südafrika liegt im Süden von Afrika.
+Nigeria|-|Nigérie|Nigeria hat viele Einwohner.
+Kenia|-|Keňa|In Kenia gibt es Safaris.
+Israel|-|Izrael|Jerusalem liegt in Israel.
+der Iran|-|Írán|Teheran ist die Hauptstadt vom Iran.
+der Irak|-|Irák|Bagdad liegt im Irak.
+Syrien|-|Sýrie|Damaskus liegt in Syrien.
+Afghanistan|-|Afghánistán|Kabul ist in Afghanistan.
+Pakistan|-|Pákistán|Pakistan liegt neben Indien.
+Thailand|-|Thajsko|Wir fliegen nach Thailand.
+Vietnam|-|Vietnam|Meine Nachbarn kommen aus Vietnam.
+Korea|-|Korea|Seoul liegt in Korea.
+Indonesien|-|Indonésie|Bali ist in Indonesien.
+die Philippinen|-|Filipíny|Die Philippinen haben viele Inseln.
+Neuseeland|-|Nový Zéland|Neuseeland ist weit weg.
+Argentinien|-|Argentina|In Argentinien tanzt man Tango.
+Chile|-|Chile|Chile ist sehr lang.
+Kolumbien|-|Kolumbie|Kolumbien ist bekannt für Kaffee.
+Peru|-|Peru|In Peru gibt es Lamas.
+Kuba|-|Kuba|Havanna liegt auf Kuba.
+Nordamerika|-|Severní Amerika|Kanada liegt in Nordamerika.
+Südamerika|-|Jižní Amerika|Brasilien liegt in Südamerika.
+die Antarktis|-|Antarktida|In der Antarktis ist es sehr kalt.
+Ozeanien|-|Oceánie|Australien gehört zu Ozeanien.
+das Mittelmeer|-|Středozemní moře|Wir fahren ans Mittelmeer.
+die Europäische Union|-|Evropská unie|Tschechien ist in der Europäischen Union.
+die EU|-|EU|Deutschland ist in der EU.
+der Europäer|die Europäer|Evropan|Wir sind Europäer.
+europäisch|-|evropský|Prag ist eine europäische Stadt.
+die Schweizerin|die Schweizerinnen|Švýcarka|Sie ist Schweizerin.
+die Slowakin|die Slowakinnen|Slovenka|Meine Freundin ist Slowakin.
+die Engländerin|die Engländerinnen|Angličanka|Die Engländerin spricht schnell.
+der Russe|die Russen|Rus|Der Russe spricht gut Deutsch.
+die Russin|die Russinnen|Ruska|Sie ist Russin.
+der Ukrainer|die Ukrainer|Ukrajinec|Mein Kollege ist Ukrainer.
+die Ukrainerin|die Ukrainerinnen|Ukrajinka|Die Ukrainerin lernt Tschechisch.
+der Ungar|die Ungarn|Maďar|Er ist Ungar.
+die Ungarin|die Ungarinnen|Maďarka|Sie ist Ungarin.
+der Grieche|die Griechen|Řek|Der Grieche hat ein Restaurant.
+die Griechin|die Griechinnen|Řekyně|Sie ist Griechin.
+der Türke|die Türken|Turek|Mein Nachbar ist Türke.
+die Türkin|die Türkinnen|Turkyně|Die Türkin heißt Ayşe.
+der Chinese|die Chinesen|Číňan|Der Chinese lernt Deutsch.
+die Chinesin|die Chinesinnen|Číňanka|Sie ist Chinesin.
+der Japaner|die Japaner|Japonec|Der Japaner fotografiert viel.
+die Japanerin|die Japanerinnen|Japonka|Die Japanerin ist Ärztin.
+der Kroate|die Kroaten|Chorvat|Er ist Kroate.
+der Niederländer|die Niederländer|Holanďan|Der Niederländer fährt Rad.
+der Schwede|die Schweden|Švéd|Der Schwede ist groß.
+der Brite|die Briten|Brit|Der Brite trinkt Tee.
+der Inder|die Inder|Ind|Der Inder ist Informatiker.
+der Vietnamese|die Vietnamesen|Vietnamec|Der Vietnamese hat einen Laden.
+der Ausländer|die Ausländer|cizinec|In der Stadt leben viele Ausländer.
+die Ausländerin|die Ausländerinnen|cizinka|Sie ist Ausländerin.
+der Einheimische|die Einheimischen|místní|Frag einen Einheimischen!
+österreichisch|-|rakouský|Das ist ein österreichisches Rezept.
+schweizerisch|-|švýcarský|Schweizerische Schokolade ist gut.
+international|-|mezinárodní|Die Schule ist international.
+Ungarisch|-|maďarština|Ungarisch ist schwer.
+Ukrainisch|-|ukrajinština|Sie spricht Ukrainisch.
+Griechisch|-|řečtina|Griechisch hat ein anderes Alphabet.
+Türkisch|-|turečtina|Mein Freund spricht Türkisch.
+Japanisch|-|japonština|Ich lerne Japanisch.
+Koreanisch|-|korejština|Koreanisch ist interessant.
+Niederländisch|-|nizozemština|Niederländisch ist ähnlich wie Deutsch.
+Schwedisch|-|švédština|Er spricht Schwedisch.
+Kroatisch|-|chorvatština|Im Urlaub spreche ich ein bisschen Kroatisch.
+Vietnamesisch|-|vietnamština|Meine Nachbarin spricht Vietnamesisch.
+Hindi|-|hindština|In Indien spricht man Hindi.
+Latein|-|latina|In der Schule lerne ich Latein.
+die Weltsprache|die Weltsprachen|světový jazyk|Englisch ist eine Weltsprache.
+die Amtssprache|die Amtssprachen|úřední jazyk|Die Schweiz hat vier Amtssprachen.
+der Dialekt|die Dialekte|nářečí|In Bayern spricht man Dialekt.
+das Hochdeutsch|-|spisovná němčina|Im Kurs lernen wir Hochdeutsch.
+Sprechen Sie Deutsch?|-|Mluvíte německy?|Entschuldigung, sprechen Sie Deutsch?
+Ich spreche kein Englisch.|-|Nemluvím anglicky.|Leider spreche ich kein Englisch.
+gut Deutsch sprechen|sprach, hat gesprochen|mluvit dobře německy|Du sprichst gut Deutsch!
+Ich komme aus der Slowakei.|-|Jsem ze Slovenska.|Ich komme aus der Slowakei.
+Ich komme aus der Schweiz.|-|Jsem ze Švýcarska.|Ich komme aus der Schweiz.
+Ich komme aus den USA.|-|Jsem z USA.|Er kommt aus den USA.
+Ich bin Tschechin.|-|Jsem Češka.|Ich bin Tschechin aus Brno.
+Ich bin Tscheche.|-|Jsem Čech.|Ich bin Tscheche.
+liegen|lag, hat gelegen|ležet|Prag liegt in Tschechien.
+im Norden|-|na severu|Hamburg liegt im Norden.
+im Süden|-|na jihu|München liegt im Süden.
+im Osten|-|na východě|Dresden liegt im Osten.
+im Westen|-|na západě|Köln liegt im Westen.
+in der Mitte|-|uprostřed|Tschechien liegt in der Mitte von Europa.
+das Nachbarland|die Nachbarländer|sousední země|Deutschland ist unser Nachbarland.
+die Grenze|die Grenzen|hranice|Die Grenze ist nicht weit.
+die Flagge|die Flaggen|vlajka|Die Flagge ist schwarz, rot und gold.
+die Heimat|-|vlast, domov|Meine Heimat ist Tschechien.
+das Heimatland|die Heimatländer|domovská země|Was ist dein Heimatland?
+in Deutschland leben|lebte, hat gelebt|žít v Německu|Mein Bruder lebt in Deutschland.
+ins Ausland gehen|ging, ist gegangen|odjet do zahraničí|Ich möchte ins Ausland gehen.
+im Ausland|-|v zahraničí|Sie arbeitet im Ausland.
+die Reise nach …|-|cesta do…|Die Reise nach Italien war toll.
+nach Deutschland|-|do Německa|Wir fahren nach Deutschland.
+in die Schweiz|-|do Švýcarska|Wir fahren in die Schweiz.
+in die Türkei|-|do Turecka|Sie fliegen in die Türkei.
+in die USA|-|do USA|Er fliegt in die USA.
+`);
+X('zvirata', `
+das Lieblingstier|die Lieblingstiere|oblíbené zvíře|Mein Lieblingstier ist der Hund.
+das Wildtier|die Wildtiere|divoké zvíře|Im Wald leben Wildtiere.
+das Nutztier|die Nutztiere|hospodářské zvíře|Kühe sind Nutztiere.
+das Säugetier|die Säugetiere|savec|Der Wal ist ein Säugetier.
+das Insekt|die Insekten|hmyz|Die Biene ist ein Insekt.
+der Kater|die Kater|kocour|Unser Kater heißt Felix.
+das Kätzchen|die Kätzchen|koťátko|Das Kätzchen ist süß.
+die Hündin|die Hündinnen|fena|Die Hündin hat Welpen.
+der Stier|die Stiere|býk|Der Stier ist gefährlich.
+der Ochse|die Ochsen|vůl|Der Ochse zieht den Wagen.
+die Henne|die Hennen|slepice|Die Henne legt Eier.
+das Ferkel|die Ferkel|sele|Das Ferkel ist rosa.
+das Pony|die Ponys|poník|Das Kind reitet auf einem Pony.
+der Truthahn|die Truthähne|krocan|In Amerika isst man Truthahn.
+die Kuh gibt Milch|-|kráva dává mléko|Die Kuh gibt jeden Tag Milch.
+die Katze miaut|-|kočka mňouká|Die Katze miaut laut.
+der Hund bellt|-|pes štěká|Der Hund bellt die ganze Nacht.
+muhen|muhte, hat gemuht|bučet|Die Kuh muht.
+wiehern|wieherte, hat gewiehert|řehtat|Das Pferd wiehert.
+krähen|krähte, hat gekräht|kokrhat|Der Hahn kräht am Morgen.
+zwitschern|zwitscherte, hat gezwitschert|cvrlikat|Die Vögel zwitschern.
+summen|summte, hat gesummt|bzučet|Die Biene summt.
+quaken|quakte, hat gequakt|kvákat|Der Frosch quakt.
+brüllen|brüllte, hat gebrüllt|řvát|Der Löwe brüllt.
+beißen|biss, hat gebissen|kousat|Der Hund beißt nicht.
+fressen|fraß, hat gefressen|žrát|Die Katze frisst Fisch.
+das Futter|-|krmivo|Das Futter für den Hund ist teuer.
+das Hundefutter|-|psí krmivo|Ich kaufe Hundefutter.
+das Katzenfutter|-|kočičí krmivo|Das Katzenfutter ist im Schrank.
+der Napf|die Näpfe|miska|Der Napf ist leer.
+die Leine|die Leinen|vodítko|Der Hund ist an der Leine.
+das Halsband|die Halsbänder|obojek|Der Hund hat ein rotes Halsband.
+die Hundehütte|die Hundehütten|psí bouda|Der Hund schläft in der Hundehütte.
+der Käfig|die Käfige|klec|Der Vogel ist im Käfig.
+das Aquarium|die Aquarien|akvárium|Im Aquarium schwimmen Fische.
+der Stall|die Ställe|chlév, stáj|Die Kühe sind im Stall.
+die Weide|die Weiden|pastvina|Die Pferde stehen auf der Weide.
+der Tierarzt|die Tierärzte|veterinář|Die Katze ist krank, wir gehen zum Tierarzt.
+das Tierheim|die Tierheime|útulek|Wir holen einen Hund aus dem Tierheim.
+Gassi gehen|ging Gassi, ist Gassi gegangen|venčit psa|Ich gehe mit dem Hund Gassi.
+spazieren führen|führte, hat geführt|vyvenčit|Ich führe den Hund spazieren.
+pflegen|pflegte, hat gepflegt|pečovat|Ich pflege mein Pferd.
+halten|hielt, hat gehalten|chovat|Wir halten Hühner.
+der Tierpark|die Tierparks|zoopark|Im Tierpark gibt es Bären.
+der Zoowärter|die Zoowärter|ošetřovatel v zoo|Der Zoowärter füttert die Affen.
+das Nashorn|die Nashörner|nosorožec|Das Nashorn ist sehr groß.
+das Nilpferd|die Nilpferde|hroch|Das Nilpferd liegt im Wasser.
+das Kamel|die Kamele|velbloud|Das Kamel lebt in der Wüste.
+der Leopard|die Leoparden|leopard|Der Leopard ist schnell.
+der Gepard|die Geparden|gepard|Der Gepard ist das schnellste Tier.
+der Gorilla|die Gorillas|gorila|Der Gorilla ist stark.
+der Panda|die Pandas|panda|Der Panda frisst Bambus.
+der Koala|die Koalas|koala|Der Koala lebt in Australien.
+das Faultier|die Faultiere|lenochod|Das Faultier ist sehr langsam.
+die Robbe|die Robben|tuleň|Die Robbe schwimmt im Meer.
+die Qualle|die Quallen|medúza|Vorsicht, eine Qualle!
+der Seestern|die Seesterne|hvězdice|Am Strand liegt ein Seestern.
+die Krabbe|die Krabben|krab|Die Krabbe läuft seitwärts.
+der Tintenfisch|die Tintenfische|chobotnice, sépie|Der Tintenfisch hat acht Arme.
+die Muschel|die Muscheln|mušle|Die Kinder sammeln Muscheln.
+der Lachs|-|losos|Der Lachs schwimmt im Fluss.
+die Forelle|die Forellen|pstruh|Opa angelt eine Forelle.
+der Karpfen|die Karpfen|kapr|Zu Weihnachten essen wir Karpfen.
+der Dachs|die Dachse|jezevec|Der Dachs lebt im Wald.
+der Biber|die Biber|bobr|Der Biber baut einen Damm.
+der Luchs|die Luchse|rys|Der Luchs ist selten.
+das Wildschwein|die Wildschweine|divočák|Im Wald leben Wildschweine.
+die Fledermaus|die Fledermäuse|netopýr|Die Fledermaus fliegt in der Nacht.
+die Ratte|die Ratten|potkan|Die Ratte ist im Keller.
+der Maulwurf|die Maulwürfe|krtek|Der Maulwurf lebt unter der Erde.
+der Spatz|die Spatzen|vrabec|Der Spatz sitzt auf dem Dach.
+die Amsel|die Amseln|kos|Die Amsel singt schön.
+die Meise|die Meisen|sýkora|Die Meise frisst Körner.
+der Rabe|die Raben|havran|Der Rabe ist schwarz.
+die Krähe|die Krähen|vrána|Die Krähe sitzt auf dem Feld.
+der Specht|die Spechte|datel|Der Specht klopft am Baum.
+die Möwe|die Möwen|racek|Die Möwen fliegen über das Meer.
+der Flamingo|die Flamingos|plameňák|Der Flamingo ist rosa.
+der Strauß|die Strauße|pštros|Der Strauß kann nicht fliegen.
+die Eidechse|die Eidechsen|ještěrka|Die Eidechse liegt in der Sonne.
+die Kröte|die Kröten|ropucha|Die Kröte ist braun.
+der Marienkäfer|die Marienkäfer|beruška|Der Marienkäfer ist rot mit Punkten.
+die Wespe|die Wespen|vosa|Vorsicht, eine Wespe!
+die Hummel|die Hummeln|čmelák|Die Hummel ist dick.
+die Libelle|die Libellen|vážka|Die Libelle fliegt über dem Teich.
+die Raupe|die Raupen|housenka|Aus der Raupe wird ein Schmetterling.
+die Heuschrecke|die Heuschrecken|kobylka|Die Heuschrecke springt hoch.
+die Zecke|die Zecken|klíště|Der Hund hat eine Zecke.
+der Floh|die Flöhe|blecha|Die Katze hat Flöhe.
+die Pfote|die Pfoten|tlapka|Der Hund gibt Pfote.
+die Kralle|die Krallen|dráp|Die Katze hat scharfe Krallen.
+der Schnabel|die Schnäbel|zobák|Der Vogel hat einen gelben Schnabel.
+der Flügel|die Flügel|křídlo|Der Vogel hat zwei Flügel.
+das Horn|die Hörner|roh|Die Kuh hat Hörner.
+das Geweih|die Geweihe|parohy|Der Hirsch hat ein großes Geweih.
+der Rüssel|die Rüssel|chobot|Der Elefant hat einen langen Rüssel.
+die Mähne|die Mähnen|hříva|Der Löwe hat eine Mähne.
+die Flosse|die Flossen|ploutev|Der Fisch hat Flossen.
+das Ei legen|legte, hat gelegt|snést vejce|Das Huhn legt ein Ei.
+schnell|-|rychlý|Das Pferd ist schnell.
+langsam|-|pomalý|Die Schildkröte ist langsam.
+gefährlich|-|nebezpečný|Der Hai ist gefährlich.
+zahm|-|krotký|Das Kaninchen ist zahm.
+wild|-|divoký|Der Wolf ist wild.
+niedlich|niedlicher, am niedlichsten|roztomilý|Der Welpe ist niedlich.
+weich|-|měkký|Das Fell ist weich.
+Hast du ein Haustier?|-|Máš domácí zvíře?|Hast du ein Haustier? – Ja, eine Katze.
+Ich habe einen Hund.|-|Mám psa.|Ich habe einen Hund und zwei Katzen.
+Ich habe Angst vor …|-|Bojím se…|Ich habe Angst vor Spinnen.
+allergisch gegen Katzen|-|alergický na kočky|Ich bin allergisch gegen Katzen.
+der Tierschutz|-|ochrana zvířat|Tierschutz ist wichtig.
+der Vegetarier|-|vegetarián|Er isst keine Tiere, er ist Vegetarier.
+die Ente schwimmt|-|kachna plave|Die Ente schwimmt auf dem See.
+der Fisch schwimmt|-|ryba plave|Der Fisch schwimmt im Wasser.
+der Vogel fliegt|-|pták létá|Der Vogel fliegt in den Baum.
+der Puter|die Puter|krocan|Der Puter ist groß.
+die Hühner|-|slepice (mn.)|Oma hat zehn Hühner.
+der Hühnerstall|die Hühnerställe|kurník|Die Hühner schlafen im Hühnerstall.
+der Kuhstall|die Kuhställe|kravín|Im Kuhstall riecht es.
+die Herde|die Herden|stádo|Eine Herde Schafe steht auf der Wiese.
+der Schäfer|die Schäfer|pastýř|Der Schäfer hat einen Hund.
+der Schäferhund|die Schäferhunde|německý ovčák|Der Schäferhund ist klug.
+der Dackel|die Dackel|jezevčík|Der Dackel hat kurze Beine.
+das Tierbaby|die Tierbabys|mládě|Im Frühling gibt es viele Tierbabys.
+das Hufeisen|die Hufeisen|podkova|Das Pferd hat ein neues Hufeisen.
 `);
