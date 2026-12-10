@@ -2183,3 +2183,300 @@ abwägen|wog ab, hat abgewogen|zvážit|Man muss Vor- und Nachteile abwägen.
 aufklären|klärte auf, hat aufgeklärt|objasnit, osvětlit|Der Fall wurde aufgeklärt.
 bestehen auf|bestand, hat bestanden|trvat na|Sie besteht auf einer Entschuldigung.
 `);
+X('studium-veda', `
+die Universität|die Universitäten|univerzita|Sie studiert an der Universität Wien.
+die Hochschule|die Hochschulen|vysoká škola|Er hat sich an drei Hochschulen beworben.
+die Fachhochschule|die Fachhochschulen|odborná vysoká škola|An der Fachhochschule ist das Studium praxisnah.
+der Campus|die Campus|kampus|Der Campus liegt am Stadtrand.
+der Studiengang|die Studiengänge|studijní program|Welchen Studiengang hast du gewählt?
+das Studienfach|die Studienfächer|studijní obor|Mein Studienfach ist Germanistik.
+das Hauptfach|die Hauptfächer|hlavní obor|Im Hauptfach studiert sie Geschichte.
+das Nebenfach|die Nebenfächer|vedlejší obor|Als Nebenfach hat er Philosophie.
+der Bachelor|die Bachelors|bakalář|Nach dem Bachelor will sie arbeiten.
+der Master|die Master|magistr (Master)|Er macht seinen Master in Berlin.
+das Semester|die Semester|semestr|Ich bin im dritten Semester.
+die Regelstudienzeit|-|standardní doba studia|Die Regelstudienzeit beträgt sechs Semester.
+die Vorlesung|die Vorlesungen|přednáška|Die Vorlesung ist immer überfüllt.
+das Seminar|die Seminare|seminář|Im Seminar diskutieren wir Texte.
+die Übung|die Übungen|cvičení|Die Übung zur Vorlesung ist Pflicht.
+das Tutorium|die Tutorien|doučovací seminář|Im Tutorium wiederholen wir den Stoff.
+der Tutor|die Tutoren|tutor|Der Tutor erklärt die Aufgaben.
+der Professor|die Professoren|profesor|Die Professorin ist sehr streng.
+der wissenschaftliche Mitarbeiter|die wissenschaftlichen Mitarbeiter|odborný asistent|Er arbeitet als wissenschaftlicher Mitarbeiter am Institut.
+das Institut|die Institute|ústav|Das Institut für Soziologie ist im dritten Stock.
+das Rektorat|die Rektorate|rektorát|Das Rektorat hat neue Regeln beschlossen.
+der Rektor|die Rektoren|rektor|Der Rektor eröffnet das Semester.
+das Dekanat|die Dekanate|děkanát|Die Bescheinigung bekommst du im Dekanat.
+das Studierendensekretariat|die Studierendensekretariate|studijní oddělení|Im Studierendensekretariat kann man sich einschreiben.
+sich einschreiben|schrieb sich ein, hat sich eingeschrieben|zapsat se|Er hat sich für Medizin eingeschrieben.
+die Exmatrikulation|-|ukončení studia (vyškrtnutí)|Nach dem Abschluss folgt die Exmatrikulation.
+die Zulassung|die Zulassungen|přijetí|Sie hat die Zulassung zum Studium bekommen.
+die Bewerbungsfrist|die Bewerbungsfristen|lhůta pro přihlášky|Die Bewerbungsfrist endet am 15. Juli.
+die Aufnahmeprüfung|die Aufnahmeprüfungen|přijímací zkouška|Für Kunst gibt es eine Aufnahmeprüfung.
+der Studienplatz|die Studienplätze|místo ke studiu|Medizin-Studienplätze sind begehrt.
+das Stipendium|die Stipendien|stipendium|Sie bekommt ein Stipendium.
+das BAföG|-|státní studijní podpora|Viele Studierende leben vom BAföG.
+der Studienkredit|die Studienkredite|studentská půjčka|Er finanziert das Studium mit einem Studienkredit.
+das Wohnheim|die Wohnheime|kolej|Im Wohnheim ist die Miete günstig.
+die Mensa|die Mensen|menza|Wir essen mittags in der Mensa.
+die Bibliothek|die Bibliotheken|knihovna|Ich lerne meistens in der Bibliothek.
+die Fernleihe|-|meziknihovní výpůjčka|Das Buch bestelle ich per Fernleihe.
+der Studierendenausweis|die Studierendenausweise|studentský průkaz|Mit dem Studierendenausweis fährt man günstiger.
+der Studienberater|die Studienberater|studijní poradce|Der Studienberater hat mir geholfen.
+das Modul|die Module|modul|Das Modul besteht aus Vorlesung und Seminar.
+der Leistungspunkt|die Leistungspunkte|kredit|Für das Seminar gibt es sechs Leistungspunkte.
+die Prüfungsordnung|die Prüfungsordnungen|studijní a zkušební řád|Laut Prüfungsordnung darf man zweimal wiederholen.
+die Klausur|die Klausuren|písemná zkouška|Morgen schreibe ich eine Klausur.
+die mündliche Prüfung|die mündlichen Prüfungen|ústní zkouška|Die mündliche Prüfung dauert 20 Minuten.
+die Hausarbeit|die Hausarbeiten|seminární práce|Die Hausarbeit muss 15 Seiten lang sein.
+das Referat|die Referate|referát|Ich halte nächste Woche ein Referat.
+die Masterarbeit|die Masterarbeiten|diplomová práce|Sie schreibt ihre Masterarbeit über Migration.
+die Abschlussarbeit|die Abschlussarbeiten|závěrečná práce|Die Abschlussarbeit muss bis Juni fertig sein.
+das Exposé|die Exposés|projekt práce, nástin|Zuerst muss ich ein Exposé schreiben.
+das Thema eingrenzen|grenzte ein, hat eingegrenzt|zúžit téma|Du musst dein Thema stärker eingrenzen.
+die Forschungsfrage|die Forschungsfragen|výzkumná otázka|Die Forschungsfrage muss klar formuliert sein.
+der Forschungsstand|-|stav výzkumu|Zuerst beschreibe ich den Forschungsstand.
+die Quelle|die Quellen|zdroj|Alle Quellen müssen angegeben werden.
+die Primärquelle|die Primärquellen|primární zdroj|Historiker arbeiten mit Primärquellen.
+die Sekundärliteratur|-|sekundární literatura|Ich habe viel Sekundärliteratur gelesen.
+zitieren|zitierte, hat zitiert|citovat|Man muss korrekt zitieren.
+das Zitat|die Zitate|citát, citace|Das Zitat stammt von Goethe.
+die Zitierweise|die Zitierweisen|citační styl|Welche Zitierweise verlangt der Professor?
+die Quellenangabe|die Quellenangaben|uvedení zdroje|Ohne Quellenangabe ist das ein Plagiat.
+paraphrasieren|paraphrasierte, hat paraphrasiert|parafrázovat|Statt zu zitieren kann man paraphrasieren.
+das Abstract|die Abstracts|abstrakt|Das Abstract fasst die Arbeit zusammen.
+die Zusammenfassung|die Zusammenfassungen|shrnutí|Am Ende steht eine Zusammenfassung.
+das Fazit|die Fazits|závěr|Im Fazit fasse ich die Ergebnisse zusammen.
+der Ausblick|die Ausblicke|výhled|Der Ausblick zeigt offene Fragen.
+der Anhang|die Anhänge|příloha|Die Tabellen stehen im Anhang.
+das Inhaltsverzeichnis|die Inhaltsverzeichnisse|obsah|Das Inhaltsverzeichnis wird automatisch erstellt.
+die eidesstattliche Erklärung|-|čestné prohlášení|Am Ende unterschreibt man eine eidesstattliche Erklärung.
+der Korrektor|die Korrektoren|oponent, hodnotitel|Der Zweitkorrektor kommt aus Leipzig.
+das Gutachten|die Gutachten|posudek|Das Gutachten war sehr positiv.
+die Note|die Noten|známka|Er hat die Arbeit mit der Note 1,3 bestanden.
+bestehen|bestand, hat bestanden|složit (zkoušku)|Sie hat alle Prüfungen bestanden.
+durchfallen|fiel durch, ist durchgefallen|propadnout|Er ist durch die Klausur durchgefallen.
+wiederholen|wiederholte, hat wiederholt|opakovat|Die Prüfung kann man einmal wiederholen.
+der Abschluss|die Abschlüsse|absolvování, titul|Nach dem Abschluss ging sie ins Ausland.
+das Zeugnis|die Zeugnisse|vysvědčení, diplom|Das Zeugnis wird per Post geschickt.
+der akademische Grad|die akademischen Grade|akademický titul|Der Master ist ein akademischer Grad.
+der Doktortitel|die Doktortitel|doktorský titul|Ihm wurde der Doktortitel aberkannt.
+promovieren|promovierte, hat promoviert|získat doktorát|Sie hat in Chemie promoviert.
+die Habilitation|die Habilitationen|habilitace|Nach der Habilitation kann er Professor werden.
+die Lehre|-|výuka|Neben der Forschung gehört auch die Lehre zu seinen Aufgaben.
+der Lehrauftrag|die Lehraufträge|externí výuka|Sie hat einen Lehrauftrag an der Uni.
+das Auslandssemester|die Auslandssemester|semestr v zahraničí|Ich verbringe ein Auslandssemester in Prag.
+das Erasmus-Programm|-|program Erasmus|Über das Erasmus-Programm kam sie nach Wien.
+das Praktikum|die Praktika|praxe, stáž|Im Studium ist ein Praktikum Pflicht.
+der Werkstudent|die Werkstudenten|pracující student|Er arbeitet als Werkstudent bei Siemens.
+die Fachschaft|die Fachschaften|studentský spolek oboru|Die Fachschaft organisiert eine Party.
+der AStA|-|studentská samospráva|Der AStA vertritt die Studierenden.
+das Studium Generale|-|obecné přednášky pro všechny obory|Im Studium Generale hört sie Philosophie.
+die Studienordnung|die Studienordnungen|studijní plán|In der Studienordnung stehen alle Pflichtmodule.
+das Pflichtmodul|die Pflichtmodule|povinný modul|Statistik ist ein Pflichtmodul.
+das Wahlfach|die Wahlfächer|volitelný předmět|Als Wahlfach nehme ich Spanisch.
+die Anwesenheitspflicht|-|povinná docházka|Im Seminar gibt es Anwesenheitspflicht.
+die Sprechstunde|die Sprechstunden|konzultační hodiny|Ich gehe in die Sprechstunde des Professors.
+die Lerngruppe|die Lerngruppen|studijní skupina|In der Lerngruppe lernt es sich leichter.
+der Lernstoff|-|učivo|Der Lernstoff ist riesig.
+die Prüfungsphase|die Prüfungsphasen|zkouškové období|In der Prüfungsphase schlafe ich kaum.
+die Semesterferien|-|prázdniny mezi semestry|In den Semesterferien arbeite ich.
+das Wintersemester|die Wintersemester|zimní semestr|Das Wintersemester beginnt im Oktober.
+das Sommersemester|die Sommersemester|letní semestr|Im Sommersemester habe ich weniger Kurse.
+die Akademie|die Akademien|akademie|Er studiert an der Akademie der Künste.
+die Geisteswissenschaften|-|humanitní vědy|Sie studiert Geisteswissenschaften.
+die Naturwissenschaften|-|přírodní vědy|Naturwissenschaften waren nie meine Stärke.
+die Sozialwissenschaften|-|sociální vědy|Soziologie gehört zu den Sozialwissenschaften.
+die Rechtswissenschaft|-|právní věda|Er studiert Rechtswissenschaft in Heidelberg.
+die Wirtschaftswissenschaften|-|ekonomické vědy|Die Wirtschaftswissenschaften sind sehr beliebt.
+die Germanistik|-|germanistika|Sie hat Germanistik in Brünn studiert.
+die Philologie|die Philologien|filologie|Die klassische Philologie beschäftigt sich mit Latein und Griechisch.
+die Sprachwissenschaft|-|lingvistika|In der Sprachwissenschaft untersucht man Sprachen.
+die Pädagogik|-|pedagogika|Sie hat Pädagogik studiert.
+die Soziologie|-|sociologie|Die Soziologie erforscht die Gesellschaft.
+die Philosophie|-|filozofie|Philosophie regt zum Nachdenken an.
+die Geschichtswissenschaft|-|historie (věda)|Die Geschichtswissenschaft arbeitet mit Quellen.
+die Informatik|-|informatika|Informatik hat gute Berufsaussichten.
+die Mathematik|-|matematika|Mathematik ist die Grundlage vieler Fächer.
+die Ingenieurwissenschaften|-|technické vědy|Die Ingenieurwissenschaften sind in Deutschland stark.
+das Lehramt|-|učitelství|Sie studiert Lehramt für Deutsch und Englisch.
+der Akademiker|die Akademiker|vysokoškolák|Akademiker verdienen im Durchschnitt mehr.
+akademisch|-|akademický|Er hat eine akademische Laufbahn eingeschlagen.
+die Laufbahn|die Laufbahnen|kariéra, dráha|Ihre wissenschaftliche Laufbahn begann in Prag.
+die Exzellenzuniversität|die Exzellenzuniversitäten|elitní univerzita|München hat zwei Exzellenzuniversitäten.
+das Ranking|die Rankings|žebříček|Die Uni liegt im Ranking auf Platz 50.
+die Wissenschaftlichkeit|-|vědeckost|Der Arbeit fehlt es an Wissenschaftlichkeit.
+die Objektivität|-|objektivita|Objektivität ist in der Wissenschaft zentral.
+die Argumentation|die Argumentationen|argumentace|Die Argumentation ist nicht schlüssig.
+die These aufstellen|stellte auf, hat aufgestellt|stanovit tezi|In der Einleitung stellt sie eine These auf.
+die Definition|die Definitionen|definice|Zuerst brauchen wir eine klare Definition.
+definieren|definierte, hat definiert|definovat|Wie definieren Sie Erfolg?
+der Begriff|die Begriffe|pojem|Der Begriff ist umstritten.
+die Terminologie|die Terminologien|terminologie|Die Terminologie ist sehr speziell.
+die Fallstudie|die Fallstudien|případová studie|Die Fallstudie untersucht ein Unternehmen.
+das Interview|die Interviews|rozhovor|Für die Arbeit führte sie zwölf Interviews.
+die Umfrage|die Umfragen|průzkum|Die Umfrage hatte 500 Teilnehmer.
+qualitativ|-|kvalitativní|Sie verwendet qualitative Methoden.
+quantitativ|-|kvantitativní|Quantitative Daten werden statistisch ausgewertet.
+repräsentativ|-|reprezentativní|Die Umfrage ist nicht repräsentativ.
+der Befund|die Befunde|zjištění|Die Befunde bestätigen die Hypothese.
+die Diskussion|die Diskussionen|diskuze|In der Diskussion werden die Ergebnisse interpretiert.
+der Diskurs|die Diskurse|diskurz|Der öffentliche Diskurs hat sich verändert.
+das Kolloquium|die Kolloquien|kolokvium|Im Kolloquium stellt sie ihre Forschung vor.
+die Tagung|die Tagungen|konference|Auf der Tagung treffen sich Experten.
+das Poster|die Poster|poster|Sie präsentiert ihre Ergebnisse auf einem Poster.
+der Sammelband|die Sammelbände|sborník|Der Aufsatz erscheint in einem Sammelband.
+der Aufsatz|die Aufsätze|článek, esej|Er hat einen Aufsatz in einer Fachzeitschrift veröffentlicht.
+das Peer-Review|-|recenzní řízení|Der Artikel durchläuft ein Peer-Review.
+die Wissenschaftsfreiheit|-|svoboda vědy|Die Wissenschaftsfreiheit ist geschützt.
+die Drittmittel|-|externí granty|Das Projekt wird über Drittmittel finanziert.
+die Forschungsförderung|-|podpora výzkumu|Die Forschungsförderung wurde gekürzt.
+der Lehrbeauftragte|die Lehrbeauftragten|externí vyučující|Der Lehrbeauftragte kommt aus der Praxis.
+die Studierende|die Studierenden|studující|Die Studierenden protestieren gegen höhere Gebühren.
+der Kommilitone|die Kommilitonen|spolužák (na VŠ)|Mit meinen Kommilitonen lerne ich zusammen.
+das Studentenleben|-|studentský život|Das Studentenleben in Leipzig ist toll.
+der Studienabbruch|die Studienabbrüche|přerušení studia|Ein Studienabbruch ist keine Schande.
+das Studium abbrechen|brach ab, hat abgebrochen|zanechat studia|Er hat das Studium nach zwei Semestern abgebrochen.
+das Fernstudium|die Fernstudien|dálkové studium|Neben dem Job macht sie ein Fernstudium.
+berufsbegleitend|-|při zaměstnání|Der Master wird berufsbegleitend angeboten.
+die Lernmethode|die Lernmethoden|metoda učení|Jeder hat seine eigene Lernmethode.
+der Karteikasten|die Karteikästen|kartotéka s kartičkami|Vokabeln lerne ich mit dem Karteikasten.
+das Skript|die Skripte|skripta|Das Skript zur Vorlesung gibt es online.
+die Mitschrift|die Mitschriften|zápisky|Kannst du mir deine Mitschrift leihen?
+mitschreiben|schrieb mit, hat mitgeschrieben|zapisovat si|In der Vorlesung schreibe ich alles mit.
+die Lernplattform|die Lernplattformen|e-learningová platforma|Die Aufgaben stehen auf der Lernplattform.
+die Abgabefrist|die Abgabefristen|termín odevzdání|Die Abgabefrist wurde verlängert.
+einreichen|reichte ein, hat eingereicht|odevzdat, podat|Die Arbeit muss bis Freitag eingereicht werden.
+die Verlängerung|die Verlängerungen|prodloužení|Ich habe um eine Verlängerung gebeten.
+die Note verbessern|verbesserte, hat verbessert|zlepšit známku|Mit der Wiederholung will er die Note verbessern.
+der Notendurchschnitt|-|průměr známek|Ihr Notendurchschnitt ist 1,8.
+der Studienabschluss|die Studienabschlüsse|ukončení studia|Mit dem Studienabschluss findet man leichter Arbeit.
+die Absolventin|die Absolventinnen|absolventka|Die Absolventinnen feiern ihren Abschluss.
+die Abschlussfeier|die Abschlussfeiern|promoce|Zur Abschlussfeier kommen die Eltern.
+`);
+X('veda', `
+der Forscher|die Forscher|výzkumník|Forscher haben ein neues Virus entdeckt.
+das Forschungsergebnis|die Forschungsergebnisse|výsledek výzkumu|Die Forschungsergebnisse werden nächste Woche veröffentlicht.
+das Forschungsprojekt|die Forschungsprojekte|výzkumný projekt|Das Forschungsprojekt läuft drei Jahre.
+das Forschungsinstitut|die Forschungsinstitute|výzkumný ústav|Sie arbeitet an einem Forschungsinstitut.
+die angewandte Forschung|-|aplikovaný výzkum|Die angewandte Forschung entwickelt Produkte.
+die Naturwissenschaft|die Naturwissenschaften|přírodní věda|Physik ist eine Naturwissenschaft.
+der Physiker|die Physiker|fyzik|Einstein war ein berühmter Physiker.
+der Chemiker|die Chemiker|chemik|Der Chemiker analysiert die Probe.
+der Biologe|die Biologen|biolog|Die Biologin erforscht Bienen.
+der Mathematiker|die Mathematiker|matematik|Mathematiker lösen komplizierte Probleme.
+die Formel|die Formeln|vzorec|Die Formel ist sehr kompliziert.
+die Gleichung|die Gleichungen|rovnice|Die Gleichung hat zwei Lösungen.
+berechnen|berechnete, hat berechnet|vypočítat|Sie berechnet die Geschwindigkeit.
+die Berechnung|die Berechnungen|výpočet|Die Berechnung war fehlerhaft.
+das Modell|die Modelle|model|Das Modell sagt eine Erwärmung voraus.
+die Simulation|die Simulationen|simulace|Die Simulation läuft auf einem Supercomputer.
+die Vorhersage|die Vorhersagen|předpověď|Die Vorhersage war erstaunlich genau.
+das Phänomen|die Phänomene|jev|Das Phänomen ist noch nicht erklärt.
+die Ursache|die Ursachen|příčina|Die Ursache ist noch unbekannt.
+die Wirkung|die Wirkungen|účinek|Die Wirkung des Medikaments wurde getestet.
+der Zusammenhang|die Zusammenhänge|souvislost|Es gibt einen Zusammenhang zwischen Schlaf und Gesundheit.
+die Kausalität|die Kausalitäten|kauzalita|Korrelation bedeutet nicht Kausalität.
+die Beobachtung|die Beobachtungen|pozorování|Die Beobachtung dauerte zehn Jahre.
+beobachten|beobachtete, hat beobachtet|pozorovat|Die Forscher beobachten das Verhalten der Affen.
+das Mikroskop|die Mikroskope|mikroskop|Unter dem Mikroskop sieht man die Zellen.
+das Teleskop|die Teleskope|teleskop|Mit dem Teleskop sieht man ferne Galaxien.
+das Reagenzglas|die Reagenzgläser|zkumavka|Die Flüssigkeit im Reagenzglas wurde blau.
+der Laborkittel|die Laborkittel|laboratorní plášť|Im Labor trägt man einen Laborkittel.
+die Versuchsanordnung|die Versuchsanordnungen|uspořádání pokusu|Die Versuchsanordnung muss genau beschrieben werden.
+der Tierversuch|die Tierversuche|pokus na zvířatech|Tierversuche sind umstritten.
+die Doppelblindstudie|die Doppelblindstudien|dvojitě slepá studie|Die Doppelblindstudie zeigte keine Wirkung.
+das Placebo|die Placebos|placebo|Die Hälfte der Patienten bekam ein Placebo.
+die Reproduzierbarkeit|-|reprodukovatelnost|Die Reproduzierbarkeit der Ergebnisse ist wichtig.
+die Genauigkeit|-|přesnost|Die Genauigkeit der Messung ist hoch.
+der Messfehler|die Messfehler|chyba měření|Ein Messfehler verfälschte das Ergebnis.
+die Abweichung|die Abweichungen|odchylka|Die Abweichung liegt bei zwei Prozent.
+der Durchschnitt|die Durchschnitte|průměr|Im Durchschnitt sind die Werte gestiegen.
+der Mittelwert|die Mittelwerte|střední hodnota|Wir berechnen den Mittelwert.
+die Wahrscheinlichkeit|die Wahrscheinlichkeiten|pravděpodobnost|Die Wahrscheinlichkeit ist sehr gering.
+das Diagramm|die Diagramme|diagram|Das Diagramm zeigt den Verlauf.
+die Kurve|die Kurven|křivka|Die Kurve steigt steil an.
+die Energie|die Energien|energie|Energie kann nicht verloren gehen.
+die Materie|-|hmota|Dunkle Materie ist noch ein Rätsel.
+die Masse|die Massen|hmotnost|Die Masse des Körpers wird gemessen.
+die Geschwindigkeit|die Geschwindigkeiten|rychlost|Die Lichtgeschwindigkeit ist konstant.
+die Strahlung|die Strahlungen|záření|Radioaktive Strahlung ist gefährlich.
+radioaktiv|-|radioaktivní|Das Material ist radioaktiv.
+das Element|die Elemente|prvek|Wasserstoff ist das leichteste Element.
+das Periodensystem|-|periodická tabulka|Im Periodensystem stehen alle Elemente.
+die Verbindung|die Verbindungen|sloučenina|Wasser ist eine chemische Verbindung.
+die Reaktion|die Reaktionen|reakce|Die chemische Reaktion erzeugt Wärme.
+der Stoff|die Stoffe|látka|Der Stoff ist giftig.
+die Substanz|die Substanzen|substance, látka|Die Substanz wurde im Labor untersucht.
+das Protein|die Proteine|bílkovina|Proteine sind wichtig für die Muskeln.
+das Gen|die Gene|gen|Dieses Gen ist für die Augenfarbe verantwortlich.
+die Genetik|-|genetika|Die Genetik hat große Fortschritte gemacht.
+das Genom|die Genome|genom|Das menschliche Genom wurde entschlüsselt.
+entschlüsseln|entschlüsselte, hat entschlüsselt|rozluštit|Die Forscher haben den Code entschlüsselt.
+die Genschere|-|genetické nůžky (CRISPR)|Mit der Genschere kann man DNA verändern.
+die Mutation|die Mutationen|mutace|Die Mutation macht das Virus gefährlicher.
+das Virus|die Viren|virus|Das Virus verbreitet sich schnell.
+das Bakterium|die Bakterien|bakterie|Antibiotika wirken gegen Bakterien.
+der Organismus|die Organismen|organismus|Jeder Organismus besteht aus Zellen.
+die Art|die Arten|druh|Jedes Jahr sterben viele Arten aus.
+die Neurowissenschaft|die Neurowissenschaften|neurověda|Die Neurowissenschaft erforscht das Gehirn.
+das Gehirn|die Gehirne|mozek|Das Gehirn verbraucht viel Energie.
+die Nervenzelle|die Nervenzellen|nervová buňka|Das Gehirn hat Milliarden Nervenzellen.
+die Galaxie|die Galaxien|galaxie|Unsere Galaxie heißt Milchstraße.
+das Sonnensystem|die Sonnensysteme|sluneční soustava|Im Sonnensystem gibt es acht Planeten.
+der Komet|die Kometen|kometa|Der Komet ist mit bloßem Auge sichtbar.
+das schwarze Loch|die schwarzen Löcher|černá díra|Ein schwarzes Loch schluckt sogar Licht.
+der Urknall|-|velký třesk|Das Universum entstand mit dem Urknall.
+das Universum|-|vesmír|Das Universum dehnt sich aus.
+der Satellit|die Satelliten|družice|Der Satellit misst die Temperatur der Erde.
+die Rakete|die Raketen|raketa|Die Rakete startet morgen früh.
+der Astronaut|die Astronauten|astronaut|Der Astronaut verbrachte ein halbes Jahr im All.
+die Mondlandung|-|přistání na Měsíci|Die Mondlandung war 1969.
+die Geologie|-|geologie|Die Geologie erforscht die Erde.
+das Erdbeben|die Erdbeben|zemětřesení|Das Erdbeben hatte die Stärke 7.
+der Vulkan|die Vulkane|sopka|Der Vulkan ist wieder ausgebrochen.
+die Klimaforschung|-|klimatologie|Die Klimaforschung liefert alarmierende Daten.
+die Ökologie|-|ekologie|Die Ökologie untersucht Lebensräume.
+die Technik|die Techniken|technika|Die Technik entwickelt sich schnell.
+die Technologie|die Technologien|technologie|Neue Technologien verändern die Arbeit.
+die Robotik|-|robotika|In der Robotik arbeitet man mit Maschinen.
+der Roboter|die Roboter|robot|Der Roboter kann sprechen.
+der Algorithmus|die Algorithmen|algoritmus|Der Algorithmus erkennt Gesichter.
+das maschinelle Lernen|-|strojové učení|Maschinelles Lernen braucht viele Daten.
+die Nanotechnologie|-|nanotechnologie|Die Nanotechnologie arbeitet mit winzigen Teilchen.
+das Teilchen|die Teilchen|částice|Im Teilchenbeschleuniger stoßen Teilchen zusammen.
+der Teilchenbeschleuniger|die Teilchenbeschleuniger|urychlovač částic|Der Teilchenbeschleuniger am CERN ist 27 Kilometer lang.
+die Quantenphysik|-|kvantová fyzika|Die Quantenphysik ist schwer zu verstehen.
+die Relativitätstheorie|-|teorie relativity|Einstein entwickelte die Relativitätstheorie.
+das Naturgesetz|die Naturgesetze|přírodní zákon|Die Schwerkraft ist ein Naturgesetz.
+die Annahme|die Annahmen|předpoklad|Die Annahme hat sich als falsch erwiesen.
+die Vermutung|die Vermutungen|domněnka|Die Vermutung konnte bestätigt werden.
+belegbar|-|doložitelný|Die Behauptung ist nicht belegbar.
+überprüfbar|-|ověřitelný|Wissenschaftliche Aussagen müssen überprüfbar sein.
+die Pseudowissenschaft|die Pseudowissenschaften|pseudověda|Astrologie ist eine Pseudowissenschaft.
+die Verschwörungstheorie|die Verschwörungstheorien|konspirační teorie|Verschwörungstheorien verbreiten sich im Netz.
+die Wissenschaftsskepsis|-|skepse vůči vědě|Die Wissenschaftsskepsis hat in der Pandemie zugenommen.
+der Konsens|-|konsenzus|Es gibt einen wissenschaftlichen Konsens zum Klimawandel.
+die Ethikkommission|die Ethikkommissionen|etická komise|Die Ethikkommission muss die Studie genehmigen.
+der Forschungsdurchbruch|die Forschungsdurchbrüche|průlom ve výzkumu|Der Impfstoff war ein Forschungsdurchbruch.
+der Impfstoff|die Impfstoffe|vakcína|Der Impfstoff wurde in Rekordzeit entwickelt.
+die klinische Studie|die klinischen Studien|klinická studie|Das Medikament wird in einer klinischen Studie getestet.
+der Prototyp|die Prototypen|prototyp|Der Prototyp funktioniert schon.
+die Entwicklung|die Entwicklungen|vývoj|Die Entwicklung dauerte fünf Jahre.
+entwickeln|entwickelte, hat entwickelt|vyvinout|Sie haben einen neuen Motor entwickelt.
+das Patent anmelden|meldete an, hat angemeldet|přihlásit patent|Die Firma hat ein Patent angemeldet.
+die Wissenschaftskommunikation|-|popularizace vědy|Gute Wissenschaftskommunikation erreicht viele Menschen.
+populärwissenschaftlich|-|populárně naučný|Er schreibt populärwissenschaftliche Bücher.
+der Laie|die Laien|laik|Für Laien ist das schwer zu verstehen.
+der Fachmann|die Fachleute|odborník|Fachleute warnen vor den Risiken.
+die Koryphäe|die Koryphäen|kapacita (odborník)|Sie ist eine Koryphäe auf ihrem Gebiet.
+die Neugier|-|zvídavost|Neugier ist der Motor der Wissenschaft.
+das Rätsel|die Rätsel|záhada|Das Rätsel ist bis heute ungelöst.
+erklären|erklärte, hat erklärt|vysvětlit|Die Theorie erklärt viele Phänomene.
+die Erklärung|die Erklärungen|vysvětlení|Es gibt noch keine Erklärung dafür.
+die Petrischale|die Petrischalen|Petriho miska|In der Petrischale wachsen Bakterien.
+die Pipette|die Pipetten|pipeta|Mit der Pipette tropft sie die Lösung ein.
+die Lösung|die Lösungen|roztok|Die Lösung wird erhitzt.
+die Temperatur|die Temperaturen|teplota|Die Temperatur muss konstant bleiben.
+der Siedepunkt|die Siedepunkte|bod varu|Der Siedepunkt von Wasser liegt bei 100 Grad.
+`);
