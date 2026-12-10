@@ -1425,3 +1425,590 @@ sich verspäten|verspätete sich, hat sich verspätet|opozdit se|Ich verspäte m
 der Kaffeeautomat|die Kaffeeautomaten|kávovar|Der Kaffeeautomat ist leer.
 die Teeküche|die Teeküchen|kuchyňka|Wir treffen uns in der Teeküche.
 `);
+X('priroda-krajina', `
+die Natur|-|příroda|Ich bin gern in der Natur.
+in der Natur|-|v přírodě|Am Wochenende sind wir viel in der Natur.
+der Wald|die Wälder|les|Wir gehen im Wald spazieren.
+der Laubwald|die Laubwälder|listnatý les|Im Herbst ist der Laubwald bunt.
+der Nadelwald|die Nadelwälder|jehličnatý les|Der Nadelwald ist dunkel.
+der Waldrand|die Waldränder|okraj lesa|Am Waldrand steht ein Reh.
+die Lichtung|die Lichtungen|mýtina|Auf der Lichtung machen wir Pause.
+der Baum|die Bäume|strom|Der Baum ist sehr alt.
+der Strauch|die Sträucher|keř|Hinter dem Strauch versteckt sich ein Hase.
+die Hecke|die Hecken|živý plot|Die Hecke ist zu hoch.
+das Laub|-|listí|Im Herbst liegt viel Laub auf dem Weg.
+der Zweig|die Zweige|větvička|Der Vogel sitzt auf einem Zweig.
+die Knospe|die Knospen|pupen|Im März kommen die ersten Knospen.
+der Pilz|die Pilze|houba|Im Herbst sammeln wir Pilze.
+Pilze sammeln|sammelte, hat gesammelt|sbírat houby|Mein Opa sammelt gern Pilze.
+giftig|giftiger, am giftigsten|jedovatý|Dieser Pilz ist giftig.
+essbar|-|jedlý|Ist der Pilz essbar?
+die Wildblume|die Wildblumen|luční květina|Auf der Wiese wachsen Wildblumen.
+die Rose|die Rosen|růže|Die Rose duftet.
+die Tulpe|die Tulpen|tulipán|Im Frühling blühen Tulpen.
+das Gänseblümchen|die Gänseblümchen|sedmikráska|Das Kind pflückt Gänseblümchen.
+der Löwenzahn|-|pampeliška|Überall wächst Löwenzahn.
+die Sonnenblume|die Sonnenblumen|slunečnice|Die Sonnenblume ist riesig.
+die Pflanze|die Pflanzen|rostlina|Diese Pflanze braucht viel Wasser.
+das Unkraut|-|plevel|Im Garten wächst viel Unkraut.
+die Brennnessel|die Brennnesseln|kopřiva|Vorsicht, Brennnesseln!
+der Berggipfel|die Berggipfel|vrchol hory|Vom Berggipfel sieht man weit.
+die Bergspitze|die Bergspitzen|špička hory|Die Bergspitze ist mit Schnee bedeckt.
+die Alpen|-|Alpy|Wir fahren in die Alpen.
+der Gletscher|die Gletscher|ledovec|Die Gletscher werden kleiner.
+die Alm|die Almen|horská pastvina|Auf der Alm grasen Kühe.
+die Hütte|die Hütten|chata|Wir übernachten in einer Hütte.
+die Berghütte|die Berghütten|horská chata|In der Berghütte gibt es Suppe.
+bergauf|-|do kopce|Der Weg geht steil bergauf.
+bergab|-|z kopce|Bergab geht es schneller.
+aufsteigen|stieg auf, ist aufgestiegen|stoupat|Wir steigen zum Gipfel auf.
+der Aufstieg|die Aufstiege|výstup|Der Aufstieg dauert drei Stunden.
+der Abstieg|die Abstiege|sestup|Der Abstieg ist anstrengend für die Knie.
+die Aussicht|die Aussichten|výhled|Die Aussicht ist fantastisch.
+der Aussichtspunkt|die Aussichtspunkte|vyhlídka|Am Aussichtspunkt machen wir Fotos.
+der Aussichtsturm|die Aussichtstürme|rozhledna|Wir steigen auf den Aussichtsturm.
+das Panorama|die Panoramen|panoráma|Das Panorama ist wunderschön.
+die Felswand|die Felswände|skalní stěna|Die Felswand ist sehr steil.
+das Tal hinunter|-|dolů do údolí|Der Weg führt das Tal hinunter.
+der Fluss fließt|-|řeka teče|Der Fluss fließt durch die Stadt.
+fließen|floss, ist geflossen|téct|Die Moldau fließt durch Prag.
+die Quelle|die Quellen|pramen|Hier ist die Quelle der Elbe.
+der Strom|die Ströme|veletok|Der Rhein ist ein großer Strom.
+das Flussufer|die Flussufer|břeh řeky|Wir picknicken am Flussufer.
+der Kanal|die Kanäle|kanál|Am Kanal kann man Rad fahren.
+der Stausee|die Stauseen|přehrada|Im Stausee kann man baden.
+der Damm|die Dämme|hráz|Der Damm schützt vor Hochwasser.
+der Weiher|die Weiher|rybníček|Im Weiher schwimmen Enten.
+der Sumpf|die Sümpfe|bažina|Im Sumpf gibt es viele Mücken.
+das Moor|die Moore|rašeliniště|Das Moor ist ein Naturschutzgebiet.
+die Wiese blüht|-|louka kvete|Im Mai blüht die ganze Wiese.
+die Weide|die Weiden|pastvina|Die Pferde stehen auf der Weide.
+der Acker|die Äcker|pole, role|Der Bauer pflügt den Acker.
+das Getreide|-|obilí|Das Getreide ist reif.
+der Weizen|-|pšenice|Aus Weizen macht man Mehl.
+das Weizenfeld|die Weizenfelder|pšeničné pole|Hinter dem Haus ist ein Weizenfeld.
+der Bauernhof|die Bauernhöfe|statek|Wir machen Urlaub auf dem Bauernhof.
+das Dorf|die Dörfer|vesnice|Das Dorf liegt im Tal.
+die Gegend|die Gegenden|okolí, krajina|Die Gegend ist sehr schön.
+die Umgebung|-|okolí|In der Umgebung gibt es viele Wanderwege.
+ländlich|-|venkovský|Wir wohnen ländlich.
+idyllisch|idyllischer, am idyllischsten|idylický|Das Dorf ist idyllisch.
+die Ruhe genießen|genoss, hat genossen|užívat si klid|Auf dem Land genieße ich die Ruhe.
+die frische Luft|-|čerstvý vzduch|Die frische Luft tut gut.
+die Stille|-|ticho|Im Wald herrscht Stille.
+der Strand|die Strände|pláž|Der Strand ist lang und weiß.
+der Sandstrand|die Sandstrände|písečná pláž|Wir suchen einen Sandstrand.
+der Kieselstrand|die Kieselstrände|oblázková pláž|In Kroatien gibt es viele Kieselstrände.
+die Klippe|die Klippen|útes|Die Klippen sind sehr hoch.
+die Ostsee|-|Baltské moře|Wir fahren an die Ostsee.
+die Nordsee|-|Severní moře|Die Nordsee ist kalt.
+der Ozean|die Ozeane|oceán|Der Pazifik ist der größte Ozean.
+der Leuchtturm|die Leuchttürme|maják|Am Hafen steht ein Leuchtturm.
+der Hafen|die Häfen|přístav|Im Hafen liegen viele Schiffe.
+die Möwe|die Möwen|racek|Die Möwen fliegen über das Meer.
+die Wüste|-|poušť|In der Wüste regnet es kaum.
+die Oase|die Oasen|oáza|Die Oase hat Wasser und Palmen.
+die Palme|die Palmen|palma|Am Strand stehen Palmen.
+der Regenwald|die Regenwälder|deštný prales|Der Regenwald ist in Gefahr.
+die Steppe|die Steppen|step|In der Steppe gibt es kaum Bäume.
+die Landschaft genießen|genoss, hat genossen|kochat se krajinou|Im Zug genieße ich die Landschaft.
+malerisch|malerischer, am malerischsten|malebný|Die Landschaft ist malerisch.
+hügelig|hügeliger, am hügeligsten|kopcovitý|Die Gegend ist hügelig.
+bergig|-|hornatý|Die Schweiz ist bergig.
+grün|grüner, am grünsten|zelený|Im Frühling ist alles grün.
+die Tierwelt|-|zvířena|Die Tierwelt im Park ist vielfältig.
+die Pflanzenwelt|-|květena|Die Pflanzenwelt in den Alpen ist besonders.
+das Wildtier|die Wildtiere|divoké zvíře|Im Wald leben viele Wildtiere.
+das Reh|die Rehe|srna|Am Morgen sehen wir ein Reh.
+der Hirsch|die Hirsche|jelen|Der Hirsch hat ein großes Geweih.
+das Wildschwein|die Wildschweine|divočák|Im Wald leben Wildschweine.
+der Fuchs|die Füchse|liška|Ein Fuchs läuft über das Feld.
+das Eichhörnchen|die Eichhörnchen|veverka|Das Eichhörnchen sammelt Nüsse.
+der Igel|die Igel|ježek|Im Garten wohnt ein Igel.
+der Specht|die Spechte|datel|Ich höre einen Specht.
+die Eule|die Eulen|sova|Nachts ruft eine Eule.
+der Adler|die Adler|orel|Hoch oben fliegt ein Adler.
+der Schmetterling|die Schmetterlinge|motýl|Ein Schmetterling sitzt auf der Blume.
+die Biene|die Bienen|včela|Die Bienen sammeln Honig.
+die Mücke|die Mücken|komár|Am See gibt es viele Mücken.
+die Zecke|die Zecken|klíště|Nach dem Wandern suche ich Zecken.
+die Ameise|die Ameisen|mravenec|Die Ameisen bauen einen Hügel.
+die Schnecke|die Schnecken|šnek|Nach dem Regen kommen die Schnecken.
+der Frosch|die Frösche|žába|Im Teich quakt ein Frosch.
+die Schlange|die Schlangen|had|Vorsicht, eine Schlange!
+der Naturschutz|-|ochrana přírody|Naturschutz ist wichtig.
+schützen|schützte, hat geschützt|chránit|Wir müssen die Natur schützen.
+geschützt|-|chráněný|Diese Pflanze ist geschützt.
+der Müll in der Natur|-|odpadky v přírodě|Lass keinen Müll in der Natur liegen!
+die Feuerstelle|die Feuerstellen|ohniště|Feuer nur an der Feuerstelle!
+das Lagerfeuer|die Lagerfeuer|táborák|Abends sitzen wir am Lagerfeuer.
+das Picknick|die Picknicks|piknik|Wir machen ein Picknick im Park.
+die Picknickdecke|die Picknickdecken|deka na piknik|Ich bringe die Picknickdecke mit.
+wandern|wanderte, ist gewandert|chodit na túry|Wir wandern durch den Wald.
+der Spaziergang|die Spaziergänge|procházka|Wir machen einen Spaziergang.
+spazieren gehen|ging, ist gegangen|jít na procházku|Sonntags gehen wir spazieren.
+die Wanderkarte|die Wanderkarten|turistická mapa|Hast du die Wanderkarte dabei?
+die Markierung|die Markierungen|značka (turistická)|Folge der roten Markierung.
+der Wegweiser|die Wegweiser|rozcestník|Laut Wegweiser sind es noch 3 km.
+sich verirren|verirrte sich, hat sich verirrt|zabloudit|Wir haben uns im Wald verirrt.
+der Sonnenaufgang|-|východ slunce|Wir sehen den Sonnenaufgang auf dem Berg.
+der Horizont|die Horizonte|obzor|Am Horizont sieht man die Berge.
+die Höhe|die Höhen|nadmořská výška|Die Hütte liegt auf 2000 Meter Höhe.
+der Meeresspiegel|-|hladina moře|Das Dorf liegt 500 Meter über dem Meeresspiegel.
+die Natur beobachten|beobachtete, hat beobachtet|pozorovat přírodu|Wir beobachten Vögel.
+das Fernglas|die Ferngläser|dalekohled|Mit dem Fernglas sehe ich den Adler.
+der Naturliebhaber|die Naturliebhaber|milovník přírody|Er ist ein echter Naturliebhaber.
+naturverbunden|-|spjatý s přírodou|Sie ist sehr naturverbunden.
+der Felsbrocken|die Felsbrocken|balvan|Ein Felsbrocken liegt auf dem Weg.
+die Kuppe|die Kuppen|vršek kopce|Auf der Kuppe steht ein Kreuz.
+der Bergsee|die Bergseen|horské jezero|Der Bergsee ist eiskalt.
+die Wasseroberfläche|-|vodní hladina|Die Wasseroberfläche glitzert.
+glitzern|glitzerte, hat geglitzert|třpytit se|Der Schnee glitzert in der Sonne.
+der Kiesweg|die Kieswege|štěrková cesta|Ein Kiesweg führt zum See.
+der Feldweg|die Feldwege|polní cesta|Wir fahren mit dem Rad auf dem Feldweg.
+die Allee|die Alleen|alej|Eine schöne Allee führt zum Schloss.
+der Park|die Parks|park|Im Park spielen Kinder.
+der Stadtpark|die Stadtparks|městský park|Im Stadtpark gibt es einen Teich.
+der botanische Garten|die botanischen Gärten|botanická zahrada|Wir besuchen den botanischen Garten.
+die Heidelbeere|die Heidelbeeren|borůvka|Im Wald wachsen Heidelbeeren.
+die Brombeere|die Brombeeren|ostružina|Die Brombeeren sind reif.
+der Wasserlauf|die Wasserläufe|vodní tok|Der Wasserlauf ist im Sommer trocken.
+die Natur erleben|erlebte, hat erlebt|zažít přírodu|Kinder sollen die Natur erleben.
+die Jahreszeiten|-|roční období|In der Natur sieht man die Jahreszeiten.
+die Ernte|die Ernten|sklizeň|Die Ernte war dieses Jahr gut.
+`);
+X('restaurace', `
+das Restaurant|die Restaurants|restaurace|Wir gehen heute ins Restaurant.
+essen gehen|ging, ist gegangen|jít se najíst ven|Wollen wir essen gehen?
+das Gasthaus|die Gasthäuser|hostinec|Im Gasthaus gibt es deutsche Küche.
+die Kneipe|die Kneipen|hospoda|Nach der Arbeit gehen wir in die Kneipe.
+das Lokal|die Lokale|podnik, lokál|Das Lokal ist gemütlich.
+das Café|die Cafés|kavárna|Wir treffen uns im Café.
+die Bar|die Bars|bar|In der Bar gibt es Cocktails.
+die Mensa|die Mensen|menza|Mittags esse ich in der Mensa.
+die Kantine|die Kantinen|jídelna|Das Essen in der Kantine ist billig.
+der Kellner|die Kellner|číšník|Der Kellner bringt die Speisekarte.
+der Koch|die Köche|kuchař|Der Koch ist sehr gut.
+der Gast|die Gäste|host|Das Restaurant hat viele Gäste.
+der Tisch|die Tische|stůl|Haben Sie einen Tisch für zwei?
+einen Tisch reservieren|reservierte, hat reserviert|zarezervovat stůl|Ich möchte einen Tisch für Freitag reservieren.
+die Reservierung|die Reservierungen|rezervace|Haben Sie eine Reservierung?
+reserviert|-|rezervováno|Der Tisch ist leider reserviert.
+frei|-|volný|Ist dieser Tisch frei?
+besetzt|-|obsazený|Hier ist besetzt.
+Platz nehmen|nahm, hat genommen|posadit se|Bitte nehmen Sie Platz.
+Herr Ober!|-|Pane vrchní!|Herr Ober, die Rechnung bitte!
+Entschuldigung!|-|Promiňte!|Entschuldigung, können wir bestellen?
+die Karte|die Karten|jídelní lístek|Kann ich bitte die Karte haben?
+bestellen|bestellte, hat bestellt|objednat|Ich möchte bestellen.
+die Bestellung|die Bestellungen|objednávka|Ist das Ihre Bestellung?
+Ich hätte gern …|-|Dal bych si…|Ich hätte gern eine Suppe.
+Ich nehme …|-|Vezmu si…|Ich nehme das Schnitzel.
+Für mich …|-|Pro mě…|Für mich ein Wasser, bitte.
+Was empfehlen Sie?|-|Co doporučujete?|Was empfehlen Sie heute?
+Noch etwas?|-|Ještě něco?|Möchten Sie noch etwas?
+Guten Appetit!|-|Dobrou chuť!|Guten Appetit!
+Danke, gleichfalls!|-|Děkuji, nápodobně!|Guten Appetit! – Danke, gleichfalls!
+Prost!|-|Na zdraví!|Prost, auf uns!
+Zum Wohl!|-|Na zdraví!|Zum Wohl!
+die Vorspeise|die Vorspeisen|předkrm|Als Vorspeise nehme ich Salat.
+die Suppe|die Suppen|polévka|Die Suppe ist heiß.
+die Beilage|die Beilagen|příloha|Welche Beilage möchten Sie?
+der Nachtisch|die Nachtische|dezert|Zum Nachtisch gibt es Eis.
+das Dessert|die Desserts|dezert|Das Dessert war lecker.
+der Salat|die Salate|salát|Ich nehme einen gemischten Salat.
+das Schnitzel|die Schnitzel|řízek|Das Schnitzel ist sehr groß.
+das Wiener Schnitzel|die Wiener Schnitzel|vídeňský řízek|Ein Wiener Schnitzel mit Kartoffelsalat, bitte.
+die Bratwurst|die Bratwürste|klobása|Ich esse eine Bratwurst mit Senf.
+der Schweinebraten|die Schweinebraten|vepřová pečeně|Der Schweinebraten kommt mit Knödeln.
+der Knödel|die Knödel|knedlík|In Bayern isst man viele Knödel.
+die Pommes|-|hranolky|Pommes mit Ketchup, bitte.
+die Bratkartoffeln|-|opékané brambory|Dazu gibt es Bratkartoffeln.
+der Kartoffelsalat|-|bramborový salát|Der Kartoffelsalat ist hausgemacht.
+das Gemüse der Saison|-|sezónní zelenina|Dazu Gemüse der Saison.
+der Fisch|die Fische|ryba|Haben Sie Fisch?
+das Hähnchen|die Hähnchen|kuře|Ich nehme das halbe Hähnchen.
+die Nudeln|-|těstoviny|Die Nudeln sind al dente.
+die Pizza|die Pizzen|pizza|Eine Pizza Margherita, bitte.
+der Burger|die Burger|burger|Der Burger ist sehr groß.
+das vegetarische Gericht|die vegetarischen Gerichte|vegetariánské jídlo|Haben Sie vegetarische Gerichte?
+das Gericht|die Gerichte|jídlo, pokrm|Das Gericht ist sehr scharf.
+der Kuchen|die Kuchen|koláč, dort|Ein Stück Kuchen, bitte.
+die Torte|die Torten|dort|Die Torte ist mit Sahne.
+der Apfelstrudel|die Apfelstrudel|jablečný závin|Der Apfelstrudel kommt mit Vanillesoße.
+das Eis|-|zmrzlina|Zwei Kugeln Eis, bitte.
+die Kugel|die Kugeln|kopeček|Wie viele Kugeln?
+die Sahne|-|šlehačka|Mit Sahne, bitte.
+das Getränk|die Getränke|nápoj|Was möchten Sie trinken?
+das Mineralwasser|-|minerálka|Ein Mineralwasser, bitte.
+mit Kohlensäure|-|perlivý|Mit oder ohne Kohlensäure?
+ohne Kohlensäure|-|neperlivý|Ein Wasser ohne Kohlensäure.
+die Apfelschorle|die Apfelschorlen|jablečný střik|Eine große Apfelschorle, bitte.
+die Cola|die Colas|kola|Eine Cola ohne Eis, bitte.
+das Bier|die Biere|pivo|Ein Bier vom Fass, bitte.
+vom Fass|-|točené|Haben Sie Bier vom Fass?
+das Glas Wein|die Gläser Wein|sklenka vína|Ein Glas Rotwein, bitte.
+der Rotwein|-|červené víno|Der Rotwein ist trocken.
+der Weißwein|-|bílé víno|Zum Fisch passt Weißwein.
+trocken|-|suché (víno)|Ich mag trockenen Wein.
+lieblich|-|sladké (víno)|Der Wein ist lieblich.
+die Flasche|die Flaschen|láhev|Eine Flasche Wasser für den Tisch.
+die Tasse Kaffee|die Tassen Kaffee|šálek kávy|Eine Tasse Kaffee, bitte.
+der Espresso|die Espressos|espresso|Nach dem Essen trinke ich einen Espresso.
+der Cappuccino|die Cappuccinos|cappuccino|Einen Cappuccino, bitte.
+der Tee|die Tees|čaj|Ich hätte gern einen Pfefferminztee.
+das Besteck|-|příbor|Das Besteck fehlt.
+die Gabel|die Gabeln|vidlička|Könnte ich noch eine Gabel haben?
+das Messer|die Messer|nůž|Das Messer ist nicht scharf.
+der Löffel|die Löffel|lžíce|Ich brauche einen Löffel für die Suppe.
+der Teller|die Teller|talíř|Der Teller ist heiß.
+die Serviette|die Servietten|ubrousek|Hier sind Servietten.
+das Salz und der Pfeffer|-|sůl a pepř|Können Sie mir Salz und Pfeffer bringen?
+der Senf|-|hořčice|Bratwurst mit Senf.
+der Ketchup|-|kečup|Ketchup oder Mayo?
+die Mayonnaise|-|majonéza|Pommes mit Mayonnaise.
+die Soße|die Soßen|omáčka|Die Soße ist sehr gut.
+lecker|leckerer, am leckersten|chutný|Das Essen ist sehr lecker.
+köstlich|-|výtečný|Das war köstlich!
+schmecken|schmeckte, hat geschmeckt|chutnat|Schmeckt es dir?
+scharf|schärfer, am schärfsten|pálivý|Ist das Gericht scharf?
+salzig|salziger, am salzigsten|slaný|Die Suppe ist zu salzig.
+süß|süßer, am süßesten|sladký|Der Kuchen ist sehr süß.
+kalt geworden|-|vychladlý|Mein Essen ist kalt geworden.
+roh|-|syrový|Das Fleisch ist noch roh.
+medium|-|středně propečený|Das Steak bitte medium.
+die Rechnung|die Rechnungen|účet|Die Rechnung, bitte!
+bezahlen|bezahlte, hat bezahlt|zaplatit|Wir möchten bezahlen.
+Zahlen, bitte!|-|Zaplatím, prosím!|Entschuldigung, zahlen, bitte!
+zusammen oder getrennt?|-|dohromady, nebo zvlášť?|Zahlen Sie zusammen oder getrennt?
+getrennt|-|zvlášť|Wir zahlen getrennt.
+zusammen|-|dohromady|Alles zusammen, bitte.
+Stimmt so.|-|To je dobré (bez vrácení).|Das macht 18,50. – Stimmt so.
+das Wechselgeld|-|drobné nazpět|Hier ist Ihr Wechselgeld.
+die Kartenzahlung|-|platba kartou|Ist Kartenzahlung möglich?
+nur bar|-|jen hotově|Hier kann man nur bar bezahlen.
+die Beschwerde|die Beschwerden|stížnost|Ich habe eine Beschwerde.
+sich beschweren|beschwerte sich, hat sich beschwert|stěžovat si|Er beschwert sich über das Essen.
+Das Essen ist kalt.|-|Jídlo je studené.|Entschuldigung, das Essen ist kalt.
+Es fehlt …|-|Chybí…|Es fehlt noch ein Glas.
+warten auf|wartete, hat gewartet|čekat na|Wir warten schon lange auf das Essen.
+die Wartezeit|die Wartezeiten|čekací doba|Die Wartezeit beträgt 30 Minuten.
+der Mittagstisch|-|polední menu|Der Mittagstisch kostet 9,90 Euro.
+das Mittagsmenü|die Mittagsmenüs|polední menu|Das Mittagsmenü ist günstig.
+der Brunch|die Brunchs|brunch|Am Sonntag gehen wir zum Brunch.
+das Frühstücksangebot|-|nabídka snídaní|Das Café hat ein gutes Frühstücksangebot.
+das Buffet|die Buffets|bufet|Das Buffet ist eröffnet.
+all you can eat|-|jez, co můžeš|Das Restaurant bietet all you can eat.
+die Terrasse|die Terrassen|terasa|Wir sitzen auf der Terrasse.
+draußen sitzen|saß, hat gesessen|sedět venku|Bei gutem Wetter sitzen wir draußen.
+der Nichtraucherbereich|-|nekuřácká část|Alle Restaurants sind Nichtraucherbereich.
+die Toilette|die Toiletten|toaleta|Wo ist die Toilette, bitte?
+die Garderobe|die Garderoben|šatna|Die Jacke gebe ich an der Garderobe ab.
+der Kinderstuhl|die Kinderstühle|dětská židle|Haben Sie einen Kinderstuhl?
+die Kinderkarte|die Kinderkarten|dětské menu|Gibt es eine Kinderkarte?
+die Allergie|die Allergien|alergie|Ich habe eine Nussallergie.
+Ist da … drin?|-|Je v tom…?|Ist da Milch drin?
+ohne Zwiebeln|-|bez cibule|Den Burger bitte ohne Zwiebeln.
+extra|-|navíc|Käse kostet extra.
+die Rechnung teilen|teilte, hat geteilt|rozdělit účet|Können wir die Rechnung teilen?
+einladen|lud ein, hat eingeladen|pozvat|Heute lade ich dich ein.
+das Trinkgeld geben|gab, hat gegeben|dát spropitné|In Deutschland gibt man etwa zehn Prozent Trinkgeld.
+die Bewertung|die Bewertungen|hodnocení|Das Restaurant hat gute Bewertungen.
+gemütlich|gemütlicher, am gemütlichsten|útulný|Das Gasthaus ist gemütlich.
+teuer|teurer, am teuersten|drahý|Das Restaurant ist ziemlich teuer.
+günstig|günstiger, am günstigsten|levný, výhodný|Die Pizzeria ist günstig.
+die Küche|die Küchen|kuchyně (styl)|Ich mag die italienische Küche.
+international|-|mezinárodní|Das Restaurant hat internationale Küche.
+asiatisch|-|asijský|Wir essen heute asiatisch.
+der Döner|die Döner|kebab|Einen Döner mit allem, bitte.
+die Currywurst|die Currywürste|currywurst|In Berlin isst man Currywurst.
+der Kaiserschmarrn|-|trhanec|Zum Nachtisch nehme ich Kaiserschmarrn.
+die Brezel|die Brezeln|preclík|Zum Bier eine Brezel.
+das Brot|die Brote|chléb|Bringen Sie uns bitte noch Brot.
+die Pfanne|die Pfannen|pánev (jídlo na pánvi)|Die Pfanne ist für zwei Personen.
+das Rührei|die Rühreier|míchaná vajíčka|Zum Frühstück nehme ich Rührei.
+der Gulasch|-|guláš|Der Gulasch ist sehr würzig.
+die Gulaschsuppe|die Gulaschsuppen|gulášová polévka|Eine Gulaschsuppe, bitte.
+das Spiegelei|die Spiegeleier|volské oko|Ein Spiegelei auf dem Schnitzel.
+der Stammgast|die Stammgäste|štamgast|Er ist hier Stammgast.
+der Wirt|die Wirte|hostinský|Der Wirt kennt alle Gäste.
+die Kellnerin rufen|rief, hat gerufen|zavolat servírku|Kannst du die Kellnerin rufen?
+abräumen|räumte ab, hat abgeräumt|sklidit ze stolu|Darf ich abräumen?
+nachschenken|schenkte nach, hat nachgeschenkt|dolít|Darf ich nachschenken?
+satt|satter, am sattesten|sytý|Danke, ich bin satt.
+der Hunger|-|hlad|Ich habe großen Hunger.
+`);
+X('slovesa-a2', `
+anbieten|bot an, hat angeboten|nabídnout|Darf ich Ihnen etwas anbieten?
+annehmen|nahm an, hat angenommen|přijmout|Ich nehme das Angebot an.
+ablehnen|lehnte ab, hat abgelehnt|odmítnout|Er hat die Einladung abgelehnt.
+abschreiben|schrieb ab, hat abgeschrieben|opsat|Er hat die Hausaufgaben abgeschrieben.
+anmelden|meldete an, hat angemeldet|přihlásit|Ich melde mich für den Kurs an.
+abmelden|meldete ab, hat abgemeldet|odhlásit|Ich melde mich vom Kurs ab.
+ändern|änderte, hat geändert|změnit|Wir ändern den Plan.
+ankommen|kam an, ist angekommen|přijet|Wann kommt der Zug an?
+abfahren|fuhr ab, ist abgefahren|odjet|Der Bus fährt um acht ab.
+antworten|antwortete, hat geantwortet|odpovědět|Bitte antworte mir bald.
+aufräumen|räumte auf, hat aufgeräumt|uklidit|Räum dein Zimmer auf!
+aufstehen|stand auf, ist aufgestanden|vstát|Ich stehe um sechs auf.
+aufwachen|wachte auf, ist aufgewacht|probudit se|Ich bin um fünf aufgewacht.
+ausgeben|gab aus, hat ausgegeben|utratit|Ich habe viel Geld ausgegeben.
+aussehen|sah aus, hat ausgesehen|vypadat|Du siehst gut aus.
+aussteigen|stieg aus, ist ausgestiegen|vystoupit|Wir steigen hier aus.
+einsteigen|stieg ein, ist eingestiegen|nastoupit|Bitte einsteigen!
+umsteigen|stieg um, ist umgestiegen|přestoupit|In Leipzig steigen wir um.
+ausruhen|ruhte aus, hat ausgeruht|odpočinout si|Ich muss mich ausruhen.
+beginnen|begann, hat begonnen|začít|Der Film beginnt um acht.
+behalten|behielt, hat behalten|nechat si|Du kannst das Buch behalten.
+bekommen|bekam, hat bekommen|dostat|Ich habe einen Brief bekommen.
+benutzen|benutzte, hat benutzt|používat|Darf ich dein Handy benutzen?
+beraten|beriet, hat beraten|poradit|Die Verkäuferin berät mich.
+berichten|berichtete, hat berichtet|informovat, vyprávět|Er berichtet von seiner Reise.
+besichtigen|besichtigte, hat besichtigt|prohlédnout si|Wir besichtigen das Schloss.
+besprechen|besprach, hat besprochen|probrat|Wir besprechen das morgen.
+bestehen|bestand, hat bestanden|složit (zkoušku)|Ich habe die Prüfung bestanden.
+besuchen|besuchte, hat besucht|navštívit|Wir besuchen unsere Oma.
+bezahlen|bezahlte, hat bezahlt|zaplatit|Ich bezahle mit Karte.
+bleiben|blieb, ist geblieben|zůstat|Ich bleibe heute zu Hause.
+brauchen|brauchte, hat gebraucht|potřebovat|Ich brauche Hilfe.
+bringen|brachte, hat gebracht|přinést|Bring mir bitte ein Glas Wasser.
+denken|dachte, hat gedacht|myslet|Ich denke an dich.
+dürfen|durfte, hat gedurft|smět|Darf ich hier rauchen?
+einkaufen|kaufte ein, hat eingekauft|nakupovat|Ich kaufe am Samstag ein.
+einladen|lud ein, hat eingeladen|pozvat|Ich lade dich zum Geburtstag ein.
+einschlafen|schlief ein, ist eingeschlafen|usnout|Ich bin beim Film eingeschlafen.
+empfehlen|empfahl, hat empfohlen|doporučit|Ich empfehle dir das Buch.
+entscheiden|entschied, hat entschieden|rozhodnout|Du musst entscheiden.
+entschuldigen|entschuldigte, hat entschuldigt|omluvit|Entschuldigen Sie bitte!
+erklären|erklärte, hat erklärt|vysvětlit|Der Lehrer erklärt die Grammatik.
+erleben|erlebte, hat erlebt|zažít|Im Urlaub haben wir viel erlebt.
+erreichen|erreichte, hat erreicht|stihnout, zastihnout|Ich habe den Zug noch erreicht.
+erzählen|erzählte, hat erzählt|vyprávět|Erzähl mal von deinem Urlaub!
+essen|aß, hat gegessen|jíst|Was hast du heute gegessen?
+fahren|fuhr, ist gefahren|jet|Wir fahren nach Berlin.
+fehlen|fehlte, hat gefehlt|chybět|Wer fehlt heute?
+feiern|feierte, hat gefeiert|slavit|Wir feiern Silvester bei Freunden.
+finden|fand, hat gefunden|najít; myslet si|Ich finde den Film gut.
+fliegen|flog, ist geflogen|letět|Wir fliegen nach Spanien.
+folgen|folgte, ist gefolgt|následovat|Folgen Sie mir bitte.
+fotografieren|fotografierte, hat fotografiert|fotit|Sie fotografiert gern.
+fragen|fragte, hat gefragt|ptát se|Darf ich dich etwas fragen?
+füllen|füllte, hat gefüllt|naplnit|Füll das Glas mit Wasser.
+geben|gab, hat gegeben|dát|Gib mir bitte das Salz.
+gefallen|gefiel, hat gefallen|líbit se|Das Kleid gefällt mir.
+gehen|ging, ist gegangen|jít|Ich gehe nach Hause.
+gewinnen|gewann, hat gewonnen|vyhrát|Wer hat gewonnen?
+glauben|glaubte, hat geglaubt|věřit, myslet si|Ich glaube, es regnet bald.
+gratulieren|gratulierte, hat gratuliert|blahopřát|Ich gratuliere dir zum Geburtstag.
+grüßen|grüßte, hat gegrüßt|pozdravit|Grüß deine Mutter von mir.
+halten|hielt, hat gehalten|držet; zastavit|Der Bus hält hier.
+heiraten|heiratete, hat geheiratet|oženit se, vdát se|Sie heiraten im Mai.
+helfen|half, hat geholfen|pomoct|Kannst du mir helfen?
+hoffen|hoffte, hat gehofft|doufat|Ich hoffe, du kommst.
+holen|holte, hat geholt|přinést, dojít pro|Ich hole schnell Brot.
+kennenlernen|lernte kennen, hat kennengelernt|seznámit se|Wir haben uns im Urlaub kennengelernt.
+klappen|klappte, hat geklappt|vyjít, podařit se|Hat alles geklappt?
+kochen|kochte, hat gekocht|vařit|Heute koche ich Suppe.
+kosten|kostete, hat gekostet|stát (cena)|Was kostet das?
+kümmern|kümmerte, hat gekümmert|starat se|Ich kümmere mich um die Kinder.
+lassen|ließ, hat gelassen|nechat|Lass mich in Ruhe!
+leben|lebte, hat gelebt|žít|Wir leben in Prag.
+leihen|lieh, hat geliehen|půjčit|Kannst du mir dein Fahrrad leihen?
+lesen|las, hat gelesen|číst|Ich lese ein Buch.
+liegen|lag, hat gelegen|ležet|Das Buch liegt auf dem Tisch.
+lügen|log, hat gelogen|lhát|Du lügst!
+machen|machte, hat gemacht|dělat|Was machst du am Wochenende?
+meinen|meinte, hat gemeint|mínit|Was meinst du?
+merken|merkte, hat gemerkt|všimnout si; zapamatovat|Ich kann mir die Wörter nicht merken.
+mieten|mietete, hat gemietet|pronajmout si|Wir mieten ein Auto.
+mitmachen|machte mit, hat mitgemacht|zúčastnit se|Machst du mit?
+nehmen|nahm, hat genommen|vzít|Ich nehme den Bus.
+nennen|nannte, hat genannt|nazývat|Wir nennen ihn Max.
+öffnen|öffnete, hat geöffnet|otevřít|Öffne bitte das Fenster.
+packen|packte, hat gepackt|balit|Ich packe den Koffer.
+parken|parkte, hat geparkt|parkovat|Wo kann ich parken?
+passen|passte, hat gepasst|hodit se, sedět|Passt dir Montag?
+probieren|probierte, hat probiert|ochutnat, zkusit|Probier mal den Kuchen!
+putzen|putzte, hat geputzt|čistit, uklízet|Ich putze die Fenster.
+rauchen|rauchte, hat geraucht|kouřit|Hier darf man nicht rauchen.
+regnen|regnete, hat geregnet|pršet|Es regnet seit Stunden.
+reisen|reiste, ist gereist|cestovat|Wir reisen gern.
+reparieren|reparierte, hat repariert|opravit|Er repariert das Fahrrad.
+rufen|rief, hat gerufen|volat|Ruf mich, wenn du fertig bist.
+sammeln|sammelte, hat gesammelt|sbírat|Er sammelt Briefmarken.
+schaffen|schaffte, hat geschafft|zvládnout|Ich habe es geschafft!
+schenken|schenkte, hat geschenkt|darovat|Was schenkst du ihr?
+schicken|schickte, hat geschickt|poslat|Ich schicke dir ein Foto.
+schlafen|schlief, hat geschlafen|spát|Hast du gut geschlafen?
+schneiden|schnitt, hat geschnitten|krájet, stříhat|Ich schneide das Brot.
+schreiben|schrieb, hat geschrieben|psát|Ich schreibe eine E-Mail.
+schwimmen|schwamm, ist geschwommen|plavat|Wir schwimmen im See.
+sehen|sah, hat gesehen|vidět|Hast du den Film gesehen?
+sitzen|saß, hat gesessen|sedět|Wir sitzen im Garten.
+sparen|sparte, hat gespart|šetřit|Ich spare für ein Auto.
+spazieren gehen|ging, ist gegangen|jít na procházku|Wir gehen im Park spazieren.
+spielen|spielte, hat gespielt|hrát|Die Kinder spielen draußen.
+sprechen|sprach, hat gesprochen|mluvit|Sprechen Sie Deutsch?
+stehen|stand, hat gestanden|stát|Das Auto steht vor dem Haus.
+steigen|stieg, ist gestiegen|stoupat|Die Preise steigen.
+sterben|starb, ist gestorben|zemřít|Sein Opa ist letztes Jahr gestorben.
+stimmen|stimmte, hat gestimmt|souhlasit (být pravda)|Das stimmt nicht.
+stören|störte, hat gestört|rušit|Störe ich?
+streiten|stritt, hat gestritten|hádat se|Sie streiten oft.
+suchen|suchte, hat gesucht|hledat|Ich suche meine Brille.
+tanzen|tanzte, hat getanzt|tančit|Wir tanzen gern.
+tragen|trug, hat getragen|nést; nosit|Ich trage den Koffer.
+treffen|traf, hat getroffen|potkat|Ich treffe Anna im Café.
+trinken|trank, hat getrunken|pít|Was trinkst du?
+tun|tat, hat getan|dělat|Was kann ich für Sie tun?
+übernachten|übernachtete, hat übernachtet|přenocovat|Wir übernachten bei Freunden.
+überlegen|überlegte, hat überlegt|rozmyslet si|Ich überlege es mir.
+übersetzen|übersetzte, hat übersetzt|přeložit|Kannst du das übersetzen?
+umziehen|zog um, ist umgezogen|přestěhovat se|Wir ziehen nach Wien um.
+unterschreiben|unterschrieb, hat unterschrieben|podepsat|Bitte hier unterschreiben.
+verdienen|verdiente, hat verdient|vydělávat|Er verdient gut.
+vergessen|vergaß, hat vergessen|zapomenout|Ich habe den Schlüssel vergessen.
+vergleichen|verglich, hat verglichen|porovnat|Vergleich die Preise!
+verkaufen|verkaufte, hat verkauft|prodat|Wir verkaufen unser Auto.
+verlieren|verlor, hat verloren|ztratit|Ich habe meine Tasche verloren.
+verpassen|verpasste, hat verpasst|zmeškat|Ich habe den Bus verpasst.
+verschieben|verschob, hat verschoben|odložit, posunout|Wir verschieben den Termin.
+verstehen|verstand, hat verstanden|rozumět|Ich verstehe das nicht.
+vorstellen|stellte vor, hat vorgestellt|představit|Darf ich dir meinen Freund vorstellen?
+wählen|wählte, hat gewählt|vybrat; volit|Wählen Sie eine Farbe.
+warten|wartete, hat gewartet|čekat|Ich warte auf den Bus.
+waschen|wusch, hat gewaschen|mýt, prát|Ich wasche das Auto.
+wechseln|wechselte, hat gewechselt|vyměnit|Kannst du 50 Euro wechseln?
+werden|wurde, ist geworden|stát se|Ich will Arzt werden.
+wissen|wusste, hat gewusst|vědět|Ich weiß es nicht.
+wohnen|wohnte, hat gewohnt|bydlet|Wo wohnst du?
+zahlen|zahlte, hat gezahlt|platit|Wir möchten zahlen.
+zeigen|zeigte, hat gezeigt|ukázat|Zeig mir deine Fotos!
+zuhören|hörte zu, hat zugehört|poslouchat|Hör mir bitte zu!
+`);
+X('sport', `
+Sport machen|machte, hat gemacht|sportovat|Ich mache jeden Tag Sport.
+Fußball spielen|spielte, hat gespielt|hrát fotbal|Die Jungen spielen Fußball.
+Tennis spielen|spielte, hat gespielt|hrát tenis|Am Samstag spielen wir Tennis.
+Ski fahren|fuhr, ist gefahren|lyžovat|Im Winter fahren wir Ski.
+Rad fahren|fuhr, ist gefahren|jezdit na kole|Ich fahre gern Rad.
+Schlittschuh laufen|lief, ist gelaufen|bruslit|Auf dem See laufen wir Schlittschuh.
+Schlitten fahren|fuhr, ist gefahren|sáňkovat|Die Kinder fahren Schlitten.
+wandern|wanderte, ist gewandert|chodit na túry|Wir wandern in den Bergen.
+klettern|kletterte, ist geklettert|lézt|Er klettert gern.
+reiten|ritt, ist geritten|jezdit na koni|Meine Schwester reitet.
+das Reiten|-|jízda na koni|Reiten ist ihr Hobby.
+segeln|segelte, ist gesegelt|plachtit|Im Sommer segeln wir.
+turnen|turnte, hat geturnt|cvičit (gymnastika)|In der Schule turnen wir.
+kegeln|kegelte, hat gekegelt|hrát kuželky|Am Freitag gehen wir kegeln.
+bowlen|bowlte, hat gebowlt|hrát bowling|Wir gehen heute bowlen.
+das Bowling|-|bowling|Bowling macht Spaß.
+das Badminton|-|badminton|Im Park spielen wir Badminton.
+der Federball|die Federbälle|badmintonový míček|Der Federball ist im Baum.
+das Joggen|-|jogging|Joggen ist gut für die Gesundheit.
+der Jogger|die Jogger|běžec|Im Park sind viele Jogger.
+das Laufen|-|běh|Laufen ist mein Lieblingssport.
+der Lauf|die Läufe|běh, závod|Am Sonntag ist ein Lauf für Kinder.
+das Fahrradfahren|-|jízda na kole|Fahrradfahren ist umweltfreundlich.
+das Wandern|-|turistika|Wandern ist sehr beliebt.
+das Klettern|-|lezení|Klettern ist anstrengend.
+der Wintersport|-|zimní sporty|Wintersport ist in den Alpen beliebt.
+der Sommersport|-|letní sporty|Schwimmen ist ein Sommersport.
+die Sportart|die Sportarten|druh sportu|Welche Sportart machst du?
+die Lieblingssportart|-|oblíbený sport|Meine Lieblingssportart ist Volleyball.
+der Mannschaftssport|-|týmový sport|Ich mag Mannschaftssport.
+die Mannschaft|die Mannschaften|tým|Unsere Mannschaft ist gut.
+das Team|die Teams|tým|Unser Team hat gewonnen.
+die Spielerin|die Spielerinnen|hráčka|Sie ist die beste Spielerin.
+der Gegner|die Gegner|soupeř|Der Gegner war stark.
+das Training|die Trainings|trénink|Das Training ist am Dienstag.
+zum Training gehen|ging, ist gegangen|jít na trénink|Ich gehe zweimal pro Woche zum Training.
+die Trainerin|die Trainerinnen|trenérka|Die Trainerin ist streng.
+das Mitglied|die Mitglieder|člen|Ich bin Mitglied im Tennisverein.
+der Sportverein|die Sportvereine|sportovní klub|Er ist im Sportverein.
+der Mitgliedsbeitrag|die Mitgliedsbeiträge|členský příspěvek|Der Mitgliedsbeitrag ist günstig.
+das Spiel gewinnen|gewann, hat gewonnen|vyhrát zápas|Wir haben das Spiel gewonnen.
+das Spiel verlieren|verlor, hat verloren|prohrát zápas|Leider haben wir verloren.
+der Sieg|die Siege|vítězství|Das war ein toller Sieg.
+die Niederlage|die Niederlagen|porážka|Die Niederlage war bitter.
+das Unentschieden|die Unentschieden|remíza|Das Spiel endet unentschieden.
+zwei zu eins|-|dva jedna|Wir haben zwei zu eins gewonnen.
+der Pokal|die Pokale|pohár|Die Mannschaft gewinnt den Pokal.
+der Preis|die Preise|cena|Der Sieger bekommt einen Preis.
+die Goldmedaille|die Goldmedaillen|zlatá medaile|Sie hat die Goldmedaille gewonnen.
+der erste Platz|-|první místo|Er ist auf dem ersten Platz.
+das Turnier|die Turniere|turnaj|Am Wochenende ist ein Turnier.
+das Fußballspiel|die Fußballspiele|fotbalový zápas|Wir sehen ein Fußballspiel.
+das Endspiel|die Endspiele|finále|Das Endspiel ist am Sonntag.
+das Finale|die Finale|finále|Deutschland steht im Finale.
+die Fußballmannschaft|die Fußballmannschaften|fotbalový tým|Die Fußballmannschaft trainiert.
+der Fußballplatz|die Fußballplätze|fotbalové hřiště|Der Fußballplatz ist hinter der Schule.
+der Tennisplatz|die Tennisplätze|tenisový kurt|Wir buchen einen Tennisplatz.
+das Netz|die Netze|síť|Der Ball geht ins Netz.
+der Korb|die Körbe|koš|Er wirft den Ball in den Korb.
+der Schuss|die Schüsse|střela|Das war ein guter Schuss.
+passen|passte, hat gepasst|přihrát|Er passt den Ball zu mir.
+kicken|kickte, hat gekickt|kopat (míč)|Die Kinder kicken im Hof.
+treten|trat, hat getreten|kopnout|Er tritt den Ball.
+der Weitsprung|-|skok do dálky|Im Weitsprung ist sie gut.
+der Hochsprung|-|skok do výšky|Er macht Hochsprung.
+rennen|rannte, ist gerannt|běžet|Er rennt sehr schnell.
+schnell|schneller, am schnellsten|rychlý|Sie ist die Schnellste.
+langsam|langsamer, am langsamsten|pomalý|Ich laufe langsam.
+schwach|schwächer, am schwächsten|slabý|Heute bin ich schwach.
+fit sein|war, ist gewesen|být fit|Ich will fit sein.
+in Form|-|ve formě|Sie ist gut in Form.
+gesund|gesünder, am gesündesten|zdravý|Sport ist gesund.
+müde|müder, am müdesten|unavený|Nach dem Training bin ich müde.
+anstrengend|anstrengender, am anstrengendsten|namáhavý|Das Training war anstrengend.
+die Turnschuhe|-|tenisky|Zieh deine Turnschuhe an.
+die Sporthose|die Sporthosen|sportovní kraťasy|Ich habe meine Sporthose vergessen.
+das Sportzeug|-|věci na sport|Hast du dein Sportzeug dabei?
+die Sporttasche|die Sporttaschen|sportovní taška|Die Sporttasche ist schwer.
+die Skier|-|lyže|Die Skier stehen im Keller.
+die Skischuhe|-|lyžařské boty|Die Skischuhe sind zu klein.
+der Skiurlaub|-|lyžařská dovolená|Im Februar machen wir Skiurlaub.
+die Skischule|die Skischulen|lyžařská škola|Die Kinder gehen in die Skischule.
+der Schwimmkurs|die Schwimmkurse|plavecký kurz|Mein Sohn macht einen Schwimmkurs.
+die Schwimmbrille|die Schwimmbrillen|plavecké brýle|Ich brauche eine Schwimmbrille.
+die Badekappe|die Badekappen|koupací čepice|Im Hallenbad braucht man eine Badekappe.
+das Freibad|die Freibäder|koupaliště|Im Sommer gehen wir ins Freibad.
+die Eishalle|die Eishallen|zimní stadion|In der Eishalle ist es kalt.
+die Sporthalle|die Sporthallen|sportovní hala|Das Spiel ist in der Sporthalle.
+der Tischtennisball|die Tischtennisbälle|pingpongový míček|Der Tischtennisball ist kaputt.
+die Kegelbahn|die Kegelbahnen|kuželna|Wir haben eine Kegelbahn reserviert.
+der Zuschauer|die Zuschauer|divák|Viele Zuschauer sind im Stadion.
+die Eintrittskarte|die Eintrittskarten|vstupenka|Die Eintrittskarte für das Spiel kostet 30 Euro.
+im Fernsehen sehen|sah, hat gesehen|dívat se v televizi|Wir sehen das Spiel im Fernsehen.
+die Sportsendung|die Sportsendungen|sportovní pořad|Am Samstag kommt eine Sportsendung.
+der Fußballfan|die Fußballfans|fotbalový fanoušek|Mein Vater ist Fußballfan.
+der Lieblingsverein|die Lieblingsvereine|oblíbený klub|Welcher ist dein Lieblingsverein?
+jubeln|jubelte, hat gejubelt|jásat|Die Fans jubeln.
+pfeifen|pfiff, hat gepfiffen|pískat|Der Schiedsrichter pfeift.
+das Foul|die Fouls|faul|Das war ein Foul!
+der Elfmeter|die Elfmeter|penalta|Es gibt Elfmeter!
+die Verletzung|die Verletzungen|zranění|Er hat eine Verletzung am Knie.
+sich das Bein brechen|brach, hat gebrochen|zlomit si nohu|Beim Skifahren hat er sich das Bein gebrochen.
+die Pause machen|machte, hat gemacht|dát si pauzu|Lass uns eine Pause machen.
+trinken|trank, hat getrunken|pít|Beim Sport muss man viel trinken.
+das Sportgetränk|die Sportgetränke|iontový nápoj|Er trinkt ein Sportgetränk.
+die Bewegung|-|pohyb|Bewegung ist wichtig.
+sich fit halten|hielt, hat gehalten|udržovat se ve formě|Ich halte mich mit Schwimmen fit.
+der Sportunterricht|-|tělocvik|Im Sportunterricht spielen wir Basketball.
+die Sportlehrerin|die Sportlehrerinnen|učitelka tělocviku|Unsere Sportlehrerin ist super.
+der Sporttag|die Sporttage|sportovní den|Am Freitag ist Sporttag in der Schule.
+der Wettlauf|die Wettläufe|závod v běhu|Wir machen einen Wettlauf.
+um die Wette laufen|lief, ist gelaufen|závodit v běhu|Die Kinder laufen um die Wette.
+der Profisportler|die Profisportler|profesionální sportovec|Er will Profisportler werden.
+der Fußballspieler|die Fußballspieler|fotbalista|Er ist ein bekannter Fußballspieler.
+die Tennisspielerin|die Tennisspielerinnen|tenistka|Sie ist eine gute Tennisspielerin.
+der Skifahrer|die Skifahrer|lyžař|Auf der Piste sind viele Skifahrer.
+der Schwimmer|die Schwimmer|plavec|Er ist ein schneller Schwimmer.
+der Radfahrer|die Radfahrer|cyklista|Der Radfahrer trägt einen Helm.
+der Inlineskater|die Inlineskater|kolečkové brusle (bruslař)|Im Park fahren viele Inlineskater.
+Inliner fahren|fuhr, ist gefahren|jezdit na inlinech|Am Wochenende fahre ich Inliner.
+das Skateboard|die Skateboards|skateboard|Er fährt Skateboard.
+der Skatepark|die Skateparks|skatepark|Die Jugendlichen treffen sich im Skatepark.
+die Gymnastikmatte|die Gymnastikmatten|podložka na cvičení|Leg dich auf die Gymnastikmatte.
+die Sportschuhe|-|sportovní boty|Ich kaufe neue Sportschuhe.
+`);
