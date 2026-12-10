@@ -989,3 +989,422 @@ okay|-|dobře|Okay, bis morgen!
 na ja|-|no jo|Na ja, vielleicht.
 also gut|-|tak dobře|Also gut, ich komme mit.
 `);
+X('mesto', `
+die Hauptstadt|die Hauptstädte|hlavní město|Berlin ist die Hauptstadt von Deutschland.
+die Kleinstadt|die Kleinstädte|malé město|Ich wohne in einer Kleinstadt.
+der Stadtteil|die Stadtteile|městská čtvrť|In welchem Stadtteil wohnst du?
+die Gasse|die Gassen|ulička|Die Gassen in der Altstadt sind eng.
+die Hauptstraße|die Hauptstraßen|hlavní ulice|Die Bank ist in der Hauptstraße.
+die Allee|die Alleen|alej, třída|Die Allee führt zum Schloss.
+der Marktplatz|die Marktplätze|náměstí (s trhem)|Auf dem Marktplatz gibt es einen Markt.
+das Gebäude|die Gebäude|budova|Das Gebäude ist sehr alt.
+das Hochhaus|die Hochhäuser|výšková budova|Das Hochhaus hat 30 Stockwerke.
+der Wolkenkratzer|die Wolkenkratzer|mrakodrap|In Frankfurt gibt es Wolkenkratzer.
+das Geschäft|die Geschäfte|obchod|Das Geschäft ist am Sonntag zu.
+der Laden|die Läden|obchod|Der Laden ist klein.
+die Metzgerei|die Metzgereien|řeznictví|Wurst kaufe ich in der Metzgerei.
+der Metzger|die Metzger|řezník|Der Metzger ist sehr freundlich.
+die Buchhandlung|die Buchhandlungen|knihkupectví|In der Buchhandlung kaufe ich ein Buch.
+der Blumenladen|die Blumenläden|květinářství|Im Blumenladen kaufe ich Rosen.
+der Friseur|die Friseure|kadeřník|Ich gehe zum Friseur.
+die Reinigung|die Reinigungen|čistírna|Der Mantel ist in der Reinigung.
+der Drogeriemarkt|die Drogeriemärkte|drogerie|Shampoo kaufe ich im Drogeriemarkt.
+der Getränkemarkt|die Getränkemärkte|obchod s nápoji|Wasser kaufen wir im Getränkemarkt.
+der Baumarkt|die Baumärkte|hobbymarket|Farbe gibt es im Baumarkt.
+das Möbelhaus|die Möbelhäuser|obchod s nábytkem|Wir kaufen ein Sofa im Möbelhaus.
+das Reisebüro|die Reisebüros|cestovní kancelář|Im Reisebüro buchen wir eine Reise.
+die Arztpraxis|die Arztpraxen|ordinace|Die Arztpraxis ist im ersten Stock.
+die Zahnarztpraxis|die Zahnarztpraxen|zubní ordinace|Die Zahnarztpraxis ist neben der Apotheke.
+das Büro|die Büros|kancelář|Mein Büro ist im Zentrum.
+die Fabrik|die Fabriken|továrna|Die Fabrik ist am Stadtrand.
+das Amt|die Ämter|úřad|Ich muss zum Amt.
+das Bürgeramt|die Bürgerämter|úřad (občanské záležitosti)|Im Bürgeramt melde ich mich an.
+die Feuerwehr|die Feuerwehren|hasiči|Die Feuerwehr kommt schnell.
+die Polizeistation|die Polizeistationen|policejní stanice|Die Polizeistation ist am Markt.
+der Kindergarten|die Kindergärten|školka|Der Kindergarten ist neben der Schule.
+die Sporthalle|die Sporthallen|tělocvična, hala|Die Sporthalle ist neu.
+der Spielplatz|die Spielplätze|dětské hřiště|Die Kinder spielen auf dem Spielplatz.
+der Zoo|die Zoos|zoo|Der Zoo ist am Sonntag voll.
+die Galerie|die Galerien|galerie|In der Galerie gibt es Bilder.
+die Oper|die Opern|opera|Die Oper ist im Zentrum.
+das Konzerthaus|die Konzerthäuser|koncertní síň|Im Konzerthaus spielt ein Orchester.
+die Disco|die Discos|diskotéka|Am Samstag gehen wir in die Disco.
+die Bar|die Bars|bar|Wir trinken etwas in der Bar.
+die Kneipe|die Kneipen|hospoda|Die Kneipe ist gemütlich.
+der Imbiss|die Imbisse|bistro, stánek|Am Imbiss essen wir eine Wurst.
+die Eisdiele|die Eisdielen|zmrzlinárna|Wir gehen in die Eisdiele.
+die Bushaltestelle|die Bushaltestellen|autobusová zastávka|Die Bushaltestelle ist dort.
+die U-Bahn-Station|die U-Bahn-Stationen|stanice metra|Die U-Bahn-Station ist um die Ecke.
+der Hauptbahnhof|die Hauptbahnhöfe|hlavní nádraží|Der Zug fährt vom Hauptbahnhof.
+der Busbahnhof|die Busbahnhöfe|autobusové nádraží|Der Fernbus fährt vom Busbahnhof.
+der Taxistand|die Taxistände|stanoviště taxi|Der Taxistand ist vor dem Bahnhof.
+das Parkhaus|die Parkhäuser|parkovací dům|Wir parken im Parkhaus.
+die Fahrradstation|die Fahrradstationen|stanice kol|An der Fahrradstation kann man Räder leihen.
+der Fluss|die Flüsse|řeka|Durch die Stadt fließt ein Fluss.
+das Ufer|die Ufer|břeh|Wir sitzen am Ufer.
+der See|die Seen|jezero|Im Park ist ein See.
+der Hafen|die Häfen|přístav|Hamburg hat einen großen Hafen.
+die Parkbank|die Parkbänke|lavička|Wir sitzen auf einer Parkbank.
+der Baum|die Bäume|strom|Im Park stehen alte Bäume.
+die Wiese|die Wiesen|louka, trávník|Wir liegen auf der Wiese.
+der Weg zum Bahnhof|-|cesta na nádraží|Wie ist der Weg zum Bahnhof?
+den Weg zeigen|zeigte, hat gezeigt|ukázat cestu|Können Sie mir den Weg zeigen?
+fragen nach dem Weg|fragte, hat gefragt|zeptat se na cestu|Ich frage nach dem Weg.
+Entschuldigung, wo ist …?|-|Promiňte, kde je…?|Entschuldigung, wo ist die Post?
+Wie komme ich zum …?|-|Jak se dostanu k…?|Wie komme ich zum Bahnhof?
+Ist das weit?|-|Je to daleko?|Ist das weit von hier?
+Nein, das ist ganz nah.|-|Ne, je to kousek.|Nein, das ist ganz nah.
+Gehen Sie geradeaus.|-|Jděte rovně.|Gehen Sie geradeaus bis zur Ampel.
+Biegen Sie links ab.|-|Odbočte vlevo.|Biegen Sie an der Kreuzung links ab.
+Biegen Sie rechts ab.|-|Odbočte vpravo.|Biegen Sie dann rechts ab.
+die erste Straße links|-|první ulice vlevo|Nehmen Sie die erste Straße links.
+die zweite Straße rechts|-|druhá ulice vpravo|Dann die zweite Straße rechts.
+bis zur Ampel|-|až k semaforu|Gehen Sie bis zur Ampel.
+über die Brücke|-|přes most|Gehen Sie über die Brücke.
+durch den Park|-|přes park|Gehen Sie durch den Park.
+an der Ecke|-|na rohu|Die Bäckerei ist an der Ecke.
+am Ende der Straße|-|na konci ulice|Die Schule ist am Ende der Straße.
+gegenüber von|-|naproti|Die Bank ist gegenüber vom Kino.
+neben dem|-|vedle|Die Apotheke ist neben dem Supermarkt.
+hinter dem|-|za|Der Parkplatz ist hinter dem Hotel.
+vor dem|-|před|Wir treffen uns vor dem Kino.
+zwischen|-|mezi|Das Café ist zwischen Bank und Post.
+in der Nähe von|-|blízko|Gibt es hier in der Nähe eine Bank?
+zu Fuß gehen|ging, ist gegangen|jít pěšky|Wir gehen zu Fuß.
+fünf Minuten zu Fuß|-|pět minut pěšky|Das ist fünf Minuten zu Fuß.
+mit dem Bus fahren|fuhr, ist gefahren|jet autobusem|Wir fahren mit dem Bus ins Zentrum.
+der Stadtbummel|-|procházka městem|Wir machen einen Stadtbummel.
+die Stadtrundfahrt|die Stadtrundfahrten|okružní jízda městem|Wir machen eine Stadtrundfahrt.
+die Stadtführung|die Stadtführungen|prohlídka města|Die Stadtführung beginnt am Rathaus.
+besichtigen|besichtigte, hat besichtigt|prohlédnout si|Wir besichtigen den Dom.
+der Tourist|die Touristen|turista|In der Altstadt sind viele Touristen.
+die Sehenswürdigkeiten|-|pamětihodnosti|Prag hat viele Sehenswürdigkeiten.
+der Einwohner|die Einwohner|obyvatel|Die Stadt hat 100 000 Einwohner.
+der Bürgermeister|die Bürgermeister|starosta|Der Bürgermeister wohnt hier.
+die Stadtmitte|-|střed města|Das Hotel ist in der Stadtmitte.
+das Wohngebiet|die Wohngebiete|obytná čtvrť|Wir wohnen in einem ruhigen Wohngebiet.
+das Industriegebiet|die Industriegebiete|průmyslová zóna|Die Fabrik ist im Industriegebiet.
+der Vorort|die Vororte|předměstí|Wir wohnen in einem Vorort.
+groß|-|velký|Berlin ist sehr groß.
+klein|-|malý|Unsere Stadt ist klein.
+schön|-|krásný|Die Altstadt ist schön.
+alt|-|starý|Die Kirche ist sehr alt.
+modern|-|moderní|Der Bahnhof ist modern.
+laut|-|hlučný|Die Stadt ist laut.
+ruhig|-|klidný|Das Dorf ist ruhig.
+sauber|-|čistý|Die Straßen sind sauber.
+schmutzig|-|špinavý|Der Bahnhof ist schmutzig.
+voll|-|plný|Die Innenstadt ist voll.
+international|-|mezinárodní|Berlin ist sehr international.
+leben in|lebte, hat gelebt|žít v|Ich lebe gern in der Stadt.
+die Stadt gefällt mir|-|město se mi líbí|Die Stadt gefällt mir sehr.
+das Stadtfest|die Stadtfeste|městské slavnosti|Im Sommer gibt es ein Stadtfest.
+der Wochenmarkt|die Wochenmärkte|týdenní trh|Am Samstag ist Wochenmarkt.
+der Weihnachtsmarkt|die Weihnachtsmärkte|vánoční trhy|Der Weihnachtsmarkt ist auf dem Marktplatz.
+die Toilette|-|toaleta|Gibt es hier eine öffentliche Toilette?
+der Geldautomat|die Geldautomaten|bankomat|Wo ist ein Geldautomat?
+die Telefonzelle|die Telefonzellen|telefonní budka|Es gibt kaum noch Telefonzellen.
+der Mülleimer|-|odpadkový koš|Wirf das in den Mülleimer.
+die Straßenlaterne|die Straßenlaternen|pouliční lampa|Die Straßenlaterne ist kaputt.
+das Schild|die Schilder|cedule, značka|Was steht auf dem Schild?
+die Karte|die Karten|mapa|Schau auf die Karte!
+die Grünanlage|die Grünanlagen|zeleň, park|In der Stadt gibt es viele Grünanlagen.
+die Stadtbibliothek|die Stadtbibliotheken|městská knihovna|In der Stadtbibliothek leihe ich Bücher aus.
+das Jugendzentrum|die Jugendzentren|centrum pro mládež|Die Jugendlichen treffen sich im Jugendzentrum.
+das Gemeindezentrum|die Gemeindezentren|komunitní centrum|Das Fest ist im Gemeindezentrum.
+`);
+X('nakupovani-a1', `
+einkaufen|kaufte ein, hat eingekauft|nakupovat|Ich kaufe am Samstag ein.
+einkaufen gehen|ging, ist gegangen|jít nakupovat|Wir gehen heute einkaufen.
+der Einkauf|die Einkäufe|nákup|Ich trage den Einkauf nach Hause.
+der Supermarkt|die Supermärkte|supermarket|Der Supermarkt ist bis 22 Uhr offen.
+der Discounter|die Discounter|diskontní prodejna|Im Discounter ist alles billig.
+das Kaufhaus|die Kaufhäuser|obchodní dům|Im Kaufhaus gibt es Kleidung.
+das Einkaufszentrum|die Einkaufszentren|obchodní centrum|Wir gehen ins Einkaufszentrum.
+der Kiosk|die Kioske|trafika|Am Kiosk kaufe ich eine Zeitung.
+der Bäcker|die Bäcker|pekař, pekárna|Ich gehe zum Bäcker.
+der Metzger|die Metzger|řezník|Beim Metzger kaufe ich Wurst.
+der Obststand|die Obststände|stánek s ovocem|Am Obststand gibt es frische Erdbeeren.
+der Flohmarkt|die Flohmärkte|bleší trh|Auf dem Flohmarkt ist alles billig.
+der Online-Shop|die Online-Shops|e-shop|Ich kaufe oft im Online-Shop.
+online bestellen|bestellte, hat bestellt|objednat online|Ich bestelle Schuhe online.
+das Paket|die Pakete|balík|Mein Paket ist da.
+liefern|lieferte, hat geliefert|doručit|Sie liefern morgen.
+die Lieferung|die Lieferungen|dodávka|Die Lieferung ist kostenlos.
+der Einkaufskorb|die Einkaufskörbe|nákupní košík|Nimm einen Einkaufskorb.
+die Einkaufstasche|die Einkaufstaschen|nákupní taška|Ich habe eine Einkaufstasche dabei.
+der Stoffbeutel|die Stoffbeutel|látková taška|Ich kaufe immer mit Stoffbeutel ein.
+die Plastiktüte|die Plastiktüten|igelitka|Plastiktüten kosten extra.
+die Papiertüte|die Papiertüten|papírový sáček|Die Brötchen sind in einer Papiertüte.
+die Ware|die Waren|zboží|Die Ware ist frisch.
+das Produkt|die Produkte|výrobek|Das Produkt ist neu.
+die Marke|die Marken|značka|Welche Marke ist das?
+die Qualität|-|kvalita|Die Qualität ist gut.
+billig|billiger, am billigsten|levný|Das T-Shirt ist billig.
+teuer|teurer, am teuersten|drahý|Das ist zu teuer.
+preiswert|-|cenově výhodný|Der Laden ist preiswert.
+das Sonderangebot|die Sonderangebote|zvláštní nabídka|Die Butter ist im Sonderangebot.
+im Angebot|-|v akci|Die Äpfel sind heute im Angebot.
+der Preis ist hoch|-|cena je vysoká|Der Preis ist zu hoch.
+das Preisschild|die Preisschilder|cenovka|Auf dem Preisschild steht 5 Euro.
+kostet|-|stojí|Das Brot kostet drei Euro.
+Was kostet …?|-|Kolik stojí…?|Was kostet der Käse?
+Wie viel macht das?|-|Kolik to dělá?|Wie viel macht das zusammen?
+Das macht …|-|Dělá to…|Das macht 15 Euro.
+zusammen|-|dohromady|Das kostet zusammen 20 Euro.
+Ich suche …|-|Hledám…|Ich suche eine Jacke.
+Kann ich Ihnen helfen?|-|Mohu vám pomoci?|Guten Tag, kann ich Ihnen helfen?
+Ich schaue nur.|-|Jen se dívám.|Danke, ich schaue nur.
+Wo finde ich …?|-|Kde najdu…?|Wo finde ich die Milch?
+Gibt es …?|-|Je tu…?|Gibt es hier Brot?
+Haben Sie das auch in …?|-|Máte to také v…?|Haben Sie das auch in Rot?
+eine andere Farbe|-|jiná barva|Haben Sie eine andere Farbe?
+eine andere Größe|-|jiná velikost|Ich brauche eine andere Größe.
+Welche Größe?|-|Jaká velikost?|Welche Größe haben Sie?
+Das passt.|-|To sedí.|Die Hose passt gut.
+Das passt nicht.|-|To nesedí.|Die Schuhe passen nicht.
+zu groß|-|příliš velký|Die Jacke ist zu groß.
+zu klein|-|příliš malý|Das T-Shirt ist zu klein.
+Das nehme ich.|-|To si vezmu.|Gut, das nehme ich.
+Ich möchte bezahlen.|-|Chci zaplatit.|Ich möchte bitte bezahlen.
+Kann ich mit Karte zahlen?|-|Můžu platit kartou?|Kann ich hier mit Karte zahlen?
+Nur bar.|-|Jen hotově.|Tut mir leid, nur bar.
+die EC-Karte|die EC-Karten|platební karta|Ich bezahle mit der EC-Karte.
+kontaktlos|-|bezkontaktně|Ich zahle kontaktlos.
+die PIN|die PINs|PIN|Bitte geben Sie Ihre PIN ein.
+das Portemonnaie|-|peněženka|Mein Portemonnaie ist leer.
+das Bargeld|-|hotovost|Ich habe kein Bargeld.
+der Zehner|die Zehner|desetieurovka|Hast du einen Zehner?
+der Fünfziger|die Fünfziger|padesátieurovka|Ich habe nur einen Fünfziger.
+das Kleingeld haben|hatte, hat gehabt|mít drobné|Haben Sie Kleingeld?
+zurückgeben|gab zurück, hat zurückgegeben|vrátit|Ich gebe die Hose zurück.
+das Geld zurück|-|peníze zpět|Bekomme ich mein Geld zurück?
+die Kassiererin|die Kassiererinnen|pokladní|Die Kassiererin ist nett.
+die Schlange an der Kasse|-|fronta u pokladny|An der Kasse ist eine lange Schlange.
+die Selbstbedienungskasse|die Selbstbedienungskassen|samoobslužná pokladna|Ich zahle an der Selbstbedienungskasse.
+der Einkaufswagen schieben|schob, hat geschoben|tlačit vozík|Das Kind schiebt den Einkaufswagen.
+das Obst und Gemüse|-|ovoce a zelenina|Obst und Gemüse ist vorne.
+die Milchprodukte|-|mléčné výrobky|Die Milchprodukte sind im Kühlregal.
+das Kühlregal|die Kühlregale|chladicí regál|Der Joghurt ist im Kühlregal.
+die Tiefkühlkost|-|mražené zboží|Pizza gibt es bei der Tiefkühlkost.
+die Getränke|-|nápoje|Die Getränke sind hinten.
+die Backwaren|-|pečivo|Die Backwaren sind frisch.
+die Fleischtheke|die Fleischtheken|pult s masem|An der Fleischtheke kaufe ich Wurst.
+die Käsetheke|die Käsetheken|pult se sýry|An der Käsetheke gibt es viel Käse.
+das Brötchen|-|houska|Sechs Brötchen, bitte.
+ein Kilo Äpfel|-|kilo jablek|Ein Kilo Äpfel, bitte.
+200 Gramm Käse|-|20 deka sýra|Ich hätte gern 200 Gramm Käse.
+eine Flasche Wasser|-|láhev vody|Eine Flasche Wasser, bitte.
+eine Packung Milch|-|balení mléka|Eine Packung Milch, bitte.
+ein Becher Joghurt|-|kelímek jogurtu|Ich nehme einen Becher Joghurt.
+eine Tafel Schokolade|-|tabulka čokolády|Eine Tafel Schokolade, bitte.
+ein Glas Honig|-|sklenice medu|Ein Glas Honig kostet fünf Euro.
+ein Stück Kuchen|-|kus koláče|Ein Stück Kuchen, bitte.
+eine Scheibe Käse|-|plátek sýra|Noch eine Scheibe Käse.
+ein bisschen mehr|-|trochu víc|Ein bisschen mehr, bitte.
+ein bisschen weniger|-|trochu méně|Ein bisschen weniger, bitte.
+Nein, danke, das ist alles.|-|Ne, díky, to je vše.|Nein, danke, das ist alles.
+der Laden ist zu|-|obchod je zavřený|Am Sonntag ist der Laden zu.
+der Laden ist auf|-|obchod je otevřený|Der Laden ist bis acht auf.
+von … bis … geöffnet|-|otevřeno od… do…|Geöffnet von 8 bis 20 Uhr.
+am Sonntag geschlossen|-|v neděli zavřeno|Am Sonntag geschlossen.
+das Schaufenster|die Schaufenster|výloha|Im Schaufenster ist ein schönes Kleid.
+der Eingang|die Eingänge|vchod|Der Eingang ist vorne.
+der Ausgang|die Ausgänge|východ|Wo ist der Ausgang?
+die Rolltreppe|die Rolltreppen|eskalátor|Nehmen Sie die Rolltreppe.
+das Erdgeschoss|-|přízemí|Die Kosmetik ist im Erdgeschoss.
+der erste Stock|-|první patro|Die Herrenmode ist im ersten Stock.
+die Damenmode|-|dámská móda|Die Damenmode ist im zweiten Stock.
+die Herrenmode|-|pánská móda|Wo ist die Herrenmode?
+die Kinderabteilung|die Kinderabteilungen|dětské oddělení|Die Kinderabteilung ist oben.
+die Schuhabteilung|die Schuhabteilungen|oddělení obuvi|In der Schuhabteilung kaufe ich Stiefel.
+die Spielwaren|-|hračky|Die Spielwaren sind im dritten Stock.
+das Spielzeug|-|hračka|Das Kind möchte ein Spielzeug.
+das Geschenk kaufen|kaufte, hat gekauft|koupit dárek|Ich kaufe ein Geschenk für Mama.
+einpacken|packte ein, hat eingepackt|zabalit|Können Sie das einpacken?
+als Geschenk|-|jako dárek|Ist das als Geschenk?
+brauchen|brauchte, hat gebraucht|potřebovat|Ich brauche Milch.
+fehlen|fehlte, hat gefehlt|chybět|Uns fehlt noch Brot.
+vergessen|vergaß, hat vergessen|zapomenout|Ich habe die Butter vergessen.
+alles haben|hatte, hat gehabt|mít všechno|Haben wir alles?
+schwer tragen|trug, hat getragen|nést těžké|Die Tasche ist schwer.
+die Kundenkarte|die Kundenkarten|věrnostní karta|Haben Sie eine Kundenkarte?
+die Punkte sammeln|sammelte, hat gesammelt|sbírat body|Ich sammle Punkte.
+der Gutschein|die Gutscheine|poukázka|Ich habe einen Gutschein.
+der Bon|die Bons|účtenka|Brauchen Sie den Bon?
+die Garantie|die Garantien|záruka|Die Uhr hat zwei Jahre Garantie.
+kaputt|-|rozbitý|Das Radio ist kaputt.
+reklamieren|reklamierte, hat reklamiert|reklamovat|Ich möchte das Handy reklamieren.
+der Pfandautomat|die Pfandautomaten|automat na lahve|Die Flaschen bringe ich zum Pfandautomaten.
+der Pfandbon|die Pfandbons|lístek za vrácené lahve|Der Pfandbon ist 2 Euro wert.
+`);
+X('ovoce-zelenina', `
+das Obst|-|ovoce|Ich esse jeden Tag Obst.
+das Gemüse|-|zelenina|Gemüse ist gesund.
+die Frucht|die Früchte|plod, ovoce|Diese Frucht kenne ich nicht.
+der Apfel|die Äpfel|jablko|Der Apfel ist rot.
+die Birne|die Birnen|hruška|Die Birne ist süß.
+die Banane|die Bananen|banán|Die Banane ist gelb.
+die Orange|die Orangen|pomeranč|Ich presse eine Orange aus.
+die Zitrone|die Zitronen|citron|Die Zitrone ist sauer.
+die Limette|die Limetten|limetka|In den Cocktail kommt eine Limette.
+die Grapefruit|die Grapefruits|grapefruit|Die Grapefruit ist bitter.
+die Erdbeere|die Erdbeeren|jahoda|Im Juni gibt es Erdbeeren.
+die Kirsche|die Kirschen|třešeň|Die Kirschen sind dunkelrot.
+die Weintraube|die Weintrauben|hroznové víno|Die Weintrauben sind grün.
+die Traube|die Trauben|hrozen|Eine Traube, bitte.
+die Pflaume|die Pflaumen|švestka|Aus Pflaumen macht Oma Kuchen.
+die Ananas|die Ananas|ananas|Die Ananas ist süß.
+die Wassermelone|die Wassermelonen|vodní meloun|Im Sommer essen wir Wassermelone.
+die Kokosnuss|die Kokosnüsse|kokosový ořech|Die Kokosnuss ist hart.
+die Feige|die Feigen|fík|Feigen sind sehr süß.
+die Dattel|die Datteln|datle|Datteln kommen aus Afrika.
+der Granatapfel|die Granatäpfel|granátové jablko|Der Granatapfel ist rot.
+die Papaya|die Papayas|papája|Die Papaya ist orange.
+die Avocado|die Avocados|avokádo|Die Avocado ist reif.
+die Olive|die Oliven|oliva|Ich esse gern Oliven.
+die Nuss|die Nüsse|ořech|Ich esse eine Nuss.
+die Walnuss|die Walnüsse|vlašský ořech|Im Garten steht ein Walnussbaum.
+die Haselnuss|die Haselnüsse|lískový ořech|In der Schokolade sind Haselnüsse.
+die Erdnuss|die Erdnüsse|arašíd|Ich bin allergisch gegen Erdnüsse.
+die Mandel|die Mandeln|mandle|Mandeln sind gesund.
+die Rosine|die Rosinen|rozinka|Im Kuchen sind Rosinen.
+die Tomate|die Tomaten|rajče|Die Tomaten sind rot.
+die Gurke|die Gurken|okurka|Ich mache einen Gurkensalat.
+die Kartoffel|die Kartoffeln|brambora|Kartoffeln kommen aus der Erde.
+die Karotte|die Karotten|mrkev|Der Hase frisst eine Karotte.
+die Möhre|die Möhren|mrkev|Ich schäle die Möhren.
+die Zwiebel|die Zwiebeln|cibule|Die Zwiebel macht Tränen.
+der Knoblauch|-|česnek|Knoblauch riecht stark.
+der Salat|die Salate|salát|Der Salat ist frisch.
+der Kopfsalat|-|hlávkový salát|Ein Kopfsalat kostet einen Euro.
+der Spinat|-|špenát|Spinat ist grün.
+der Kohl|-|zelí|Der Kohl ist groß.
+der Rotkohl|-|červené zelí|Zum Braten gibt es Rotkohl.
+das Weißkraut|-|bílé zelí|Aus Weißkraut macht man Sauerkraut.
+der Rosenkohl|-|růžičková kapusta|Kinder mögen keinen Rosenkohl.
+die Erbse|die Erbsen|hrách|Die Erbsen sind grün.
+die Bohne|die Bohnen|fazole|Die Bohnen sind lang.
+die grüne Bohne|die grünen Bohnen|zelené fazolky|Dazu gibt es grüne Bohnen.
+die Linse|die Linsen|čočka|Ich koche Linsensuppe.
+der Spargel|-|chřest|Im Mai gibt es Spargel.
+der Champignon|die Champignons|žampion|Auf der Pizza sind Champignons.
+die Rote Bete|-|červená řepa|Rote Bete ist sehr rot.
+die Süßkartoffel|die Süßkartoffeln|batát|Süßkartoffeln sind orange.
+die Peperoni|die Peperoni|feferonka|Die Peperoni ist sehr scharf.
+die Chili|die Chilis|chilli|Die Chili ist scharf.
+der Ingwer|-|zázvor|Tee mit Ingwer ist gesund.
+die Kräuter|-|bylinky|Frische Kräuter riechen gut.
+die Petersilie|-|petržel|Die Petersilie ist grün.
+der Schnittlauch|-|pažitka|Schnittlauch auf dem Brot.
+der Dill|-|kopr|Dill passt zum Fisch.
+das Basilikum|-|bazalka|Basilikum passt zur Tomate.
+die Minze|-|máta|Tee mit Minze.
+die Schale|die Schalen|slupka|Die Schale der Banane ist gelb.
+der Kern|die Kerne|jádro, pecka|Die Kirsche hat einen Kern.
+der Stiel|die Stiele|stopka|Der Apfel hat einen Stiel.
+das Blatt|die Blätter|list|Der Salat hat große Blätter.
+unreif|-|nezralý|Die Tomate ist noch grün und unreif.
+frisch|-|čerstvý|Das Gemüse ist frisch.
+faul|-|shnilý|Der Apfel ist faul.
+weich|-|měkký|Die Birne ist weich.
+hart|-|tvrdý|Der Apfel ist hart.
+saftig|saftiger, am saftigsten|šťavnatý|Die Orange ist saftig.
+süß|-|sladký|Die Erdbeeren sind süß.
+sauer|-|kyselý|Der Apfel ist sauer.
+scharf|-|pálivý|Die Paprika ist scharf.
+roh|-|syrový|Karotten esse ich roh.
+gekocht|-|vařený|Gekochte Karotten sind weich.
+gesund|-|zdravý|Obst ist gesund.
+die Vitamine|-|vitamíny|Obst hat viele Vitamine.
+das Bio-Obst|-|bio ovoce|Wir kaufen Bio-Obst.
+aus der Region|-|z regionu|Die Äpfel sind aus der Region.
+importiert|-|dovezený|Die Bananen sind importiert.
+das Kilo Tomaten|-|kilo rajčat|Ein Kilo Tomaten, bitte.
+ein Bund|die Bunde|svazek|Ein Bund Radieschen, bitte.
+ein Kopf Salat|-|hlávka salátu|Ein Kopf Salat, bitte.
+eine Schale Erdbeeren|-|vanička jahod|Eine Schale Erdbeeren kostet drei Euro.
+das Netz Zwiebeln|-|síťka cibule|Ein Netz Zwiebeln, bitte.
+schälen|schälte, hat geschält|loupat|Ich schäle den Apfel.
+waschen|wusch, hat gewaschen|umýt|Wasch die Tomaten!
+schneiden|schnitt, hat geschnitten|krájet|Ich schneide die Gurke.
+pflücken|pflückte, hat gepflückt|trhat|Wir pflücken Kirschen.
+der Obstsalat|die Obstsalate|ovocný salát|Zum Nachtisch gibt es Obstsalat.
+der Gemüsesalat|die Gemüsesalate|zeleninový salát|Ich mache einen Gemüsesalat.
+der Gurkensalat|-|okurkový salát|Der Gurkensalat ist mit Dill.
+der Tomatensalat|-|rajčatový salát|Tomatensalat mit Zwiebeln.
+die Marmelade|-|marmeláda|Erdbeermarmelade ist lecker.
+das Kompott|die Kompotte|kompot|Oma macht Kompott aus Pflaumen.
+der Smoothie|die Smoothies|smoothie|Ich mache einen Smoothie mit Banane.
+der Orangensaft|-|pomerančový džus|Ein Glas Orangensaft, bitte.
+der Tomatensaft|-|rajčatový džus|Im Flugzeug trinke ich Tomatensaft.
+die Gemüsesuppe|-|zeleninová polévka|Die Gemüsesuppe ist warm.
+die Pommes frites|-|hranolky|Pommes frites sind aus Kartoffeln.
+die Lieblingsfrucht|die Lieblingsfrüchte|oblíbené ovoce|Meine Lieblingsfrucht ist die Mango.
+das Lieblingsgemüse|-|oblíbená zelenina|Mein Lieblingsgemüse ist Brokkoli.
+der Obstbaum|die Obstbäume|ovocný strom|Im Garten stehen Obstbäume.
+der Apfelbaum|die Apfelbäume|jabloň|Der Apfelbaum ist alt.
+der Gemüsegarten|-|zeleninová zahrada|Opa hat einen Gemüsegarten.
+der Markt|die Märkte|trh|Auf dem Markt ist das Obst frisch.
+der Obsthändler|die Obsthändler|prodavač ovoce|Der Obsthändler ist nett.
+das Gemüsefach|die Gemüsefächer|šuplík na zeleninu|Die Gurke ist im Gemüsefach.
+der Obstkorb|die Obstkörbe|košík na ovoce|Auf dem Tisch steht ein Obstkorb.
+die Nektarine|die Nektarinen|nektarinka|Die Nektarine ist saftig.
+die Sauerkirsche|die Sauerkirschen|višeň|Aus Sauerkirschen macht man Kuchen.
+die Mirabelle|die Mirabellen|mirabelka|Die Mirabellen sind gelb.
+die Quitte|die Quitten|kdoule|Aus Quitten macht Oma Gelee.
+die Stachelbeere|die Stachelbeeren|angrešt|Stachelbeeren sind sauer.
+die Preiselbeere|die Preiselbeeren|brusinka|Zum Wild gibt es Preiselbeeren.
+die Cranberry|die Cranberrys|brusinka (americká)|Ich esse getrocknete Cranberrys.
+die Holunderbeere|die Holunderbeeren|bezinka|Aus Holunderbeeren macht man Saft.
+die Litschi|die Litschis|liči|Litschis kommen aus Asien.
+die Maracuja|die Maracujas|marakuja|Der Saft ist aus Maracuja.
+die Physalis|die Physalis|mochyně|Die Physalis ist klein und orange.
+die Kaki|die Kakis|kaki|Die Kaki ist sehr weich.
+die Esskastanie|die Esskastanien|jedlý kaštan|Im Winter gibt es Esskastanien.
+die Pistazie|die Pistazien|pistácie|Ich mag Eis mit Pistazien.
+die Cashewnuss|die Cashewnüsse|kešu|Cashewnüsse sind teuer.
+die Sonnenblumenkerne|-|slunečnicová semínka|Auf dem Brot sind Sonnenblumenkerne.
+die Kürbiskerne|-|dýňová semínka|Kürbiskerne sind gesund.
+der Kohlrabi|die Kohlrabis|kedluben|Kohlrabi esse ich roh.
+der Rucola|-|rukola|Pizza mit Rucola.
+der Feldsalat|-|polníček|Feldsalat gibt es im Winter.
+der Eisbergsalat|-|ledový salát|Eisbergsalat ist knackig.
+der Fenchel|-|fenykl|Fenchel schmeckt nach Anis.
+die Artischocke|die Artischocken|artyčok|Die Artischocke ist grün.
+die Kirschtomate|die Kirschtomaten|cherry rajče|Kirschtomaten sind klein.
+die Essiggurke|die Essiggurken|kyselá okurka|Zum Brot esse ich eine Essiggurke.
+der Meerrettich|-|křen|Meerrettich ist scharf.
+die Pastinake|die Pastinaken|pastinák|Die Pastinake sieht aus wie eine weiße Karotte.
+der Wirsing|-|kapusta|Wirsing kocht Oma mit Kartoffeln.
+der Grünkohl|-|kadeřávek|Im Norden isst man Grünkohl.
+der Chinakohl|-|čínské zelí|Chinakohl passt in den Salat.
+der Mangold|-|mangold|Mangold ist wie Spinat.
+die Frühlingszwiebel|die Frühlingszwiebeln|jarní cibulka|Frühlingszwiebeln auf den Salat.
+die Schalotte|die Schalotten|šalotka|Die Schalotte ist klein.
+die Kichererbse|die Kichererbsen|cizrna|Aus Kichererbsen macht man Hummus.
+die Sojabohne|die Sojabohnen|sója|Tofu ist aus Sojabohnen.
+die Okra|die Okras|okra|Okra ist in Deutschland selten.
+der Pilz|die Pilze|houba|Im Wald wachsen Pilze.
+das Grünzeug|-|zelenina, zeleň (hovor.)|Iss dein Grünzeug!
+die Gemüsesorte|die Gemüsesorten|druh zeleniny|Welche Gemüsesorte magst du?
+die Obstsorte|die Obstsorten|druh ovoce|Es gibt viele Obstsorten.
+die Saison|die Saisons|sezóna|Erdbeeren haben im Juni Saison.
+Saison haben|hatte, hat gehabt|mít sezónu|Kürbisse haben im Herbst Saison.
+knackig|knackiger, am knackigsten|křupavý|Der Apfel ist knackig.
+mehlig|-|moučnatý|Der Apfel ist mehlig.
+matschig|-|rozbředlý|Die Banane ist matschig.
+grün|-|zelený|Die Banane ist noch grün.
+gelb|-|žlutý|Die Zitrone ist gelb.
+orange|-|oranžový|Die Karotte ist orange.
+lila|-|fialový|Die Aubergine ist lila.
+rund|-|kulatý|Die Orange ist rund.
+lang|-|dlouhý|Die Gurke ist lang.
+das Obst essen|aß, hat gegessen|jíst ovoce|Kinder sollen viel Obst essen.
+fünf am Tag|-|pět porcí denně|Fünf Portionen Obst und Gemüse am Tag!
+der Apfel am Tag|-|jablko denně|Ein Apfel am Tag hält gesund.
+gegrilltes Gemüse|-|grilovaná zelenina|Gegrilltes Gemüse ist lecker.
+das Gemüse dünsten|dünstete, hat gedünstet|dusit zeleninu|Ich dünste das Gemüse.
+die Gemüsebrühe|-|zeleninový vývar|Ich koche Gemüsebrühe.
+der Fruchtsaft|die Fruchtsäfte|ovocná šťáva|Fruchtsaft hat viel Zucker.
+`);
