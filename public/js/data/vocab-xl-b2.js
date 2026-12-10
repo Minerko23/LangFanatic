@@ -420,3 +420,438 @@ die Netzabdeckung|-|pokrytí signálem|Auf dem Land ist die Netzabdeckung oft sc
 das Glasfasernetz|-|optická síť|Das Glasfasernetz wird bis 2030 ausgebaut.
 die Videoüberwachung|-|kamerový dohled|Die Videoüberwachung am Bahnhof ist umstritten.
 `);
+X('ekonomika', `
+die Volkswirtschaft|die Volkswirtschaften|národní hospodářství|Die deutsche Volkswirtschaft ist stark vom Export abhängig.
+die Betriebswirtschaft|-|podniková ekonomika|Sie studiert Betriebswirtschaft in Mannheim.
+der Ökonom|die Ökonomen|ekonom|Viele Ökonomen erwarten eine Erholung.
+die Wirtschaftspolitik|-|hospodářská politika|Die Wirtschaftspolitik der Regierung wird kritisiert.
+das Wirtschaftswachstum|-|hospodářský růst|Das Wirtschaftswachstum lag bei einem Prozent.
+die Wirtschaftsleistung|-|hospodářský výkon|Die Wirtschaftsleistung ist im Quartal gesunken.
+die Arbeitslosenquote|die Arbeitslosenquoten|míra nezaměstnanosti|Die Arbeitslosenquote ist leicht gestiegen.
+der Arbeitgeber|die Arbeitgeber|zaměstnavatel|Der Arbeitgeber zahlt einen Teil der Versicherung.
+der Arbeitnehmer|die Arbeitnehmer|zaměstnanec|Arbeitnehmer haben Anspruch auf Urlaub.
+die Gewerkschaft|die Gewerkschaften|odbory|Die Gewerkschaft fordert höhere Löhne.
+der Streik|die Streiks|stávka|Der Streik legte den Bahnverkehr lahm.
+streiken|streikte, hat gestreikt|stávkovat|Die Piloten streiken seit Montag.
+die Tarifverhandlung|die Tarifverhandlungen|kolektivní vyjednávání|Die Tarifverhandlungen wurden abgebrochen.
+der Tarifvertrag|die Tarifverträge|kolektivní smlouva|Der neue Tarifvertrag gilt ab Januar.
+die Lohnerhöhung|die Lohnerhöhungen|zvýšení mzdy|Die Mitarbeiter bekommen eine Lohnerhöhung.
+das Bruttogehalt|die Bruttogehälter|hrubá mzda|Vom Bruttogehalt werden Steuern abgezogen.
+das Nettogehalt|die Nettogehälter|čistá mzda|Mein Nettogehalt reicht kaum für die Miete.
+die Einkommensteuer|-|daň z příjmu|Die Einkommensteuer hängt vom Verdienst ab.
+die Steuererklärung|die Steuererklärungen|daňové přiznání|Ich muss noch meine Steuererklärung machen.
+die Steuerhinterziehung|-|daňový únik|Steuerhinterziehung wird streng bestraft.
+das Steuerparadies|die Steuerparadiese|daňový ráj|Viele Konzerne nutzen Steuerparadiese.
+die Abgabe|die Abgaben|odvod, poplatek|Die Abgaben für Selbstständige sind hoch.
+die Sozialversicherung|die Sozialversicherungen|sociální pojištění|Die Beiträge zur Sozialversicherung steigen.
+die Rente|die Renten|důchod|Die Rente reicht oft nicht zum Leben.
+die Altersvorsorge|-|zabezpečení na stáří|Private Altersvorsorge wird immer wichtiger.
+das Vermögen|die Vermögen|majetek|Sein Vermögen wird auf Millionen geschätzt.
+die Vermögenssteuer|-|majetková daň|Über eine Vermögenssteuer wird heftig gestritten.
+die Ungleichheit|die Ungleichheiten|nerovnost|Die soziale Ungleichheit nimmt zu.
+die Verteilung|-|rozdělení|Die Verteilung des Wohlstands ist ungerecht.
+das Kapital|-|kapitál|Für die Gründung fehlt ihm das Kapital.
+der Investor|die Investoren|investor|Ein ausländischer Investor hat die Firma gekauft.
+die Rendite|die Renditen|výnos|Die Rendite der Anleihe ist gering.
+die Anleihe|die Anleihen|dluhopis|Der Staat gibt neue Anleihen aus.
+die Dividende|die Dividenden|dividenda|Die Aktionäre erhalten eine hohe Dividende.
+der Aktienkurs|die Aktienkurse|kurz akcií|Der Aktienkurs ist um zehn Prozent gefallen.
+der Börsengang|die Börsengänge|vstup na burzu|Der Börsengang ist für Herbst geplant.
+die Spekulation|die Spekulationen|spekulace|Spekulationen trieben die Preise in die Höhe.
+die Blase|die Blasen|bublina|Experten warnen vor einer Immobilienblase.
+der Wechselkurs|die Wechselkurse|směnný kurz|Der Wechselkurs des Euro ist gestiegen.
+die Abwertung|die Abwertungen|devalvace, oslabení|Die Abwertung der Währung verteuert Importe.
+die Geldpolitik|-|měnová politika|Die Geldpolitik der EZB bleibt locker.
+der Leitzins|die Leitzinsen|základní úroková sazba|Die Zentralbank erhöht den Leitzins.
+die Deflation|-|deflace|Eine Deflation kann die Wirtschaft lähmen.
+die Teuerung|-|zdražování|Die Teuerung trifft vor allem ärmere Haushalte.
+die Kaufzurückhaltung|-|zdrženlivost ve spotřebě|Die Kaufzurückhaltung der Kunden belastet den Handel.
+der Konsum|-|spotřeba|Der private Konsum stützt die Konjunktur.
+konsumieren|konsumierte, hat konsumiert|spotřebovávat|Wir konsumieren mehr, als wir brauchen.
+die Bilanz|die Bilanzen|rozvaha, bilance|Die Bilanz des Unternehmens sieht gut aus.
+der Jahresabschluss|die Jahresabschlüsse|roční účetní závěrka|Der Jahresabschluss wird im März veröffentlicht.
+die Rentabilität|-|rentabilita|Die Rentabilität der Filiale ist gering.
+die Kosten|-|náklady|Die Kosten müssen gesenkt werden.
+die Kostensenkung|die Kostensenkungen|snížení nákladů|Kostensenkungen führen oft zu Entlassungen.
+die Entlassung|die Entlassungen|propuštění|Die Firma kündigt 500 Entlassungen an.
+der Stellenabbau|-|rušení pracovních míst|Der Stellenabbau betrifft vor allem die Produktion.
+die Kurzarbeit|-|zkrácená práce|In der Krise gingen viele Betriebe in Kurzarbeit.
+die Umstrukturierung|die Umstrukturierungen|restrukturalizace|Die Umstrukturierung dauert zwei Jahre.
+die Sanierung|die Sanierungen|ozdravení (firmy)|Die Sanierung des Konzerns ist gescheitert.
+die Übernahme|die Übernahmen|převzetí|Die Übernahme muss von den Behörden genehmigt werden.
+das Monopol|die Monopole|monopol|Der Konzern hat praktisch ein Monopol.
+das Kartell|die Kartelle|kartel|Das Kartell wurde mit einer hohen Strafe belegt.
+der Marktanteil|die Marktanteile|podíl na trhu|Der Marktanteil ist auf 20 Prozent gestiegen.
+der Konkurrent|die Konkurrenten|konkurent|Der Konkurrent bietet billigere Produkte an.
+die Wettbewerbsfähigkeit|-|konkurenceschopnost|Die Wettbewerbsfähigkeit der Industrie sinkt.
+der Standort|die Standorte|lokalita, místo podnikání|Deutschland ist als Standort teuer.
+die Standortverlagerung|die Standortverlagerungen|přesun výroby|Die Standortverlagerung nach Asien kostet Arbeitsplätze.
+die Fertigung|-|výroba|Die Fertigung wurde nach Tschechien verlegt.
+die Industrie|die Industrien|průmysl|Die Industrie leidet unter hohen Energiepreisen.
+die Landwirtschaft|-|zemědělství|Die Landwirtschaft wird stark subventioniert.
+der Rohstoff|die Rohstoffe|surovina|Die Preise für Rohstoffe schwanken stark.
+der Engpass|die Engpässe|nedostatek, úzké místo|Es gibt Engpässe bei Computerchips.
+die Lieferung|die Lieferungen|dodávka|Die Lieferung verzögert sich um drei Wochen.
+der Lieferant|die Lieferanten|dodavatel|Wir suchen einen neuen Lieferanten.
+der Zulieferer|die Zulieferer|subdodavatel|Viele Zulieferer der Autoindustrie sind in Not.
+die Handelsbilanz|die Handelsbilanzen|obchodní bilance|Die Handelsbilanz weist einen Überschuss aus.
+der Überschuss|die Überschüsse|přebytek|Der Staat erzielte einen Überschuss.
+der Binnenmarkt|die Binnenmärkte|vnitřní trh|Der europäische Binnenmarkt erleichtert den Handel.
+der Freihandel|-|volný obchod|Freihandel soll den Wohlstand fördern.
+der Protektionismus|-|protekcionismus|Protektionismus schadet dem Welthandel.
+die Sanktion|die Sanktionen|sankce|Die Sanktionen treffen die Wirtschaft hart.
+das Embargo|die Embargos|embargo|Gegen das Land wurde ein Embargo verhängt.
+die Schulden|-|dluhy|Er hat hohe Schulden bei der Bank.
+sich verschulden|verschuldete sich, hat sich verschuldet|zadlužit se|Viele Familien verschulden sich für ein Haus.
+die Verschuldung|-|zadlužení|Die Verschuldung der Kommunen wächst.
+die Tilgung|die Tilgungen|splácení|Die Tilgung des Kredits dauert 20 Jahre.
+tilgen|tilgte, hat getilgt|splatit|Er hat den Kredit vorzeitig getilgt.
+die Hypothek|die Hypotheken|hypotéka|Sie haben eine Hypothek auf das Haus aufgenommen.
+die Bürgschaft|die Bürgschaften|ručení|Der Staat übernimmt eine Bürgschaft für die Firma.
+das Konjunkturpaket|die Konjunkturpakete|balíček na podporu ekonomiky|Die Regierung beschließt ein Konjunkturpaket.
+die Fördermittel|-|dotační prostředky|Das Projekt wird mit EU-Fördermitteln finanziert.
+fördern|förderte, hat gefördert|podporovat|Der Staat fördert erneuerbare Energien.
+die Privatisierung|die Privatisierungen|privatizace|Die Privatisierung der Bahn ist umstritten.
+verstaatlichen|verstaatlichte, hat verstaatlicht|znárodnit|Die Bank wurde in der Krise verstaatlicht.
+die Planwirtschaft|-|plánované hospodářství|In der DDR gab es eine Planwirtschaft.
+die soziale Marktwirtschaft|-|sociálně tržní hospodářství|Die soziale Marktwirtschaft ist ein deutsches Modell.
+der Kapitalismus|-|kapitalismus|Der Kapitalismus hat viele Kritiker.
+der Sozialstaat|die Sozialstaaten|sociální stát|Der Sozialstaat schützt vor Armut.
+das Bürgergeld|-|dávka v nezaměstnanosti (občanský příspěvek)|Wer keine Arbeit hat, kann Bürgergeld beantragen.
+die Existenzgründung|die Existenzgründungen|založení živnosti|Für Existenzgründungen gibt es Zuschüsse.
+der Selbstständige|die Selbstständigen|OSVČ, živnostník|Selbstständige müssen selbst vorsorgen.
+der Unternehmer|die Unternehmer|podnikatel|Der Unternehmer hat drei Firmen gegründet.
+das Geschäftsmodell|die Geschäftsmodelle|obchodní model|Das Geschäftsmodell funktioniert nicht mehr.
+die Marktlücke|die Marktlücken|mezera na trhu|Sie hat eine Marktlücke entdeckt.
+der Umsatzrückgang|die Umsatzrückgänge|pokles tržeb|Der Handel meldet einen Umsatzrückgang.
+der Rekordgewinn|die Rekordgewinne|rekordní zisk|Der Konzern meldet einen Rekordgewinn.
+erwirtschaften|erwirtschaftete, hat erwirtschaftet|vydělat, vyprodukovat|Die Firma erwirtschaftete einen Gewinn von zwei Millionen.
+der Ertrag|die Erträge|výnos|Die Erträge aus dem Verkauf sind gestiegen.
+die Ausgaben|-|výdaje|Die Ausgaben übersteigen die Einnahmen.
+die Einnahmen|-|příjmy|Die Einnahmen aus Steuern sind gesunken.
+der Etat|die Etats|rozpočet|Der Etat für Bildung wird erhöht.
+die Kennzahl|die Kennzahlen|ukazatel|Alle wichtigen Kennzahlen haben sich verbessert.
+der Index|die Indizes|index|Der DAX ist ein wichtiger Index.
+die Statistik|die Statistiken|statistika|Laut Statistik sind die Preise gestiegen.
+die Stagnation|-|stagnace|Die Wirtschaft befindet sich in einer Stagnation.
+stagnieren|stagnierte, hat stagniert|stagnovat|Die Löhne stagnieren seit Jahren.
+sich erholen|erholte sich, hat sich erholt|zotavit se|Die Wirtschaft erholt sich langsam.
+die Erholung|-|oživení, zotavení|Eine schnelle Erholung ist nicht zu erwarten.
+schrumpfen|schrumpfte, ist geschrumpft|zmenšovat se|Die Wirtschaft ist um zwei Prozent geschrumpft.
+ankurbeln|kurbelte an, hat angekurbelt|nastartovat, povzbudit|Niedrige Zinsen sollen die Wirtschaft ankurbeln.
+der Wirtschaftsstandort|die Wirtschaftsstandorte|hospodářská lokalita|Bayern ist ein attraktiver Wirtschaftsstandort.
+die Schattenwirtschaft|-|stínová ekonomika|Die Schattenwirtschaft entzieht dem Staat Steuern.
+die Schwarzarbeit|-|práce načerno|Schwarzarbeit ist in Deutschland verboten.
+die Bürokratie|-|byrokracie|Unternehmen klagen über zu viel Bürokratie.
+`);
+X('etika', `
+ethisch|-|etický|Ist es ethisch vertretbar, Tiere zu klonen?
+unethisch|-|neetický|Das Verhalten der Firma war unethisch.
+die Moralvorstellung|die Moralvorstellungen|morální představa|Moralvorstellungen ändern sich mit der Zeit.
+unmoralisch|-|nemorální|Viele finden dieses Angebot unmoralisch.
+die Norm|die Normen|norma|Gesellschaftliche Normen regeln unser Zusammenleben.
+der Wertewandel|-|změna hodnot|Der Wertewandel zeigt sich bei der jungen Generation.
+das Wertesystem|die Wertesysteme|hodnotový systém|Jede Kultur hat ihr eigenes Wertesystem.
+die Verantwortung|die Verantwortungen|odpovědnost|Wir tragen Verantwortung für die nächste Generation.
+verantwortlich|-|odpovědný|Wer ist für den Schaden verantwortlich?
+die Rechenschaft|-|zodpovědnost, účet|Die Politiker müssen Rechenschaft ablegen.
+die Schuld|-|vina|Er gibt die Schuld immer den anderen.
+schuldig|-|vinný|Sie fühlt sich schuldig am Streit.
+unschuldig|-|nevinný|Der Angeklagte beteuert, unschuldig zu sein.
+die Ehrlichkeit|-|poctivost, upřímnost|Ehrlichkeit ist mir sehr wichtig.
+aufrichtig|aufrichtiger, am aufrichtigsten|upřímný|Er entschuldigte sich aufrichtig.
+die Lüge|die Lügen|lež|Eine Notlüge ist manchmal erlaubt.
+die Notlüge|die Notlügen|milosrdná lež|Ist eine Notlüge moralisch in Ordnung?
+täuschen|täuschte, hat getäuscht|klamat|Die Firma hat ihre Kunden getäuscht.
+die Täuschung|die Täuschungen|klam, podvod|Das war eine bewusste Täuschung.
+der Betrug|-|podvod|Der Betrug wurde erst nach Jahren entdeckt.
+die Bestechung|die Bestechungen|úplatkářství|Bestechung ist in vielen Ländern ein Problem.
+die Korruption|-|korupce|Korruption untergräbt das Vertrauen in den Staat.
+bestechlich|-|úplatný|Der Beamte war bestechlich.
+die Habgier|-|chamtivost|Habgier hat die Finanzkrise mitverursacht.
+der Egoismus|-|egoismus|Sein Egoismus stört alle im Team.
+egoistisch|egoistischer, am egoistischsten|sobecký|Es ist egoistisch, nur an sich zu denken.
+der Altruismus|-|altruismus|Altruismus bedeutet, anderen ohne Gegenleistung zu helfen.
+die Nächstenliebe|-|láska k bližnímu|Nächstenliebe ist ein christlicher Grundwert.
+die Barmherzigkeit|-|milosrdenství|Er handelte aus Barmherzigkeit.
+das Mitgefühl|-|soucit|Sie zeigt viel Mitgefühl mit den Opfern.
+das Mitleid|-|soucit, lítost|Ich brauche kein Mitleid.
+die Empathie|-|empatie|Ärzte brauchen viel Empathie.
+die Toleranz|-|tolerance|Toleranz ist die Basis einer offenen Gesellschaft.
+tolerant|toleranter, am tolerantesten|tolerantní|Meine Großeltern sind erstaunlich tolerant.
+die Intoleranz|-|netolerance|Intoleranz führt oft zu Gewalt.
+die Diskriminierung|die Diskriminierungen|diskriminace|Diskriminierung am Arbeitsplatz ist verboten.
+diskriminieren|diskriminierte, hat diskriminiert|diskriminovat|Niemand darf wegen seiner Herkunft diskriminiert werden.
+das Vorurteil|die Vorurteile|předsudek|Wir sollten unsere Vorurteile hinterfragen.
+der Rassismus|-|rasismus|Rassismus hat in unserer Gesellschaft keinen Platz.
+die Benachteiligung|die Benachteiligungen|znevýhodnění|Die Benachteiligung von Frauen ist noch nicht vorbei.
+die Gleichberechtigung|-|rovnoprávnost|Gleichberechtigung ist im Grundgesetz verankert.
+die Chancengleichheit|-|rovnost příležitostí|Bildung soll Chancengleichheit schaffen.
+die Inklusion|-|inkluze|Inklusion in der Schule ist eine große Aufgabe.
+die Teilhabe|-|účast, zapojení|Alle sollen an der Gesellschaft Teilhabe haben.
+die Freiheit|die Freiheiten|svoboda|Die Freiheit des Einzelnen hat Grenzen.
+die Meinungsfreiheit|-|svoboda projevu|Meinungsfreiheit gilt nicht für Hetze.
+die Autonomie|-|autonomie|Die Autonomie des Patienten muss respektiert werden.
+die Einwilligung|die Einwilligungen|souhlas|Ohne Einwilligung darf nicht operiert werden.
+die Bioethik|-|bioetika|Die Bioethik beschäftigt sich mit Fragen der Medizin.
+die Gentechnik|-|genetické inženýrství|Gentechnik wirft viele ethische Fragen auf.
+das Klonen|-|klonování|Das Klonen von Menschen ist verboten.
+die Embryonenforschung|-|výzkum embryí|Die Embryonenforschung ist streng geregelt.
+die Organspende|die Organspenden|dárcovství orgánů|Soll die Organspende Pflicht werden?
+der Organspender|die Organspender|dárce orgánů|Er hat einen Ausweis als Organspender.
+der Schwangerschaftsabbruch|die Schwangerschaftsabbrüche|umělé přerušení těhotenství|Der Schwangerschaftsabbruch ist ein umstrittenes Thema.
+die Leihmutterschaft|-|náhradní mateřství|Leihmutterschaft ist in Deutschland verboten.
+die Patientenverfügung|die Patientenverfügungen|dříve vyslovené přání pacienta|In der Patientenverfügung steht ihr Wille.
+lebensverlängernd|-|prodlužující život|Sie lehnt lebensverlängernde Maßnahmen ab.
+die Todesstrafe|-|trest smrti|Die Todesstrafe ist in der EU abgeschafft.
+die Folter|-|mučení|Folter ist unter allen Umständen verboten.
+die Menschenrechtsverletzung|die Menschenrechtsverletzungen|porušování lidských práv|Die Organisation dokumentiert Menschenrechtsverletzungen.
+der Tierschutz|-|ochrana zvířat|Der Tierschutz steht im Grundgesetz.
+der Tierschützer|die Tierschützer|ochránce zvířat|Tierschützer protestieren vor dem Labor.
+artgerecht|artgerechter, am artgerechtesten|odpovídající druhu (chov)|Die Hühner werden artgerecht gehalten.
+vegetarisch|-|vegetariánský|Sie lebt aus ethischen Gründen vegetarisch.
+vegan|-|veganský|Immer mehr junge Leute ernähren sich vegan.
+der Verzicht|-|odříkání, vzdání se|Der Verzicht auf Fleisch fällt ihm schwer.
+verzichten auf|verzichtete, hat verzichtet|vzdát se čeho|Ich verzichte auf Flugreisen.
+die Nachhaltigkeit|-|udržitelnost|Nachhaltigkeit ist eine Frage der Gerechtigkeit.
+die Generationengerechtigkeit|-|mezigenerační spravedlnost|Die Klimapolitik ist eine Frage der Generationengerechtigkeit.
+die Ausbeutung der Natur|-|vykořisťování přírody|Die Ausbeutung der Natur muss aufhören.
+das Lieferkettengesetz|-|zákon o dodavatelských řetězcích|Das Lieferkettengesetz soll Kinderarbeit verhindern.
+die Arbeitsbedingungen|-|pracovní podmínky|Die Arbeitsbedingungen in den Fabriken sind schlecht.
+menschenwürdig|menschenwürdiger, am menschenwürdigsten|důstojný|Alle verdienen menschenwürdige Arbeit.
+menschenunwürdig|-|nedůstojný|Die Unterkünfte sind menschenunwürdig.
+das Fairtrade-Siegel|die Fairtrade-Siegel|značka Fairtrade|Kaffee mit Fairtrade-Siegel ist teurer.
+die Unternehmensethik|-|firemní etika|Unternehmensethik ist mehr als ein Werbeslogan.
+der Verhaltenskodex|die Verhaltenskodizes|etický kodex|Alle Mitarbeiter müssen den Verhaltenskodex unterschreiben.
+der Whistleblower|die Whistleblower|whistleblower, oznamovatel|Der Whistleblower hat den Skandal aufgedeckt.
+aufdecken|deckte auf, hat aufgedeckt|odhalit|Journalisten haben den Betrug aufgedeckt.
+die Loyalität|-|loajalita|Loyalität gegenüber dem Arbeitgeber hat Grenzen.
+loyal|loyaler, am loyalsten|loajální|Sie ist ihrem Chef gegenüber sehr loyal.
+der Verrat|-|zrada|Er empfand ihr Verhalten als Verrat.
+verraten|verriet, hat verraten|zradit, prozradit|Er hat seine Freunde verraten.
+das Vertrauen|-|důvěra|Vertrauen muss man sich verdienen.
+der Vertrauensbruch|die Vertrauensbrüche|porušení důvěry|Das war ein schwerer Vertrauensbruch.
+die Glaubwürdigkeit|-|věrohodnost|Der Politiker hat seine Glaubwürdigkeit verloren.
+glaubwürdig|glaubwürdiger, am glaubwürdigsten|věrohodný|Ihre Aussage ist glaubwürdig.
+die Doppelmoral|-|dvojí morálka|Das ist reine Doppelmoral!
+heuchlerisch|-|pokrytecký|Seine Kritik finde ich heuchlerisch.
+die Heuchelei|-|pokrytectví|Die Heuchelei der Politiker ärgert viele Bürger.
+der Anstand|-|slušnost|Ein Mindestmaß an Anstand erwarte ich schon.
+anständig|anständiger, am anständigsten|slušný|Er hat sich anständig verhalten.
+der Respekt|-|respekt, úcta|Wir sollten einander mit Respekt begegnen.
+die Achtung|-|úcta|Sie verdient unsere Achtung.
+die Demut|-|pokora|Er nahm den Preis mit Demut entgegen.
+bescheiden|bescheidener, am bescheidensten|skromný|Trotz ihres Erfolgs ist sie bescheiden geblieben.
+die Großzügigkeit|-|štědrost|Wir danken Ihnen für Ihre Großzügigkeit.
+das Ehrenamt|die Ehrenämter|dobrovolnická funkce|Sie engagiert sich im Ehrenamt.
+ehrenamtlich|-|dobrovolnický|Er arbeitet ehrenamtlich bei der Tafel.
+die Spende|die Spenden|dar|Die Organisation lebt von Spenden.
+spenden|spendete, hat gespendet|darovat|Wir spenden jedes Jahr für Kinder in Not.
+helfen|half, hat geholfen|pomáhat|Es ist unsere Pflicht, Menschen in Not zu helfen.
+die Hilfsbereitschaft|-|ochota pomoci|Die Hilfsbereitschaft nach der Flut war groß.
+die unterlassene Hilfeleistung|-|neposkytnutí pomoci|Unterlassene Hilfeleistung ist strafbar.
+der Gehorsam|-|poslušnost|Blinder Gehorsam kann gefährlich sein.
+das Gewissen prüfen|prüfte, hat geprüft|zpytovat svědomí|Prüf dein Gewissen, bevor du entscheidest.
+die Gewissensentscheidung|die Gewissensentscheidungen|rozhodnutí podle svědomí|Die Abstimmung war eine Gewissensentscheidung.
+die Abwägung|die Abwägungen|zvážení|Nach sorgfältiger Abwägung hat sie Nein gesagt.
+abwägen|wog ab, hat abgewogen|zvážit|Man muss Vor- und Nachteile abwägen.
+das kleinere Übel|-|menší zlo|Wir mussten das kleinere Übel wählen.
+der Zweck heiligt die Mittel|-|účel světí prostředky|Heiligt der Zweck wirklich die Mittel?
+die Konsequenz|die Konsequenzen|důsledek|Jede Entscheidung hat Konsequenzen.
+die Absicht|die Absichten|úmysl|Er hatte keine böse Absicht.
+absichtlich|-|úmyslně|Sie hat das nicht absichtlich getan.
+fahrlässig|fahrlässiger, am fahrlässigsten|nedbalý|Das war grob fahrlässig.
+die Verfehlung|die Verfehlungen|prohřešek|Er bereut seine Verfehlungen.
+das Unrecht|-|bezpráví, křivda|Ihr ist großes Unrecht geschehen.
+die Ungerechtigkeit|die Ungerechtigkeiten|nespravedlnost|Gegen diese Ungerechtigkeit müssen wir kämpfen.
+gerecht|gerechter, am gerechtesten|spravedlivý|Das Urteil ist nicht gerecht.
+die Wiedergutmachung|-|odčinění|Die Opfer fordern eine Wiedergutmachung.
+sich entschuldigen|entschuldigte sich, hat sich entschuldigt|omluvit se|Er hat sich öffentlich entschuldigt.
+verzeihen|verzieh, hat verziehen|odpustit|Kannst du mir verzeihen?
+bereuen|bereute, hat bereut|litovat|Sie bereut ihre Entscheidung nicht.
+die Scham|-|stud|Er spürte tiefe Scham.
+sich schämen|schämte sich, hat sich geschämt|stydět se|Du musst dich nicht schämen.
+die Ehre|-|čest|Es ist mir eine Ehre, hier zu sprechen.
+der Stolz|-|hrdost|Mit Stolz zeigte sie ihr Zeugnis.
+die Menschlichkeit|-|lidskost|Es geht hier um reine Menschlichkeit.
+die Humanität|-|humanita|Humanität darf keine Grenzen kennen.
+das Leid|-|utrpení|Krieg bringt unendliches Leid.
+das Opfer|die Opfer|oběť|Die Opfer verdienen Gerechtigkeit.
+der Täter|die Täter|pachatel|Der Täter zeigte keine Reue.
+die Zivilgesellschaft|-|občanská společnost|Die Zivilgesellschaft spielt eine wichtige Rolle.
+das Engagement|die Engagements|angažovanost|Ihr Engagement für Flüchtlinge ist bewundernswert.
+sich einsetzen für|setzte sich ein, hat sich eingesetzt|zasazovat se o|Sie setzt sich für Tierrechte ein.
+der Pazifismus|-|pacifismus|Er ist aus Überzeugung zum Pazifismus gekommen.
+die Gewaltlosigkeit|-|nenásilí|Gandhi predigte Gewaltlosigkeit.
+der Kriegsdienstverweigerer|die Kriegsdienstverweigerer|odpírač vojenské služby|Sein Großvater war Kriegsdienstverweigerer.
+die Künstliche Intelligenz|-|umělá inteligence|Künstliche Intelligenz braucht ethische Regeln.
+die Privatsphäre|-|soukromí|Jeder hat ein Recht auf Privatsphäre.
+die Überwachung|-|sledování|Die totale Überwachung bedroht die Freiheit.
+die Manipulation|die Manipulationen|manipulace|Manipulation in sozialen Medien ist ein Problem.
+manipulieren|manipulierte, hat manipuliert|manipulovat|Die Daten wurden manipuliert.
+die Zensur|-|cenzura|Zensur gibt es in vielen Ländern.
+die Grauzone|die Grauzonen|šedá zóna|Das bewegt sich in einer rechtlichen Grauzone.
+fragwürdig|fragwürdiger, am fragwürdigsten|pochybný|Seine Methoden sind fragwürdig.
+bedenklich|bedenklicher, am bedenklichsten|znepokojivý|Ich finde diese Entwicklung bedenklich.
+zumutbar|-|únosný, přijatelný|Ist diese Belastung noch zumutbar?
+die Zumutung|die Zumutungen|nehoráznost|Diese Arbeitszeiten sind eine Zumutung!
+die Grenzüberschreitung|die Grenzüberschreitungen|překročení hranic|Sein Kommentar war eine klare Grenzüberschreitung.
+der Tabubruch|die Tabubrüche|porušení tabu|Die Rede wurde als Tabubruch empfunden.
+das Tabu|die Tabus|tabu|Über Geld zu sprechen ist oft ein Tabu.
+`);
+X('formalni-obraty', `
+hinsichtlich der Kosten|-|pokud jde o náklady|Hinsichtlich der Kosten gibt es noch Fragen.
+seitens|-|ze strany|Seitens der Behörde gab es keine Einwände.
+zwecks|-|za účelem|Zwecks Terminvereinbarung rufe ich Sie an.
+mangels|-|pro nedostatek|Mangels Beweisen wurde er freigesprochen.
+zuzüglich|-|plus, připočteno|Der Preis beträgt 100 Euro zuzüglich Mehrwertsteuer.
+abzüglich|-|minus, po odečtení|Abzüglich der Kosten bleiben 500 Euro.
+einschließlich|-|včetně|Der Preis gilt einschließlich Versand.
+ungeachtet|-|nehledě na|Ungeachtet der Kritik hielt er an seinem Plan fest.
+hinsichtlich dessen|-|vzhledem k tomu|Hinsichtlich dessen haben wir keine Bedenken.
+im Hinblick auf|-|s ohledem na|Im Hinblick auf die Prüfung sollten Sie viel üben.
+unter Berücksichtigung|-|s přihlédnutím k|Unter Berücksichtigung aller Faktoren lehnen wir ab.
+im Zuge|-|v rámci, v průběhu|Im Zuge der Reform wurden Stellen gestrichen.
+seitdem|-|od té doby|Seitdem hat sich die Lage verbessert.
+nunmehr|-|nyní, již|Der Vertrag ist nunmehr abgeschlossen.
+fortan|-|odteď|Fortan gelten neue Regeln.
+alsbald|-|brzy, neprodleně|Wir werden uns alsbald bei Ihnen melden.
+unverzüglich|-|neprodleně|Bitte informieren Sie uns unverzüglich.
+baldmöglichst|-|co nejdříve|Bitte antworten Sie baldmöglichst.
+nach Erhalt|-|po obdržení|Nach Erhalt der Zahlung versenden wir die Ware.
+in Vertretung (i. V.)|-|v zastoupení|Der Brief wurde in Vertretung unterschrieben.
+Ich erlaube mir, …|-|Dovoluji si …|Ich erlaube mir, Sie an die Frist zu erinnern.
+Wir bitten um Verständnis.|-|Prosíme o pochopení.|Wegen Bauarbeiten bleibt das Büro geschlossen. Wir bitten um Verständnis.
+Wir bedauern, Ihnen mitteilen zu müssen, …|-|S lítostí vám musíme oznámit …|Wir bedauern, Ihnen mitteilen zu müssen, dass die Stelle besetzt ist.
+Ich nehme Bezug auf Ihr Schreiben vom …|-|Odvolávám se na váš dopis ze dne …|Ich nehme Bezug auf Ihr Schreiben vom 3. Mai.
+Wie telefonisch besprochen, …|-|Jak jsme se domluvili telefonicky …|Wie telefonisch besprochen, sende ich Ihnen die Unterlagen.
+Ich bitte Sie höflich, …|-|Zdvořile vás žádám …|Ich bitte Sie höflich, den Betrag zu überweisen.
+Über eine baldige Antwort würde ich mich freuen.|-|Budu rád za brzkou odpověď.|Über eine baldige Antwort würde ich mich sehr freuen.
+Für Ihr Verständnis danke ich Ihnen im Voraus.|-|Předem děkuji za pochopení.|Für Ihr Verständnis danke ich Ihnen im Voraus.
+Ich möchte Sie darauf hinweisen, dass …|-|Rád bych vás upozornil, že …|Ich möchte Sie darauf hinweisen, dass die Frist morgen endet.
+Es freut mich, Ihnen mitteilen zu können, …|-|S radostí vám mohu oznámit …|Es freut mich, Ihnen mitteilen zu können, dass Sie angenommen sind.
+Sehr geehrte Damen und Herren|-|Vážené dámy a pánové|Sehr geehrte Damen und Herren, ich bewerbe mich um die Stelle.
+Mit freundlichen Grüßen|-|S pozdravem|Mit freundlichen Grüßen, Anna Novák
+der Betreff|die Betreffe|předmět (dopisu)|Bitte geben Sie im Betreff die Rechnungsnummer an.
+das Anliegen|die Anliegen|záležitost, žádost|Mit welchem Anliegen kommen Sie zu uns?
+die Stellungnahme|die Stellungnahmen|vyjádření, stanovisko|Wir bitten um Ihre Stellungnahme bis Freitag.
+die Beanstandung|die Beanstandungen|reklamace, výtka|Es gab keine Beanstandungen bei der Prüfung.
+die Zustimmung|die Zustimmungen|souhlas|Wir benötigen Ihre schriftliche Zustimmung.
+eine Entscheidung treffen|traf, hat getroffen|učinit rozhodnutí|Die Kommission wird bald eine Entscheidung treffen.
+in Kraft treten|trat, ist getreten|vstoupit v platnost|Das Gesetz tritt am 1. Juli in Kraft.
+zur Kenntnis nehmen|nahm, hat genommen|vzít na vědomí|Wir haben Ihre Beschwerde zur Kenntnis genommen.
+`);
+X('idiomy-plus', `
+die Kurve kriegen|-|stihnout to, dát se do pořádku|Er hat gerade noch die Kurve gekriegt.
+auf dem falschen Fuß erwischen|-|zaskočit (nevhod)|Du hast mich auf dem falschen Fuß erwischt.
+etwas übers Knie brechen|-|uspěchat něco|Wir sollten die Entscheidung nicht übers Knie brechen.
+jemandem den Laufpass geben|-|dát někomu kopačky|Sie hat ihm den Laufpass gegeben.
+die Fäden ziehen|-|tahat za nitky|Im Hintergrund zieht er die Fäden.
+an einem Strang ziehen|-|táhnout za jeden provaz|Wir müssen alle an einem Strang ziehen.
+den Löffel abgeben|-|natáhnout bačkory|Der alte Fernseher hat den Löffel abgegeben.
+die Gunst der Stunde nutzen|-|využít příležitosti|Sie hat die Gunst der Stunde genutzt.
+ins Schwarze treffen|-|trefit do černého|Mit deiner Frage hast du ins Schwarze getroffen.
+etwas auf Eis legen|-|zmrazit, odložit|Das Projekt wurde auf Eis gelegt.
+jemandem das Wasser reichen können|-|sahat někomu po kotníky|Im Schach kann ihm keiner das Wasser reichen.
+sich etwas hinter die Ohren schreiben|-|zapsat si něco za uši|Das schreibst du dir hinter die Ohren!
+jemandem Sand in die Augen streuen|-|házet někomu písek do očí|Die Werbung streut den Kunden Sand in die Augen.
+Perlen vor die Säue werfen|-|házet perly sviním|Das teure Essen für ihn ist Perlen vor die Säue.
+der Tropfen, der das Fass zum Überlaufen bringt|-|poslední kapka|Seine Bemerkung war der Tropfen, der das Fass zum Überlaufen brachte.
+das Kind mit dem Bade ausschütten|-|vylít s vaničkou i dítě|Wir sollten nicht das Kind mit dem Bade ausschütten.
+mit Kanonen auf Spatzen schießen|-|střílet z kanónu na vrabce|Eine Klage wäre mit Kanonen auf Spatzen geschossen.
+den Wald vor lauter Bäumen nicht sehen|-|pro stromy nevidět les|Er sieht den Wald vor lauter Bäumen nicht.
+jemandem ein Dorn im Auge sein|-|být někomu trnem v oku|Die neue Straße ist den Anwohnern ein Dorn im Auge.
+auf keinen grünen Zweig kommen|-|nedostat se z bídy, nemít úspěch|Mit diesem Geschäft kommt er auf keinen grünen Zweig.
+jemanden in die Pfanne hauen|-|potopit někoho, shodit ho|Der Kollege hat mich beim Chef in die Pfanne gehauen.
+die Rechnung ohne den Wirt machen|-|počítat bez hostinského|Er hat die Rechnung ohne den Wirt gemacht.
+unter einer Decke stecken|-|být jedna ruka, být spolčený|Die beiden stecken unter einer Decke.
+jemandem die Stirn bieten|-|vzepřít se někomu|Sie hat ihrem Chef die Stirn geboten.
+Schwarz auf Weiß|-|černé na bílém|Ich will das schwarz auf weiß haben.
+etwas aus dem Effeff können|-|umět něco levou zadní|Er kann die Grammatik aus dem Effeff.
+den Bogen überspannen|-|přehnat to|Mit seinen Forderungen hat er den Bogen überspannt.
+über die Stränge schlagen|-|utrhnout se ze řetězu|Auf der Party hat er über die Stränge geschlagen.
+jemandem zeigen, wo der Hammer hängt|-|ukázat někomu, zač je toho loket|Der neue Chef zeigt allen, wo der Hammer hängt.
+fix und fertig sein|-|být úplně hotový|Nach dem Umzug bin ich fix und fertig.
+aus der Haut fahren|-|vyletět z kůže|Bei dieser Frage könnte ich aus der Haut fahren.
+jemandem fällt ein Stein vom Herzen|-|někomu spadne kámen ze srdce|Mir ist ein Stein vom Herzen gefallen.
+sich wie gerädert fühlen|-|cítit se jako přejetý|Nach der Nachtschicht fühle ich mich wie gerädert.
+auf dem Teppich bleiben|-|zůstat nohama na zemi|Bleib mal auf dem Teppich!
+die Katze lässt das Mausen nicht|-|zvyk je železná košile|Er raucht wieder, die Katze lässt das Mausen nicht.
+etwas durch die Blume sagen|-|říct něco v květech, nepřímo|Sie hat es mir durch die Blume gesagt.
+kein Blatt vor den Mund nehmen|-|nebrat si servítky|Sie nimmt kein Blatt vor den Mund.
+nicht auf den Mund gefallen sein|-|mít proříznutou pusu|Die Kleine ist nicht auf den Mund gefallen.
+jemandem das Wort im Mund umdrehen|-|překrucovat někomu slova|Dreh mir nicht das Wort im Mund um!
+jemandem auf den Zahn fühlen|-|vyzpovídat, prověřit někoho|Im Interview hat sie ihm auf den Zahn gefühlt.
+Haare auf den Zähnen haben|-|mít ostrý jazyk|Seine Chefin hat Haare auf den Zähnen.
+jemandem die kalte Schulter zeigen|-|ukázat někomu záda|Nach dem Streit zeigt sie mir die kalte Schulter.
+sich etwas aus den Fingern saugen|-|vycucat si něco z prstu|Diese Geschichte hat er sich aus den Fingern gesogen.
+jemandem auf die Finger schauen|-|dívat se někomu na prsty|Bei ihm muss man genau auf die Finger schauen.
+lange Finger machen|-|krást|Im Laden hat jemand lange Finger gemacht.
+etwas im Griff haben|-|mít něco pod kontrolou|Keine Sorge, ich habe die Lage im Griff.
+die Hand für jemanden ins Feuer legen|-|dát za někoho ruku do ohně|Für sie lege ich meine Hand ins Feuer.
+alle Hände voll zu tun haben|-|mít plné ruce práce|Vor Weihnachten haben wir alle Hände voll zu tun.
+zwei linke Hände haben|-|být nešika|Beim Basteln habe ich zwei linke Hände.
+von der Hand in den Mund leben|-|žít z ruky do úst|Als Student lebte er von der Hand in den Mund.
+etwas hat Hand und Fuß|-|něco má hlavu a patu|Dein Plan hat Hand und Fuß.
+sich mit Händen und Füßen wehren|-|bránit se zuby nehty|Er wehrt sich mit Händen und Füßen gegen den Umzug.
+jemandem Steine in den Weg legen|-|házet někomu klacky pod nohy|Die Behörde legt uns ständig Steine in den Weg.
+den Stein ins Rollen bringen|-|dát věci do pohybu|Ihr Artikel hat den Stein ins Rollen gebracht.
+auf Sand gebaut sein|-|stát na vodě|Der ganze Plan ist auf Sand gebaut.
+Luftschlösser bauen|-|stavět vzdušné zámky|Hör auf, Luftschlösser zu bauen!
+in der Luft hängen|-|viset ve vzduchu|Die Entscheidung hängt noch in der Luft.
+dicke Luft|-|dusno, napjatá atmosféra|Im Büro ist heute dicke Luft.
+jemanden wie Luft behandeln|-|dělat, že někdo neexistuje|Seit dem Streit behandelt sie mich wie Luft.
+ins Wasser fallen|-|padnout, nekonat se|Das Konzert ist ins Wasser gefallen.
+bis zum Hals im Wasser stehen|-|mít vodu po krk|Finanziell steht ihm das Wasser bis zum Hals.
+mit allen Wassern gewaschen sein|-|být mazaný, protřelý|Der Anwalt ist mit allen Wassern gewaschen.
+nah am Wasser gebaut haben|-|mít slzy na krajíčku|Sie hat nah am Wasser gebaut.
+ein Schlag ins Wasser|-|rána do vody|Die Aktion war ein Schlag ins Wasser.
+Feuer und Flamme sein|-|být zapálený pro něco|Die Kinder sind Feuer und Flamme für das Projekt.
+für jemanden durchs Feuer gehen|-|skočit pro někoho do ohně|Für meine Freunde gehe ich durchs Feuer.
+etwas brennt jemandem unter den Nägeln|-|něco někoho pálí, je to naléhavé|Diese Frage brennt mir unter den Nägeln.
+die Nadel im Heuhaufen suchen|-|hledat jehlu v kupce sena|Das ist wie die Nadel im Heuhaufen suchen.
+auf Biegen und Brechen|-|za každou cenu|Er will auf Biegen und Brechen gewinnen.
+jemandem geht ein Licht auf|-|někomu se rozsvítí|Plötzlich ging mir ein Licht auf.
+jemanden hinters Licht führen|-|vodit někoho za nos|Er hat seine Kunden hinters Licht geführt.
+in den Wind schreiben|-|můžeš to pustit z hlavy|Das Geld kannst du in den Wind schreiben.
+etwas in den Wind schlagen|-|nedbat na něco|Er hat alle Warnungen in den Wind geschlagen.
+wissen, woher der Wind weht|-|vědět, odkud vítr fouká|Jetzt weiß ich, woher der Wind weht.
+die Spreu vom Weizen trennen|-|oddělit zrno od plev|Die Prüfung trennt die Spreu vom Weizen.
+das Gras wachsen hören|-|slyšet trávu růst|Er hört immer das Gras wachsen.
+jemandem den Hof machen|-|dvořit se někomu|Er macht ihr schon seit Wochen den Hof.
+sich zum Affen machen|-|udělat ze sebe opici|Mach dich nicht zum Affen!
+einen Kater haben|-|mít kocovinu|Nach der Party hatte ich einen Kater.
+wie ein begossener Pudel|-|jako zmoklá slepice|Er stand da wie ein begossener Pudel.
+Hunde, die bellen, beißen nicht.|-|Pes, který štěká, nekouše.|Keine Angst vor ihm: Hunde, die bellen, beißen nicht.
+`);
+X('idiomy', `
+Das ist kalter Kaffee.|-|To je stará vesta.|Deine Neuigkeit ist doch kalter Kaffee.
+Da liegt der Hund begraben.|-|V tom je ten zakopaný pes.|Keiner will bezahlen, da liegt der Hund begraben.
+Ich drücke dir die Daumen.|-|Držím ti palce.|Morgen ist deine Prüfung? Ich drücke dir die Daumen!
+Hals über Kopf|-|bezhlavě, po hlavě|Sie haben Hals über Kopf geheiratet.
+zwischen zwei Stühlen sitzen|-|sedět na dvou židlích|Als Vermittler sitze ich zwischen zwei Stühlen.
+Butter bei die Fische!|-|Vyklop to! / K věci!|Jetzt mal Butter bei die Fische, was ist passiert?
+die Welt nicht mehr verstehen|-|nerozumět světu|Nach der Wahl verstehe ich die Welt nicht mehr.
+seinen Senf dazugeben|-|přidat svou troškou do mlýna (nevyžádaně)|Er muss immer seinen Senf dazugeben.
+Tacheles reden|-|mluvit na rovinu|Wir müssen endlich Tacheles reden.
+jemanden um den Finger wickeln|-|omotat si někoho kolem prstu|Die Kleine wickelt ihren Opa um den Finger.
+den Teufel an die Wand malen|-|malovat čerta na zeď|Mal nicht den Teufel an die Wand!
+in der Klemme sitzen|-|být v úzkých|Ohne Auto sitze ich jetzt in der Klemme.
+das A und O|-|alfa a omega|Pünktlichkeit ist das A und O.
+nicht alle Tassen im Schrank haben|-|nemít všech pět pohromadě|Du hast wohl nicht alle Tassen im Schrank!
+die Beine in die Hand nehmen|-|vzít nohy na ramena|Wir müssen die Beine in die Hand nehmen, der Zug fährt gleich.
+ein Herz und eine Seele sein|-|být jedna duše|Die beiden sind ein Herz und eine Seele.
+grünes Licht geben|-|dát zelenou|Der Chef hat grünes Licht gegeben.
+im Eimer sein|-|být v háji|Mein Handy ist im Eimer.
+etwas in den Sand setzen|-|něco zpackat|Er hat das Projekt in den Sand gesetzt.
+blau machen|-|ulejt se (z práce)|Heute mache ich blau.
+blau sein|-|být opilý|Gestern war er total blau.
+die Zähne zusammenbeißen|-|zatnout zuby|Da musst du jetzt die Zähne zusammenbeißen.
+jemandem auf der Nase herumtanzen|-|skákat někomu po hlavě|Die Schüler tanzen dem Lehrer auf der Nase herum.
+etwas für bare Münze nehmen|-|brát něco za bernou minci|Nimm nicht alles für bare Münze, was er sagt.
+mit einem blauen Auge davonkommen|-|vyváznout se šrámem|Bei dem Unfall ist er mit einem blauen Auge davongekommen.
+sich aus dem Staub machen|-|vypařit se|Nach dem Streit hat er sich aus dem Staub gemacht.
+Schnee von gestern|-|minulost, stará věc|Das ist doch Schnee von gestern.
+etwas auf dem Herzen haben|-|mít něco na srdci|Hast du etwas auf dem Herzen?
+jemandem einen Strich durch die Rechnung machen|-|udělat někomu čáru přes rozpočet|Der Regen hat uns einen Strich durch die Rechnung gemacht.
+`);
