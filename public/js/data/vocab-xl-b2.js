@@ -1131,3 +1131,278 @@ die Rückgabe|die Rückgaben|navrácení|Die Rückgabe der Bronzen wurde gefeier
 die Erinnerungskultur|-|kultura vzpomínání|Die Erinnerungskultur in Deutschland ist sehr ausgeprägt.
 die Gedenkstätte|die Gedenkstätten|památník|Die Klasse besucht die Gedenkstätte Dachau.
 `);
+X('management', `
+der Geschäftsführer|die Geschäftsführer|jednatel, ředitel|Der Geschäftsführer hat die Pläne vorgestellt.
+der Vorstandsvorsitzende|die Vorstandsvorsitzenden|předseda představenstva|Der Vorstandsvorsitzende tritt zurück.
+die Unternehmensleitung|-|vedení firmy|Die Unternehmensleitung hat neue Ziele festgelegt.
+das mittlere Management|-|střední management|Das mittlere Management fühlt sich übergangen.
+der Abteilungsleiter|die Abteilungsleiter|vedoucí oddělení|Der Abteilungsleiter genehmigt den Urlaub.
+der Vorgesetzte|die Vorgesetzten|nadřízený|Sprechen Sie mit Ihrem Vorgesetzten.
+die Hierarchie|die Hierarchien|hierarchie|In unserer Firma gibt es flache Hierarchien.
+hierarchisch|-|hierarchický|Das Unternehmen ist streng hierarchisch organisiert.
+der Führungsstil|die Führungsstile|styl vedení|Ihr Führungsstil ist kooperativ.
+autoritär|autoritärer, am autoritärsten|autoritativní|Der alte Chef war sehr autoritär.
+kooperativ|-|kooperativní|Ein kooperativer Führungsstil motiviert das Team.
+die Führungsqualität|die Führungsqualitäten|vůdčí schopnost|Er hat echte Führungsqualitäten.
+die Befugnis|die Befugnisse|pravomoc|Dazu habe ich keine Befugnis.
+die Kompetenz|die Kompetenzen|kompetence|Das liegt nicht in meiner Kompetenz.
+die Weisung|die Weisungen|pokyn|Die Mitarbeiter müssen den Weisungen folgen.
+weisungsbefugt|-|oprávněný dávat pokyny|Wer ist hier weisungsbefugt?
+die Organisationsstruktur|die Organisationsstrukturen|organizační struktura|Die Organisationsstruktur wird vereinfacht.
+das Organigramm|die Organigramme|organizační schéma|Im Organigramm sieht man alle Abteilungen.
+die Abteilung|die Abteilungen|oddělení|Sie wechselt in eine andere Abteilung.
+das Projektmanagement|-|projektové řízení|Sie hat eine Ausbildung im Projektmanagement.
+der Projektleiter|die Projektleiter|vedoucí projektu|Der Projektleiter verteilt die Aufgaben.
+das Projektteam|die Projektteams|projektový tým|Das Projektteam trifft sich jeden Montag.
+der Projektplan|die Projektpläne|projektový plán|Laut Projektplan sind wir im Verzug.
+der Verzug|-|prodlení|Wir sind mit der Lieferung in Verzug.
+die Deadline|die Deadlines|termín, uzávěrka|Die Deadline ist am Freitag.
+der Termindruck|-|časový tlak|Wir arbeiten unter großem Termindruck.
+die Aufgabenverteilung|-|rozdělení úkolů|Die Aufgabenverteilung ist nicht klar.
+die Arbeitsbelastung|-|pracovní zátěž|Die Arbeitsbelastung ist zu hoch.
+die Auslastung|-|vytížení|Die Auslastung der Maschinen liegt bei 90 Prozent.
+die Kapazität|die Kapazitäten|kapacita|Wir haben keine freien Kapazitäten.
+der Engpass|die Engpässe|úzké místo|Beim Personal gibt es Engpässe.
+die Effizienz|-|efektivita|Die Effizienz soll um zehn Prozent steigen.
+optimieren|optimierte, hat optimiert|optimalizovat|Wir müssen die Prozesse optimieren.
+der Prozess|die Prozesse|proces|Der Prozess dauert zu lange.
+der Arbeitsablauf|die Arbeitsabläufe|pracovní postup|Die Arbeitsabläufe werden digitalisiert.
+die Qualitätssicherung|-|zajištění kvality|Die Qualitätssicherung prüft jedes Produkt.
+das Qualitätsmanagement|-|řízení kvality|Das Qualitätsmanagement ist nach ISO zertifiziert.
+das Controlling|-|controlling|Das Controlling überwacht die Kosten.
+der Controller|die Controller|controller|Der Controller hat die Zahlen geprüft.
+die Rentabilität|-|rentabilita|Die Rentabilität des Projekts ist fraglich.
+der Return on Investment|-|návratnost investice|Der Return on Investment liegt bei drei Jahren.
+die Investitionsentscheidung|die Investitionsentscheidungen|investiční rozhodnutí|Die Investitionsentscheidung fällt im Vorstand.
+der Businessplan|die Businesspläne|podnikatelský plán|Für den Kredit braucht man einen Businessplan.
+die Prognose|die Prognosen|prognóza|Die Prognose für das nächste Jahr ist positiv.
+die Hochrechnung|die Hochrechnungen|odhad, projekce|Laut Hochrechnung erreichen wir das Ziel.
+das Quartal|die Quartale|čtvrtletí|Im dritten Quartal ist der Umsatz gestiegen.
+der Quartalsbericht|die Quartalsberichte|čtvrtletní zpráva|Der Quartalsbericht erscheint morgen.
+das Geschäftsjahr|die Geschäftsjahre|účetní rok|Das Geschäftsjahr endet im März.
+die Jahresplanung|-|roční plánování|Die Jahresplanung beginnt im Oktober.
+die Zielsetzung|die Zielsetzungen|stanovení cílů|Eine klare Zielsetzung ist wichtig.
+erreichen|erreichte, hat erreicht|dosáhnout|Wir haben alle Ziele erreicht.
+verfehlen|verfehlte, hat verfehlt|nesplnit, minout|Das Team hat das Umsatzziel verfehlt.
+die Erfolgskontrolle|-|kontrola úspěšnosti|Zur Erfolgskontrolle messen wir die Verkaufszahlen.
+die Bewertung|die Bewertungen|hodnocení|Die jährliche Bewertung steht an.
+die Leistungsbeurteilung|die Leistungsbeurteilungen|hodnocení výkonu|Die Leistungsbeurteilung beeinflusst den Bonus.
+der Bonus|die Boni|bonus|Wegen der guten Zahlen gibt es einen Bonus.
+die Gehaltsverhandlung|die Gehaltsverhandlungen|vyjednávání o platu|Die Gehaltsverhandlung lief gut.
+die Beförderung|die Beförderungen|povýšení|Sie hat eine Beförderung bekommen.
+befördern|beförderte, hat befördert|povýšit|Er wurde zum Teamleiter befördert.
+die Personalplanung|-|personální plánování|Die Personalplanung muss den Fachkräftemangel berücksichtigen.
+die Personalbeschaffung|-|nábor zaměstnanců|Die Personalbeschaffung wird immer schwieriger.
+das Recruiting|-|nábor|Im Recruiting nutzen wir soziale Medien.
+einstellen|stellte ein, hat eingestellt|přijmout (do práce)|Wir stellen zehn neue Mitarbeiter ein.
+die Einarbeitung|-|zaškolení|Die Einarbeitung dauert drei Monate.
+das Onboarding|-|zaškolení nových zaměstnanců|Ein gutes Onboarding bindet neue Mitarbeiter.
+die Probezeit|-|zkušební doba|Die Probezeit beträgt sechs Monate.
+die Mitarbeiterbindung|-|udržení zaměstnanců|Mitarbeiterbindung ist heute ein großes Thema.
+die Arbeitgebermarke|-|značka zaměstnavatele|Eine starke Arbeitgebermarke lockt Talente an.
+die Weiterbildung|die Weiterbildungen|další vzdělávání|Die Firma bezahlt die Weiterbildung.
+das Coaching|-|koučink|Die Führungskräfte bekommen ein Coaching.
+der Mentor|die Mentoren|mentor|Jeder neue Mitarbeiter bekommt einen Mentor.
+die Teamfähigkeit|-|týmovost|Teamfähigkeit ist eine wichtige Eigenschaft.
+der Teamgeist|-|týmový duch|Der Teamgeist in der Abteilung ist toll.
+das Teambuilding|-|teambuilding|Zum Teambuilding fahren wir in die Berge.
+die Motivation|-|motivace|Lob steigert die Motivation.
+motivieren|motivierte, hat motiviert|motivovat|Eine gute Chefin weiß, wie man motiviert.
+die Wertschätzung|-|ocenění, uznání|Mitarbeiter wünschen sich mehr Wertschätzung.
+die Anerkennung|-|uznání|Für ihre Arbeit bekam sie viel Anerkennung.
+die Arbeitszufriedenheit|-|spokojenost v práci|Die Arbeitszufriedenheit ist gestiegen.
+das Betriebsklima|-|atmosféra na pracovišti|Das Betriebsklima ist sehr angenehm.
+der Betriebsrat|die Betriebsräte|zaměstnanecká rada|Der Betriebsrat muss zustimmen.
+die Mitbestimmung|-|spolurozhodování|Die Mitbestimmung ist in Deutschland gesetzlich geregelt.
+der Konflikt|die Konflikte|konflikt|Konflikte im Team sollte man offen ansprechen.
+das Konfliktmanagement|-|řešení konfliktů|Konfliktmanagement gehört zu den Aufgaben der Führung.
+schlichten|schlichtete, hat geschlichtet|urovnat (spor)|Die Chefin hat den Streit geschlichtet.
+die Eskalation|die Eskalationen|eskalace|Eine Eskalation sollte vermieden werden.
+eskalieren|eskalierte, ist eskaliert|eskalovat|Der Streit ist völlig eskaliert.
+das Change-Management|-|řízení změn|Das Change-Management begleitet die Umstellung.
+der Wandel|-|změna, přeměna|Das Unternehmen befindet sich im Wandel.
+die Umstellung|die Umstellungen|přechod, změna|Die Umstellung auf das neue System war schwierig.
+der Widerstand|die Widerstände|odpor|Gegen die Reform gibt es Widerstand.
+die Transformation|die Transformationen|transformace|Die digitale Transformation verändert alles.
+die Innovation|die Innovationen|inovace|Innovation ist der Schlüssel zum Erfolg.
+innovativ|innovativer, am innovativsten|inovativní|Das Start-up hat eine innovative Idee.
+die Agilität|-|agilita|Agilität ist in der IT-Branche wichtig.
+agil|-|agilní|Das Team arbeitet agil.
+der Sprint|die Sprints|sprint (v agilním řízení)|Ein Sprint dauert zwei Wochen.
+das Brainstorming|-|brainstorming|Im Brainstorming sammeln wir Ideen.
+der Workshop|die Workshops|workshop|Der Workshop findet ganztägig statt.
+die Besprechung|die Besprechungen|porada|Die Besprechung wurde verschoben.
+das Meeting|die Meetings|schůzka, meeting|Ich habe heute drei Meetings.
+moderieren|moderierte, hat moderiert|moderovat|Wer moderiert die Diskussion?
+der Tagesordnungspunkt|die Tagesordnungspunkte|bod programu|Kommen wir zum nächsten Tagesordnungspunkt.
+der Beschluss|die Beschlüsse|usnesení|Der Beschluss wurde einstimmig gefasst.
+beschließen|beschloss, hat beschlossen|usnést se|Der Vorstand hat die Fusion beschlossen.
+die Abstimmung|die Abstimmungen|hlasování, koordinace|Nach Abstimmung mit dem Team melde ich mich.
+sich abstimmen|stimmte sich ab, hat sich abgestimmt|domluvit se, koordinovat|Wir müssen uns mit der IT abstimmen.
+die Freigabe|die Freigaben|schválení|Wir warten noch auf die Freigabe vom Chef.
+freigeben|gab frei, hat freigegeben|schválit, uvolnit|Das Budget wurde freigegeben.
+genehmigen|genehmigte, hat genehmigt|schválit|Der Antrag wurde genehmigt.
+die Genehmigung|die Genehmigungen|schválení, povolení|Dafür brauchen wir eine Genehmigung.
+der Lagebericht|die Lageberichte|zpráva o situaci|Der Lagebericht zeigt einige Risiken.
+die Lagebesprechung|die Lagebesprechungen|porada o aktuální situaci|Jeden Morgen gibt es eine kurze Lagebesprechung.
+der Krisenstab|die Krisenstäbe|krizový štáb|Der Krisenstab tagt seit gestern.
+das Krisenmanagement|-|krizové řízení|Ihr Krisenmanagement war vorbildlich.
+das Risiko|die Risiken|riziko|Das Risiko ist überschaubar.
+riskant|riskanter, am riskantesten|riskantní|Die Investition ist sehr riskant.
+die Chance|die Chancen|příležitost, šance|Wir sollten diese Chance nutzen.
+die SWOT-Analyse|die SWOT-Analysen|SWOT analýza|Die SWOT-Analyse zeigt Stärken und Schwächen.
+die Stärke|die Stärken|silná stránka|Unsere Stärke ist der Kundenservice.
+die Schwäche|die Schwächen|slabina|Eine Schwäche ist die alte Technik.
+der Wettbewerbsvorteil|die Wettbewerbsvorteile|konkurenční výhoda|Schnelle Lieferung ist unser Wettbewerbsvorteil.
+die Positionierung|-|umístění na trhu|Die Positionierung der Marke wird geändert.
+die Unternehmensberatung|die Unternehmensberatungen|poradenská firma|Eine Unternehmensberatung analysiert die Prozesse.
+der Berater|die Berater|poradce|Die Berater empfehlen Kostensenkungen.
+die Nachfolge|-|nástupnictví|Die Nachfolge im Familienbetrieb ist ungeklärt.
+der Nachfolger|die Nachfolger|nástupce|Wer wird sein Nachfolger?
+`);
+X('migrace', `
+die Einwanderung|-|imigrace, přistěhovalectví|Die Einwanderung nach Deutschland nimmt zu.
+einwandern|wanderte ein, ist eingewandert|přistěhovat se|Ihre Eltern sind in den 70er-Jahren eingewandert.
+der Auswanderer|die Auswanderer|vystěhovalec|Viele Auswanderer gingen nach Amerika.
+das Einwanderungsland|die Einwanderungsländer|imigrační země|Deutschland ist ein Einwanderungsland.
+das Einwanderungsgesetz|die Einwanderungsgesetze|imigrační zákon|Das neue Einwanderungsgesetz erleichtert die Arbeitsaufnahme.
+die Fluchtroute|die Fluchtrouten|uprchlická trasa|Die Balkanroute war eine wichtige Fluchtroute.
+die Flucht|die Fluchten|útěk|Die Flucht dauerte mehrere Monate.
+der Flüchtling|die Flüchtlinge|uprchlík|Viele Flüchtlinge kommen aus der Ukraine.
+das Flüchtlingslager|die Flüchtlingslager|uprchlický tábor|Im Flüchtlingslager leben tausende Menschen.
+die Flüchtlingskrise|-|uprchlická krize|Die Flüchtlingskrise 2015 veränderte die Politik.
+das Asyl|-|azyl|Er hat in Deutschland Asyl beantragt.
+der Asylbewerber|die Asylbewerber|žadatel o azyl|Asylbewerber dürfen zunächst nicht arbeiten.
+das Asylverfahren|die Asylverfahren|azylové řízení|Das Asylverfahren dauert oft lange.
+asylberechtigt|-|oprávněný k azylu|Nur ein kleiner Teil ist asylberechtigt.
+der Schutzstatus|-|ochranný status|Sie hat einen vorläufigen Schutzstatus erhalten.
+der Flüchtlingsstatus|-|status uprchlíka|Der Flüchtlingsstatus wurde anerkannt.
+die Genfer Flüchtlingskonvention|-|Ženevská úmluva o uprchlících|Die Genfer Flüchtlingskonvention schützt Verfolgte.
+die Verfolgung|die Verfolgungen|pronásledování|Er floh vor politischer Verfolgung.
+verfolgt|-|pronásledovaný|Politisch Verfolgte genießen Asylrecht.
+der Bürgerkrieg|die Bürgerkriege|občanská válka|Wegen des Bürgerkriegs verließ die Familie das Land.
+die Armut|-|chudoba|Viele fliehen vor Armut und Hunger.
+die Perspektivlosigkeit|-|beznaděj, nedostatek vyhlídek|Perspektivlosigkeit treibt junge Menschen in die Ferne.
+der Wirtschaftsflüchtling|die Wirtschaftsflüchtlinge|ekonomický migrant|Der Begriff Wirtschaftsflüchtling ist umstritten.
+das sichere Herkunftsland|die sicheren Herkunftsländer|bezpečná země původu|Das Land wurde als sicheres Herkunftsland eingestuft.
+der Grenzübertritt|die Grenzübertritte|přechod hranice|Der illegale Grenzübertritt ist strafbar.
+die Grenzschließung|die Grenzschließungen|uzavření hranic|Die Grenzschließung führte zu langen Staus.
+die Außengrenze|die Außengrenzen|vnější hranice|Die EU will ihre Außengrenzen besser schützen.
+der Grenzschutz|-|ochrana hranic|Der Grenzschutz wurde verstärkt.
+der Schengenraum|-|schengenský prostor|Im Schengenraum gibt es keine Grenzkontrollen.
+das Visum|die Visa|vízum|Für die Einreise braucht man ein Visum.
+die Einreise|die Einreisen|vstup do země|Bei der Einreise wird der Pass kontrolliert.
+die Ausreise|die Ausreisen|výjezd ze země|Er muss das Land bis zur Ausreise verlassen.
+ausreisepflichtig|-|povinný vycestovat|Ausreisepflichtige Personen müssen das Land verlassen.
+die Rückführung|die Rückführungen|navrácení|Die Rückführung in das Herkunftsland ist schwierig.
+die freiwillige Rückkehr|-|dobrovolný návrat|Für die freiwillige Rückkehr gibt es Geld.
+die Familienzusammenführung|-|slučování rodin|Die Familienzusammenführung wurde eingeschränkt.
+der Aufenthaltstitel|die Aufenthaltstitel|povolení k pobytu|Der Aufenthaltstitel muss verlängert werden.
+die Niederlassungserlaubnis|die Niederlassungserlaubnisse|trvalý pobyt|Nach fünf Jahren bekam sie die Niederlassungserlaubnis.
+die Arbeitserlaubnis|die Arbeitserlaubnisse|pracovní povolení|Ohne Arbeitserlaubnis darf er nicht arbeiten.
+die Ausländerbehörde|die Ausländerbehörden|cizinecká policie|Ich habe einen Termin bei der Ausländerbehörde.
+das Bundesamt für Migration und Flüchtlinge (BAMF)|-|Spolkový úřad pro migraci a uprchlíky|Das BAMF entscheidet über Asylanträge.
+der Ausländer|die Ausländer|cizinec|Etwa 15 Prozent der Einwohner sind Ausländer.
+ausländisch|-|zahraniční|Ausländische Studierende brauchen ein Visum.
+die Staatsangehörigkeit|die Staatsangehörigkeiten|státní příslušnost|Welche Staatsangehörigkeit haben Sie?
+die Staatsbürgerschaft|die Staatsbürgerschaften|státní občanství|Sie hat die deutsche Staatsbürgerschaft angenommen.
+sich einbürgern lassen|ließ sich einbürgern, hat sich einbürgern lassen|získat občanství|Nach zehn Jahren hat er sich einbürgern lassen.
+der Pass|die Pässe|pas|Mein Pass läuft bald ab.
+der Mitbürger|die Mitbürger|spoluobčan|Unsere ausländischen Mitbürger sind herzlich eingeladen.
+die Integration|-|integrace|Integration ist eine Aufgabe für beide Seiten.
+integrieren|integrierte, hat integriert|integrovat|Die Kinder haben sich schnell integriert.
+die Integrationspolitik|-|integrační politika|Die Integrationspolitik wurde lange vernachlässigt.
+der Sprachkurs|die Sprachkurse|jazykový kurz|Der Sprachkurs ist für Neuankömmlinge kostenlos.
+der Neuankömmling|die Neuankömmlinge|nově příchozí|Neuankömmlinge bekommen eine Beratung.
+die Sprachbarriere|die Sprachbarrieren|jazyková bariéra|Die Sprachbarriere ist am Anfang das größte Problem.
+die Berufsanerkennung|-|uznání kvalifikace|Die Berufsanerkennung dauert oft Monate.
+der Abschluss|die Abschlüsse|diplom, ukončené vzdělání|Ihr ausländischer Abschluss wurde anerkannt.
+die Gleichwertigkeit|-|rovnocennost|Die Gleichwertigkeit des Diploms muss geprüft werden.
+der Arbeitsmarktzugang|-|přístup na trh práce|Der Arbeitsmarktzugang für Geflüchtete wurde erleichtert.
+die Fachkräfteeinwanderung|-|imigrace kvalifikovaných pracovníků|Die Fachkräfteeinwanderung soll den Mangel lindern.
+der Saisonarbeiter|die Saisonarbeiter|sezónní pracovník|Saisonarbeiter helfen bei der Spargelernte.
+der Grenzgänger|die Grenzgänger|přeshraniční pracovník|Viele Tschechen arbeiten als Grenzgänger in Bayern.
+die Entsendung|die Entsendungen|vyslání (pracovníka)|Die Entsendung ins Ausland dauert zwei Jahre.
+der Expat|die Expats|expat|In München leben viele Expats.
+die Abwanderung von Fachkräften|-|odliv mozků|Die Abwanderung von Fachkräften schadet dem Land.
+der Braindrain|-|odliv mozků|Osteuropa leidet unter dem Braindrain.
+die Rücküberweisung|die Rücküberweisungen|peníze posílané domů|Rücküberweisungen sind für viele Länder wichtig.
+die Diaspora|die Diasporen|diaspora|Die vietnamesische Diaspora in Prag ist groß.
+die Gemeinschaft|die Gemeinschaften|komunita|Die türkische Gemeinschaft in Berlin ist sehr aktiv.
+die Minderheit|die Minderheiten|menšina|Die Sorben sind eine Minderheit in Deutschland.
+die Mehrheitsgesellschaft|-|většinová společnost|Die Mehrheitsgesellschaft muss offen sein.
+die Vielfalt|-|rozmanitost|Kulturelle Vielfalt bereichert die Stadt.
+die Herkunftssprache|die Herkunftssprachen|jazyk země původu|Kinder sollten auch ihre Herkunftssprache lernen.
+die zweite Generation|-|druhá generace|Er gehört zur zweiten Generation der Einwanderer.
+die Heimat|die Heimaten|domov|Wo ist eigentlich meine Heimat?
+heimatlos|-|bez domova|Nach dem Krieg fühlten sich viele heimatlos.
+die Entwurzelung|-|vykořenění|Viele Migranten leiden unter Entwurzelung.
+die Fremde|-|cizina|Er lebt seit zwanzig Jahren in der Fremde.
+fremd|fremder, am fremdesten|cizí|Am Anfang fühlte ich mich fremd.
+die Ausländerfeindlichkeit|-|xenofobie|Ausländerfeindlichkeit ist leider verbreitet.
+die Hetze|-|štvaní|Hetze gegen Flüchtlinge ist strafbar.
+der Rechtspopulismus|-|pravicový populismus|Der Rechtspopulismus nutzt die Angst vor Migration.
+die Überfremdung|-|přílišný vliv cizinců (pejor.)|Das Wort Überfremdung wird von Rechten benutzt.
+die Obergrenze|die Obergrenzen|horní limit|Die Partei fordert eine Obergrenze für Flüchtlinge.
+die Verteilung|-|přerozdělení|Über die Verteilung der Flüchtlinge wird gestritten.
+die Aufnahme|die Aufnahmen|přijetí|Die Stadt hat sich zur Aufnahme bereit erklärt.
+aufnehmen|nahm auf, hat aufgenommen|přijmout|Deutschland hat viele Flüchtlinge aufgenommen.
+die Unterkunft|die Unterkünfte|ubytování|Die Unterkünfte sind überfüllt.
+die Sammelunterkunft|die Sammelunterkünfte|hromadné ubytovací zařízení|Die Familie lebt noch in einer Sammelunterkunft.
+der Ehrenamtliche|die Ehrenamtlichen|dobrovolník|Ehrenamtliche geben Deutschunterricht.
+die Flüchtlingshilfe|-|pomoc uprchlíkům|Sie engagiert sich in der Flüchtlingshilfe.
+die Seenotrettung|-|záchrana na moři|Die Seenotrettung im Mittelmeer ist umstritten.
+das Mittelmeer|-|Středozemní moře|Tausende sind im Mittelmeer ertrunken.
+der Schleuser|die Schleuser|převaděč|Die Schleuser verlangen viel Geld.
+der Menschenhandel|-|obchod s lidmi|Menschenhandel ist ein schweres Verbrechen.
+illegal|-|nelegální|Er lebt illegal im Land.
+irregulär|-|nelegální, nepravidelný|Die irreguläre Migration soll reduziert werden.
+papierlos|-|bez dokladů|Papierlose Migranten haben kaum Rechte.
+der unbegleitete Minderjährige|die unbegleiteten Minderjährigen|nezletilý bez doprovodu|Unbegleitete Minderjährige werden vom Jugendamt betreut.
+das Trauma|die Traumata|trauma|Viele Geflüchtete leiden unter einem Trauma.
+traumatisiert|-|traumatizovaný|Die Kinder sind durch den Krieg traumatisiert.
+die Bleibeperspektive|-|vyhlídka na setrvání|Menschen mit guter Bleibeperspektive dürfen Kurse besuchen.
+die Abschiebehaft|-|vyhošťovací vazba|Er sitzt in Abschiebehaft.
+das Kirchenasyl|-|církevní azyl|Die Familie hat Kirchenasyl erhalten.
+die Härtefallkommission|-|komise pro případy zvláštního zřetele|Die Härtefallkommission hat sich für ihn eingesetzt.
+der Migrationsdruck|-|migrační tlak|Der Migrationsdruck an der Grenze wächst.
+die Migrationspolitik|-|migrační politika|Die Migrationspolitik spaltet die EU.
+die Asylpolitik|-|azylová politika|Die Asylpolitik wurde verschärft.
+verschärfen|verschärfte, hat verschärft|zpřísnit|Die Regierung verschärft die Regeln.
+lockern|lockerte, hat gelockert|uvolnit|Die Visaregeln wurden gelockert.
+der Zustrom|-|příliv|Der Zustrom von Flüchtlingen hat nachgelassen.
+die Bevölkerungsentwicklung|-|demografický vývoj|Die Bevölkerungsentwicklung zeigt eine alternde Gesellschaft.
+der demografische Wandel|-|demografická změna|Der demografische Wandel macht Zuwanderung nötig.
+die Überalterung|-|stárnutí populace|Die Überalterung der Gesellschaft ist ein Problem.
+der Ausländeranteil|-|podíl cizinců|Der Ausländeranteil in der Stadt liegt bei 25 Prozent.
+der Pendler|die Pendler|dojíždějící|Täglich kommen tausende Pendler aus Tschechien.
+die Landflucht|-|odliv z venkova|Die Landflucht entvölkert ganze Regionen.
+umziehen|zog um, ist umgezogen|přestěhovat se|Wir sind nach Leipzig umgezogen.
+der Umzug|die Umzüge|stěhování|Der Umzug ins Ausland war aufregend.
+der Neuanfang|die Neuanfänge|nový začátek|Er wagte einen Neuanfang in Kanada.
+sich zurechtfinden|fand sich zurecht, hat sich zurechtgefunden|zorientovat se|Am Anfang konnte ich mich kaum zurechtfinden.
+die Orientierung|-|orientace|Der Kurs bietet Orientierung im neuen Land.
+der Orientierungskurs|die Orientierungskurse|orientační kurz|Im Orientierungskurs lernt man das politische System.
+das Zugehörigkeitsgefühl|-|pocit sounáležitosti|Ein Zugehörigkeitsgefühl entsteht nicht sofort.
+die Akzeptanz|-|přijetí, akceptace|Die Akzeptanz in der Bevölkerung ist hoch.
+die Vorbehalte|-|výhrady|Viele haben Vorbehalte gegenüber Fremden.
+die Begegnung|die Begegnungen|setkání|Begegnungen helfen, Vorurteile abzubauen.
+Vorurteile abbauen|baute ab, hat abgebaut|odbourávat předsudky|Gemeinsame Projekte bauen Vorurteile ab.
+die Gastfreundschaft|-|pohostinnost|Die Gastfreundschaft der Menschen hat mich berührt.
+der Ankunftsort|die Ankunftsorte|místo příjezdu|Der Ankunftsort war ein kleines Dorf.
+die Willkommensklasse|die Willkommensklassen|přípravná třída pro cizince|Die Kinder lernen zuerst in einer Willkommensklasse.
+der Dolmetscher|die Dolmetscher|tlumočník|Beim Interview war ein Dolmetscher dabei.
+die Anhörung|die Anhörungen|slyšení, pohovor|Bei der Anhörung erzählt er seine Fluchtgeschichte.
+der Bescheid|die Bescheide|rozhodnutí (úřední)|Sie wartet noch auf den Bescheid.
+der Widerspruch|die Widersprüche|odvolání, námitka|Gegen den Bescheid kann man Widerspruch einlegen.
+abgelehnt|-|zamítnutý|Sein Asylantrag wurde abgelehnt.
+die Klage|die Klagen|žaloba|Er hat Klage gegen die Ablehnung erhoben.
+die Arbeitsmigrantin|die Arbeitsmigrantinnen|pracovní migrantka|Die Arbeitsmigrantin pflegt alte Menschen.
+die Pflegekraft|die Pflegekräfte|pečovatel(ka)|Viele Pflegekräfte kommen aus dem Ausland.
+die Anwerbung|die Anwerbungen|nábor (ze zahraničí)|Die Anwerbung von Pflegekräften läuft auf Hochtouren.
+das Anwerbeabkommen|die Anwerbeabkommen|dohoda o náboru pracovníků|1961 wurde das Anwerbeabkommen mit der Türkei unterzeichnet.
+die Mobilität|-|mobilita|Die Mobilität innerhalb der EU ist hoch.
+die Personenfreizügigkeit|-|volný pohyb osob|Die Personenfreizügigkeit gilt für alle EU-Bürger.
+der EU-Bürger|die EU-Bürger|občan EU|EU-Bürger brauchen keine Arbeitserlaubnis.
+der Drittstaat|die Drittstaaten|třetí země|Bürger aus Drittstaaten brauchen ein Visum.
+`);
