@@ -14,6 +14,10 @@ import { AUTH_SCHEMA, handleAuth, currentUser } from './auth.js';
 import { FORUM_SCHEMA, handleForum } from './forum.js';
 
 const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS visits (
+     day TEXT NOT NULL, country TEXT NOT NULL, city TEXT NOT NULL,
+     lat REAL, lon REAL, n INTEGER NOT NULL DEFAULT 0,
+     PRIMARY KEY (day, country, city))`,
   `CREATE TABLE IF NOT EXISTS slots (
      id INTEGER PRIMARY KEY AUTOINCREMENT,
      start TEXT NOT NULL UNIQUE,
@@ -161,6 +165,21 @@ async function handleApi(req, env, url, ctx) {
     return handleForum(req, env, url, { user, admin: isAdminUser(user, env) });
   }
 
+  // Návštěva webu: ukládá jen součty po dnech, zemích a městech (žádná IP ani identifikace).
+  if (path === '/api/hit' && m === 'POST') {
+    const ua = req.headers.get('user-agent') || '';
+    const cf = req.cf || {};
+    if (!/bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(ua)) {
+      const day = pragueNow().slice(0, 10);
+      const country = String(cf.country || '??').slice(0, 2), city = String(cf.city || '').slice(0, 80);
+      const lat = Number(cf.latitude) || null, lon = Number(cf.longitude) || null;
+      const q = env.DB.prepare(`INSERT INTO visits (day, country, city, lat, lon, n) VALUES (?1, ?2, ?3, ?4, ?5, 1)
+        ON CONFLICT (day, country, city) DO UPDATE SET n = n + 1`).bind(day, country, city, lat, lon).run();
+      if (ctx && ctx.waitUntil) ctx.waitUntil(q.catch(e => console.error(e))); else await q;
+    }
+    return new Response(null, { status: 204 });
+  }
+
   if (path === '/api/slots' && m === 'GET') {
     const r = range(url); if (!r) return err('Chybí rozsah from/to.');
     const now = pragueNow();
@@ -218,6 +237,14 @@ async function handleApi(req, env, url, ctx) {
       if (!admins.length) return err('Chybí ADMIN_EMAILS.', 503);
       const errors = await sendBookingMails(env, { start: pragueNow().slice(0, 11) + '16:00', duration: 60, name: 'Ukázkový student', email: admins[0], level: 'B1', note: 'Toto je testovací e-mail – žádná rezervace nevznikla.' });
       return errors.length ? err('Odeslání selhalo: ' + errors.join('; '), 502) : json({ ok: true, to: admins });
+    }
+    // Odkud chodí návštěvníci (jen pro lektora)
+    if (path === '/api/admin/visits' && m === 'GET') {
+      const days = Math.min(365, Math.max(1, Number(url.searchParams.get('days')) || 30));
+      const since = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
+      const { results: places } = await env.DB.prepare(`SELECT country, city, AVG(lat) AS lat, AVG(lon) AS lon, SUM(n) AS n FROM visits WHERE day >= ?1 GROUP BY country, city ORDER BY n DESC LIMIT 400`).bind(since).all();
+      const { results: perDay } = await env.DB.prepare(`SELECT day AS d, SUM(n) AS n FROM visits WHERE day >= ?1 GROUP BY day ORDER BY day`).bind(new Date(Date.now() - 13 * 864e5).toISOString().slice(0, 10)).all();
+      return json({ days, places, perDay });
     }
     // Statistiky registrací (jen pro lektora)
     if (path === '/api/admin/stats' && m === 'GET') {

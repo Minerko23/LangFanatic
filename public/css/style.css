@@ -1083,3 +1083,16 @@ h3{font-weight:700;letter-spacing:-.01em}
 .ig-cta:hover{border-color:var(--brand)}
 .h-sign a.ig-cta{color:var(--ink);font-weight:400}
 @media (max-width:860px){.topbar .ig-btn{display:none}}
+/* Mapa návštěv v adminu */
+.adm-visits{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.vm-tabs{display:flex;align-items:center;gap:6px;margin:4px 0 10px;flex-wrap:wrap}
+.vm-tabs .muted{margin-left:8px}
+.vm-b{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer}
+.vm-b.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.vm-map{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.vm-map svg{display:block;width:100%;height:auto}
+.vm-land{fill:var(--line);stroke:var(--card);stroke-width:1.2;stroke-linejoin:round}
+.vm-dot{fill:var(--brand);fill-opacity:.55;stroke:var(--brand);stroke-width:2}
+.vm-dot:hover{fill-opacity:.85}
+.vm-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:12px 0 16px}
+@media (max-width:640px){.vm-cols{grid-template-columns:1fr}}

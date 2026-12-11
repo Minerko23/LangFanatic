@@ -1223,7 +1223,8 @@ async function loadAdminStats(box, headers = {}) {
     box.innerHTML = `<div class="st-grid">${[['users', d.total, 'registrovaných celkem', 'Všechny účty, které kdy na webu vznikly (e-mailem i přes Google).'], ['star', d.day, 'za posledních 24 h', 'Nové registrace za posledních 24 hodin, tedy od této chvíle včera. Hvězdička = čerstvé přírůstky.'], ['calendar', d.week, 'za 7 dní', 'Nové registrace za posledních 7 dní (včetně dneška).'], ['chart', d.month, 'za 30 dní', 'Nové registrace za posledních 30 dní (včetně dneška).']].map(([i, n, t, tip]) => `<div class="pstat" tabindex="0" data-tip="${tip}" aria-label="${n} ${t}. ${tip}">${icon(i)}<div><b>${n}</b><div class="muted">${t}</div></div></div>`).join('')}</div>
       <h3 class="st-h" data-tip="Každý sloupec je jeden den. Výška ukazuje, kolik lidí se ten den zaregistrovalo. Po najetí na sloupec uvidíš přesné číslo." tabindex="0">Registrace po dnech (posledních 14 dní)</h3><div class="st-bars" aria-label="Registrace za posledních 14 dní">${days.map(x => `<div class="st-bar" title="${x.dt.getDate()}. ${x.dt.getMonth() + 1}.: ${x.n}"><span style="height:${Math.max(x.n ? 8 : 2, x.n / max * 100)}%"></span><small>${x.dt.getDate()}.</small></div>`).join('')}</div>
       <p class="muted small"><span data-tip="Kolik účtů se přihlašuje přes Google, ne e-mailem a heslem." tabindex="0">Přes Google: ${d.google}</span> · <span data-tip="Účty, které už získaly aspoň nějaké XP, tedy si něco opravdu procvičily." tabindex="0">s nějakým XP (opravdu se učí): ${d.active}</span></p>
-      ${d.last.length ? `<h3>Poslední registrace</h3><ul class="st-last">${d.last.map(u => `<li><b>${esc(u.name)}</b><span class="muted">${esc(new Date(u.created_at.replace(' ', 'T') + 'Z').toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }))}${u.google ? ' · Google' : ''}</span></li>`).join('')}</ul>` : ''}`;
+      ${d.last.length ? `<h3>Poslední registrace</h3><ul class="st-last">${d.last.map(u => `<li><b>${esc(u.name)}</b><span class="muted">${esc(new Date(u.created_at.replace(' ', 'T') + 'Z').toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }))}${u.google ? ' · Google' : ''}</span></li>`).join('')}</ul>` : ''}<div class="adm-visits"></div>`;
+    loadVisitMap(box.querySelector('.adm-visits'), headers);
   } catch (e) { box.innerHTML = `<p class="muted">Statistiky se nepodařilo načíst. ${esc(e.message || '')}</p>`; }
 }
 async function loadAdminBookings() {
@@ -2453,6 +2454,59 @@ async function homeForum() {
   box.innerHTML = d.posts.slice(0, 3).map(p => `<a class="hf" href="/diskuze">${forumAv(p.author)}<span><span class="hf-meta"><b>${esc(p.author.name)}</b> <span class="muted">· ${agoCz(p.at)}${p.replies.length ? ` · ${p.replies.length} ${p.replies.length === 1 ? 'odpověď' : p.replies.length < 5 ? 'odpovědi' : 'odpovědí'}` : ''}</span></span><span class="hf-body">${esc(p.body.length > 140 ? p.body.slice(0, 140) + '…' : p.body)}</span></span></a>`).join('');
 }
 
+/* ---------- Návštěvnost: anonymní počítadlo a mapa v adminu ---------- */
+function countVisit() {
+  try {
+    if (/^(localhost|127\.)/.test(location.hostname) || sessionStorage.getItem('lf_hit')) return;
+    sessionStorage.setItem('lf_hit', '1');
+    fetch('/api/hit', { method: 'POST', keepalive: true }).catch(() => {});
+  } catch {}
+}
+let euMapReady;
+function loadEuMap() {
+  return euMapReady ??= new Promise((ok, bad) => {
+    if (window.LF_EUMAP) return ok(window.LF_EUMAP);
+    const s = document.createElement('script');
+    s.src = '/js/eumap.js?v=1'; s.onload = () => ok(window.LF_EUMAP); s.onerror = () => { euMapReady = null; bad(new Error('Mapu se nepodařilo načíst.')); };
+    document.head.appendChild(s);
+  });
+}
+async function loadVisitMap(box, headers = {}, days = 30) {
+  if (!box) return;
+  box.innerHTML = `<p class="muted">Načítám mapu návštěv…</p>`;
+  try {
+    const [d, M] = await Promise.all([api('/api/admin/visits?days=' + days, { headers }), loadEuMap()]);
+    const total = d.places.reduce((a, x) => a + x.n, 0);
+    let names; try { names = new Intl.DisplayNames(['cs'], { type: 'region' }); } catch { names = { of: c => c }; }
+    const cname = c => { try { return c && c !== '??' ? names.of(c) : 'Neznámá země'; } catch { return c; } };
+    const my = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+    const Y1 = my(M.b1), Y0 = my(M.b0);
+    const P = (lon, lat) => [(lon - M.l0) / (M.l1 - M.l0) * M.w, (Y1 - my(lat)) / (Y1 - Y0) * M.h];
+    const max = Math.max(1, ...d.places.map(x => x.n));
+    const inMap = d.places.filter(x => x.lat != null && x.lon >= M.l0 && x.lon <= M.l1 && x.lat >= M.b0 && x.lat <= M.b1);
+    const outside = total - inMap.reduce((a, x) => a + x.n, 0);
+    const dots = inMap.slice().sort((a, b) => b.n - a.n).map(x => {
+      const [cx, cy] = P(x.lon, x.lat), r = 5 + Math.sqrt(x.n / max) * 22;
+      return `<circle class="vm-dot" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}"><title>${esc((x.city || '?') + ', ' + cname(x.country))}: ${x.n}×</title></circle>`;
+    }).join('');
+    const byC = {};
+    d.places.forEach(x => { byC[x.country] = (byC[x.country] || 0) + x.n; });
+    const countries = Object.entries(byC).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const cities = d.places.filter(x => x.city).slice(0, 8);
+    const pmax = Math.max(1, ...d.perDay.map(x => x.n));
+    const perDay = [...Array(14)].map((_, k) => { const dt = addDays(new Date(), k - 13), key = ymd(dt); return { dt, n: (d.perDay.find(x => x.d === key) || {}).n || 0 }; });
+    const list = rows => `<ul class="st-last">${rows.map(([a, n]) => `<li><b>${esc(a)}</b><span class="muted">${n}× (${Math.round(n / Math.max(1, total) * 100)} %)</span></li>`).join('')}</ul>`;
+    box.innerHTML = `<h3 class="st-h" data-tip="Každá návštěva se započítá jednou za otevření webu v prohlížeči. Neukládá se IP adresa ani nic, podle čeho by šel člověk poznat, jen město a země, které hlásí Cloudflare." tabindex="0">Odkud lidi chodí na web</h3>
+      <div class="vm-tabs">${[7, 30, 90].map(n => `<button class="vm-b${n === days ? ' on' : ''}" data-vd="${n}">${n} dní</button>`).join('')}<span class="muted small">${total} návštěv</span></div>
+      ${total ? `<div class="vm-map"><svg viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Mapa návštěv"><path class="vm-land" d="${M.d}"/>${dots}</svg></div>
+      ${outside ? `<p class="muted small">Mimo výřez mapy: ${outside} návštěv.</p>` : ''}
+      <div class="vm-cols"><div><h3>Země</h3>${list(countries.map(([c, n]) => [cname(c), n]))}</div><div><h3>Města</h3>${list(cities.map(x => [x.city, x.n]))}</div></div>`
+      : `<p class="muted">Zatím tu nic není. Návštěvy se začaly počítat až teď, takže mapa se bude plnit postupně.</p>`}
+      <h3 class="st-h" data-tip="Každý sloupec je jeden den. Výška ukazuje, kolikrát někdo otevřel web." tabindex="0">Návštěvy po dnech (posledních 14 dní)</h3><div class="st-bars">${perDay.map(x => `<div class="st-bar" title="${x.dt.getDate()}. ${x.dt.getMonth() + 1}.: ${x.n}"><span style="height:${Math.max(x.n ? 8 : 2, x.n / pmax * 100)}%"></span><small>${x.dt.getDate()}.</small></div>`).join('')}</div>`;
+    box.querySelectorAll('[data-vd]').forEach(b => b.onclick = () => loadVisitMap(box, headers, Number(b.dataset.vd)));
+  } catch (e) { box.innerHTML = `<p class="muted">Mapu návštěv se nepodařilo načíst. ${esc(e.message || '')}</p>`; }
+}
+countVisit();
 renderLevelSwitch(); renderAccountBtn(); renderNavMenus(); route(); initAuth();
 })();
 
