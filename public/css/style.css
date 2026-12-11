@@ -852,92 +852,135 @@ body.srch-lock{overflow:hidden}
 .theme-btn + .account-btn{margin-left:8px}
 /* vysvětlivky po najetí myší (admin statistiky) */
 [data-tip]{position:relative;cursor:help}
-[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);width:max-content;max-width:260px;padding:8px 11px;border-radius:9px;background:var(--ink);color:var(--card);font:500 .82rem/1.4 Inter,system-ui,sans-serif;text-align:left;white-space:normal;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:30}
+[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);width:max-content;max-width:260px;padding:8px 11px;border-radius:9px;background:var(--ink);color:var(--card);font:500 .82rem/1.45 var(--font);text-align:left;white-space:normal;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:30}
 [data-tip]:hover::after,[data-tip]:focus-visible::after,[data-tip]:focus::after{opacity:1;transform:translate(-50%,0)}
 .st-grid .pstat[data-tip]:hover{border-color:var(--brand)}
 .st-h{font-size:.95rem;margin:4px 0 8px;display:inline-block}
 
-/* ================= Přirozenější vzhled (v3) =================
-   Méně „aplikačních“ dlaždic a ikon, víc obyčejného webu: papírové pozadí,
-   patkové nadpisy, odkazy jako odkazy, klidnější barvy. Barvy značky zůstávají. */
-:root{--bg:#FAF8F5;--card:#FFFFFF;--line:#E6E1DA;--muted:#6A6460;--radius:8px;--serif:"Source Serif 4",Georgia,"Times New Roman",serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121317;--card:#1A1C21;--line:#2C2F36;--muted:#A3A7AF}}
-:root[data-theme=dark]{--bg:#121317;--card:#1A1C21;--line:#2C2F36;--muted:#A3A7AF}
-body{font-size:16.5px;line-height:1.65}
-h1,h2,h3,.tile h3{font-family:var(--serif);letter-spacing:-.005em}
-h1{font-weight:700;font-size:clamp(1.9rem,3.6vw,2.5rem);line-height:1.15}
-h2{font-weight:700;font-size:1.4rem}
-h3{font-weight:600;font-size:1.12rem}
-h1.h-ic>.ic,h1 .ic{display:none}
-main a:not(.btn):not(.tile):not(.row):not(.banner):not(.chip):not(.vchip):not(.level-card):not(.art-card):not(.note-box){color:var(--brand-d);text-underline-offset:3px;text-decoration-thickness:1px}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) main a:not(.btn):not(.tile):not(.row):not(.banner):not(.chip):not(.vchip):not(.level-card):not(.art-card):not(.note-box){color:#FF7A7C}}
-:root[data-theme=dark] main a:not(.btn):not(.tile):not(.row):not(.banner):not(.chip):not(.vchip):not(.level-card):not(.art-card):not(.note-box){color:#FF7A7C}
-/* hlavička */
-.topbar{background:var(--card);border-bottom:1px solid var(--line);box-shadow:none}
-.nav a{color:var(--ink);font-weight:500}
-.nav a:hover{background:transparent;color:var(--brand);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.nav a.active{background:transparent;color:var(--brand);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-/* karty a tlačítka – plošší, menší zaoblení */
-.card,.tile,.list,.level-pill{border-radius:var(--radius);box-shadow:none}
-.btn{border-radius:6px;font-weight:600}
-.tile .icon{background:transparent;width:auto;height:auto;justify-content:start;margin-bottom:6px}
-.tile:hover{border-color:var(--ink)}
-.tile h3{color:var(--brand-d)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tile h3{color:#FF7A7C}}
-:root[data-theme=dark] .tile h3{color:#FF7A7C}
-.eyebrow{background:none;padding:0;border-radius:0;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
-/* velké červené pruhy -> klidné rámečky */
-.banner{background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:6px}
+/* ================= Vzhled v4: dvě písma, přehlednost =================
+   Nadpisy: Bricolage Grotesque (výrazné, „lidské“), text: Figtree (dobře čitelné).
+   Barvy značky zůstávají, pozadí je teplejší, prvky ploché a přehledné. */
+:root{--font:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --bg:#F7F5F1;--card:#FFFFFF;--line:#E7E2DA;--muted:#6B6560;--radius:12px;--hl:#FFE3E3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111216;--card:#1A1C21;--line:#2C2F36;--muted:#A4A8B0;--hl:#4A1E20}}
+:root[data-theme=dark]{--bg:#111216;--card:#1A1C21;--line:#2C2F36;--muted:#A4A8B0;--hl:#4A1E20}
+body{font-family:var(--font);font-size:16.5px;line-height:1.6}
+h1,h2,h3,.wordmark,.tile h3,.sec-head h2{font-family:var(--display)}
+h1{font-weight:800;letter-spacing:-.025em;line-height:1.08}
+h2{font-weight:700;letter-spacing:-.015em;font-size:1.45rem}
+h3{font-weight:700;letter-spacing:-.01em}
+.wordmark{font-weight:800}
+.btn{border-radius:10px;font-weight:700}
+.btn.primary{box-shadow:0 2px 0 var(--brand-d)}
+.btn.primary:active{transform:translateY(1px);box-shadow:none}
+.card,.tile,.list{box-shadow:none}
+.tile:hover{border-color:var(--brand);transform:translateY(-1px)}
+.topbar{background:var(--card)}
+.nav a{font-weight:600}
+.eyebrow{background:none;padding:0;color:var(--brand);text-transform:uppercase;letter-spacing:.08em;font-size:.74rem;font-weight:800}
+.banner{background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px}
 .banner:hover{background:var(--card);color:var(--ink);transform:none;border-color:var(--brand)}
 .banner .row-ic{background:var(--brand-soft);color:var(--brand)}
 .banner small{color:var(--muted)}
-.banner b{color:var(--brand-d)}
-.footer{background:var(--card)}
 
-/* ---------- úvodní stránka ---------- */
-.home{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}
-.home-intro h1{margin-top:6px}
-.home-intro p{font-size:1.06rem;max-width:62ch}
-.home-me{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.95rem!important}
-.home-me .ic{color:var(--brand)}
-.home .home-sec{margin-top:34px}
-.home .sec-head h2,.home h2{font-size:1.35rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--brand);display:inline-block}
-.home .sec-head{border-bottom:1px solid var(--line);margin-bottom:12px}
-.home .sec-head h2{margin-bottom:-1px}
-.plain-list{margin:0;padding-left:1.1em}
-.plain-list li{margin:6px 0}
-.plain-list li::marker{color:var(--brand)}
-.dir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 36px}
-.dir-item{padding:10px 0;border-bottom:1px dashed var(--line)}
-.dir-item>a{font-family:var(--serif);font-weight:700;font-size:1.12rem;text-decoration:none}
-.dir-item>a:hover{text-decoration:underline}
-.dir-item p{margin:2px 0 0;color:var(--muted);font-size:.93rem;line-height:1.5}
-.art-teasers{list-style:none;margin:0;padding:0}
-.art-teasers li{padding:10px 0;border-bottom:1px dashed var(--line)}
-.art-teasers li>a{font-weight:600;text-decoration:none}
-.art-teasers li>a:hover{text-decoration:underline}
-.art-teasers p{margin:2px 0 0;color:var(--muted);font-size:.93rem;line-height:1.5}
-.note-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:22px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:6px;background:var(--card);color:var(--ink);text-decoration:none}
-.note-box b{color:var(--brand-d)}.note-box .ic{margin-left:auto;color:var(--brand)}
-.home-side{display:flex;flex-direction:column;gap:18px;position:sticky;top:84px}
-.side-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
-.side-h{font-family:var(--serif);font-weight:700;font-size:1.05rem;margin-bottom:8px;display:flex;align-items:center;gap:8px;justify-content:space-between}
-.side-link{display:inline-flex;align-items:center;gap:4px;font-size:.9rem;font-weight:600;text-decoration:none!important;margin-top:6px}
+/* ---------- úvod: hero ---------- */
+.h-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr);gap:56px;align-items:center;padding:34px 0 10px}
+.h-hero h1{font-size:clamp(2.3rem,5.2vw,3.7rem);margin:0 0 18px;max-width:13ch}
+.h-hero h1 em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 92%,transparent 92%);padding:0 .06em}
+.h-lead{font-size:1.15rem;color:var(--muted);max-width:52ch;margin:0 0 22px}
+.h-hero .btn-row{margin:0 0 26px}
+.h-hero .btn{min-height:48px;padding:12px 20px}
+.h-facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:18px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
+.h-facts b{display:block;font-family:var(--display);font-size:1.5rem;color:var(--ink);line-height:1.1;letter-spacing:-.02em}
+.wod-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px 18px;transform:rotate(1.2deg);box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(21,23,28,.35);position:relative}
+.wod-card::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:22px;margin-left:-46px;background:var(--hl);opacity:.9;transform:rotate(-2deg);border-radius:3px}
+.wod-top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.wod-de{font-family:var(--display);font-size:2.1rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:14px 0 2px}
+.wod-cz{font-size:1.05rem}
+.wod-ex{margin:14px 0 14px;padding:10px 14px;background:var(--bg);border-radius:10px;font-style:italic}
+.wod-act{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wod-act a{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--brand);text-decoration:none;font-size:.93rem}
+.wod-act a:hover{text-decoration:underline}
+.wod-act .speak{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--card)}
+
+.note-box{display:flex;align-items:center;gap:12px;margin-top:26px;padding:14px 18px;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
+.note-box>.ic:first-child{color:var(--brand)}.note-box>.ic:last-child{margin-left:auto;color:var(--muted)}
+.note-box:hover{border-color:var(--brand)}
+
+.home-sec{margin-top:48px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{margin:0}
+.sec-head .muted{font-size:.95rem}
+
+/* ---------- úrovně ---------- */
+.lv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lv{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px;cursor:pointer;transition:border-color .15s,transform .15s}
+.lv:hover{border-color:var(--ink);transform:translateY(-1px)}
+.lv.active{border:2px solid var(--brand);padding:15px 17px}
+.lv-code{font-family:var(--display);font-size:2rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.lv.active .lv-code{color:var(--brand)}
+.lv-name{font-weight:700}
+.lv-desc{font-size:.86rem;color:var(--muted);line-height:1.45;flex:1}
+.lv-bar{display:block;width:100%;height:5px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}
+.lv-bar i{display:block;height:100%;background:var(--brand);border-radius:9px}
+
+/* ---------- doporučené ---------- */
+.rec-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rec{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.rec:hover{border-color:var(--brand)}
+.rec-k{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--brand)}
+.rec b{font-family:var(--display);font-size:1.12rem;line-height:1.25}
+.rec .muted{font-size:.88rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rec-sc{position:absolute;top:14px;right:14px;font-size:.78rem;font-weight:800;color:var(--ok)}
+.sec-head .more{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:.93rem;font-weight:700;color:var(--brand);text-decoration:none}
+
+/* ---------- sekce webu: přehledná tabulka ---------- */
+.sx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sx{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;text-decoration:none;color:var(--ink);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .15s}
+.sx:nth-child(3n){border-right:0}
+.sx:nth-last-child(-n+3){border-bottom:0}
+.sx:hover{background:var(--bg)}
+.sx:hover b{color:var(--brand)}
+.sx-ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.sx-ic .ic{width:20px;height:20px}
+.sx-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.sx-t b{font-family:var(--display);font-size:1.1rem}
+.sx-t span{font-size:.88rem;color:var(--muted);line-height:1.45}
+.sx-n{flex:none;font-size:.76rem;font-weight:800;color:var(--muted);white-space:nowrap;padding-top:4px}
+
+/* ---------- trojice dole ---------- */
+.home-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.trio-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.trio-box h3{margin:0 0 12px;font-size:1.15rem}
+.trio-box p{color:var(--muted);margin:0 0 16px}
+.art-mini{margin:0 0 10px;padding:0;list-style:none}
+.art-mini li{padding:7px 0;border-bottom:1px solid var(--line)}
+.art-mini li:last-child{border-bottom:0}
+.art-mini a{color:var(--ink);text-decoration:none;font-weight:600;line-height:1.4}
+.art-mini a:hover{color:var(--brand)}
+.side-link{display:inline-flex;align-items:center;gap:4px;font-size:.92rem;font-weight:700;color:var(--brand);text-decoration:none}
 .side-link svg{width:14px;height:14px}
-.side-box p.small{font-size:.92rem;margin:0 0 4px}
-.wod{border-top:4px solid var(--brand)}
-.wod-de{font-size:1.45rem;font-weight:700;display:flex;align-items:center;gap:6px;line-height:1.25}
-.wod-cz{color:var(--muted);margin-top:2px}
-.wod-ex{font-family:var(--serif);font-style:italic;margin:10px 0 4px;font-size:.98rem}
-.level-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
-.level-mini .level-pill{align-items:center;padding:8px 6px;border-radius:6px}
-.level-mini .level-pill i{margin-top:6px}
-.demo-box .demo-card{box-shadow:none;padding:0;width:100%;background:none}
+.tutor{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.tutor h3{color:var(--card)}.tutor p{color:var(--card);opacity:.75}
+.demo-box .demo-card{box-shadow:none;padding:0;width:100%;background:none;animation:none}
 .demo-box .demo-top{display:none}
-.demo-box .demo-word{font-size:1.55rem;margin-top:4px}
-.demo-box .demo-opts button{border-width:1px;border-radius:6px}
-@media (max-width:900px){
-  .home{grid-template-columns:1fr;gap:8px}
-  .home-side{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:30px}
-  .dir{grid-template-columns:1fr}
+.demo-box .demo-word{font-family:var(--display);font-size:1.7rem;margin-top:0}
+.demo-box .demo-cz{margin-bottom:12px}
+.demo-box .demo-opts button{border-width:1px;border-radius:10px}
+
+@media (max-width:960px){
+  .h-hero{grid-template-columns:1fr;gap:34px;padding-top:12px}
+  .wod-card{transform:none;max-width:460px}
+  .lv-grid,.rec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sx:nth-child(3n){border-right:1px solid var(--line)}.sx:nth-child(2n){border-right:0}
+  .sx:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.sx:last-child{border-bottom:0}
+  .home-trio{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .h-hero h1{font-size:2.3rem}
+  .lv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-desc{display:none}
+  .rec-grid,.sx-grid{grid-template-columns:1fr}
+  .sx{border-right:0!important}.sx-n{display:none}
+  .h-facts{gap:10px 20px}.h-facts b{font-size:1.3rem}
 }
