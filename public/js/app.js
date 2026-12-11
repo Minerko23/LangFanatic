@@ -28,7 +28,7 @@ function go(href) {
 
 /* ---------- úložiště pokroku ---------- */
 const KEY = 'langfanatic-v1';
-const defaults = () => ({ level: 'A1', grammar: {}, vocab: {}, known: {}, xp: 0, days: [], answered: 0, correct: 0, situ: {}, srs: {}, games: {} });
+const defaults = () => ({ level: 'A1', grammar: {}, vocab: {}, known: {}, xp: 0, days: [], answered: 0, correct: 0, situ: {}, srs: {}, games: {}, mist: {} });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = defaults(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} afterSave(); };
@@ -54,6 +54,41 @@ function srsDue() {
   return Object.entries(S.srs).filter(([de, c]) => c[1] <= n && map.has(de)).sort((a, b) => a[1][0] - b[1][0] || a[1][1] - b[1][1]).map(([de]) => map.get(de));
 }
 function record(ok) { guestCount(); S.answered++; if (ok) { S.correct++; S.xp += 10; } touchDay(); save(); }
+
+/* ---------- sešit chyb: gramatické úlohy, ve kterých se člověk spletl ----------
+   Klíč úlohy = id tématu#pořadí. Úloha zmizí po dvou správných odpovědích za sebou. */
+let EX_KEY = null;
+function exKeys() {
+  if (!EX_KEY) { EX_KEY = new Map(); GRAMMAR.forEach(t => t.exercises.forEach((e, k) => EX_KEY.set(e, t.id + '#' + k))); }
+  return EX_KEY;
+}
+function mistMark(ex, ok) {
+  const key = exKeys().get(ex); if (!key) return;
+  S.mist = S.mist || {};
+  if (!ok) S.mist[key] = { n: 0, t: Date.now() };
+  else if (S.mist[key] && ++S.mist[key].n >= 2) delete S.mist[key];
+}
+function mistList() {
+  const out = [];
+  for (const key of Object.keys(S.mist || {})) {
+    const [id, k] = key.split('#'), t = GRAMMAR.find(g => g.id === id), ex = t && t.exercises[+k];
+    if (ex) out.push({ key, t, ex }); else delete S.mist[key];
+  }
+  return out.sort((a, b) => S.mist[b.key].t - S.mist[a.key].t);
+}
+const mistWord = n => n === 1 ? 'úloha' : n < 5 ? 'úlohy' : 'úloh';
+function pageMistakes() {
+  const list = mistList();
+  app.innerHTML = `<div class="crumbs"><a href="/cviceni">Cvičení</a></div><h1>Moje chyby</h1>
+  <p class="muted">Sem se ukládá každá gramatická úloha, ve které ses spletl/a. Když ji dvakrát za sebou zodpovíš správně, ze seznamu zmizí.</p>
+  ${list.length ? `<div class="mist-sum"><b>${list.length} ${mistWord(list.length)}</b> k procvičení ${(n => n === 1 ? 'z 1 tématu' : `z ${n} témat`)(new Set(list.map(x => x.t.id)).size)}</div>
+  <div id="quiz"></div>
+  <details class="mist-topics"><summary>Ze kterých témat</summary><ul class="st-last">${Object.values(list.reduce((m, x) => { (m[x.t.id] ||= { t: x.t, n: 0 }).n++; return m; }, {})).sort((a, b) => b.n - a.n).map(x => `<li><a href="/gramatika/${x.t.id}">${esc(x.t.title)}</a><span class="muted">${x.n}× · ${x.t.level}</span></li>`).join('')}</ul></details>`
+  : `<div class="empty-state"><p><b>Zatím tu nic není.</b> Jakmile se v nějakém cvičení z gramatiky spleteš, úloha se sem uloží a můžeš si ji procvičit znovu.</p><a class="btn primary" href="/cviceni/chyby">Procvičit náhodnou gramatiku</a></div>`}`;
+  if (!list.length) return;
+  const gen = () => sample(mistList().map(x => x.ex), 15);
+  runQuiz($('#quiz'), gen(), { regenerate: () => { const g = gen(); if (!g.length) { pageMistakes(); return []; } return g; } });
+}
 
 /* ---------- výslovnost ---------- */
 let deVoice = null, deVoices = [];
@@ -285,6 +320,7 @@ function runQuiz(root, items, opts = {}) {
     const done = (ok, correct, note, given) => {
       if (answered) return; answered = true;
       if (ex.word) srsMark(ex.word, ok);
+      mistMark(ex, ok);
       if (!prev) record(ok);
       res[i] = { ex, ok, correct, given, note };
       $('.quiz-top span:last-child', wrap).textContent = '✓ ' + score();
@@ -390,7 +426,7 @@ function runExam(root, items, opts) {
     };
   };
   const finish = () => {
-    const log = items.map((ex, k) => { const ok = grade(ex, ans[k]); record(ok); if (ex.word) srsMark(ex.word, ok); return { ex, ok, given: ans[k], correct: ex.type === 'choice' ? ex.answer : ex.answer[0] }; });
+    const log = items.map((ex, k) => { const ok = grade(ex, ans[k]); mistMark(ex, ok); record(ok); if (ex.word) srsMark(ex.word, ok); return { ex, ok, given: ans[k], correct: ex.type === 'choice' ? ex.answer : ex.answer[0] }; });
     const score = log.filter(l => l.ok).length, pct = Math.round(score / items.length * 100);
     wrap.innerHTML = resultHtml(pct, score, items.length, items.length - score, opts) + reviewHtml(log);
     bindResult(wrap, root, items, log.filter(l => !l.ok).map(l => l.ex), opts);
@@ -434,6 +470,7 @@ function pageHome() {
   const lvl = S.level, rec = recommend();
   const wod = (() => { const base = allWords(lvl).filter(w => w.level === lvl && w.ex && w.de.length < 26 && !/[….!?]/.test(w.de)), nouns = base.filter(isNoun), pool = nouns.length > 50 ? nouns : base; return pool.length ? pool[(dayNum() * 7919) % pool.length] : null; })();
   const due = srsDue().length;
+  const mist = mistList().length;
   const nf = n => n.toLocaleString('cs-CZ');
   const sections = [
     ['/gramatika', 'book', 'Gramatika', 'Pravidla vysvětlená česky, tabulky a cvičení ke každému tématu.', `${GRAMMAR.length} témat`],
@@ -467,6 +504,7 @@ function pageHome() {
   </section>
 
   ${due ? `<a class="note-box" href="/cviceni/opakovani">${icon('refresh')}<span><b>Dnes k opakování: ${due} ${due === 1 ? 'slovíčko' : due < 5 ? 'slovíčka' : 'slovíček'}.</b> Pár minut teď a zítra si je budeš pamatovat.</span>${icon('right')}</a>` : ''}
+  ${mist ? `<a class="note-box" href="/cviceni/moje-chyby">${icon('target')}<span><b>V sešitu chyb máš ${mist} ${mistWord(mist)}.</b> Procvič si je, dokud je máš v čerstvé paměti.</span>${icon('right')}</a>` : ''}
 
   <section class="home-sec fband">
     <div class="fband-text">
@@ -655,10 +693,12 @@ function flashcards(root, words) {
 const PRON = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
 function pageTrainers(which) {
   if (which === 'opakovani') return pageReview();
+  if (which === 'moje-chyby') return pageMistakes();
   if (which) return trainer(which);
   app.innerHTML = `<h1>Procvičování</h1><p class="muted">Rychlé opakování napříč tématy. Úroveň <b>${S.level}</b> zahrnuje i všechna nižší témata.</p>
   <div class="grid">
     <a class="tile" href="/cviceni/opakovani"><div class="icon">${icon('refresh')}</div><h3>Opakování slovíček</h3><p>${srsDue().length ? `Dnes čeká <b>${srsDue().length}</b> slovíček.` : 'Slovíčka se vrací přesně ve chvíli, kdy je začneš zapomínat.'}</p></a>
+    <a class="tile" href="/cviceni/moje-chyby"><div class="icon">${icon('target')}</div><h3>Moje chyby</h3><p>${mistList().length ? `Čeká tu <b>${mistList().length}</b> ${mistWord(mistList().length)}, ve kterých ses spletl/a.` : 'Úlohy z gramatiky, ve kterých se spleteš, se uloží sem.'}</p></a>
     <a class="tile" href="/testy"><div class="icon">${icon('quiz')}</div><h3>Didaktické testy</h3><p>Poslech, čtení a gramatika jako u maturity, s časomírou a vyhodnocením.</p></a>
     <a class="tile" href="/materialy"><div class="icon">${icon('download')}</div><h3>Ke stažení</h3><p>Pracovní listy a učebnice v PDF s klíčem.</p></a>
     <a class="tile" href="/cviceni/test"><div class="icon">${icon('clipboard')}</div><h3>Souhrnný test ${S.level}</h3><p>20 náhodných úloh z gramatiky úrovně ${S.level}.</p></a>
@@ -1129,6 +1169,7 @@ function mergeProgress(a, b) {
   out.srs = { ...(b.srs || {}) };
   for (const [de, c] of Object.entries(a.srs || {})) { const o = out.srs[de]; if (!o || c[2] > o[2] || (c[2] === o[2] && c[1] >= o[1])) out.srs[de] = c; }
   if (!a.placed && b.placed) { out.placed = b.placed; out.level = b.level || out.level; }
+  out.mist = { ...(b.mist || {}), ...(a.mist || {}) };
   out.games = { ...(b.games || {}) };
   for (const [id, v] of Object.entries(a.games || {})) out.games[id] = out.games[id] == null ? v : id === 'pexeso' ? Math.min(v, out.games[id]) : Math.max(v, out.games[id]);
   for (const k of ['grammar', 'vocab', 'situ']) {

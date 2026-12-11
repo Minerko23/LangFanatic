@@ -1100,3 +1100,7 @@ h3{font-weight:700;letter-spacing:-.01em}
 :root{--brand:#D12F32}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--brand:#E5383B}}
 :root[data-theme=dark]{--brand:#E5383B}
+/* Moje chyby */
+.mist-sum{display:inline-block;margin:4px 0 14px;padding:8px 14px;border-radius:10px;background:var(--brand-soft);color:var(--ink)}
+.mist-topics{margin-top:22px}.mist-topics summary{cursor:pointer;font-weight:600;margin-bottom:8px}
+.empty-state{border:1px dashed var(--line);border-radius:14px;padding:22px;margin-top:10px}
