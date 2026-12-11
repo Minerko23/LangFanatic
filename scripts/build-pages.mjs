@@ -9,6 +9,7 @@
  * Spouští se taky automaticky při `npx wrangler deploy` (viz wrangler.jsonc).
  * Po přidání obsahu do public/js/data/ stačí skript pustit znovu.
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -21,7 +22,12 @@ const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.h
 
 /* ---------- načtení dat stejně jako v prohlížeči ---------- */
 const template = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
-const scripts = [...template.matchAll(/<script src="\/(js\/[^"?]+)/g)].map(m => m[1]).filter(s => s !== 'js/app.js');
+/* Data a pomocné skripty: zdrojový seznam je ve scripts/js-files.json. Pro prohlížeč je slepíme
+   do jednoho souboru js/lf-data.js (jeden požadavek místo ~50) s otiskem obsahu v ?v=. */
+const scripts = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'js-files.json'), 'utf8'));
+const bundle = scripts.map(s => `/* ${s} */\n` + fs.readFileSync(path.join(PUB, s), 'utf8')).join('\n;\n');
+fs.writeFileSync(path.join(PUB, 'js', 'lf-data.js'), bundle);
+const bundleVer = crypto.createHash('sha1').update(bundle).digest('hex').slice(0, 10);
 const ctx = { console };
 ctx.window = ctx;
 vm.createContext(ctx);
@@ -59,10 +65,13 @@ const add = (parts, body, bc = []) => pages.push({ parts, body, bc });
 const gHref = t => `/gramatika/${t.id}`, vHref = t => `/slovicka/${t.id}`, sHref = t => `/situace/${t.id}`;
 
 // úvod
-add([], `<section class="hero"><div class="hero-text"><span class="eyebrow">Němčina online zdarma · A1–B2</span>
+add([], `<section class="h-hero"><div class="h-hero-text">
+  <p class="h-kicker">Němčina online zdarma · od A1 do B2</p>
   <h1>Němčina zdarma online, vysvětlená česky</h1>
+  <p class="h-lead">Ahoj, jsem David. Skoro tři roky žiju a pracuju v Německu a když jsem se tam chystal, nikde jsem nenašel gramatiku vysvětlenou normálně, česky a bez zbytečných řečí. Tak jsem si ji začal psát sám. Dneska je tu všechno od A1 po B2 a je to zdarma.</p>
   <p>Gramatika, ${LF.vocab.reduce((n, t) => n + t.words.length, 0)} slovíček a ${SITU.length} situací ze života. Krátký výklad, hned procvičení a výslovnost u všeho.</p>
-  <div class="btn-row"><a class="btn primary" href="/gramatika">Začít s gramatikou</a><a class="btn ghost" href="/slovicka">Slovíčka</a></div></div></section>
+  <div class="btn-row"><a class="btn primary" href="/test-urovne">Zjistit svoji úroveň</a><a class="btn" href="/gramatika">Rovnou na gramatiku</a></div></div>
+  <aside class="wod-card" aria-hidden="true" style="visibility:hidden"></aside></section>
   <section class="home-sec"><h2>Gramatika</h2>${linkList(LF.grammar, gHref, t => t.level)}</section>
   <section class="home-sec"><h2>Slovíčka podle témat</h2>${linkList(LF.vocab, vHref, t => `${t.level}, ${t.words.length} slov`)}</section>
   <section class="home-sec"><h2>Situace ze života</h2>${linkList(SITU, sHref, t => t.level)}</section>
@@ -211,6 +220,7 @@ for (const p of pages) {
 ${ld.map(x => `  <script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
   `;
   let html = template.slice(0, headStart) + head + template.slice(headEnd);
+  html = html.replace(/\/js\/lf-data\.js\?v=[^"]*/, '/js/lf-data.js?v=' + bundleVer);
   html = html.replace(mainRe, () => `<main id="app" tabindex="-1">\n${p.body}\n</main>`);
   const file = p.parts.length ? path.join(PUB, ...p.parts) + '.html' : path.join(PUB, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
