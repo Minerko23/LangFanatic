@@ -16,8 +16,8 @@ window.LF_SEO = (() => {
     const r = (title, description, extra = {}) => ({ title, description: cut(description), url: SITE + (path === '/' ? '/' : path), ...extra });
     const words = LF.vocab.reduce((n, t) => n + t.words.length, 0);
 
-    if (!page) return r('LangFanatic – němčina online zdarma od A1 do B2 | gramatika, slovíčka, cvičení',
-      `Nauč se německy online zdarma, od A1 do B2. Gramatika vysvětlená česky, přes ${Math.floor(words / 100) * 100} slovíček s výslovností, dialogy ze života, zeměpis, cvičení a doučování 1 na 1.`);
+    if (!page) return r('Němčina zdarma online od A1 do B2, vysvětlená česky | LangFanatic',
+      `Němčina zdarma a online, od začátečníků po B2. Gramatika vysvětlená česky, přes ${Math.floor(words / 100) * 100} slovíček s výslovností, dialogy ze života, zeměpis, cvičení a doučování 1 na 1.`);
 
     if (page === 'gramatika' && !a) return r(`Německá gramatika A1–B2 česky – ${LF.grammar.length} témat s cvičeními | ${BRAND}`,
       `Německá gramatika vysvětlená česky: členy, pády, časování, perfektum, préteritum, vedlejší věty, pasivum, konjunktiv. ${LF.grammar.length} témat s tabulkami, příklady a cvičeními zdarma.`);

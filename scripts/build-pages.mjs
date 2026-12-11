@@ -59,8 +59,8 @@ const add = (parts, body, bc = []) => pages.push({ parts, body, bc });
 const gHref = t => `/gramatika/${t.id}`, vHref = t => `/slovicka/${t.id}`, sHref = t => `/situace/${t.id}`;
 
 // úvod
-add([], `<section class="hero"><div class="hero-text"><span class="eyebrow">Němčina A1–B2 · zdarma</span>
-  <h1>Němčina srozumitelně a česky</h1>
+add([], `<section class="hero"><div class="hero-text"><span class="eyebrow">Němčina online zdarma · A1–B2</span>
+  <h1>Němčina zdarma online, vysvětlená česky</h1>
   <p>Gramatika, ${LF.vocab.reduce((n, t) => n + t.words.length, 0)} slovíček a ${SITU.length} situací ze života. Krátký výklad, hned procvičení a výslovnost u všeho.</p>
   <div class="btn-row"><a class="btn primary" href="/gramatika">Začít s gramatikou</a><a class="btn ghost" href="/slovicka">Slovíčka</a></div></div></section>
   <section class="home-sec"><h2>Gramatika</h2>${linkList(LF.grammar, gHref, t => t.level)}</section>

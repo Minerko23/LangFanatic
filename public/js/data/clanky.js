@@ -120,5 +120,79 @@
 <p><a href="/materialy">Pracovní listy a učebnice v PDF</a> s klíčem, zdarma po registraci.</p>`
   });
 
+  A({
+    id: 'nemcina-pro-zacatecniky',
+    title: 'Němčina pro začátečníky online zdarma: kde začít a co dělat první týden',
+    desc: 'Němčina pro začátečníky zdarma a online: co se naučit jako první, v jakém pořadí jít na gramatiku a slovíčka a jak to stihnout za 15 minut denně. Česky a od nuly.',
+    lead: 'Úplně od nuly? Nejtěžší je první týden. Tady je přesně, co dělat, ať se nezasekneš hned na začátku.',
+    html: `
+<h2>Nejdřív výslovnost a pár vět, ne tabulky</h2>
+<p>Na začátku nemusíš znát všechny pády. Potřebuješ se umět pozdravit, představit a zeptat se, jak se má druhý. Začni situací <a href="/situace/seznameni">Seznámení na party</a>: pusť si dialog nahlas a opakuj po něm. Němčina se čte skoro tak, jak se píše, takže výslovnost chytneš rychle.</p>
+<h2>Plán na první týden (15 minut denně)</h2>
+<ol>
+<li><b>1. den:</b> <a href="/slovicka/pozdravy">pozdravy a fráze</a>, stačí prvních 20.</li>
+<li><b>2. den:</b> <a href="/gramatika/sein-zajmena">zájmena a sloveso sein</a> (ich bin, du bist…).</li>
+<li><b>3. den:</b> <a href="/gramatika/casovani">časování pravidelných sloves</a>, tedy koncovky -e, -st, -t.</li>
+<li><b>4. den:</b> <a href="/gramatika/cleny-rod">členy der, die, das</a> a <a href="/gramatika/jak-poznat-rod">jak poznat rod</a>.</li>
+<li><b>5. den:</b> <a href="/gramatika/cisla">čísla</a> a <a href="/slovicka/rodina">rodina</a>.</li>
+<li><b>6. den:</b> <a href="/gramatika/w-otazky">otázky</a> (wer, was, wo…) a <a href="/gramatika/slovosled">slovosled</a>.</li>
+<li><b>7. den:</b> zopakuj si všechno v <a href="/cviceni">procvičování</a> a zahraj si <a href="/hry">hru</a>.</li>
+</ol>
+<h2>Nejčastější chyby začátečníků</h2>
+<ul>
+<li>Učí se slovíčka bez členu. Vždycky se uč <i>der Tisch</i>, ne jen <i>Tisch</i>.</li>
+<li>Chtějí všechno naráz. Lepší je 15 minut každý den než dvě hodiny v neděli.</li>
+<li>Bojí se mluvit. Dialogy čti nahlas, i když tě nikdo neslyší.</li>
+</ul>
+<h2>Nevíš, jestli jsi úplný začátečník?</h2>
+<p>Udělej si <a href="/test-urovne">rozřazovací test</a>. Za pár minut ukáže, jestli začít na A1, nebo můžeš skočit dál.</p>`
+  });
+
+  A({
+    id: 'nemcina-pro-samouky',
+    title: 'Němčina pro samouky: jak se ji naučit sám a nevzdat to',
+    desc: 'Jak se naučit německy sám, bez kurzu a zdarma. Co funguje, co ne, kolik času to zabere a jak si udržet motivaci. Praktické tipy od člověka, který to sám zažil.',
+    lead: 'Sám se němčinu naučit jde. Já jsem to tak dělal taky. Jen to chce systém a trochu trpělivosti.',
+    html: `
+<h2>Co funguje</h2>
+<ul>
+<li><b>Krátce a každý den.</b> Mozek si pamatuje opakování, ne maratony. Na LangFanatic ti web sám připomene slovíčka, která je potřeba zopakovat.</li>
+<li><b>Gramatika až když ji potřebuješ.</b> Nejdřív věty, pak pravidlo, proč to tak je. Každé <a href="/gramatika">téma gramatiky</a> má krátký výklad česky a hned cvičení.</li>
+<li><b>Mluvit nahlas.</b> Pusť si <a href="/situace">dialog ze života</a> a opakuj po něm. Zní to hloupě, ale funguje to.</li>
+<li><b>Číst a poslouchat věci, které tě baví.</b> Seriál s německými titulky, písničky, YouTube o tom, co tě zajímá.</li>
+</ul>
+<h2>Co nefunguje</h2>
+<ul>
+<li>Přepisovat si celé tabulky skloňování do sešitu a nikdy je nepoužít.</li>
+<li>Stahovat desátou aplikaci místo toho, abys tu jednu pořádně používal(a).</li>
+<li>Čekat, až budeš „připravený(á)“ mluvit. Nikdy nebudeš, tak začni hned.</li>
+</ul>
+<h2>Kolik to trvá</h2>
+<p>Když se učíš zhruba půl hodiny denně, za 3 až 4 měsíce zvládneš A1, za rok se dá dostat na B1. Podrobný plán je v článku <a href="/nemcina/jak-se-naucit-nemecky">Jak se naučit německy: plán od nuly do B1</a>.</p>
+<h2>Když se zasekneš</h2>
+<p>Zeptej se v <a href="/diskuze">diskuzi</a>, tam ti poradí ostatní, kteří se učí taky. A když si nevíš rady vůbec, je tu <a href="/kalendar">doučování 1 na 1</a>. První hodina je zdarma.</p>`
+  });
+
+  A({
+    id: 'procvicovani-nemciny',
+    title: 'Procvičování němčiny online zdarma: cvičení, testy a hry',
+    desc: 'Procvičování němčiny zdarma a online: cvičení ke gramatice, der/die/das, slovesa, didaktické testy A1–B2 a hry se slovíčky. Vyhodnocení hned a česky.',
+    lead: 'Výklad si přečteš za pět minut, ale zapamatuješ si ho, až když si ho vyzkoušíš. Tady je, kde a jak procvičovat.',
+    html: `
+<h2>Cvičení ke gramatice</h2>
+<p>Pod každým <a href="/gramatika">tématem gramatiky</a> je deset úloh: výběr z možností, doplňování a skládání vět. Hned vidíš, co je špatně a proč. Témata, ve kterých máš pod 70 %, se ti ukážou k opakování.</p>
+<h2>der, die, das a slovesa</h2>
+<ul>
+<li><a href="/cviceni">Trenažér členů</a>: rychle tipuješ der, die, nebo das a web ti řekne pravidlo, podle kterého se to dá poznat.</li>
+<li><a href="/slovesa">Tabulka sloves</a> s préteritem a perfektem a k ní cvičení na nepravidelná slovesa.</li>
+</ul>
+<h2>Testy jako u maturity</h2>
+<p><a href="/testy">Didaktické testy</a> mají poslech, čtení, doplňování a gramatiku, s časomírou a vyhodnocením. Hodí se před písemkou i maturitou.</p>
+<h2>Hry, když už tě nic nebaví</h2>
+<p><a href="/hry">Pexeso, přesmyčky, slovní fotbal a členy na čas</a>. Pár minut v tramvaji a slovíčka se učí skoro sama.</p>
+<h2>Slovíčka s opakováním</h2>
+<p>U každého <a href="/slovicka">tématu slovíček</a> jsou kartičky a kvíz. Co nevíš, to se ti vrátí za den, za tři dny a za týden, než si to zapamatuješ.</p>`
+  });
+
   list.forEach(a => { a.html += cta; });
 })();

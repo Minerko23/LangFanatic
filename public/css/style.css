@@ -1067,3 +1067,19 @@ h3{font-weight:700;letter-spacing:-.01em}
 @media (max-width:960px){.fband{grid-template-columns:1fr;padding:22px}.home-duo{grid-template-columns:1fr}}
 .tutor,.home-duo .tutor{background:var(--card);color:var(--ink);border-color:var(--line)}
 .tutor h3{color:var(--ink)}.tutor p{color:var(--muted);opacity:1}
+
+/* ---------- Instagram ---------- */
+.ig-btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px 0 10px;margin-left:8px;border-radius:99px;text-decoration:none;font-weight:700;font-size:.88rem;color:#fff;background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF)}
+.ig-btn svg{width:18px;height:18px}
+.ig-btn:hover{filter:brightness(1.08)}
+@media (max-width:1440px){.ig-btn span{display:none}.ig-btn{width:38px;padding:0;justify-content:center}}
+@media (max-width:860px){.topbar .ig-btn{order:2;margin-left:0}}
+.h-kicker{margin:0 0 10px;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--brand)}
+.h-sign{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ig-cta{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink)}
+.ig-cta>svg{width:30px;height:30px;padding:6px;border-radius:9px;color:#fff;background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF);flex:none}
+.ig-cta span{display:flex;flex-direction:column;line-height:1.25}
+.ig-cta b{font-size:.92rem}.ig-cta small{font-size:.8rem;color:var(--muted)}
+.ig-cta:hover{border-color:#DD2A7B}
+.h-sign a.ig-cta{color:var(--ink);font-weight:400}
+@media (max-width:860px){.topbar .ig-btn{display:none}}

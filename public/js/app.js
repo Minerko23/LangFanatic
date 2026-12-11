@@ -449,12 +449,13 @@ function pageHome() {
   app.innerHTML = `
   <section class="h-hero">
     <div class="h-hero-text">
+      <p class="h-kicker">Němčina online zdarma · od A1 do B2</p>
       <h1>Němčina vysvětlená tak, jak bych ji chtěl mít <em>já</em>.</h1>
       <p class="h-lead">Ahoj, jsem David. Skoro tři roky žiju a pracuju v Německu a když jsem se tam chystal, nikde jsem nenašel gramatiku vysvětlenou normálně, česky a bez zbytečných řečí. Tak jsem si ji začal psát sám. Dneska je tu všechno od A1 po B2 a je to zdarma.</p>
       <div class="btn-row">${S.placed || S.answered
         ? `<a class="btn primary" href="/${rec[0] ? (rec[0].kind === 'g' ? 'gramatika' : 'slovicka') + '/' + rec[0].t.id : 'gramatika'}">Pokračovat v učení ${icon('right')}</a><a class="btn" href="/ucet">Můj pokrok</a>`
         : `<a class="btn primary" href="/test-urovne">Zjistit svoji úroveň ${icon('right')}</a><a class="btn" href="/gramatika">Rovnou na gramatiku</a>`}</div>
-      <p class="h-sign">David Rauk, autor webu · <a href="/o-projektu">víc o mně</a></p>
+      <div class="h-sign"><span>David Rauk, autor webu · <a href="/o-projektu">víc o mně</a></span><a class="ig-cta" href="https://www.instagram.com/langfanatic/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span><b>Sleduj mě na Instagramu</b><small>@langfanatic · tipy a slovíčka z němčiny</small></span></a></div>
     </div>
     ${wod ? `<aside class="wod-card">
       <div class="wod-top"><span>Slovíčko dne</span><span class="badge ${lvl}">${lvl}</span></div>
