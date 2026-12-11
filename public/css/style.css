@@ -117,7 +117,7 @@ p{margin:.5em 0 .9em}
 .progress>div{height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
 .pstat{display:flex;gap:12px;align-items:center;min-width:180px}.pstat .ic{width:28px;height:28px;color:var(--brand)}.pstat b{font-size:1.3rem}
 /* lesson */
-.lesson{display:grid;gap:22px}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .explain{font-size:1.02rem}
 .explain table{border-collapse:collapse;margin:12px 0;min-width:260px;max-width:100%;display:block;overflow-x:auto}
 .explain th,.explain td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
@@ -1104,3 +1104,6 @@ h3{font-weight:700;letter-spacing:-.01em}
 .mist-sum{display:inline-block;margin:4px 0 14px;padding:8px 14px;border-radius:10px;background:var(--brand-soft);color:var(--ink)}
 .mist-topics{margin-top:22px}.mist-topics summary{cursor:pointer;font-weight:600;margin-bottom:8px}
 .empty-state{border:1px dashed var(--line);border-radius:14px;padding:22px;margin-top:10px}
+/* Hlavička na menších noteboocích: ať se nezalamuje do dvou řádků */
+@media (min-width:861px) and (max-width:1240px){.topbar{gap:10px}.topbar .account-btn{gap:0;padding:3px;min-width:38px;justify-content:center}.topbar .account-btn .ab-t{display:none}.topbar .account-btn .ic{margin-left:0}}
+@media (min-width:861px) and (max-width:1000px){.nav a{padding:6px 5px;font-size:.82rem}.topbar .theme-btn,.topbar .search-btn{min-width:36px}}
