@@ -2320,3 +2320,13 @@ document.addEventListener('click', e => {
 });
 renderLevelSwitch(); renderAccountBtn(); renderNavMenus(); route(); initAuth();
 })();
+
+/* Přepínač světlého / tmavého režimu – volba se pamatuje v prohlížeči */
+document.addEventListener('click', e => {
+  if (!e.target.closest('.theme-btn')) return;
+  const root = document.documentElement;
+  const cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('lf-theme', next); } catch (_) {}
+});
