@@ -573,10 +573,11 @@ function recommend() {
   if (!out.length) return [...g.slice(0, 2).map(t => ({ kind: 'g', t })), ...v.slice(0, 2).map(t => ({ kind: 'v', t }))];
   return out;
 }
+const tileBar = (pct, label) => `<div class="tile-bar" title="${label}"><span style="width:${Math.min(100, pct)}%"></span></div><small class="tile-st">${label}</small>`;
 function tile({ kind, t }) {
-  if (kind === 'g') return `<a class="tile" href="/gramatika/${t.id}">${pill(S.grammar[t.id])}<h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`;
+  if (kind === 'g') { const sc = S.grammar[t.id]; return `<a class="tile lv-${t.level}" href="/gramatika/${t.id}">${pill(sc)}<h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p>${tileBar(sc || 0, sc == null ? 'Zatím nezkoušeno' : sc >= 70 ? 'Splněno' : 'Cvičení: ' + sc + ' %')}</a>`; }
   const known = t.words.filter(w => S.known[w.de]).length;
-  return `<a class="tile" href="/slovicka/${t.id}">${pill(S.vocab[t.id])}<div class="icon">${icon(t.icon)}</div><h3>${esc(t.title)}</h3><p>${t.words.length} slovíček · umíš ${known}</p></a>`;
+  return `<a class="tile lv-${t.level}" href="/slovicka/${t.id}">${pill(S.vocab[t.id])}<div class="icon">${icon(t.icon)}</div><h3>${esc(t.title)}</h3><p>${t.words.length} slovíček · umíš ${known}</p>${tileBar(Math.round(known / Math.max(1, t.words.length) * 100), known ? `Umíš ${Math.round(known / Math.max(1, t.words.length) * 100)} %` : 'Zatím nezačato')}</a>`;
 }
 
 function pageGrammarList() {

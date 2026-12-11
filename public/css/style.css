@@ -1110,3 +1110,50 @@ h3{font-weight:700;letter-spacing:-.01em}
 /* Dlouhá německá slova se na úzkém displeji zalomí, místo aby přetekla z tlačítka */
 .opt,.chip,.quiz-q,.fc-front,.fc-back,.answer-input,.feedback,.wod-de,.rv-a{overflow-wrap:anywhere;min-width:0}
 .opts{min-width:0}.opts>*{min-width:0}
+/* Patička ve sloupcích */
+.footer .footer-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px 32px;align-items:start;padding:40px 20px 28px}
+.footer .f-about p{margin:12px 0 14px;max-width:34ch;line-height:1.55;flex-basis:auto}
+.footer .footer-ig{margin-left:0}
+.footer .f-col{display:flex;flex-direction:column;gap:9px}
+.footer .f-col h2{font-family:var(--display,inherit);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);margin:0 0 4px}
+.footer .f-col a{text-decoration:none;font-weight:500;color:var(--muted)}
+.footer .f-col a:hover{color:var(--brand)}
+.footer .f-bottom{max-width:1120px;margin:0 auto;padding:16px 20px 24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem}
+@media (max-width:860px){.footer .footer-in{grid-template-columns:1fr 1fr;gap:26px 20px}.footer .f-about{grid-column:1/-1}}
+@media (max-width:420px){.footer .f-col:last-child{grid-column:1/-1}}
+/* Mobilní menu: přehledná mřížka, přepínač režimu a Instagram uvnitř */
+.nav .nav-theme,.nav .nav-ig{display:none}
+@media (max-width:860px){
+  .topbar > .theme-btn{display:none}
+  .topbar .nav.open{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0 6px}
+  .topbar .nav a{padding:12px 14px;border-radius:12px;background:var(--bg);color:var(--ink);font-size:1rem}
+  .topbar .nav a.active{background:var(--brand-soft);color:var(--brand)}
+  .nav .nav-theme{display:flex;width:auto;height:auto;margin:0;grid-column:1/-1;gap:10px;justify-content:center;align-items:center;padding:12px 14px;border-radius:12px;font:inherit;font-weight:600;font-size:1rem;color:var(--ink);background:var(--card)}
+  .nav .nav-theme svg{width:18px;height:18px}
+  .nav .nav-ig{display:block;grid-column:1/-1;text-align:center;background:var(--brand)!important;color:#fff!important}
+  .nav a[data-nav=diskuze]::after{top:50%;right:14px;margin-top:-3px}
+}
+/* Barvy úrovní */
+:root{--lv-A1:#16A34A;--lv-A2:#0E8FA8;--lv-B1:#D97706;--lv-B2:#7C3AED}
+:root[data-theme=dark]{--lv-A1:#4ADE80;--lv-A2:#38BDF8;--lv-B1:#FBBF24;--lv-B2:#A78BFA}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--lv-A1:#4ADE80;--lv-A2:#38BDF8;--lv-B1:#FBBF24;--lv-B2:#A78BFA}}
+.badge.A1,.badge.A2,.badge.B1,.badge.B2{border-color:transparent;background:color-mix(in srgb,var(--lv) 14%,transparent);color:var(--lv)}
+.badge.A1{--lv:var(--lv-A1)}.badge.A2{--lv:var(--lv-A2)}.badge.B1{--lv:var(--lv-B1)}.badge.B2{--lv:var(--lv-B2)}
+.tile.lv-A1{--lv:var(--lv-A1)}.tile.lv-A2{--lv:var(--lv-A2)}.tile.lv-B1{--lv:var(--lv-B1)}.tile.lv-B2{--lv:var(--lv-B2)}
+.tile[class*=lv-]{position:relative;overflow:hidden}
+.tile[class*=lv-]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lv)}
+/* Ukazatel hotového u témat */
+.tile-bar{height:5px;border-radius:99px;background:var(--line);margin-top:14px;overflow:hidden}
+.tile-bar span{display:block;height:100%;border-radius:99px;background:var(--lv,var(--brand))}
+.tile-st{display:block;margin-top:6px;font-size:.78rem;color:var(--muted)}
+/* Testy: na mobilu větší odpovědi přes celou šířku */
+@media (max-width:640px){
+  .t-opts{display:grid;grid-template-columns:1fr;gap:8px}
+  .t-opt{padding:13px 16px;font-size:1rem;text-align:left;border-radius:12px;min-height:48px;overflow-wrap:anywhere}
+}
+.t-opt.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent);font-weight:600}
+@media (max-width:860px){.topbar .nav.open>*{justify-self:stretch;align-self:stretch;display:flex;align-items:center;white-space:normal}.topbar .nav.open>.nav-ig,.topbar .nav.open>.nav-theme{justify-content:center}}
+.tile[class*=lv-]{display:flex;flex-direction:column}
+.tile[class*=lv-] p{margin-bottom:14px}
+.tile[class*=lv-] .tile-bar{margin-top:auto}
+@media (max-width:860px){.topbar .nav.open .nav-item{display:flex}.topbar .nav.open .nav-item>a{flex:1;display:flex;align-items:center}}
