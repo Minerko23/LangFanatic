@@ -432,54 +432,84 @@ function levelProgress(l) {
 function pageHome() {
   const words = allWords().length, situ = SITU.length;
   const lvl = S.level, rec = recommend();
+  const wod = (() => { const base = allWords(lvl).filter(w => w.level === lvl && w.ex && w.de.length < 26 && !/[….!?]/.test(w.de)), nouns = base.filter(isNoun), pool = nouns.length > 50 ? nouns : base; return pool.length ? pool[(dayNum() * 7919) % pool.length] : null; })();
+  const due = srsDue().length;
+  const dir = [
+    ['/gramatika', 'Gramatika', `${GRAMMAR.length} témat od členů po Konjunktiv, vysvětlených česky, s tabulkami a cvičením.`],
+    ['/slovicka', 'Slovíčka', `${words.toLocaleString('cs-CZ')} slov podle témat, s výslovností, kartičkami a kvízy.`],
+    ['/situace', 'Situace ze života', `${situ} situací, každá s několika dialogy: restaurace, lékař, úřad, práce.`],
+    ['/cviceni', 'Procvičování', 'der/die/das, slovesa, doplňování a opakování slovíček.'],
+    ['/testy', 'Testy', 'Didaktické testy podle úrovní a rozřazovací test.'],
+    ['/slovesa', 'Tabulka sloves', 'Nepravidelná slovesa: préteritum, perfektum a příklady.'],
+    ['/hry', 'Hry', 'Pexeso, přesmyčky a der/die/das na čas, na pár minut.'],
+    ['/zemepis', 'Zeměpis a reálie', 'Německo, Rakousko, Švýcarsko a další, s mapami.'],
+    ['/materialy', 'Ke stažení', 'Přehledy gramatiky a slovíček v PDF k vytištění.'],
+    ['/kalendar', 'Doučování 1 na 1', 'Chceš to probrat osobně? Vyber si volný termín.'],
+  ];
   app.innerHTML = `
-  <section class="hero">
-    <div class="hero-text">
-      <span class="eyebrow">Němčina A1–B2 · zdarma</span>
+  <div class="home">
+  <div class="home-main">
+    <section class="home-intro">
       <h1>Němčina srozumitelně a česky</h1>
-      <p>Gramatika, ${words} slovíček a ${situ} situací ze života. Krátký výklad, hned procvičení a výslovnost u všeho.</p>
-      <div class="btn-row"><a class="btn primary" href="/gramatika">Začít s gramatikou ${icon('right')}</a><a class="btn ghost" href="/slovicka">Slovíčka</a></div>
-      ${S.answered ? `<a class="hero-me" href="/ucet">${icon('flame')} ${streak()} dní v řadě <span>·</span> ${icon('star')} ${S.xp} XP</a>` : ''}
+      <p>Tady se naučíš německy od úplných základů až po úroveň B2. Gramatiku vysvětlujeme česky a lidsky, u každého slova si pustíš výslovnost a hned si všechno procvičíš. Všechno je zdarma.</p>
+      ${!S.placed ? `<p><b>Jsi tu poprvé?</b> Udělej si <a href="/test-urovne">rozřazovací test</a>. Za pár minut zjistíš svoji úroveň a web ti podle ní nabídne látku. Nebo rovnou začni s <a href="/gramatika">gramatikou</a>.</p>` : ''}
+      ${S.answered ? `<p class="home-me">${icon('flame')} ${streak()} ${streak() === 1 ? 'den' : streak() < 5 ? 'dny' : 'dní'} v řadě · ${S.xp} XP · <a href="/ucet">tvůj pokrok</a></p>` : ''}
+    </section>
+
+    ${due ? `<a class="note-box" href="/cviceni/opakovani"><b>Dnes k opakování: ${due} ${due === 1 ? 'slovíčko' : due < 5 ? 'slovíčka' : 'slovíček'}</b> Pár minut teď a zítra si je budeš pamatovat. ${icon('right')}</a>` : ''}
+
+    <section class="home-sec">
+      <div class="sec-head"><h2>Pokračuj, kde jsi skončil(a)</h2><a class="more" href="/gramatika">Vše pro ${lvl} ${icon('right')}</a></div>
+      <ul class="plain-list">${rec.map(({ kind, t }) => {
+        const sc = kind === 'g' ? S.grammar[t.id] : S.vocab[t.id];
+        return `<li><a href="/${kind === 'g' ? 'gramatika' : 'slovicka'}/${t.id}">${esc(t.title)}</a> <span class="muted">– ${kind === 'g' ? 'gramatika' : 'slovíčka, ' + t.words.length + ' slov'}${sc != null ? `, máš ${sc} %` : ''}</span></li>`; }).join('')}</ul>
+    </section>
+
+    <section class="home-sec">
+      <div class="sec-head"><h2>Co tu najdeš</h2></div>
+      <div class="dir">${dir.map(([h, t, d]) => `<div class="dir-item"><a href="${h}">${t}</a><p>${d}</p></div>`).join('')}</div>
+    </section>
+
+    ${ARTICLES.length ? `<section class="home-sec">
+      <div class="sec-head"><h2>Jak se učit němčinu</h2><a class="more" href="/nemcina">Všechny články ${icon('right')}</a></div>
+      <ul class="art-teasers">${ARTICLES.slice(0, 4).map(a => `<li><a href="/nemcina/${a.id}">${esc(a.title)}</a><p>${esc(a.lead)}</p></li>`).join('')}</ul>
+    </section>` : ''}
+  </div>
+
+  <aside class="home-side">
+    ${wod ? `<div class="side-box wod">
+      <div class="side-h">Slovíčko dne <span class="badge ${lvl}">${lvl}</span></div>
+      <div class="wod-de">${colorWord(wod.de, wod.pl)} ${speakBtn(wod.de)}</div>
+      <div class="wod-cz">${esc(wod.cz)}</div>
+      <p class="wod-ex">„${esc(wod.ex)}“</p>
+      <a class="side-link" href="/slovicka/${wod.topic}">Další slovíčka z tématu ${icon('right')}</a>
+    </div>` : ''}
+
+    <div class="side-box">
+      <div class="side-h">Tvoje úroveň</div>
+      <div class="level-mini">${LEVELS.map(l => `<button class="level-pill ${lvl === l ? 'active' : ''}" data-l="${l}" title="${LEVEL_INFO[l].name}"><b>${l}</b><i style="--p:${levelProgress(l)}%"></i></button>`).join('')}</div>
+      <p class="muted small">${esc(LEVEL_INFO[lvl].name)}: ${esc(LEVEL_INFO[lvl].desc)}</p>
     </div>
-    <div class="hero-demo" aria-label="Ukázka cvičení">
+
+    <div class="side-box demo-box" aria-label="Rychlé cvičení">
+      <div class="side-h">Rychlé cvičení: der, die, nebo das?</div>
       <div class="demo-card">
-        <div class="demo-top"><span>Který člen?</span><span class="demo-dots"><i></i><i></i><i class="on"></i><i></i></span></div>
+        <div class="demo-top"><span class="demo-dots"><i></i><i></i><i class="on"></i><i></i></span></div>
         <div class="demo-word"><span class="gap">…</span> Mädchen</div>
         <div class="demo-cz">dívka</div>
         <div class="demo-opts"><button data-a="0">der</button><button data-a="0">die</button><button data-a="1">das</button></div>
         <div class="demo-fb">Klikni na správný člen.</div>
-        <a class="demo-more" href="/gramatika/jak-poznat-rod">Jak poznat der, die, das ${icon('right')}</a>
       </div>
+      <a class="side-link" href="/gramatika/jak-poznat-rod">Jak poznat der, die, das ${icon('right')}</a>
     </div>
-  </section>
 
-  ${(() => { const d = srsDue().length; return d ? `<a class="banner" href="/cviceni/opakovani"><span class="row-ic">${icon('refresh')}</span><span><b>Dnes k opakování: ${d} ${d === 1 ? 'slovíčko' : d < 5 ? 'slovíčka' : 'slovíček'}</b><small>Pár minut teď a zítra si je budeš pamatovat.</small></span>${icon('right')}</a>` : ''; })()}
-  <section class="home-sec">
-    <div class="sec-head"><h2>Tvoje úroveň</h2><span class="muted">${esc(LEVEL_INFO[lvl].desc)}</span></div>
-    ${!S.placed ? `<a class="banner place-cta" href="/test-urovne"><span class="row-ic">${icon('target')}</span><span><b>Nevíš, kde začít? Udělej rozřazovací test</b><small>Za 5 až 10 minut zjistíš svoji úroveň a web ti podle ní připraví látku.</small></span>${icon('right')}</a>` : ''}
-    <div class="level-row">${LEVELS.map(l => `<button class="level-pill ${lvl === l ? 'active' : ''}" data-l="${l}"><b>${l}</b><span>${LEVEL_INFO[l].name}</span><i style="--p:${levelProgress(l)}%"></i></button>`).join('')}</div>
-  </section>
-
-  <section class="home-sec">
-    <div class="sec-head"><h2>Pokračuj</h2><a class="more" href="/gramatika">Vše pro ${lvl} ${icon('right')}</a></div>
-    <div class="list">${rec.map(({ kind, t }) => `<a class="row" href="/${kind === 'g' ? 'gramatika' : 'slovicka'}/${t.id}">
-      <span class="row-ic">${icon(kind === 'g' ? 'book' : t.icon)}</span>
-      <span class="row-t"><b>${esc(t.title)}</b><small>${kind === 'g' ? 'Gramatika' : 'Slovíčka · ' + t.words.length + ' slov'}</small></span>
-      ${(kind === 'g' ? S.grammar[t.id] : S.vocab[t.id]) != null ? `<span class="row-score">${kind === 'g' ? S.grammar[t.id] : S.vocab[t.id]} %</span>` : ''}${icon('right')}</a>`).join('')}</div>
-  </section>
-
-  <section class="home-sec">
-    <div class="sec-head"><h2>Co tu najdeš</h2></div>
-    <div class="grid four">
-      <a class="tile" href="/gramatika"><div class="icon">${icon('book')}</div><h3>Gramatika</h3><p>${GRAMMAR.length} témat s tabulkami a cvičením</p></a>
-      <a class="tile" href="/slovicka"><div class="icon">${icon('cards')}</div><h3>Slovíčka</h3><p>${words} slov, kartičky a kvízy</p></a>
-      <a class="tile" href="/situace"><div class="icon">${icon('message')}</div><h3>Situace</h3><p>${situ} dialogů z běžného života</p></a>
-      <a class="tile" href="/cviceni"><div class="icon">${icon('target')}</div><h3>Procvičování</h3><p>Testy, der/die/das a slovesa</p></a>
+    <div class="side-box">
+      <div class="side-h">Doučování 1 na 1</div>
+      <p class="small">Když si s něčím nevíš rady, probereme to spolu online. Termín si vybereš v kalendáři.</p>
+      <a class="side-link" href="/kalendar">Vybrat termín ${icon('right')}</a>
     </div>
-  </section>
-
-  <a class="banner" href="/hry"><span class="row-ic">${icon('dice')}</span><span><b>Němčina hrou</b><small>Pexeso, přesmyčky, der/die/das na čas a další hry na pár minut.</small></span>${icon('right')}</a>
-  <a class="banner" href="/kalendar"><span class="row-ic">${icon('calendar')}</span><span><b>Doučování 1 na 1</b><small>Chceš to probrat osobně? Vyber si volný termín.</small></span>${icon('right')}</a>`;
+  </aside>
+  </div>`;
   $$('.level-pill').forEach(b => b.onclick = () => { S.level = b.dataset.l; save(); renderLevelSwitch(); pageHome(); });
   homeDemo();
 }

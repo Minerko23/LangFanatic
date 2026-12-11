@@ -856,3 +856,88 @@ body.srch-lock{overflow:hidden}
 [data-tip]:hover::after,[data-tip]:focus-visible::after,[data-tip]:focus::after{opacity:1;transform:translate(-50%,0)}
 .st-grid .pstat[data-tip]:hover{border-color:var(--brand)}
 .st-h{font-size:.95rem;margin:4px 0 8px;display:inline-block}
+
+/* ================= Přirozenější vzhled (v3) =================
+   Méně „aplikačních“ dlaždic a ikon, víc obyčejného webu: papírové pozadí,
+   patkové nadpisy, odkazy jako odkazy, klidnější barvy. Barvy značky zůstávají. */
+:root{--bg:#FAF8F5;--card:#FFFFFF;--line:#E6E1DA;--muted:#6A6460;--radius:8px;--serif:"Source Serif 4",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121317;--card:#1A1C21;--line:#2C2F36;--muted:#A3A7AF}}
+:root[data-theme=dark]{--bg:#121317;--card:#1A1C21;--line:#2C2F36;--muted:#A3A7AF}
+body{font-size:16.5px;line-height:1.65}
+h1,h2,h3,.tile h3{font-family:var(--serif);letter-spacing:-.005em}
+h1{font-weight:700;font-size:clamp(1.9rem,3.6vw,2.5rem);line-height:1.15}
+h2{font-weight:700;font-size:1.4rem}
+h3{font-weight:600;font-size:1.12rem}
+h1.h-ic>.ic,h1 .ic{display:none}
+main a:not(.btn):not(.tile):not(.row):not(.banner):not(.chip):not(.vchip):not(.level-card):not(.art-card):not(.note-box){color:var(--brand-d);text-underline-offset:3px;text-decoration-thickness:1px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) main a:not(.btn):not(.tile):not(.row):not(.banner):not(.chip):not(.vchip):not(.level-card):not(.art-card):not(.note-box){color:#FF7A7C}}
+:root[data-theme=dark] main a:not(.btn):not(.tile):not(.row):not(.banner):not(.chip):not(.vchip):not(.level-card):not(.art-card):not(.note-box){color:#FF7A7C}
+/* hlavička */
+.topbar{background:var(--card);border-bottom:1px solid var(--line);box-shadow:none}
+.nav a{color:var(--ink);font-weight:500}
+.nav a:hover{background:transparent;color:var(--brand);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.nav a.active{background:transparent;color:var(--brand);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+/* karty a tlačítka – plošší, menší zaoblení */
+.card,.tile,.list,.level-pill{border-radius:var(--radius);box-shadow:none}
+.btn{border-radius:6px;font-weight:600}
+.tile .icon{background:transparent;width:auto;height:auto;justify-content:start;margin-bottom:6px}
+.tile:hover{border-color:var(--ink)}
+.tile h3{color:var(--brand-d)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tile h3{color:#FF7A7C}}
+:root[data-theme=dark] .tile h3{color:#FF7A7C}
+.eyebrow{background:none;padding:0;border-radius:0;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
+/* velké červené pruhy -> klidné rámečky */
+.banner{background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:6px}
+.banner:hover{background:var(--card);color:var(--ink);transform:none;border-color:var(--brand)}
+.banner .row-ic{background:var(--brand-soft);color:var(--brand)}
+.banner small{color:var(--muted)}
+.banner b{color:var(--brand-d)}
+.footer{background:var(--card)}
+
+/* ---------- úvodní stránka ---------- */
+.home{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}
+.home-intro h1{margin-top:6px}
+.home-intro p{font-size:1.06rem;max-width:62ch}
+.home-me{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.95rem!important}
+.home-me .ic{color:var(--brand)}
+.home .home-sec{margin-top:34px}
+.home .sec-head h2,.home h2{font-size:1.35rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--brand);display:inline-block}
+.home .sec-head{border-bottom:1px solid var(--line);margin-bottom:12px}
+.home .sec-head h2{margin-bottom:-1px}
+.plain-list{margin:0;padding-left:1.1em}
+.plain-list li{margin:6px 0}
+.plain-list li::marker{color:var(--brand)}
+.dir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 36px}
+.dir-item{padding:10px 0;border-bottom:1px dashed var(--line)}
+.dir-item>a{font-family:var(--serif);font-weight:700;font-size:1.12rem;text-decoration:none}
+.dir-item>a:hover{text-decoration:underline}
+.dir-item p{margin:2px 0 0;color:var(--muted);font-size:.93rem;line-height:1.5}
+.art-teasers{list-style:none;margin:0;padding:0}
+.art-teasers li{padding:10px 0;border-bottom:1px dashed var(--line)}
+.art-teasers li>a{font-weight:600;text-decoration:none}
+.art-teasers li>a:hover{text-decoration:underline}
+.art-teasers p{margin:2px 0 0;color:var(--muted);font-size:.93rem;line-height:1.5}
+.note-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:22px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:6px;background:var(--card);color:var(--ink);text-decoration:none}
+.note-box b{color:var(--brand-d)}.note-box .ic{margin-left:auto;color:var(--brand)}
+.home-side{display:flex;flex-direction:column;gap:18px;position:sticky;top:84px}
+.side-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.side-h{font-family:var(--serif);font-weight:700;font-size:1.05rem;margin-bottom:8px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.side-link{display:inline-flex;align-items:center;gap:4px;font-size:.9rem;font-weight:600;text-decoration:none!important;margin-top:6px}
+.side-link svg{width:14px;height:14px}
+.side-box p.small{font-size:.92rem;margin:0 0 4px}
+.wod{border-top:4px solid var(--brand)}
+.wod-de{font-size:1.45rem;font-weight:700;display:flex;align-items:center;gap:6px;line-height:1.25}
+.wod-cz{color:var(--muted);margin-top:2px}
+.wod-ex{font-family:var(--serif);font-style:italic;margin:10px 0 4px;font-size:.98rem}
+.level-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.level-mini .level-pill{align-items:center;padding:8px 6px;border-radius:6px}
+.level-mini .level-pill i{margin-top:6px}
+.demo-box .demo-card{box-shadow:none;padding:0;width:100%;background:none}
+.demo-box .demo-top{display:none}
+.demo-box .demo-word{font-size:1.55rem;margin-top:4px}
+.demo-box .demo-opts button{border-width:1px;border-radius:6px}
+@media (max-width:900px){
+  .home{grid-template-columns:1fr;gap:8px}
+  .home-side{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:30px}
+  .dir{grid-template-columns:1fr}
+}
