@@ -3417,7 +3417,7 @@ der Lachs|die Lachse|losos|Lachs ist reich an gesunden Fetten.
 die Hühnerbrust|die Hühnerbrüste|kuřecí prsa|Zu Mittag gibt es Hühnerbrust mit Reis.
 der Hüttenkäse|-|cottage sýr|Hüttenkäse ist mager.
 die Haferflocken|-|ovesné vločky|Haferflocken esse ich jeden Morgen.
-der Vollkornreis|-|natural rýže|Vollkornreis braucht länger zum Kochen.
+der Vollkornreis|-|celozrnná rýže|Vollkornreis braucht länger zum Kochen.
 die Pflanzenmilch|-|rostlinné mléko|Ich trinke Pflanzenmilch aus Hafer.
 der Fleischersatz|-|náhražka masa|Fleischersatz gibt es jetzt in jedem Supermarkt.
 fettig|fettiger, am fettigsten|mastný|Das Essen war mir zu fettig.

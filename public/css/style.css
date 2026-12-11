@@ -1107,3 +1107,6 @@ h3{font-weight:700;letter-spacing:-.01em}
 /* Hlavička na menších noteboocích: ať se nezalamuje do dvou řádků */
 @media (min-width:861px) and (max-width:1240px){.topbar{gap:10px}.topbar .account-btn{gap:0;padding:3px;min-width:38px;justify-content:center}.topbar .account-btn .ab-t{display:none}.topbar .account-btn .ic{margin-left:0}}
 @media (min-width:861px) and (max-width:1000px){.nav a{padding:6px 5px;font-size:.82rem}.topbar .theme-btn,.topbar .search-btn{min-width:36px}}
+/* Dlouhá německá slova se na úzkém displeji zalomí, místo aby přetekla z tlačítka */
+.opt,.chip,.quiz-q,.fc-front,.fc-back,.answer-input,.feedback,.wod-de,.rv-a{overflow-wrap:anywhere;min-width:0}
+.opts{min-width:0}.opts>*{min-width:0}

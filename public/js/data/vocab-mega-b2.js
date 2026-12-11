@@ -475,7 +475,7 @@ das offene Ende||otevřený konec|Der Film hat ein offenes Ende.
 der Herausgeber|die Herausgeber|vydavatel|Der Herausgeber hat ein Vorwort geschrieben.
 das Vorwort|die Vorworte|předmluva|Im Vorwort erklärt der Autor seine Idee.
 das Kapitel|die Kapitel|kapitola|Ich lese noch ein Kapitel.
-das Taschenbuch|die Taschenbücher|paperback|Das Taschenbuch ist billiger.
+das Taschenbuch|die Taschenbücher|kniha v měkké vazbě|Das Taschenbuch ist billiger.
 das Hörbuch|die Hörbücher|audiokniha|Im Auto höre ich Hörbücher.
 der Kritiker|die Kritiker|kritik|Die Kritiker waren begeistert.
 die Bildhauerei||sochařství|Sie studiert Bildhauerei.
