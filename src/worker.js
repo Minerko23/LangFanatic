@@ -7,10 +7,11 @@
  *           DELETE /api/admin/slots/:id           smaže termín
  *           POST   /api/admin/slots/:id/release   zruší rezervaci (termín je zase volný)
  *           POST   /api/admin/test-email          pošle ukázkové e-maily o rezervaci na ADMIN_EMAILS
- * Účty a přihlášení: viz src/auth.js
+ * Účty a přihlášení: viz src/auth.js · Diskuze: viz src/forum.js
  * Časy se ukládají jako místní čas (Praha) ve tvaru YYYY-MM-DDTHH:MM.
  */
 import { AUTH_SCHEMA, handleAuth, currentUser } from './auth.js';
+import { FORUM_SCHEMA, handleForum } from './forum.js';
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS slots (
@@ -24,7 +25,7 @@ const SCHEMA = [
 ];
 let ready = null;
 async function migrate(env) {
-  await env.DB.batch([...SCHEMA, ...AUTH_SCHEMA].map(s => env.DB.prepare(s)));
+  await env.DB.batch([...SCHEMA, ...AUTH_SCHEMA, ...FORUM_SCHEMA].map(s => env.DB.prepare(s)));
   const cols = (await env.DB.prepare('PRAGMA table_info(slots)').all()).results.map(c => c.name);
   if (!cols.includes('user_id')) await env.DB.prepare('ALTER TABLE slots ADD COLUMN user_id INTEGER').run();
 }
@@ -154,6 +155,11 @@ async function handleApi(req, env, url, ctx) {
 
   const authRes = await handleAuth(req, env, url);
   if (authRes) return authRes;
+
+  if (path.startsWith('/api/forum')) {
+    const user = await currentUser(req, env);
+    return handleForum(req, env, url, { user, admin: isAdminUser(user, env) });
+  }
 
   if (path === '/api/slots' && m === 'GET') {
     const r = range(url); if (!r) return err('Chybí rozsah from/to.');

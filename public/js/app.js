@@ -442,19 +442,19 @@ function pageHome() {
     ['/cviceni', 'target', 'Procvičování', 'der/die/das, slovesa, doplňování a opakování slovíček.', 'každý den'],
     ['/testy', 'clipboard', 'Testy', 'Didaktické testy podle úrovní a rozřazovací test.', 'A1–B2'],
     ['/hry', 'dice', 'Hry', 'Pexeso, přesmyčky a der/die/das na čas.', 'na pár minut'],
-    ['/slovesa', 'table', 'Tabulka sloves', 'Nepravidelná slovesa s préteritem a perfektem.', 'přehled'],
     ['/zemepis', 'globe', 'Zeměpis a reálie', 'Německy mluvící země s mapami a zajímavostmi.', '5 zemí'],
     ['/materialy', 'download', 'Ke stažení', 'Pracovní listy a přehledy v PDF k vytištění.', 'PDF'],
+    ['/diskuze', 'message', 'Diskuze', 'Zeptej se ostatních, poraď nebo si najdi parťáka.', 'nové'],
   ];
   app.innerHTML = `
   <section class="h-hero">
     <div class="h-hero-text">
-      <h1>Němčina, které konečně <em>rozumíš</em>.</h1>
-      <p class="h-lead">Gramatika vysvětlená česky a lidsky, slovíčka s výslovností a dialogy ze skutečného života. Od úplných začátků až po B2, zdarma.</p>
+      <h1>Němčina vysvětlená tak, jak bych ji chtěl mít <em>já</em>.</h1>
+      <p class="h-lead">Ahoj, jsem David. Skoro tři roky žiju a pracuju v Německu a když jsem se tam chystal, nikde jsem nenašel gramatiku vysvětlenou normálně, česky a bez zbytečných řečí. Tak jsem si ji začal psát sám. Dneska je tu všechno od A1 po B2 a je to zdarma.</p>
       <div class="btn-row">${S.placed || S.answered
         ? `<a class="btn primary" href="/${rec[0] ? (rec[0].kind === 'g' ? 'gramatika' : 'slovicka') + '/' + rec[0].t.id : 'gramatika'}">Pokračovat v učení ${icon('right')}</a><a class="btn" href="/ucet">Můj pokrok</a>`
         : `<a class="btn primary" href="/test-urovne">Zjistit svoji úroveň ${icon('right')}</a><a class="btn" href="/gramatika">Rovnou na gramatiku</a>`}</div>
-      <ul class="h-facts"><li><b>${GRAMMAR.length}</b> témat gramatiky</li><li><b>${nf(words)}</b> slovíček</li><li><b>${situ}</b> situací</li><li><b>0 Kč</b> navždy</li></ul>
+      <p class="h-sign">David Rauk, autor webu · <a href="/o-projektu">víc o mně</a></p>
     </div>
     ${wod ? `<aside class="wod-card">
       <div class="wod-top"><span>Slovíčko dne</span><span class="badge ${lvl}">${lvl}</span></div>
@@ -487,6 +487,11 @@ function pageHome() {
     <div class="sx-grid">${sections.map(([h, ic, t, d, n]) => `<a class="sx" href="${h}"><span class="sx-ic">${icon(ic)}</span><span class="sx-t"><b>${t}</b><span>${d}</span></span><span class="sx-n">${n}</span></a>`).join('')}</div>
   </section>
 
+  <section class="home-sec" id="hforum" hidden>
+    <div class="sec-head"><h2>Z diskuze</h2><span class="muted">Co teď řeší ostatní.</span><a class="more" href="/diskuze">Do diskuze ${icon('right')}</a></div>
+    <div class="hf-list"></div>
+  </section>
+
   <section class="home-sec home-trio">
     <div class="trio-box demo-box">
       <h3>Zkus si to: der, die, nebo das?</h3>
@@ -510,6 +515,7 @@ function pageHome() {
     </div>
   </section>`;
   $$('.lv, .level-pill').forEach(b => b.onclick = () => { S.level = b.dataset.l; save(); renderLevelSwitch(); pageHome(); });
+  homeForum();
   homeDemo();
 }
 /* ukázka „Který člen?“ na úvodní stránce: po každé odpovědi nové slovo */
@@ -1174,7 +1180,7 @@ async function initAuth() {
     }
   } catch { authOnline = false; }
   authReady = true; renderAccountBtn(); renderNavMenus();
-  if (/^\/(ucet|kalendar|materialy|testy\/)/.test(location.pathname) || (ME && /^\/(hry|test-urovne)\/?$/.test(location.pathname))) route();
+  if (/^\/(ucet|kalendar|materialy|testy\/)/.test(location.pathname) || (ME && /^\/(hry|test-urovne|diskuze)\/?$/.test(location.pathname))) route();
 }
 async function afterLogin(isNew) {
   const me = await jfetch('/api/auth/me');
@@ -2327,6 +2333,7 @@ function route() {
     case 'pokrok': pageProgress(); break;
     case 'znacka': pageBrand(); break;
     case 'o-projektu': pageAbout(); break;
+    case 'diskuze': pageForum(); break;
     case 'zemepis': a === 'kviz' ? pageGeoQuiz() : a === 't' ? pageGeoTopic(b) : a ? pageGeoCountry(a) : pageGeoList(); break;
     default: notFound();
   }
@@ -2347,6 +2354,125 @@ document.addEventListener('click', e => {
   if (!href.startsWith('/') || href.startsWith('//') || /^\/(api|js|css|brand)\//.test(href) || /\.[a-z0-9]+$/i.test(href.split('?')[0])) return;
   e.preventDefault(); go(href);
 });
+/* ---------- Diskuze: veřejná nástěnka ---------- */
+const FORUM_TOPICS = { otazka: 'Otázka', tip: 'Tip', pokec: 'Pokec', hledam: 'Hledám parťáka' };
+let forumTopic = '';
+function agoCz(iso) {
+  const s = (Date.now() - new Date(iso)) / 1000;
+  if (s < 60) return 'právě teď';
+  if (s < 3600) return `před ${Math.floor(s / 60)} min`;
+  if (s < 86400) return `před ${Math.floor(s / 3600)} h`;
+  const d = Math.floor(s / 86400);
+  if (d === 1) return 'včera';
+  if (d < 7) return `před ${d} dny`;
+  return new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
+}
+const forumText = t => esc(t).replace(/\n/g, '<br>');
+const forumAv = a => a.avatar ? `<img class="fp-av" src="${esc(a.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="fp-av">${esc((a.name[0] || '?').toUpperCase())}</span>`;
+function forumPost(p, reply) {
+  const admin = ME && ME.admin;
+  return `<article class="fp ${reply ? 'fp-reply' : ''}" data-id="${p.id}">
+    ${forumAv(p.author)}
+    <div class="fp-main">
+      <div class="fp-head"><b>${esc(p.author.name)}</b>${!reply ? `<span class="fp-tag t-${esc(p.topic)}">${esc(FORUM_TOPICS[p.topic] || 'Pokec')}</span>` : ''}<span class="fp-time" title="${esc(new Date(p.at).toLocaleString('cs-CZ'))}">${agoCz(p.at)}</span>${admin && p.reports ? `<span class="fp-rep">nahlášeno ${p.reports}×</span>` : ''}</div>
+      <div class="fp-body">${forumText(p.body)}</div>
+      <div class="fp-act">
+        <button class="fp-like ${p.liked ? 'on' : ''}" data-like="${p.id}" aria-pressed="${p.liked}" title="Líbí se mi">${icon('heart')}<span>${p.likes || ''}</span></button>
+        ${!reply ? `<button data-reply="${p.id}">Odpovědět${p.replies && p.replies.length ? ` (${p.replies.length})` : ''}</button>` : ''}
+        ${p.mine || admin ? `<button data-del="${p.id}">Smazat</button>` : ''}
+        ${ME && !p.mine ? `<button data-report="${p.id}" class="fp-muted">Nahlásit</button>` : ''}
+      </div>
+      ${!reply ? `<div class="fp-replies">${(p.replies || []).map(r => forumPost(r, true)).join('')}</div><div class="fp-rform" hidden></div>` : ''}
+    </div>
+  </article>`;
+}
+function forumComposer(parent) {
+  if (!ME) return `<div class="fc-login">${icon('users')}<span>Číst může každý. Psát můžeš, když se <a href="/ucet">přihlásíš</a> (zabere to minutu).</span></div>`;
+  return `<form class="fc" data-parent="${parent || ''}">
+    ${parent ? '' : `<div class="fc-top">${forumAv({ name: ME.name, avatar: ME.avatar })}<div class="fc-topics">${Object.entries(FORUM_TOPICS).map(([k, v]) => `<label><input type="radio" name="topic" value="${k}" ${k === 'otazka' ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div></div>`}
+    <textarea name="body" rows="${parent ? 2 : 3}" maxlength="1500" placeholder="${parent ? 'Napiš odpověď…' : 'Na co se chceš zeptat, co chceš poradit, nebo jen tak říct?'}" required></textarea>
+    <div class="fc-bot"><span class="muted small fc-msg"></span><button class="btn primary small">${parent ? 'Odpovědět' : 'Přidat příspěvek'}</button></div>
+  </form>`;
+}
+async function pageForum() {
+  app.innerHTML = `<div class="forum">
+    <div class="forum-head">
+      <h1>Diskuze</h1>
+      <p class="h-lead">Místo pro všechny, kdo se učí němčinu. Zeptej se na něco, co ti nejde, poraď ostatním, nebo si najdi parťáka na učení.</p>
+    </div>
+    <div class="forum-cols">
+      <div class="forum-main">
+        <div class="forum-new">${forumComposer()}</div>
+        <div class="forum-filter">${[['', 'Vše'], ...Object.entries(FORUM_TOPICS)].map(([k, v]) => `<button data-topic="${k}" class="${forumTopic === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+        <div id="fposts"><p class="muted">Načítám…</p></div>
+        <div id="fmore"></div>
+      </div>
+      <aside class="forum-side">
+        <div class="trio-box"><h3>Pár pravidel</h3><ul class="forum-rules">
+          <li>Buď slušný(á), každý někdy začínal.</li>
+          <li>Žádná reklama ani spam.</li>
+          <li>Nepiš sem osobní údaje (telefon, adresu).</li>
+          <li>Nevhodný příspěvek nahlas. Po třech nahlášeních zmizí.</li></ul></div>
+        <div class="trio-box"><h3>Tip</h3><p>Napsal(a) jsi německou větu a nevíš, jestli je správně? Dej ji sem jako <b>Otázku</b> a někdo ti ji opraví.</p></div>
+      </aside>
+    </div></div>`;
+  const list = $('#fposts'), more = $('#fmore');
+  const load = async before => {
+    let d;
+    try { d = await jfetch(`/api/forum?${forumTopic ? 'topic=' + forumTopic + '&' : ''}${before ? 'before=' + before : ''}`); }
+    catch (e) { list.innerHTML = `<p class="muted">Diskuzi se nepodařilo načíst. ${esc(e.message || '')}</p>`; return; }
+    if (d.offline) { list.innerHTML = '<p class="muted">Diskuze funguje jen na webu langfanatic.eu.</p>'; return; }
+    const html = d.posts.map(p => forumPost(p)).join('');
+    if (before) list.insertAdjacentHTML('beforeend', html);
+    else list.innerHTML = html || `<div class="forum-empty"><b>Zatím je tu ticho.</b><br>Napiš první příspěvek a rozjeď to.</div>`;
+    more.innerHTML = d.more ? `<button class="btn" id="fmorebtn">Starší příspěvky</button>` : '';
+    if (d.more) $('#fmorebtn').onclick = () => load(d.posts[d.posts.length - 1].id);
+  };
+  const submit = async form => {
+    const msg = $('.fc-msg', form), btn = $('button', form);
+    const body = form.body.value.trim(); if (!body) return;
+    btn.disabled = true; msg.textContent = '';
+    try {
+      const r = await jfetch('/api/forum', { method: 'POST', body: JSON.stringify({ body, topic: form.topic ? form.topic.value : undefined, parent_id: form.dataset.parent || undefined }) });
+      if (r.offline) throw new Error('Diskuze funguje jen na webu langfanatic.eu.');
+      form.body.value = ''; await load();
+    } catch (e) { msg.textContent = e.message; }
+    btn.disabled = false;
+  };
+  const root = $('.forum');
+  root.addEventListener('submit', e => { const f = e.target.closest('.fc'); if (f) { e.preventDefault(); submit(f); } });
+  root.addEventListener('click', async e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.closest('.forum-filter')) { forumTopic = t.dataset.topic; $$('.forum-filter button').forEach(b => b.classList.toggle('on', b === t)); list.innerHTML = '<p class="muted">Načítám…</p>'; return load(); }
+    if (t.dataset.like) {
+      if (!ME) { location.href = '/ucet'; return; }
+      try { const r = await jfetch(`/api/forum/${t.dataset.like}/like`, { method: 'POST' }); t.classList.toggle('on', r.liked); $('span', t).textContent = r.likes || ''; } catch (_) {}
+    }
+    if (t.dataset.reply) {
+      if (!ME) { location.href = '/ucet'; return; }
+      const box = $(`.fp[data-id="${t.dataset.reply}"] > .fp-main > .fp-rform`);
+      box.hidden = !box.hidden; if (!box.innerHTML) box.innerHTML = forumComposer(t.dataset.reply);
+      if (!box.hidden) $('textarea', box).focus();
+    }
+    if (t.dataset.del && confirm('Opravdu smazat tento příspěvek?')) {
+      try { await jfetch(`/api/forum/${t.dataset.del}`, { method: 'DELETE' }); await load(); } catch (err) { alert(err.message); }
+    }
+    if (t.dataset.report && confirm('Nahlásit tento příspěvek jako nevhodný?')) {
+      try { await jfetch(`/api/forum/${t.dataset.report}/report`, { method: 'POST' }); t.textContent = 'Nahlášeno'; t.disabled = true; } catch (err) { alert(err.message); }
+    }
+  });
+  load();
+}
+
+/* úvodní stránka: poslední příspěvky z diskuze (když nějaké jsou) */
+async function homeForum() {
+  const sec = $('#hforum'); if (!sec) return;
+  let d; try { d = await jfetch('/api/forum'); } catch (_) { return; }
+  if (!d || d.offline || !d.posts || !d.posts.length || !$('#hforum')) return;
+  $('.hf-list', sec).innerHTML = d.posts.slice(0, 3).map(p => `<a class="hf" href="/diskuze">${forumAv(p.author)}<span><span class="hf-meta"><b>${esc(p.author.name)}</b> <span class="muted">· ${agoCz(p.at)}${p.replies.length ? ` · ${p.replies.length} ${p.replies.length === 1 ? 'odpověď' : p.replies.length < 5 ? 'odpovědi' : 'odpovědí'}` : ''}</span></span><span class="hf-body">${esc(p.body.length > 160 ? p.body.slice(0, 160) + '…' : p.body)}</span></span></a>`).join('');
+  sec.hidden = false;
+}
+
 renderLevelSwitch(); renderAccountBtn(); renderNavMenus(); route(); initAuth();
 })();
 

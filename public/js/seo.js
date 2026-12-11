@@ -84,6 +84,8 @@ window.LF_SEO = (() => {
       const t = (LF.articles || []).find(x => x.id === a); if (!t) return null;
       return r(`${t.title} | ${BRAND}`, t.desc, { h1: t.title });
     }
+    if (page === 'diskuze') return r(`Diskuze o němčině – otázky, tipy a parťáci na učení | ${BRAND}`,
+      `Veřejná diskuze pro všechny, kdo se učí německy. Zeptej se na gramatiku, nech si opravit větu, poraď ostatním nebo si najdi parťáka na učení.`);
     if (page === 'o-projektu') return r(`O projektu – proč vznikl LangFanatic | ${BRAND}`,
       `LangFanatic vznikl, aby studentům pomohl němčině skutečně rozumět. Gramatika vysvětlená česky, souvislosti místo biflování a cvičení zdarma.`);
     if (page === 'kalendar' && !a) return r(`Doučování němčiny online 1 na 1 – rezervace termínu | ${BRAND}`,

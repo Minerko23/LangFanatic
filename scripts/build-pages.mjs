@@ -165,6 +165,7 @@ add(['materialy'], `<h1>Materiály ke stažení</h1><p class="muted">Pracovní l
 add(['test-urovne'], `<h1>Rozřazovací test z němčiny</h1><p class="muted">Zjisti za 5 až 10 minut, jestli jsi na úrovni A1, A2, B1 nebo B2. Test postupuje od nejlehčích otázek a skončí, jakmile narazí na tvoji hranici. Zdarma a bez registrace.</p>`, [['/test-urovne', 'Rozřazovací test']]);
 add(['hry'], `<h1>Hry na učení němčiny</h1><p class="muted">Němčina hrou a zdarma: krátké hry, u kterých se naučíš slovíčka a členy der, die, das skoro mimochodem.</p>
   <ul class="seo-links"><li><a href="/hry/clenova-smrst">Členová smršť: der, die, das na čas</a></li><li><a href="/hry/pexeso">Pexeso se slovíčky</a></li><li><a href="/hry/presmycky">Přesmyčky: poskládej německé slovo</a></li><li><a href="/hry/pravda-lez">Pravda, nebo lež? Rychlý kvíz překladů</a></li></ul>`, [['/hry', 'Hry']]);
+add(['diskuze'], `<h1>Diskuze o němčině</h1><p class="muted">Veřejná diskuze pro všechny, kdo se učí německy: otázky ke gramatice, tipy na učení, opravy vět a hledání parťáka na učení.</p>`, [['/diskuze', 'Diskuze']]);
 add(['o-projektu'], `<h1>Němčinu chceme pochopit, ne se ji jen nazpaměť učit</h1>
   <p class="about-lead">LangFanatic vznikl, aby pomohl studentům s němčinou. Chceme studium zjednodušit tak, aby každý pochopil, jak němčina funguje jako celek, a nejen si zapamatoval pár pravidel před písemkou.</p>
   <p>Každé téma vysvětlujeme česky, jednoduše a na příkladech z běžného života. Gramatika, slovíčka, situace i cvičení jsou zdarma a bez registrace.</p>
