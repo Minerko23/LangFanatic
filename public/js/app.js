@@ -733,41 +733,64 @@ function pageSituationsList() {
 function pageSituation(id) {
   const t = SITU.find(x => x.id === id); if (!t) return notFound();
   const list = SITU.filter(x => x.level === t.level), idx = list.indexOf(t), next = list[idx + 1];
-  const roleKeys = Object.keys(t.roles);
-  const side = who => roleKeys.indexOf(who) === roleKeys.length - 1 ? 'me' : 'them';
+  // Základní dialog + další varianty; při každé návštěvě se vybere jiná, ať to není pořád stejné.
+  const vars = [{ title: 'Základní dialog', roles: t.roles, dialog: t.dialog }, ...(t.variants || [])];
+  const last = S.situVar && S.situVar[t.id];
+  let vi = vars.length > 1 ? Math.floor(Math.random() * vars.length) : 0;
+  if (vars.length > 2 && vi === last) vi = (vi + 1 + Math.floor(Math.random() * (vars.length - 1))) % vars.length;
   app.innerHTML = `<div class="crumbs"><a href="/situace">Situace</a> › ${t.level}</div>
   <div class="lesson">
     <div><span class="badge ${t.level}">${t.level}</span><h1 class="h-ic">${icon(t.icon)} ${esc(t.title)}</h1><p class="muted">${esc(t.summary)}</p></div>
-    <section class="card situ-dialog">
-      <div class="situ-head"><div class="situ-roles">${roleKeys.map(k => `<span class="role ${side(k)}">${esc(t.roles[k])}</span>`).join('')}</div>
-        <div class="btn-row"><button class="btn" id="playall">${icon('play')} Přehrát dialog</button><button class="btn" id="tr">${icon('eye')} <span>Skrýt překlad</span></button></div></div>
-      <div class="dialog">${t.dialog.map((l, i) => `<div class="bubble ${side(l.who)}" data-i="${i}">
-        <div class="who">${esc(t.roles[l.who] || l.who)}</div>
-        <div class="de">${esc(l.de)} ${speakBtn(l.de)}</div><div class="cz">${esc(l.cz)}</div></div>`).join('')}</div>
-    </section>
+    ${vars.length > 1 ? `<section class="situ-vars"><div class="muted">Varianty dialogu (${vars.length}). Pokaždé se otevře jiná, ať si zvykneš na různé průběhy.</div>
+      <div class="vchips" id="vchips">${vars.map((v, i) => `<button class="vchip" data-v="${i}" title="${esc(v.title)}">${i + 1}</button>`).join('')}<button class="vchip" id="vrand">${icon('shuffle')} Jiná</button></div></section>` : ''}
+    <section class="card situ-dialog" id="sdlg"></section>
     <section><h2 class="h-ic">${icon('bookmark')} Užitečné fráze</h2>
       <table class="vtable"><tbody>${t.phrases.map(p => `<tr><td>${speakBtn(p.de)} <span class="de">${esc(p.de)}</span></td><td>${esc(p.cz)}</td></tr>`).join('')}</tbody></table></section>
     ${t.tip ? `<div class="card situ-tip">${icon('bulb')}<p>${esc(t.tip)}</p></div>` : ''}
-    <section><h2 class="h-ic">${icon('target')} Procvič si to (${t.exercises.length} úloh)</h2><div id="quiz"></div></section>
+    <section><h2 class="h-ic">${icon('target')} Procvič si to (<span id="qn"></span> úloh)</h2><div id="quiz"></div></section>
     <div class="btn-row">${idx > 0 ? `<a class="btn" href="/situace/${list[idx - 1].id}">← ${esc(list[idx - 1].title)}</a>` : ''}${next ? `<a class="btn" href="/situace/${next.id}">${esc(next.title)} →</a>` : ''}</div>
   </div>`;
-  const dlg = $('.dialog');
-  $('#tr').onclick = e => { dlg.classList.toggle('hide-cz'); $('span', e.currentTarget).textContent = dlg.classList.contains('hide-cz') ? 'Zobrazit překlad' : 'Skrýt překlad'; };
-  $('#playall').onclick = () => {
-    if (!('speechSynthesis' in window)) return;
-    const bubbles = $$('.bubble', dlg);
-    // Každá postava má jiný hlas (pokud jich prohlížeč nabízí víc), jinak aspoň jinou výšku hlasu.
-    const whos = [...new Set(t.dialog.map(l => l.who))];
-    const alt = deVoices.find(v => v !== deVoice && voiceScore(v) >= voiceScore(deVoice) - 15);
-    const cast = who => { const k = whos.indexOf(who); return k % 2 === 0 ? { voice: deVoice, pitch: 1 } : (alt ? { voice: alt, pitch: 1 } : { voice: deVoice, pitch: .85 }); };
-    sayQueue(t.dialog.map((l, i) => ({ text: l.de, rate: .95, ...cast(l.who), pause: 500,
-      onstart: () => { bubbles.forEach(b => b.classList.remove('playing')); bubbles[i].classList.add('playing'); },
-      onend: () => bubbles[i].classList.remove('playing') })));
+  let hideCz = false;
+  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const show = i => {
+    vi = i; S.situVar = S.situVar || {}; S.situVar[t.id] = i; save();
+    const v = vars[i], roleKeys = Object.keys(v.roles);
+    const side = who => roleKeys.indexOf(who) === roleKeys.length - 1 ? 'me' : 'them';
+    $$('#vchips .vchip[data-v]').forEach(c => c.classList.toggle('on', +c.dataset.v === i));
+    const box = $('#sdlg');
+    box.innerHTML = `<div class="situ-head"><div class="situ-roles">${roleKeys.map(k => `<span class="role ${side(k)}">${esc(v.roles[k])}</span>`).join('')}</div>
+        <div class="btn-row"><button class="btn" id="playall">${icon('play')} Přehrát dialog</button><button class="btn" id="tr">${icon('eye')} <span>${hideCz ? 'Zobrazit překlad' : 'Skrýt překlad'}</span></button></div></div>
+      ${vars.length > 1 ? `<h3 class="situ-vtitle">${i + 1}. ${esc(v.title)}</h3>` : ''}
+      <div class="dialog${hideCz ? ' hide-cz' : ''}">${v.dialog.map((l, k) => `<div class="bubble ${side(l.who)}" data-i="${k}">
+        <div class="who">${esc(v.roles[l.who] || l.who)}</div>
+        <div class="de">${esc(l.de)} ${speakBtn(l.de)}</div><div class="cz">${esc(l.cz)}</div></div>`).join('')}</div>`;
+    const dlg = $('.dialog', box);
+    $('#tr').onclick = e => { hideCz = !hideCz; dlg.classList.toggle('hide-cz', hideCz); $('span', e.currentTarget).textContent = hideCz ? 'Zobrazit překlad' : 'Skrýt překlad'; };
+    $('#playall').onclick = () => {
+      if (!('speechSynthesis' in window)) return;
+      const bubbles = $$('.bubble', dlg);
+      // Každá postava má jiný hlas (pokud jich prohlížeč nabízí víc), jinak aspoň jinou výšku hlasu.
+      const whos = [...new Set(v.dialog.map(l => l.who))];
+      const alt = deVoices.find(x => x !== deVoice && voiceScore(x) >= voiceScore(deVoice) - 15);
+      const cast = who => { const k = whos.indexOf(who); return k % 2 === 0 ? { voice: deVoice, pitch: 1 } : (alt ? { voice: alt, pitch: 1 } : { voice: deVoice, pitch: .85 }); };
+      sayQueue(v.dialog.map((l, k) => ({ text: l.de, rate: .95, ...cast(l.who), pause: 500,
+        onstart: () => { bubbles.forEach(b => b.classList.toggle('playing', b === bubbles[k])); },
+        onend: () => bubbles[k].classList.toggle('playing', false) })));
+    };
+    // Cvičení: pevné úlohy k situaci + 3 otázky z právě zobrazené varianty.
+    const lines = v.dialog.filter(l => l.de.length > 8 && l.cz);
+    const extra = i === 0 || lines.length < 4 ? [] : mix(lines.slice()).slice(0, 3).map(l => C(`Co v dialogu znamená: „${l.de}“?`,
+      [l.cz, ...mix(lines.filter(x => x !== l && x.cz !== l.cz).map(x => x.cz)).slice(0, 2)]));
+    const ex = [...extra, ...t.exercises];
+    $('#qn').textContent = ex.length;
+    runQuiz($('#quiz'), ex, {
+      onFinish: pct => { S.situ[t.id] = Math.max(S.situ[t.id] || 0, pct); save(); },
+      nextHref: next ? '/situace/' + next.id : null, nextLabel: 'Další situace'
+    });
   };
-  runQuiz($('#quiz'), t.exercises.slice(), {
-    onFinish: pct => { S.situ[t.id] = Math.max(S.situ[t.id] || 0, pct); save(); },
-    nextHref: next ? '/situace/' + next.id : null, nextLabel: 'Další situace'
-  });
+  $$('#vchips .vchip[data-v]').forEach(c => c.onclick = () => show(+c.dataset.v));
+  const r = $('#vrand'); if (r) r.onclick = () => { let n = vi; while (n === vi) n = Math.floor(Math.random() * vars.length); show(n); };
+  show(vi);
 }
 
 function pageProgress() {

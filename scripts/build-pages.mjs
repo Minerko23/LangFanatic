@@ -106,6 +106,7 @@ for (const t of SITU) {
   add(['situace', t.id], `${crumbs(['/situace', 'Situace'], [null, t.level])}
   <div class="lesson"><div><span class="badge ${t.level}">${t.level}</span><h1>${esc(t.title)}</h1><p class="muted">${esc(t.summary)}</p></div>
   <section class="card situ-dialog"><h2>Dialog</h2><div class="dialog">${t.dialog.map(l => `<div class="bubble ${side(l.who)}"><div class="who">${esc(t.roles[l.who] || l.who)}</div><div class="de">${esc(l.de)}</div><div class="cz">${esc(l.cz)}</div></div>`).join('')}</div></section>
+  ${(t.variants || []).length ? `<section><h2>Další varianty dialogu (${t.variants.length})</h2>${t.variants.map((v, i) => `<details><summary>${i + 2}. ${esc(v.title)}</summary><div class="dialog">${v.dialog.map(l => `<div class="bubble"><div class="who">${esc(v.roles[l.who] || l.who)}</div><div class="de">${esc(l.de)}</div><div class="cz">${esc(l.cz)}</div></div>`).join('')}</div></details>`).join('')}</section>` : ''}
   <section><h2>Užitečné fráze</h2><table class="vtable"><tbody>${t.phrases.map(p => `<tr><td><span class="de">${esc(p.de)}</span></td><td>${esc(p.cz)}</td></tr>`).join('')}</tbody></table></section>
   ${t.tip ? `<div class="card situ-tip"><p>${esc(t.tip)}</p></div>` : ''}
   <section><h2>Procvič si to (${t.exercises.length} úloh)</h2>${noscript}</section>
