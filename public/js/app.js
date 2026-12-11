@@ -444,7 +444,7 @@ function pageHome() {
     ['/hry', 'dice', 'Hry', 'Pexeso, přesmyčky a der/die/das na čas.', 'na pár minut'],
     ['/zemepis', 'globe', 'Zeměpis a reálie', 'Německy mluvící země s mapami a zajímavostmi.', '5 zemí'],
     ['/materialy', 'download', 'Ke stažení', 'Pracovní listy a přehledy v PDF k vytištění.', 'PDF'],
-    ['/diskuze', 'message', 'Diskuze', 'Zeptej se ostatních, poraď nebo si najdi parťáka.', 'nové'],
+    ['/slovesa', 'table', 'Tabulka sloves', 'Nepravidelná slovesa s préteritem a perfektem.', 'přehled'],
   ];
   app.innerHTML = `
   <section class="h-hero">
@@ -467,19 +467,14 @@ function pageHome() {
 
   ${due ? `<a class="note-box" href="/cviceni/opakovani">${icon('refresh')}<span><b>Dnes k opakování: ${due} ${due === 1 ? 'slovíčko' : due < 5 ? 'slovíčka' : 'slovíček'}.</b> Pár minut teď a zítra si je budeš pamatovat.</span>${icon('right')}</a>` : ''}
 
-  <section class="home-sec">
-    <div class="sec-head"><h2>Vyber si úroveň</h2><span class="muted">Látka na webu se přizpůsobí tomu, co zvolíš.</span></div>
-    <div class="lv-grid">${LEVELS.map(l => `<button class="lv ${lvl === l ? 'active' : ''}" data-l="${l}">
-      <span class="lv-code">${l}</span><span class="lv-name">${LEVEL_INFO[l].name}</span>
-      <span class="lv-desc">${esc(LEVEL_INFO[l].desc)}</span>
-      <span class="lv-bar"><i style="width:${levelProgress(l)}%"></i></span></button>`).join('')}</div>
-  </section>
-
-  <section class="home-sec">
-    <div class="sec-head"><h2>Pro tebe na úrovni ${lvl}</h2><a class="more" href="/gramatika">Všechna témata ${icon('right')}</a></div>
-    <div class="rec-grid">${rec.map(({ kind, t }) => {
-      const sc = kind === 'g' ? S.grammar[t.id] : S.vocab[t.id];
-      return `<a class="rec" href="/${kind === 'g' ? 'gramatika' : 'slovicka'}/${t.id}"><span class="rec-k">${kind === 'g' ? 'Gramatika' : 'Slovíčka'}</span><b>${esc(t.title)}</b><span class="muted">${kind === 'g' ? esc(t.summary || '') : t.words.length + ' slov'}</span>${sc != null ? `<span class="rec-sc">${sc} %</span>` : ''}</a>`; }).join('')}</div>
+  <section class="home-sec fband">
+    <div class="fband-text">
+      <span class="fband-k">${icon('message')} Diskuze</span>
+      <h2>Zasekl(a) ses? Zeptej se ostatních.</h2>
+      <p>Nech si opravit německou větu, poraď někomu jinému, nebo si najdi parťáka na učení. Číst může každý, psát po přihlášení.</p>
+      <a class="btn primary" href="/diskuze">Otevřít diskuzi ${icon('right')}</a>
+    </div>
+    <div class="fband-posts" id="hforum"><p class="fband-empty">Zatím je tu klid. Napiš první příspěvek a rozjeď to.</p></div>
   </section>
 
   <section class="home-sec">
@@ -487,22 +482,7 @@ function pageHome() {
     <div class="sx-grid">${sections.map(([h, ic, t, d, n]) => `<a class="sx" href="${h}"><span class="sx-ic">${icon(ic)}</span><span class="sx-t"><b>${t}</b><span>${d}</span></span><span class="sx-n">${n}</span></a>`).join('')}</div>
   </section>
 
-  <section class="home-sec" id="hforum" hidden>
-    <div class="sec-head"><h2>Z diskuze</h2><span class="muted">Co teď řeší ostatní.</span><a class="more" href="/diskuze">Do diskuze ${icon('right')}</a></div>
-    <div class="hf-list"></div>
-  </section>
-
-  <section class="home-sec home-trio">
-    <div class="trio-box demo-box">
-      <h3>Zkus si to: der, die, nebo das?</h3>
-      <div class="demo-card">
-        <div class="demo-top"><span class="demo-dots"><i></i><i></i><i class="on"></i><i></i></span></div>
-        <div class="demo-word"><span class="gap">…</span> Mädchen</div>
-        <div class="demo-cz">dívka</div>
-        <div class="demo-opts"><button data-a="0">der</button><button data-a="0">die</button><button data-a="1">das</button></div>
-        <div class="demo-fb">Klikni na správný člen.</div>
-      </div>
-    </div>
+  <section class="home-sec home-duo">
     ${ARTICLES.length ? `<div class="trio-box">
       <h3>Jak se učit němčinu</h3>
       <ul class="art-mini">${ARTICLES.slice(0, 4).map(a => `<li><a href="/nemcina/${a.id}">${esc(a.title)}</a></li>`).join('')}</ul>
@@ -510,7 +490,7 @@ function pageHome() {
     </div>` : ''}
     <div class="trio-box tutor">
       <h3>Doučování 1 na 1</h3>
-      <p>Zasekl(a) ses na něčem? Probereme to spolu online, v klidu a česky.</p>
+      <p>Chceš to probrat osobně? Vyber si termín v kalendáři, první hodina je zdarma.</p>
       <a class="btn primary" href="/kalendar">${icon('calendar')} Vybrat termín</a>
     </div>
   </section>`;
@@ -2466,11 +2446,10 @@ async function pageForum() {
 
 /* úvodní stránka: poslední příspěvky z diskuze (když nějaké jsou) */
 async function homeForum() {
-  const sec = $('#hforum'); if (!sec) return;
+  const box = $('#hforum'); if (!box) return;
   let d; try { d = await jfetch('/api/forum'); } catch (_) { return; }
   if (!d || d.offline || !d.posts || !d.posts.length || !$('#hforum')) return;
-  $('.hf-list', sec).innerHTML = d.posts.slice(0, 3).map(p => `<a class="hf" href="/diskuze">${forumAv(p.author)}<span><span class="hf-meta"><b>${esc(p.author.name)}</b> <span class="muted">· ${agoCz(p.at)}${p.replies.length ? ` · ${p.replies.length} ${p.replies.length === 1 ? 'odpověď' : p.replies.length < 5 ? 'odpovědi' : 'odpovědí'}` : ''}</span></span><span class="hf-body">${esc(p.body.length > 160 ? p.body.slice(0, 160) + '…' : p.body)}</span></span></a>`).join('');
-  sec.hidden = false;
+  box.innerHTML = d.posts.slice(0, 3).map(p => `<a class="hf" href="/diskuze">${forumAv(p.author)}<span><span class="hf-meta"><b>${esc(p.author.name)}</b> <span class="muted">· ${agoCz(p.at)}${p.replies.length ? ` · ${p.replies.length} ${p.replies.length === 1 ? 'odpověď' : p.replies.length < 5 ? 'odpovědi' : 'odpovědí'}` : ''}</span></span><span class="hf-body">${esc(p.body.length > 140 ? p.body.slice(0, 140) + '…' : p.body)}</span></span></a>`).join('');
 }
 
 renderLevelSwitch(); renderAccountBtn(); renderNavMenus(); route(); initAuth();

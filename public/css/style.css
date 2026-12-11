@@ -1050,3 +1050,20 @@ h3{font-weight:700;letter-spacing:-.01em}
 .forum-empty{padding:40px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
 #fmore{margin-top:16px}
 @media (max-width:900px){.forum-cols{grid-template-columns:1fr}.forum-side{position:static}}
+
+/* ---------- úvod: pás s diskuzí + jednodušší spodek ---------- */
+.fband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:16px;padding:26px 28px}
+.fband-k{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--brand)}
+.fband-k .ic{width:16px;height:16px}
+.fband h2{margin:6px 0 8px;font-size:1.6rem}
+.fband p{color:var(--muted);margin:0 0 16px;max-width:46ch}
+.fband-posts{display:flex;flex-direction:column;gap:8px}
+.fband-posts .hf{padding:12px 14px;border-radius:12px;background:var(--bg)}
+.fband-empty{margin:0;padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.home-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.home-duo .tutor{align-self:stretch}
+.nav a[data-nav=diskuze]{position:relative}
+.nav a[data-nav=diskuze]::after{content:"";position:absolute;top:7px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+@media (max-width:960px){.fband{grid-template-columns:1fr;padding:22px}.home-duo{grid-template-columns:1fr}}
+.tutor,.home-duo .tutor{background:var(--card);color:var(--ink);border-color:var(--line)}
+.tutor h3{color:var(--ink)}.tutor p{color:var(--muted);opacity:1}
