@@ -115,7 +115,7 @@ function pagePlan() {
 }
 
 /* ---------- výslovnost s mikrofonem (Web Speech API, rozpoznávání běží v prohlížeči) ---------- */
-const normWords = s => s.toLowerCase().replace(/ß/g, 'ss').replace(/[.,!?;:„“"()…–-]/g, ' ').split(/\s+/).filter(Boolean);
+const normWords = s => s.toLowerCase().replace(/ß/g, 'ss').replace(/[’‘`´]/g, "'").replace(/[^\p{L}\p{N}']+/gu, ' ').split(/\s+/).filter(Boolean);
 const deUml = w => w.replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u');
 function pronScore(target, heard) {
   /* každé zobrazené slovo se hodnotí samo; pomlčky a jiné znaky bez písmen se neznačí */
