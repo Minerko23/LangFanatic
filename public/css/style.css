@@ -1157,3 +1157,39 @@ h3{font-weight:700;letter-spacing:-.01em}
 .tile[class*=lv-] p{margin-bottom:14px}
 .tile[class*=lv-] .tile-bar{margin-top:auto}
 @media (max-width:860px){.topbar .nav.open .nav-item{display:flex}.topbar .nav.open .nav-item>a{flex:1;display:flex;align-items:center}}
+/* Denní plán */
+.plan-card{display:flex;align-items:center;gap:16px;margin:18px 0;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.plan-card:hover{border-color:var(--brand);transform:translateY(-1px)}
+.plan-card>svg:last-child{margin-left:auto;width:20px;height:20px;color:var(--muted);flex:none}
+.plan-txt{display:flex;flex-direction:column;gap:2px}.plan-txt span{color:var(--muted);font-size:.9rem}
+.plan-ring{--p:0;flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0)}
+.plan-ring b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--card);font-size:.85rem}
+.plan-ring.big{width:76px;height:76px}.plan-ring.big b{width:60px;height:60px;font-size:1.05rem}
+.plan-card.done .plan-ring{background:var(--ok)}
+.plan-head{display:flex;align-items:center;gap:18px;margin:16px 0 20px}
+.plan-streak{font-size:1.1rem}
+.plan-steps{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-direction:column;gap:10px}
+.plan-steps li{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.plan-steps li.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.ps-n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bg);border:1px solid var(--line)}
+.plan-steps li.ok .ps-n{background:var(--ok);border-color:var(--ok);color:#fff}.ps-n svg{width:18px;height:18px}
+.ps-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.ps-t b{display:flex;align-items:center;gap:6px}.ps-t b svg{width:18px;height:18px;color:var(--brand)}
+.ps-t .muted{font-size:.9rem}
+.plan-steps .btn{flex:none}
+@media (max-width:560px){.plan-steps li{flex-wrap:wrap}.plan-steps .btn{width:100%;justify-content:center}}
+.plan-quiz:empty{display:none}
+.plan-back{margin-top:14px;justify-content:center}
+.tile-plan{border-color:var(--brand)}
+/* Výslovnost s mikrofonem */
+.pron{max-width:720px;padding:22px}
+.pron-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pron-cz{color:var(--muted);font-size:1rem}
+.pron-de{font-family:var(--display,inherit);font-weight:700;font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.25;margin:6px 0 18px;overflow-wrap:anywhere}
+.pw-ok{color:var(--ok)}.pw-bad{color:var(--bad);text-decoration:underline wavy;text-underline-offset:5px}
+.pron-btns{display:flex;flex-wrap:wrap;gap:8px}
+.pron-btns svg{width:18px;height:18px}
+.pron-mic.rec{animation:recpulse 1.2s infinite}
+@keyframes recpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--brand) 50%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.pron-res{margin-top:14px}
+@media (max-width:560px){.pron-btns .btn{flex:1 1 100%;justify-content:center}}
+.pron-btns .btn{display:inline-flex;flex-direction:row;align-items:center;gap:8px}

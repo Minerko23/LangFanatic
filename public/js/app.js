@@ -55,6 +55,121 @@ function srsDue() {
 }
 function record(ok) { guestCount(); S.answered++; if (ok) { S.correct++; S.xp += 10; } touchDay(); save(); }
 
+/* ---------- denní plán na 10 minut ----------
+   Každý den 3 kroky: slovíčka (opakování nebo nová), chyby z gramatiky, jedno nové téma.
+   S.plan = { d: den, g: id tématu, v: id tématu slovíček, done: { w, m, g } } */
+function planToday() {
+  const d = dayNum();
+  if (S.plan && S.plan.d === d && GRAMMAR.some(t => t.id === S.plan.g)) return S.plan;
+  const lv = S.level;
+  const g = GRAMMAR.filter(t => t.level === lv).find(t => (S.grammar[t.id] || 0) < 70) || GRAMMAR.filter(t => (S.grammar[t.id] || 0) < 70)[0] || sample(GRAMMAR.filter(t => t.level === lv), 1)[0];
+  const v = VOCAB.filter(t => t.level === lv).find(t => t.words.some(w => !S.srs[w.de] && !S.known[w.de])) || sample(VOCAB.filter(t => t.level === lv), 1)[0];
+  S.plan = { d, g: g.id, v: v.id, done: { w: 0, m: 0, g: 0 } }; save();
+  return S.plan;
+}
+function planMark(step) { const p = planToday(); if (!p.done[step]) { p.done[step] = 1; touchDay(); save(); } }
+function planDone() { const p = planToday(); return ['w', 'm', 'g'].filter(k => p.done[k]).length; }
+function planWords() {
+  const due = srsDue();
+  if (due.length) return { label: `Zopakuj ${Math.min(10, due.length)} ${due.length === 1 ? 'slovíčko' : Math.min(10, due.length) < 5 ? 'slovíčka' : 'slovíček'}, která ti dnes vyprší`, items: () => vocabQuiz(due.slice(0, 10), 10) };
+  const t = VOCAB.find(x => x.id === planToday().v), fresh = t.words.filter(w => !S.srs[w.de] && !S.known[w.de]);
+  return { label: `8 nových slovíček z tématu ${t.title}`, items: () => vocabQuiz(fresh.length >= 4 ? fresh.slice(0, 8) : t.words, 8) };
+}
+function planMist() {
+  const list = mistList();
+  if (list.length) return { label: `Oprav ${Math.min(6, list.length)} ${mistWord(Math.min(6, list.length))} ze sešitu chyb`, items: () => sample(list.map(x => x.ex), 6) };
+  const done = GRAMMAR.filter(t => S.grammar[t.id] != null);
+  const pool = (done.length ? done : GRAMMAR.filter(t => t.level === S.level)).flatMap(t => t.exercises).filter(e => e.type !== 'match');
+  return { label: 'Rychlé opakování gramatiky (6 úloh)', items: () => sample(pool, 6) };
+}
+function planCard() {
+  const n = planDone(), s = streak();
+  return `<a class="plan-card${n === 3 ? ' done' : ''}" href="/plan">
+    <div class="plan-ring" style="--p:${n / 3 * 100}"><b>${n}/3</b></div>
+    <div class="plan-txt"><b>${n === 3 ? 'Dnešní plán máš hotový' : n ? 'Dokonči dnešní plán' : 'Dnešní plán na 10 minut'}</b>
+    <span>${n === 3 ? 'Super, zítra tě čeká další.' : 'Slovíčka, oprava chyb a jedno nové téma.'}${s ? ` · série ${s} ${s === 1 ? 'den' : s < 5 ? 'dny' : 'dní'}` : ''}</span></div>${icon('right')}</a>`;
+}
+function pagePlan() {
+  const p = planToday(), s = streak(), gt = GRAMMAR.find(t => t.id === p.g);
+  const W = planWords(), M = planMist();
+  const steps = [
+    ['w', 'refresh', 'Slovíčka', W.label],
+    ['m', 'target', 'Chyby a opakování', M.label],
+    ['g', 'book', 'Nové téma', `${gt.title} (${gt.level}): přečti si výklad a udělej cvičení`]
+  ];
+  const n = planDone();
+  app.innerHTML = `<div class="crumbs"><a href="/cviceni">Cvičení</a></div><h1>Dnešní plán</h1>
+  <p class="muted">Každý den tři krátké kroky, dohromady asi 10 minut. Plán se skládá podle toho, co už umíš, a každý den je jiný.</p>
+  <div class="plan-head"><div class="plan-ring big" style="--p:${n / 3 * 100}"><b>${n}/3</b></div>
+    <div><b class="plan-streak">${s ? `Série: ${s} ${s === 1 ? 'den' : s < 5 ? 'dny' : 'dní'} v řadě` : 'Začni dnes svou sérii'}</b><p class="muted small">${n === 3 ? 'Hotovo! Dnešek se počítá do série.' : 'Den se počítá do série, jakmile něco procvičíš.'}</p></div></div>
+  <ol class="plan-steps">${steps.map(([k, ic, h, d], i) => `<li class="${p.done[k] ? 'ok' : ''}"><span class="ps-n">${p.done[k] ? icon('check') : i + 1}</span><div class="ps-t"><b>${icon(ic)} ${h}</b><span class="muted">${esc(d)}</span></div>
+    ${k === 'g' ? `<a class="btn ${p.done[k] ? '' : 'primary'}" href="/gramatika/${gt.id}?plan=1">${p.done[k] ? 'Znovu' : 'Otevřít'}</a>` : `<button class="btn ${p.done[k] ? '' : 'primary'}" data-step="${k}">${p.done[k] ? 'Znovu' : 'Začít'}</button>`}</li>`).join('')}</ol>
+  <div id="quiz" class="plan-quiz"></div>
+  ${n === 3 ? `<div class="note-box plan-fin">${icon('check')}<span><b>Dnešní plán je hotový.</b> Jestli máš chuť na víc, zkus <a href="/hry">hru</a> nebo <a href="/testy">test</a>.</span></div>` : ''}`;
+  $$('[data-step]').forEach(b => b.onclick = () => {
+    const k = b.dataset.step, src = k === 'w' ? W : M, items = src.items();
+    if (!items.length) { planMark(k); return pagePlan(); }
+    $('#quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    runQuiz($('#quiz'), items, { onFinish: () => { planMark(k); $('#quiz').insertAdjacentHTML('beforeend', `<div class="btn-row plan-back"><a class="btn primary" href="/plan">Pokračovat v plánu ${icon('right')}</a></div>`); } });
+  });
+}
+
+/* ---------- výslovnost s mikrofonem (Web Speech API, rozpoznávání běží v prohlížeči) ---------- */
+const normWords = s => s.toLowerCase().replace(/ß/g, 'ss').replace(/[.,!?;:„“"()…–-]/g, ' ').split(/\s+/).filter(Boolean);
+const deUml = w => w.replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u');
+function pronScore(target, heard) {
+  const tw = normWords(target), hw = normWords(heard), pool = hw.map(deUml);
+  const marks = tw.map(w => { const k = pool.indexOf(deUml(w)); if (k >= 0) { pool[k] = null; return true; } return false; });
+  return { tw: target.replace(/[„“"]/g, '').split(/\s+/).filter(Boolean), marks, pct: tw.length ? Math.round(marks.filter(Boolean).length / tw.length * 100) : 0 };
+}
+function pagePronounce() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const sid = new URLSearchParams(location.search).get('s');
+  const upto = LEVELS.slice(0, LEVELS.indexOf(S.level) + 1);
+  const src = sid ? SITU.filter(t => t.id === sid) : SITU.filter(t => upto.includes(t.level));
+  const pool = src.flatMap(t => t.phrases.map(p => ({ ...p, t }))).filter(p => !/[…]/.test(p.de) && p.de.length >= 4 && p.de.length <= 70);
+  const one = src.length === 1 ? src[0] : null;
+  app.innerHTML = `<div class="crumbs"><a href="/cviceni">Cvičení</a>${one ? ` › <a href="/situace/${one.id}">${esc(one.title)}</a>` : ''}</div><h1>Výslovnost s mikrofonem</h1>
+  <p class="muted">Poslechni si větu, pak klepni na mikrofon a řekni ji německy. Web ti ukáže, která slova rozuměl a která ne.${one ? '' : ` Věty jsou z rozhovorů do úrovně ${S.level}.`}</p>
+  ${SR ? '' : `<div class="note-box">${icon('x')}<span><b>Tenhle prohlížeč neumí rozpoznávat řeč.</b> Funguje to v Chrome, Edge a Safari (i na iPhonu). Věty si tu ale můžeš aspoň poslechnout.</span></div>`}
+  <div class="pron card"><div class="pron-top"><span class="muted small" id="pr-src"></span><span class="muted small" id="pr-cnt"></span></div>
+    <div class="pron-cz" id="pr-cz"></div><div class="pron-de" id="pr-de" lang="de"></div>
+    <div class="pron-btns"><button class="btn" id="pr-play">${icon('volume')} Poslechnout</button><button class="btn primary pron-mic" id="pr-mic" ${SR ? '' : 'disabled'}>${icon('mic')} <span>Říct</span></button><button class="btn" id="pr-next">Další věta ${icon('right')}</button></div>
+    <div class="pron-res" id="pr-res" aria-live="polite"></div></div>`;
+  if (!pool.length) { $('#pr-de').textContent = 'Tady zatím nejsou žádné věty.'; return; }
+  let cur, rec, tries = 0, okCount = 0, done = 0;
+  const next = () => {
+    cur = sample(pool, 1)[0]; tries = 0;
+    $('#pr-cz').textContent = cur.cz; $('#pr-de').textContent = cur.de;
+    $('#pr-src').textContent = cur.t.title + ' · ' + cur.t.level; $('#pr-res').innerHTML = '';
+  };
+  const show = (heard, alts) => {
+    const best = alts.map(a => pronScore(cur.de, a)).sort((a, b) => b.pct - a.pct)[0];
+    const ok = best.pct >= 80; tries++; done++; if (ok) okCount++;
+    if (tries === 1) record(ok);
+    $('#pr-cnt').textContent = `${okCount} / ${done} správně`;
+    $('#pr-de').innerHTML = best.tw.map((w, i) => `<span class="${best.marks[i] ? 'pw-ok' : 'pw-bad'}">${esc(w)}</span>`).join(' ');
+    $('#pr-res').innerHTML = `<div class="feedback ${ok ? 'ok' : best.pct >= 50 ? '' : 'bad'}">${ok ? icon('check') + ' <b>Výborně!</b>' : best.pct >= 50 ? '<b>Skoro.</b> Červená slova zkus vyslovit pečlivěji.' : icon('x') + ' <b>Tohle jsem nepochopil.</b> Poslechni si to a zkus to znovu.'} <span class="muted">(${best.pct} %)</span><span class="why">Slyšel jsem: „${esc(heard || '…')}“</span></div>`;
+  };
+  $('#pr-play').onclick = () => speak(cur.de);
+  $('#pr-next').onclick = () => { if (rec) rec.abort(); next(); };
+  $('#pr-mic').onclick = () => {
+    const b = $('#pr-mic');
+    if (rec) { rec.stop(); return; }
+    rec = new SR(); rec.lang = 'de-DE'; rec.interimResults = false; rec.maxAlternatives = 4;
+    b.classList.add('rec'); $('span', b).textContent = 'Poslouchám…';
+    $('#pr-res').innerHTML = '<p class="muted small">Mluv teď, nahrávání skončí samo.</p>';
+    rec.onresult = e => { const r = e.results[0]; const alts = [...r].map(a => a.transcript); show(alts[0], alts); };
+    rec.onerror = e => {
+      const msg = { 'not-allowed': 'Prohlížeč nemá povolený mikrofon. Povol ho u adresy webu a zkus to znovu.', 'service-not-allowed': 'Prohlížeč nemá povolený mikrofon. Povol ho u adresy webu a zkus to znovu.', 'no-speech': 'Nic jsem neslyšel. Zkus to znovu a mluv trochu hlasitěji.', 'network': 'Rozpoznávání řeči potřebuje internet. Zkus to znovu.', 'aborted': '' }[e.error] ?? 'Něco se nepovedlo, zkus to znovu.';
+      if (msg) $('#pr-res').innerHTML = `<div class="feedback bad">${esc(msg)}</div>`;
+    };
+    rec.onend = () => { rec = null; b.classList.remove('rec'); $('span', b).textContent = 'Říct'; };
+    try { rec.start(); } catch { rec = null; b.classList.remove('rec'); }
+  };
+  next();
+}
+
 /* ---------- sešit chyb: gramatické úlohy, ve kterých se člověk spletl ----------
    Klíč úlohy = id tématu#pořadí. Úloha zmizí po dvou správných odpovědích za sebou. */
 let EX_KEY = null;
@@ -503,8 +618,7 @@ function pageHome() {
     </aside>` : ''}
   </section>
 
-  ${due ? `<a class="note-box" href="/cviceni/opakovani">${icon('refresh')}<span><b>Dnes k opakování: ${due} ${due === 1 ? 'slovíčko' : due < 5 ? 'slovíčka' : 'slovíček'}.</b> Pár minut teď a zítra si je budeš pamatovat.</span>${icon('right')}</a>` : ''}
-  ${mist ? `<a class="note-box" href="/cviceni/moje-chyby">${icon('target')}<span><b>V sešitu chyb máš ${mist} ${mistWord(mist)}.</b> Procvič si je, dokud je máš v čerstvé paměti.</span>${icon('right')}</a>` : ''}
+  ${planCard()}
 
   <section class="home-sec fband">
     <div class="fband-text">
@@ -597,8 +711,8 @@ function pageGrammar(id) {
   </div>`;
   addSpeakers($('.explain'));
   runQuiz($('#quiz'), t.exercises.slice(), {
-    onFinish: pct => { S.grammar[t.id] = Math.max(S.grammar[t.id] || 0, pct); save(); },
-    nextHref: next ? '/gramatika/' + next.id : null, nextLabel: 'Další téma'
+    onFinish: pct => { S.grammar[t.id] = Math.max(S.grammar[t.id] || 0, pct); if (S.plan && S.plan.d === dayNum() && S.plan.g === t.id) planMark('g'); save(); },
+    nextHref: /plan=1/.test(location.search) ? '/plan' : next ? '/gramatika/' + next.id : null, nextLabel: /plan=1/.test(location.search) ? 'Zpět na plán' : 'Další téma'
   });
 }
 function addSpeakers(root) {
@@ -695,10 +809,13 @@ const PRON = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
 function pageTrainers(which) {
   if (which === 'opakovani') return pageReview();
   if (which === 'moje-chyby') return pageMistakes();
+  if (which === 'vyslovnost') return pagePronounce();
   if (which) return trainer(which);
   app.innerHTML = `<h1>Procvičování</h1><p class="muted">Rychlé opakování napříč tématy. Úroveň <b>${S.level}</b> zahrnuje i všechna nižší témata.</p>
   <div class="grid">
     <a class="tile" href="/cviceni/opakovani"><div class="icon">${icon('refresh')}</div><h3>Opakování slovíček</h3><p>${srsDue().length ? `Dnes čeká <b>${srsDue().length}</b> slovíček.` : 'Slovíčka se vrací přesně ve chvíli, kdy je začneš zapomínat.'}</p></a>
+    <a class="tile tile-plan" href="/plan"><div class="icon">${icon('calendar')}</div><h3>Dnešní plán</h3><p>${planDone()}/3 hotovo · asi 10 minut denně. Slovíčka, chyby a nové téma.</p></a>
+    <a class="tile" href="/cviceni/vyslovnost"><div class="icon">${icon('mic')}</div><h3>Výslovnost s mikrofonem</h3><p>Řekni větu německy a web ti ukáže, čemu rozuměl.</p></a>
     <a class="tile" href="/cviceni/moje-chyby"><div class="icon">${icon('target')}</div><h3>Moje chyby</h3><p>${mistList().length ? `Čeká tu <b>${mistList().length}</b> ${mistWord(mistList().length)}, ve kterých ses spletl/a.` : 'Úlohy z gramatiky, ve kterých se spleteš, se uloží sem.'}</p></a>
     <a class="tile" href="/testy"><div class="icon">${icon('quiz')}</div><h3>Didaktické testy</h3><p>Poslech, čtení a gramatika jako u maturity, s časomírou a vyhodnocením.</p></a>
     <a class="tile" href="/materialy"><div class="icon">${icon('download')}</div><h3>Ke stažení</h3><p>Pracovní listy a učebnice v PDF s klíčem.</p></a>
@@ -801,7 +918,7 @@ function pageSituation(id) {
     ${vars.length > 1 ? `<section class="situ-vars"><div class="muted">Varianty dialogu (${vars.length}). Pokaždé se otevře jiná, ať si zvykneš na různé průběhy.</div>
       <div class="vchips" id="vchips">${vars.map((v, i) => `<button class="vchip" data-v="${i}" title="${esc(v.title)}">${i + 1}</button>`).join('')}<button class="vchip" id="vrand">${icon('shuffle')} Jiná</button></div></section>` : ''}
     <section class="card situ-dialog" id="sdlg"></section>
-    <section><h2 class="h-ic">${icon('bookmark')} Užitečné fráze</h2>
+    <section><h2 class="h-ic">${icon('bookmark')} Užitečné fráze</h2><p><a class="btn" href="/cviceni/vyslovnost?s=${t.id}">${icon('mic')} Procvičit výslovnost těchto frází</a></p>
       <table class="vtable"><tbody>${t.phrases.map(p => `<tr><td>${speakBtn(p.de)} <span class="de">${esc(p.de)}</span></td><td>${esc(p.cz)}</td></tr>`).join('')}</tbody></table></section>
     ${t.tip ? `<div class="card situ-tip">${icon('bulb')}<p>${esc(t.tip)}</p></div>` : ''}
     <section><h2 class="h-ic">${icon('target')} Procvič si to (<span id="qn"></span> úloh)</h2><div id="quiz"></div></section>
@@ -2355,6 +2472,7 @@ function route() {
     case 'ucet': pageAccount(); break;
     case 'slovesa': pageVerbs(); break;
     case 'pokrok': pageProgress(); break;
+    case 'plan': pagePlan(); break;
     case 'znacka': pageBrand(); break;
     case 'o-projektu': pageAbout(); break;
     case 'diskuze': pageForum(); break;
