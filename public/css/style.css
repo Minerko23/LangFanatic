@@ -1205,3 +1205,26 @@ h3{font-weight:700;letter-spacing:-.01em}
 .seo-info h2{font-size:1.1rem;color:var(--ink);margin:18px 0 6px}.seo-info h2:first-child{margin-top:0}
 .updated{margin-top:6px}
 .about-trust{margin-top:28px}.about-trust h2{margin-bottom:12px}.about-trust .card h3{display:flex;align-items:center;gap:8px;font-size:1rem}.about-trust .card h3 svg{width:20px;height:20px;color:var(--brand)}
+
+/* ---------- postavička s tipy ---------- */
+.tip-band{display:flex;align-items:flex-end;gap:8px;padding-top:0}
+.tip-mascot{width:190px;height:auto;flex:0 0 auto;display:block;margin-bottom:-2px}
+.tip-bubble{position:relative;flex:1;background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:18px;padding:18px 22px;margin-bottom:34px;box-shadow:0 2px 0 var(--line,#e5e7eb)}
+.tip-bubble::before{content:"";position:absolute;left:-11px;bottom:26px;width:20px;height:20px;background:inherit;border-left:1px solid var(--line,#e5e7eb);border-bottom:1px solid var(--line,#e5e7eb);transform:rotate(45deg)}
+.tip-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.tip-head span{font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--brand)}
+.tip-next{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line,#e5e7eb);color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.tip-next:hover{border-color:var(--brand);color:var(--brand)}
+.tip-next svg{width:15px;height:15px}
+.tip-txt{margin:0;font-size:1.08rem;line-height:1.55}
+.tip-link{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-weight:600;color:var(--brand);text-decoration:none}
+.tip-link svg{width:16px;height:16px}
+.tip-in{animation:tipIn .25s ease}
+@keyframes tipIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  .tip-band{flex-direction:column;align-items:center;gap:0}
+  .tip-mascot{width:150px;order:2;margin:0}
+  .tip-bubble{margin:0;padding:16px 18px}
+  .tip-bubble::before{left:50%;bottom:-11px;margin-left:-10px;transform:rotate(-45deg)}
+  .tip-head{flex-wrap:wrap}
+}

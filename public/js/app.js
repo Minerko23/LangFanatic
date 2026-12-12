@@ -635,6 +635,8 @@ function pageHome() {
 
   ${planCard()}
 
+  ${tipBand()}
+
   <section class="home-sec fband">
     <div class="fband-text">
       <span class="fband-k">${icon('message')} Diskuze</span>
@@ -665,6 +667,29 @@ function pageHome() {
   $$('.lv, .level-pill').forEach(b => b.onclick = () => { S.level = b.dataset.l; save(); renderLevelSwitch(); pageHome(); });
   homeForum();
   homeDemo();
+  tipBind();
+}
+/* postavička s tipy na hlavní stránce */
+const TIPS = window.LF_TIPS || [];
+let tipI = null;
+function tipInner(i) {
+  const [t, href, lab] = TIPS[i];
+  return `<p class="tip-txt">${esc(t)}</p>${href ? `<a class="tip-link" href="${href}">${esc(lab)} ${icon('right')}</a>` : ''}`;
+}
+function tipBand() {
+  if (!TIPS.length) return '';
+  if (tipI == null) tipI = (dayNum() * 13) % TIPS.length;
+  return `<section class="home-sec tip-band">
+    <img class="tip-mascot" src="/img/maskot.png" alt="Postavička Davida z LangFanatic" width="251" height="298" loading="lazy">
+    <div class="tip-bubble">
+      <div class="tip-head"><span>Davidův tip</span><button class="tip-next" type="button">Další tip ${icon('refresh')}</button></div>
+      <div class="tip-body" aria-live="polite">${tipInner(tipI)}</div>
+    </div>
+  </section>`;
+}
+function tipBind() {
+  const b = $('.tip-next'); if (!b) return;
+  b.onclick = () => { tipI = (tipI + 1) % TIPS.length; const body = $('.tip-body'); body.innerHTML = tipInner(tipI); body.classList.remove('tip-in'); void body.offsetWidth; body.classList.add('tip-in'); };
 }
 /* ukázka „Který člen?“ na úvodní stránce: po každé odpovědi nové slovo */
 const DEMO_RULES = [[/(chen|lein)$/, 'das', 'Slova na -chen a -lein jsou vždy das.'], [/(ung|heit|keit|schaft|ion|tät)$/, 'die', 'Slova na -ung, -heit, -keit, -schaft, -ion a -tät jsou vždy die.'], [/(ling|ismus)$/, 'der', 'Slova na -ling a -ismus jsou vždy der.'], [/(um|ment)$/, 'das', 'Slova na -um a -ment bývají das.']];

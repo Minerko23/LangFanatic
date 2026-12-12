@@ -27004,6 +27004,37 @@ window.LF_INFO = {
 };
 
 ;
+/* js/data/tipy.js */
+/* Tipy od Davida pro blok s postavičkou na hlavní stránce. [text, odkaz, popisek odkazu] */
+window.LF_TIPS = [
+  ['Podstatná jména se uč vždycky i se členem. Ne „Tisch“, ale „der Tisch“. Ušetříš si spoustu hádání později.', '/cviceni/clen', 'Procvič der/die/das'],
+  ['Radši 10 minut každý den než dvě hodiny jednou za týden. Mozek si to líp uloží a ty to spíš vydržíš.', '/plan', 'Dnešní plán na 10 minut'],
+  ['Slovíčka, co nejdou do hlavy, si nalep na lísteček tam, kde je uvidíš. Já měl „der Kühlschrank“ přímo na lednici.', null, null],
+  ['Nahlas mluv, i když jsi sám. Zní to divně, ale pusa si musí na němčinu zvyknout stejně jako hlava.', '/cviceni/vyslovnost', 'Zkus výslovnost'],
+  ['Chyby jsou v pohodě. Každou chybu, kterou uděláš ve cvičení, si web zapamatuje a dá ti ji znovu, dokud ji nedáš.', '/cviceni/moje-chyby', 'Můj sešit chyb'],
+  ['Sloveso jde ve větě na druhé místo. „Heute gehe ich…“, ne „Heute ich gehe…“. Tohle pravidlo tě zachrání nejčastěji.', '/gramatika/slovosled', 'Slovosled'],
+  ['Pusť si německý seriál s německými titulky. Na začátku nebudeš rozumět všemu, ale ucho si zvyká rychleji, než čekáš.', null, null],
+  ['Když nevíš rod, tipni si: slova na -ung, -heit, -keit a -schaft jsou skoro vždycky „die“.', '/gramatika/jak-poznat-rod', 'Jak poznat rod'],
+  ['Neuč se slova po jednom, uč se celé fráze. „Ich hätte gern…“ ti v restauraci pomůže víc než deset samostatných slov.', '/situace', 'Fráze ze života'],
+  ['Na telefonu si přepni jazyk do němčiny. Ze začátku je to otrava, ale za týden budeš znát slovíčka, co bys jinak nehledal.', null, null],
+  ['Nejdřív si udělej rozřazovací test. Zjistíš, kde jsi, a nebudeš ztrácet čas tím, co už umíš.', '/test-urovne', 'Zjistit svoji úroveň'],
+  ['Perfektum s „sein“ mají hlavně slovesa pohybu a změny: gehen, fahren, kommen, werden. Ostatní skoro vždycky s „haben“.', '/gramatika/perfektum', 'Perfektum'],
+  ['Opakuj slovíčka těsně předtím, než je zapomeneš. Přesně to dělá opakování na webu, stačí ho jednou denně otevřít.', '/cviceni/opakovani', 'Opakování slovíček'],
+  ['Najdi si parťáka na učení. Když se domluvíte, že si každý den napíšete jednu větu německy, vydržíte oba déle.', '/diskuze', 'Diskuze'],
+  ['Nepřekládej v hlavě slovo od slova z češtiny. Němci mají spoustu věcí jinak, tak se uč, jak to říkají oni.', null, null],
+  ['Akuzativ mění jen mužský rod: der → den, ein → einen. Ženský a střední rod zůstává stejný. Je to jednodušší, než to vypadá.', '/gramatika/akuzativ', 'Akuzativ'],
+  ['Když něčemu nerozumíš, napiš to do diskuze. Žádná otázka není hloupá, já jsem se ptal na úplně všechno.', '/diskuze', 'Zeptat se'],
+  ['Zahraj si pár minut hru místo dalšího cvičení. Pexeso nebo der/die/das na čas taky učí, jen to tolik nebolí.', '/hry', 'Hry'],
+  ['Piš si krátký deník německy. Stačí tři věty denně o tom, co jsi dělal. Za měsíc uvidíš obrovský rozdíl.', null, null],
+  ['Nepravidelná slovesa se nedají odvodit, ty se prostě musíš naučit. Dej si každý den pět a za měsíc máš ty nejdůležitější.', '/slovesa', 'Tabulka sloves'],
+  ['„Doch“ je odpověď „ale ano“ na zápornou otázku. „Kommst du nicht?“ – „Doch!“ Češi to často pletou s „ja“.', null, null],
+  ['Nauč se nejdřív slova, která opravdu použiješ. Jídlo, práce, nákupy, cesta. Exotická slovíčka počkají.', '/slovicka', 'Slovíčka podle témat'],
+  ['U nového slovesa se hned podívej, jestli není odlučitelné. „Ich stehe um sieben auf“, předpona letí na konec.', '/gramatika/odlucitelna', 'Odlučitelná slovesa'],
+  ['Neboj se mluvit s Němci, i když to nebude dokonalé. Většina z nich ocení, že to zkoušíš, a rádi ti pomůžou.', null, null],
+  ['Vytiskni si přehled, který potřebuješ, a měj ho u stolu. Na papíře si to člověk pamatuje jinak než z obrazovky.', '/materialy', 'Ke stažení'],
+];
+
+;
 /* js/seo.js */
 /* Titulky a popisy stránek pro vyhledávače.
    Používá je aplikace (document.title při přechodu) i skript scripts/build-pages.mjs,
