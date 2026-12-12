@@ -1,4 +1,4 @@
-/* Tipy od Davida pro blok s postavičkou na hlavní stránce. [text, odkaz, popisek odkazu] */
+/* Tipy od Fandy (maskot) pro blok s postavičkou na hlavní stránce. [text, odkaz, popisek odkazu] */
 window.LF_TIPS = [
   ['Podstatná jména se uč vždycky i se členem. Ne „Tisch“, ale „der Tisch“. Ušetříš si spoustu hádání později.', '/cviceni/clen', 'Procvič der/die/das'],
   ['Radši 10 minut každý den než dvě hodiny jednou za týden. Mozek si to líp uloží a ty to spíš vydržíš.', '/plan', 'Dnešní plán na 10 minut'],

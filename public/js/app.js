@@ -680,9 +680,9 @@ function tipBand() {
   if (!TIPS.length) return '';
   if (tipI == null) tipI = (dayNum() * 13) % TIPS.length;
   return `<section class="home-sec tip-band">
-    <img class="tip-mascot" src="/img/maskot.png" alt="Postavička Davida z LangFanatic" width="251" height="298" loading="lazy">
+    <img class="tip-mascot" src="/img/maskot.png" alt="Fanda, maskot LangFanatic" width="251" height="298" loading="lazy">
     <div class="tip-bubble">
-      <div class="tip-head"><span>Davidův tip</span><button class="tip-next" type="button">Další tip ${icon('refresh')}</button></div>
+      <div class="tip-head"><span>Fandův tip</span><button class="tip-next" type="button">Další tip ${icon('refresh')}</button></div>
       <div class="tip-body" aria-live="polite">${tipInner(tipI)}</div>
     </div>
   </section>`;
