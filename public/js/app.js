@@ -170,6 +170,12 @@ function pagePronounce() {
   next();
 }
 
+/* ---------- obsah pro vyhledávače i lidi: časté otázky, popisy, datum aktualizace ---------- */
+const LF_FAQ = window.LF_FAQ || {}, LF_INFO = window.LF_INFO || {};
+const h2ify = (html, title) => { const x = html.replace(/<(\/?)h3>/g, '<$1h2>'); return /^\s*<h2/.test(x) ? x : `<h2>${esc(title)}: jak to funguje</h2>\n` + x; };
+const faqHtml = id => (LF_FAQ[id] || []).length ? `<section class="faq"><h2>Časté otázky</h2>${LF_FAQ[id].map(([q, a]) => `<div class="faq-i"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('')}</section>` : '';
+const infoHtml = k => LF_INFO[k] ? `<div class="seo-info">${LF_INFO[k]}</div>` : '';
+function updatedHtml() { const m = document.querySelector('meta[name="lf-updated"]'), d = m && m.content.split('-'); return d && d.length === 3 ? `<p class="muted small updated">Naposledy aktualizováno ${+d[2]}. ${+d[1]}. ${d[0]}</p>` : ''; }
 /* ---------- sešit chyb: gramatické úlohy, ve kterých se člověk spletl ----------
    Klíč úlohy = id tématu#pořadí. Úloha zmizí po dvou správných odpovědích za sebou. */
 let EX_KEY = null;
@@ -602,7 +608,8 @@ function pageHome() {
   <section class="h-hero">
     <div class="h-hero-text">
       <p class="h-kicker">Němčina online zdarma · od A1 do B2</p>
-      <h1>Němčina vysvětlená tak, jak bych ji chtěl mít <em>já</em>.</h1>
+      <h1>Němčina zdarma online, vysvětlená česky</h1>
+      <p class="h-sub">Tak, jak bych ji chtěl mít <em>já</em>.</p>
       <p class="h-lead">Ahoj, jsem David. Skoro tři roky žiju a pracuju v Německu a když jsem se tam chystal, nikde jsem nenašel gramatiku vysvětlenou normálně, česky a bez zbytečných řečí. Tak jsem si ji začal psát sám. Dneska je tu všechno od A1 po B2 a je to zdarma.</p>
       <div class="btn-row">${S.placed || S.answered
         ? `<a class="btn primary" href="/${rec[0] ? (rec[0].kind === 'g' ? 'gramatika' : 'slovicka') + '/' + rec[0].t.id : 'gramatika'}">Pokračovat v učení ${icon('right')}</a><a class="btn" href="/ucet">Můj pokrok</a>`
@@ -705,8 +712,10 @@ function pageGrammar(id) {
   app.innerHTML = `<div class="crumbs"><a href="/gramatika">Gramatika</a> › ${t.level}</div>
   <div class="lesson">
     <div><span class="badge ${t.level}">${t.level}</span><h1>${esc(t.title)}</h1><p class="muted">${esc(t.summary)}</p><a class="sheet-dl" href="/materialy/gramatika/${t.id}.pdf" download>${icon('download')} Pracovní list v PDF (s klíčem)</a></div>
-    <article class="card explain">${t.html}</article>
+    <article class="card explain">${h2ify(t.html, t.title)}</article>
     <section><h2 class="h-ic">${icon('target')} Procvič si to (${t.exercises.length} úloh)</h2><div id="quiz"></div></section>
+    ${faqHtml(t.id)}
+    ${updatedHtml()}
     <div class="btn-row">${idx > 0 ? `<a class="btn" href="/gramatika/${list[idx - 1].id}">← ${esc(list[idx - 1].title)}</a>` : ''}${next ? `<a class="btn" href="/gramatika/${next.id}">${esc(next.title)} →</a>` : ''}</div>
   </div>`;
   addSpeakers($('.explain'));
@@ -827,7 +836,7 @@ function pageTrainers(which) {
     <a class="tile" href="/cviceni/chyby"><div class="icon">${icon('dice')}</div><h3>Náhodná gramatika</h3><p>Mix úloh ze všech úrovní A1–${S.level}.</p></a>
     <a class="tile" href="/hry"><div class="icon">${icon('dice')}</div><h3>Hry</h3><p>Pexeso, přesmyčky, členová smršť a pravda/lež.</p></a>
     <a class="tile" href="/slovesa"><div class="icon">${icon('table')}</div><h3>Tabulka sloves</h3><p>Přehled sloves: přítomný čas, préteritum, perfektum.</p></a>
-  </div>`;
+  </div>${infoHtml('cviceni')}`;
 }
 function trainer(which) {
   const titles = { test: `Souhrnný test ${S.level}`, clen: 'der / die / das', casovani: 'Časování v přítomném čase', preterita: 'Préteritum a perfektum', slovicka: 'Mix slovíček', chyby: 'Náhodná gramatika' };
@@ -994,7 +1003,7 @@ function pageBrand() {
   <div class="brand-grid">
     <div class="card"><img src="/brand/logo-mark.svg" alt="Symbol" width="96" height="96"><h3>Symbol</h3><p class="muted">Písmeno L s přehláskou – německé „¨“ je nejznámější znak jazyka. Používej jako ikonu aplikace a favicon.</p></div>
     <div class="card"><div class="wordmark">lang<span>fanatic</span></div><h3>Logotyp</h3><p class="muted">Vždy malými písmeny, Inter ExtraBold, „fanatic“ v červené. V textu píšeme LangFanatic.</p></div>
-    <div class="card"><div class="clear"><img src="/brand/logo-mark.svg" alt="" width="64" height="64"></div><h3>Ochranná zóna</h3><p class="muted">Kolem loga nech volné místo alespoň o šířce jedné tečky přehlásky. Nedeformuj, neotáčej, nepřebarvuj.</p></div>
+    <div class="card"><div class="clear"><img src="/brand/logo-mark.svg" alt="LangFanatic logo" width="64" height="64"></div><h3>Ochranná zóna</h3><p class="muted">Kolem loga nech volné místo alespoň o šířce jedné tečky přehlásky. Nedeformuj, neotáčej, nepřebarvuj.</p></div>
   </div>
   <div class="btn-row"><a class="btn" href="/brand/logo.svg" download>${icon('download')} logo.svg</a><a class="btn" href="/brand/logo-white.svg" download>${icon('download')} logo-white.svg</a><a class="btn" href="/brand/logo-mark.svg" download>${icon('download')} symbol.svg</a></div>`;
 }
@@ -1030,6 +1039,14 @@ function pageAbout() {
       <ul class="about-price"><li><b>První hodina</b><span>zdarma</span></li><li><b>Každá další hodina (60 min)</b><span>10 € / 250 Kč</span></li></ul>
     </div>
     <a class="btn primary big" href="/kalendar">${icon('calendar')} Rezervovat první hodinu zdarma</a>
+  </section>
+  <section class="about-trust">
+    <h2>Proč tomuhle webu můžeš věřit</h2>
+    <div class="grid">
+      <div class="card"><h3>${icon('globe')} Němčinu používám každý den</h3><p class="muted">Žiju a pracuju v Německu, takže vím, jak se věci opravdu říkají v práci, na úřadě nebo u doktora. Proto jsou tu i rozhovory ze života, ne jen věty z učebnice.</p></div>
+      <div class="card"><h3>${icon('book')} Výklad podle úrovní A1–B2</h3><p class="muted">Témata odpovídají Společnému evropskému referenčnímu rámci, podle kterého jsou postavené maturita i zkoušky Goethe-Zertifikat. Každé má výklad, tabulky, příklady a cvičení.</p></div>
+      <div class="card"><h3>${icon('refresh')} Obsah průběžně opravuju</h3><p class="muted">Když najdeš chybu nebo ti něco není jasné, napiš do <a href="/diskuze">diskuze</a> nebo mi na <a href="https://www.instagram.com/langfanatic/" target="_blank" rel="noopener me">Instagram</a>.</p></div>
+    </div>
   </section>
   <h2>Na čem stavíme</h2>
   <div class="brand-grid about-values">
@@ -1305,7 +1322,7 @@ function pushProgress(now) {
 }
 function renderAccountBtn() {
   const b = $('.account-btn'); if (!b) return;
-  if (ME) b.innerHTML = `${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="av">${esc(ME.name[0] || '?').toUpperCase()}</span>`}<span class="ab-t"><b>${esc(ME.name.split(' ')[0])}</b><small>${S.level} · ${S.xp} XP</small></span>`;
+  if (ME) b.innerHTML = `${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="Profilový obrázek" referrerpolicy="no-referrer">` : `<span class="av">${esc(ME.name[0] || '?').toUpperCase()}</span>`}<span class="ab-t"><b>${esc(ME.name.split(' ')[0])}</b><small>${S.level} · ${S.xp} XP</small></span>`;
   else b.innerHTML = `${icon('users')}<span class="ab-t"><b>Přihlásit</b></span>`;
 }
 async function initAuth() {
@@ -1411,7 +1428,7 @@ async function pageProfile(welcome) {
   const knownN = Object.keys(S.known).length;
   app.innerHTML = `${welcome ? `<div class="feedback ok">${icon('check')} Vítej, ${esc(ME.name.split(' ')[0])}! Jsi přihlášený a tvůj pokrok se teď ukládá k účtu.</div>` : ''}
   <section class="profile-head card">
-    ${ME.avatar ? `<img class="pf-av" src="${esc(ME.avatar)}" alt="" referrerpolicy="no-referrer">` : `<div class="pf-av">${esc((ME.name[0] || '?').toUpperCase())}</div>`}
+    ${ME.avatar ? `<img class="pf-av" src="${esc(ME.avatar)}" alt="Profilový obrázek" referrerpolicy="no-referrer">` : `<div class="pf-av">${esc((ME.name[0] || '?').toUpperCase())}</div>`}
     <div><h1>${esc(ME.name)}</h1><p class="muted">${esc(ME.email)} · ${ME.google ? 'přihlášení přes Google' : 'přihlášení e-mailem'}</p></div>
     <button class="btn" id="logout">${icon('left')} Odhlásit se</button>
   </section>
@@ -1852,7 +1869,7 @@ function pagePlacement(welcome) {
     <ul class="place-facts"><li>${icon('clock')} 5 až 10 minut</li><li>${icon('list')} nejvýš 24 otázek</li><li>${icon('bulb')} když něco nevíš, klidně tipni nebo dej „Nevím“</li></ul>
     <div class="btn-row"><button class="btn primary big" id="pl-start">${icon('play')} Začít test</button>${welcome || !S.placed ? `<a class="btn ghost" href="/" id="pl-skip">Přeskočit, začnu od A1</a>` : ''}</div>
     ${S.placed ? `<p class="muted small">Naposledy: úroveň <b>${S.placed.level}</b> (${new Date(S.placed.date).toLocaleDateString('cs-CZ')}).</p>` : ''}
-  </section>`;
+  </section>` + infoHtml('test-urovne');
   const skip = $('#pl-skip'); if (skip) skip.onclick = () => { if (!S.placed) { S.level = 'A1'; S.placed = { level: 'A1', date: Date.now(), skipped: true }; save(); } };
   $('#pl-start').onclick = () => runPlacement();
 }
@@ -2277,7 +2294,7 @@ function pageMaterials() {
   <details class="dl-sec" open><summary><h2>Didaktické testy</h2></summary><p class="muted">Tištěná verze testů z <a href="/testy">online testů</a>. Poslech si pusť na webu.</p>${tab('', TESTS.map(t => dl(`/materialy/testy/${t.id}.pdf`, `${t.level}: ${t.title}`, `${testCount(t)} úloh`)))}</details>
   ${LEVELS.map(l => `<details class="dl-sec"><summary><h2>Pracovní listy ${l}</h2></summary>
     <h3>Gramatika</h3>${tab(l, GRAMMAR.filter(g => g.level === l).map(g => dl(`/materialy/gramatika/${g.id}.pdf`, g.title, 'výklad + cvičení')))}
-    <h3>Slovíčka</h3>${tab(l, VOCAB.filter(v => v.level === l).map(v => dl(`/materialy/slovicka/${v.id}.pdf`, v.title, `${v.words.length} slov + cvičení`)))}</details>`).join('')}`;
+    <h3>Slovíčka</h3>${tab(l, VOCAB.filter(v => v.level === l).map(v => dl(`/materialy/slovicka/${v.id}.pdf`, v.title, `${v.words.length} slov + cvičení`)))}</details>`).join('')}${infoHtml('materialy')}`;
 }
 /* ---------- články: jak se učit němčinu ---------- */
 const ARTICLES = window.LF.articles || [];
@@ -2510,7 +2527,7 @@ function agoCz(iso) {
   return new Date(iso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 }
 const forumText = t => esc(t).replace(/\n/g, '<br>');
-const forumAv = a => a.avatar ? `<img class="fp-av" src="${esc(a.avatar)}" alt="" referrerpolicy="no-referrer">` : `<span class="fp-av">${esc((a.name[0] || '?').toUpperCase())}</span>`;
+const forumAv = a => a.avatar ? `<img class="fp-av" src="${esc(a.avatar)}" alt="Profilový obrázek" referrerpolicy="no-referrer">` : `<span class="fp-av">${esc((a.name[0] || '?').toUpperCase())}</span>`;
 function forumPost(p, reply) {
   const admin = ME && ME.admin;
   return `<article class="fp ${reply ? 'fp-reply' : ''}" data-id="${p.id}">

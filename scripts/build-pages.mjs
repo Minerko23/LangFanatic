@@ -11,6 +11,7 @@
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { execSync } from 'node:child_process';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -33,6 +34,14 @@ ctx.window = ctx;
 vm.createContext(ctx);
 for (const s of scripts) vm.runInContext(fs.readFileSync(path.join(PUB, s), 'utf8'), ctx, { filename: s });
 const { LF, GEO, GEO_TOPICS, LF_SEO, GEO_SIMPLE } = ctx;
+const FAQ = ctx.LF_FAQ || {}, INFO = ctx.LF_INFO || {};
+/* datum poslední změny obsahu: z gitu (poslední commit v public/), jinak dnešek */
+let UPDATED = new Date().toISOString().slice(0, 10);
+try { const d = execSync('git log -1 --format=%cs -- public', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(d)) UPDATED = d; } catch {}
+const updatedCz = (([y, mo, d]) => `${+d}. ${+mo}. ${y}`)(UPDATED.split('-'));
+const updatedP = `<p class="muted small updated">Naposledy aktualizováno ${updatedCz}</p>`;
+const h2ify = (html, title) => { const x = fixLinks(html).replace(/<(\/?)h3>/g, '<$1h2>'); return /^\s*<h2/.test(x) ? x : `<h2>${esc(title)}: jak to funguje</h2>\n` + x; };
+const faqHtml = id => (FAQ[id] || []).length ? `<section class="faq"><h2>Časté otázky</h2>${FAQ[id].map(([q, a]) => `<div class="faq-i"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('')}</section>` : '';
 const SITU = LF.situations;
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 const LEVEL_TITLE = { A1: 'A1 · Začátečník', A2: 'A2 · Mírně pokročilý', B1: 'B1 · Středně pokročilý', B2: 'B2 · Pokročilý' };
@@ -68,6 +77,7 @@ const gHref = t => `/gramatika/${t.id}`, vHref = t => `/slovicka/${t.id}`, sHref
 add([], `<section class="h-hero"><div class="h-hero-text">
   <p class="h-kicker">Němčina online zdarma · od A1 do B2</p>
   <h1>Němčina zdarma online, vysvětlená česky</h1>
+  <p class="h-sub">Tak, jak bych ji chtěl mít <em>já</em>.</p>
   <p class="h-lead">Ahoj, jsem David. Skoro tři roky žiju a pracuju v Německu a když jsem se tam chystal, nikde jsem nenašel gramatiku vysvětlenou normálně, česky a bez zbytečných řečí. Tak jsem si ji začal psát sám. Dneska je tu všechno od A1 po B2 a je to zdarma.</p>
   <p>Gramatika, ${LF.vocab.reduce((n, t) => n + t.words.length, 0)} slovíček a ${SITU.length} situací ze života. Krátký výklad, hned procvičení a výslovnost u všeho.</p>
   <div class="btn-row"><a class="btn primary" href="/test-urovne">Zjistit svoji úroveň</a><a class="btn" href="/gramatika">Rovnou na gramatiku</a></div></div>
@@ -84,8 +94,10 @@ for (const t of LF.grammar) {
   const list = LF.grammar.filter(x => x.level === t.level);
   add(['gramatika', t.id], `${crumbs(['/gramatika', 'Gramatika'], [null, t.level])}
   <div class="lesson"><div><span class="badge ${t.level}">${t.level}</span><h1>${esc(t.title)}</h1><p class="muted">${esc(t.summary)}</p></div>
-  <article class="card explain">${fixLinks(t.html)}</article>
+  <article class="card explain">${h2ify(t.html, t.title)}</article>
+  ${faqHtml(t.id)}
   <section><h2>Procvič si to (${t.exercises.length} úloh)</h2>${noscript}</section>
+  ${updatedP}
   ${prevNext(list, t, gHref)}
   <section><h2>Další gramatika ${t.level}</h2>${linkList(list.filter(x => x !== t), gHref)}</section></div>`,
   [['/gramatika', 'Gramatika'], [gHref(t), t.title]]);
@@ -165,13 +177,13 @@ add(['slovesa'], `<h1>Tabulka německých sloves</h1><p class="muted">Nejdůlež
   <div style="overflow-x:auto"><table class="vtable verb-table"><thead><tr><th>Infinitiv</th><th>Význam</th><th>ich / du / er</th><th>wir / ihr / sie</th><th>Préteritum</th><th>Perfektum</th></tr></thead><tbody>
   ${LF.verbs.map(v => `<tr><td class="${v.irr ? 'irr' : ''}">${esc(v.inf)}</td><td>${esc(v.cz)}</td><td>${v.pres.slice(0, 3).map(esc).join(' / ')}</td><td>${v.pres.slice(3).map(esc).join(' / ')}</td><td>${esc(v.prat)}</td><td>${esc(v.perf)}</td></tr>`).join('')}</tbody></table></div>`, [['/slovesa', 'Tabulka sloves']]);
 add(['cviceni'], `<h1>Procvičování</h1><p class="muted">Rychlé opakování napříč tématy: souhrnné testy podle úrovně, trenažér členů der/die/das, časování sloves, préteritum a perfektum nepravidelných sloves a mix slovíček.</p>
-  <ul class="seo-links"><li><a href="/cviceni/test">Souhrnný test</a></li><li><a href="/cviceni/clen">der / die / das</a></li><li><a href="/cviceni/casovani">Časování v přítomném čase</a></li><li><a href="/cviceni/preterita">Préteritum a perfektum</a></li><li><a href="/cviceni/slovicka">Mix slovíček</a></li><li><a href="/cviceni/chyby">Náhodná gramatika</a></li><li><a href="/slovesa">Tabulka sloves</a></li></ul>`, [['/cviceni', 'Procvičování']]);
+  <ul class="seo-links"><li><a href="/cviceni/test">Souhrnný test</a></li><li><a href="/cviceni/clen">der / die / das</a></li><li><a href="/cviceni/casovani">Časování v přítomném čase</a></li><li><a href="/cviceni/preterita">Préteritum a perfektum</a></li><li><a href="/cviceni/slovicka">Mix slovíček</a></li><li><a href="/cviceni/chyby">Náhodná gramatika</a></li><li><a href="/cviceni/vyslovnost">Výslovnost s mikrofonem</a></li><li><a href="/cviceni/moje-chyby">Moje chyby</a></li><li><a href="/plan">Dnešní plán</a></li><li><a href="/slovesa">Tabulka sloves</a></li></ul><div class="seo-info">${INFO.cviceni || ''}</div>`, [['/cviceni', 'Procvičování']]);
 add(['testy'], `<h1>Didaktické testy z němčiny</h1><p class="muted">Testy jako u maturity: poslech, čtení s porozuměním, doplňování a gramatika, s časomírou a vyhodnocením.</p>
   <ul class="seo-links">${(LF.tests || []).map(t => `<li><a href="/testy/${t.id}">${esc(t.level)}: ${esc(t.title)}</a></li>`).join('')}</ul>`, [['/testy', 'Testy']]);
 for (const t of (LF.tests || [])) add(['testy', t.id], `${crumbs(['/testy', 'Testy'], [null, t.title])}<h1>${esc(t.title)} (${t.level})</h1>
   <p class="muted">${t.parts.length} částí, ${t.minutes} minut: ${t.parts.map(p => esc(p.title || '')).join(', ')}.</p>`, [['/testy', 'Testy'], ['/testy/' + t.id, t.title]]);
-add(['materialy'], `<h1>Materiály ke stažení</h1><p class="muted">Pracovní listy, didaktické testy a učebnice němčiny v PDF zdarma, s klíčem.</p>`, [['/materialy', 'Ke stažení']]);
-add(['test-urovne'], `<h1>Rozřazovací test z němčiny</h1><p class="muted">Zjisti za 5 až 10 minut, jestli jsi na úrovni A1, A2, B1 nebo B2. Test postupuje od nejlehčích otázek a skončí, jakmile narazí na tvoji hranici. Zdarma a bez registrace.</p>`, [['/test-urovne', 'Rozřazovací test']]);
+add(['materialy'], `<h1>Materiály ke stažení</h1><p class="muted">Pracovní listy, didaktické testy a učebnice němčiny v PDF zdarma, s klíčem.</p><div class="seo-info">${INFO.materialy || ''}</div>`, [['/materialy', 'Ke stažení']]);
+add(['test-urovne'], `<h1>Rozřazovací test z němčiny</h1><p class="muted">Zjisti za 5 až 10 minut, jestli jsi na úrovni A1, A2, B1 nebo B2. Test postupuje od nejlehčích otázek a skončí, jakmile narazí na tvoji hranici. Zdarma a bez registrace.</p><div class="seo-info">${INFO['test-urovne'] || ''}</div>`, [['/test-urovne', 'Rozřazovací test']]);
 add(['hry'], `<h1>Hry na učení němčiny</h1><p class="muted">Němčina hrou a zdarma: krátké hry, u kterých se naučíš slovíčka a členy der, die, das skoro mimochodem.</p>
   <ul class="seo-links"><li><a href="/hry/clenova-smrst">Členová smršť: der, die, das na čas</a></li><li><a href="/hry/pexeso">Pexeso se slovíčky</a></li><li><a href="/hry/presmycky">Přesmyčky: poskládej německé slovo</a></li><li><a href="/hry/pravda-lez">Pravda, nebo lež? Rychlý kvíz překladů</a></li></ul>`, [['/hry', 'Hry']]);
 add(['diskuze'], `<h1>Diskuze o němčině</h1><p class="muted">Veřejná diskuze pro všechny, kdo se učí německy: otázky ke gramatice, tipy na učení, opravy vět a hledání parťáka na učení.</p>`, [['/diskuze', 'Diskuze']]);
@@ -179,7 +191,11 @@ add(['o-projektu'], `<h1>Němčinu chceme pochopit, ne se ji jen nazpaměť uči
   <p class="about-lead">LangFanatic vznikl, aby pomohl studentům s němčinou. Chceme studium zjednodušit tak, aby každý pochopil, jak němčina funguje jako celek, a nejen si zapamatoval pár pravidel před písemkou.</p>
   <p>Každé téma vysvětlujeme česky, jednoduše a na příkladech z běžného života. Gramatika, slovíčka, situace i cvičení jsou zdarma a bez registrace.</p>
   <h2>Kdo za tím stojí</h2><p>Jmenuju se David Rauk, je mi 23 let a skoro tři roky pracuju v Německu. LangFanatic jsem založil na začátku roku 2024, kdy jsem se do Německa chystal poprvé.</p>
-  <h2>Doučování</h2><p>První hodina doučování je zdarma, každá další stojí 10 € / 250 Kč.</p>`, [['/o-projektu', 'O projektu']]);
+  <p>Ze začátku pro mě bylo dost náročné se vůbec domluvit. Na úroveň, na které jsem dneska, jsem se dostával postupně, a proto vím, co začátečníky trápí nejvíc.</p>
+  <h2>Proč tomuhle webu můžeš věřit</h2>
+  <p>Němčinu používám každý den v práci i v běžném životě v Německu, takže vím, jak se věci opravdu říkají v práci, na úřadě nebo u doktora. Témata odpovídají úrovním A1 až B2 Společného evropského referenčního rámce, podle kterého jsou postavené maturita i zkoušky Goethe-Zertifikat. Každé téma má výklad česky, tabulky, příklady a cvičení.</p>
+  <p>Obsah průběžně opravuju a doplňuju. Když najdeš chybu, napiš do <a href="/diskuze">diskuze</a> nebo na <a href="https://www.instagram.com/langfanatic/">Instagram @langfanatic</a>.</p>
+  <h2>Doučování</h2><p>První hodina doučování je zdarma, každá další stojí 10 € / 250 Kč.</p>${updatedP}`, [['/o-projektu', 'O projektu']]);
 add(['kalendar'], `<h1>Doučování němčiny 1 na 1</h1><p class="muted">Chceš to probrat osobně? Vyber si volný termín v kalendáři. Doučování od A1 do B2: příprava na písemky, maturitu i konverzaci. První hodina zdarma, další 10 € / 250 Kč.</p>`, [['/kalendar', 'Doučování']]);
 
 // články: jak a kde se učit němčinu
@@ -205,6 +221,7 @@ for (const p of pages) {
   if (!p.parts.length) ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'LangFanatic', alternateName: 'Lang Fanatic', url: LF_SEO.SITE + '/', inLanguage: 'cs', description: 'Němčina online zdarma pro Čechy od A1 do B2: gramatika, slovíčka, dialogy, cvičení a doučování.' });
   if (!p.parts.length) ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: 'LangFanatic', url: LF_SEO.SITE + '/', logo: LF_SEO.SITE + '/brand/logo-square.png', sameAs: ['https://www.instagram.com/langfanatic/'] });
   if (p.bc.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['/', 'LangFanatic'], ...p.bc].map(([u, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: LF_SEO.SITE + u })) });
+  if (p.parts[0] === 'gramatika' && (FAQ[p.parts[1]] || []).length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ[p.parts[1]].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   if (m.level) ld.push({ '@context': 'https://schema.org', '@type': 'LearningResource', name: m.h1, description: m.description, url: m.url, inLanguage: 'cs', educationalLevel: m.level, learningResourceType: m.kind, isAccessibleForFree: true, teaches: 'Němčina (' + m.level + ')', provider: { '@type': 'Organization', name: 'LangFanatic', url: LF_SEO.SITE + '/' } });
   const head = `<!--seo-->
   <title>${esc(m.title)}</title>
@@ -217,6 +234,7 @@ for (const p of pages) {
   <meta property="og:url" content="${m.url}">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:image" content="${LF_SEO.SITE}/brand/logo-square.png">
+  <meta name="lf-updated" content="${UPDATED}">
 ${ld.map(x => `  <script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
   `;
   let html = template.slice(0, headStart) + head + template.slice(headEnd);
@@ -231,7 +249,7 @@ ${ld.map(x => `  <script type="application/ld+json">${JSON.stringify(x).replace(
 const prio = u => u === LF_SEO.SITE + '/' ? '1.0' : u.split('/').length <= 4 ? '0.8' : '0.6';
 fs.writeFileSync(path.join(PUB, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${u}</loc><priority>${prio(u)}</priority></url>`).join('\n')}
+${urls.map(u => `  <url><loc>${u}</loc><lastmod>${UPDATED}</lastmod><priority>${prio(u)}</priority></url>`).join('\n')}
 </urlset>
 `);
 console.log(`Hotovo: ${pages.length} stránek a sitemap.xml`);

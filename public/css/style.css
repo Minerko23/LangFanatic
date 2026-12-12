@@ -1193,3 +1193,15 @@ h3{font-weight:700;letter-spacing:-.01em}
 .pron-res{margin-top:14px}
 @media (max-width:560px){.pron-btns .btn{flex:1 1 100%;justify-content:center}}
 .pron-btns .btn{display:inline-flex;flex-direction:row;align-items:center;gap:8px}
+.h-hero h1{margin-bottom:10px}
+.h-sub{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.2;margin:0 0 18px;color:var(--ink)}
+.h-sub em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 92%,transparent 92%);padding:0 .06em}
+/* Časté otázky a popisy */
+.explain h2{font-size:1.15rem;margin:22px 0 8px}.explain h2:first-child{margin-top:0}
+.faq{margin-top:4px}.faq h2{margin-bottom:10px}
+.faq-i{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin-bottom:8px}
+.faq-i h3{font-size:1rem;margin:0 0 6px}.faq-i p{margin:0;color:var(--muted);line-height:1.55}
+.seo-info{max-width:760px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);line-height:1.6}
+.seo-info h2{font-size:1.1rem;color:var(--ink);margin:18px 0 6px}.seo-info h2:first-child{margin-top:0}
+.updated{margin-top:6px}
+.about-trust{margin-top:28px}.about-trust h2{margin-bottom:12px}.about-trust .card h3{display:flex;align-items:center;gap:8px;font-size:1rem}.about-trust .card h3 svg{width:20px;height:20px;color:var(--brand)}

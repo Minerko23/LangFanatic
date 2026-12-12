@@ -4,11 +4,25 @@
 window.LF_SEO = (() => {
   const SITE = 'https://langfanatic.eu';
   const BRAND = 'LangFanatic';
-  const cut = (s, n = 158) => { s = String(s).replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; s = s.slice(0, n - 1); return s.slice(0, s.lastIndexOf(' ')).replace(/[,;:–-]+$/, '') + '…'; };
+  const cut = (s, n = 158) => {
+    s = String(s).replace(/\s+/g, ' ').trim(); if (s.length <= n) return s;
+    const sent = s.match(/[^.!?]+[.!?]+(\s|$)/g) || [s]; let out = '';
+    for (const x of sent) { if ((out + x).trim().length > n) break; out += x; }
+    if (out.trim().length >= 70) return out.trim();
+    let w = s.slice(0, n); w = w.slice(0, w.lastIndexOf(' ')).replace(/[,;:–(-]+$/, '').trim();
+    return w + '.';
+  };
   const lower1 = s => s.charAt(0).toLowerCase() + s.slice(1);
   const strip = html => String(html).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, '').replace(/\s+/g, ' ').trim();
   const LEVEL_NAME = { A1: 'pro začátečníky', A2: 'pro mírně pokročilé', B1: 'pro středně pokročilé', B2: 'pro pokročilé' };
 
+  const cnt = (n, a, b, c) => n === 1 ? a : n < 5 ? b : c;
+  const gramDesc = t => {
+    const what = t.summary.replace(/\s+/g, ' ').trim().replace(/[.…]+$/, '');
+    const end = `S tabulkami, příklady a ${t.exercises.length} ${cnt(t.exercises.length, 'cvičením', 'cvičeními', 'cvičeními')} zdarma.`;
+    const full = `${t.title} v němčině vysvětleno česky: ${what}. ${end}`;
+    return full.length <= 158 ? full : `${t.title} v němčině vysvětleno česky, úroveň ${t.level}. ${end}`;
+  };
   function meta(parts) {
     const LF = window.LF, GEO = window.GEO, TOPICS = window.GEO_TOPICS || [];
     const [page, a, b] = parts || [];
@@ -17,19 +31,19 @@ window.LF_SEO = (() => {
     const words = LF.vocab.reduce((n, t) => n + t.words.length, 0);
 
     if (!page) return r('Němčina zdarma online od A1 do B2, vysvětlená česky | LangFanatic',
-      `Němčina zdarma a online, od začátečníků po B2. Gramatika vysvětlená česky, přes ${Math.floor(words / 100) * 100} slovíček s výslovností, dialogy ze života, zeměpis, cvičení a doučování 1 na 1.`);
+      `Němčina zdarma a online od A1 do B2. Gramatika vysvětlená česky, přes ${Math.floor(words / 1000) * 1000} slovíček s výslovností, cvičení a testy. Začni se učit hned.`);
 
     if (page === 'gramatika' && !a) return r(`Německá gramatika A1–B2 česky – ${LF.grammar.length} témat s cvičeními | ${BRAND}`,
-      `Německá gramatika vysvětlená česky: členy, pády, časování, perfektum, préteritum, vedlejší věty, pasivum, konjunktiv. ${LF.grammar.length} témat s tabulkami, příklady a cvičeními zdarma.`);
+      `Německá gramatika česky a srozumitelně: ${LF.grammar.length} témat od A1 do B2 s tabulkami, příklady a cvičeními. Pády, slovesa, perfektum i konjunktiv.`);
     if (page === 'gramatika') {
       const t = LF.grammar.find(x => x.id === a); if (!t) return null;
       return r(`${t.title} – německá gramatika ${t.level} | ${BRAND}`,
-        `${t.summary} ${cut(strip(t.html), 90)} Výklad česky s tabulkami a ${t.exercises.length} cvičeními zdarma.`,
+        gramDesc(t),
         { h1: t.title, level: t.level, kind: 'Gramatika' });
     }
 
     if (page === 'slovicka' && !a) return r(`Německá slovíčka podle témat A1–B2 – ${words} slov s výslovností | ${BRAND}`,
-      `Německá slovíčka podle témat: jídlo, rodina, bydlení, práce, cestování, zdraví a další. ${words} slov se členy, množným číslem, příklady a výslovností. Kartičky a kvízy zdarma.`);
+      `Přes ${Math.floor(words / 1000) * 1000} německých slovíček podle témat A1–B2, se členem, množným číslem, příklady a výslovností. Uč se slovíčka online zdarma.`);
     if (page === 'slovicka' && !b) {
       const t = LF.vocab.find(x => x.id === a); if (!t) return null;
       const ex = t.words.slice(0, 5).map(w => `${w.de} (${w.cz})`).join(', ');
@@ -63,7 +77,7 @@ window.LF_SEO = (() => {
     if (page === 'slovesa') return r(`Tabulka německých sloves: préteritum a perfektum | ${BRAND}`,
       `Přehled ${LF.verbs.length} nejdůležitějších německých sloves: přítomný čas, préteritum a perfektum. Nepravidelná slovesa zvýrazněná, s výslovností a českým významem.`);
     if (page === 'cviceni' && !a) return r(`Cvičení z němčiny online zdarma – testy, der/die/das, slovesa | ${BRAND}`,
-      `Procvičování němčiny online zdarma: souhrnné testy A1–B2, trenažér členů der/die/das, časování sloves, préteritum a perfektum nepravidelných sloves a mix slovíček.`);
+      `Procvič si němčinu zdarma: der/die/das, časování sloves, perfektum, préteritum, výslovnost a testy A1–B2. Vyhodnocení hned a vysvětlené česky.`);
     if (page === 'testy' && !a) return r(`Didaktické testy z němčiny online – jako u maturity, A1–B2 | ${BRAND}`,
       `Didaktické testy z němčiny zdarma: poslech, čtení s porozuměním, doplňování a gramatika. ${(LF.tests || []).length} testů od A1 do B2 s časomírou, vyhodnocením a vysvětlením.`);
     if (page === 'testy') {
@@ -73,9 +87,9 @@ window.LF_SEO = (() => {
         { h1: t.title, level: t.level, kind: 'Test' });
     }
     if (page === 'materialy') return r(`Pracovní listy a učebnice němčiny ke stažení zdarma (PDF) | ${BRAND}`,
-      `Pracovní listy z němčiny v PDF ke stažení zdarma: ke každému tématu gramatiky a slovíček cvičení s klíčem, didaktické testy a učebnice A1, A2, B1 a B2.`);
+      `Pracovní listy z němčiny v PDF zdarma: cvičení s klíčem ke každému tématu, didaktické testy a učebnice A1–B2. Do hodin i na doma.`);
     if (page === 'test-urovne') return r(`Rozřazovací test z němčiny zdarma – zjisti svou úroveň A1–B2 | ${BRAND}`,
-      `Online rozřazovací test z němčiny zdarma: za 5 až 10 minut zjistíš, jestli jsi na úrovni A1, A2, B1 nebo B2, a hned se můžeš začít učit na své úrovni.`);
+      `Zjisti za 5–10 minut, jestli máš z němčiny A1, A2, B1 nebo B2. Rozřazovací test zdarma s okamžitým výsledkem a tipem, kde začít.`);
     if (page === 'hry' && !a) return r(`Hry na učení němčiny zdarma – pexeso, der/die/das, přesmyčky | ${BRAND}`,
       `Němčina hrou: pexeso se slovíčky, členová smršť der/die/das na čas, přesmyčky a kvíz pravda/lež. Zdarma, od A1 do B2.`);
     if (page === 'nemcina' && !a) return r(`Jak se učit němčinu – aplikace, weby zdarma, maturita i práce | ${BRAND}`,
@@ -87,7 +101,7 @@ window.LF_SEO = (() => {
     if (page === 'diskuze') return r(`Diskuze o němčině – otázky, tipy a parťáci na učení | ${BRAND}`,
       `Veřejná diskuze pro všechny, kdo se učí německy. Zeptej se na gramatiku, nech si opravit větu, poraď ostatním nebo si najdi parťáka na učení.`);
     if (page === 'o-projektu') return r(`O projektu – proč vznikl LangFanatic | ${BRAND}`,
-      `LangFanatic vznikl, aby studentům pomohl němčině skutečně rozumět. Gramatika vysvětlená česky, souvislosti místo biflování a cvičení zdarma.`);
+      `Kdo stojí za LangFanatic: David Rauk, Čech, který žije a pracuje v Německu. Proč web vznikl, jak se tvoří obsah a jak ho můžeš podpořit.`);
     if (page === 'kalendar' && !a) return r(`Doučování němčiny online 1 na 1 – rezervace termínu | ${BRAND}`,
       `Doučování němčiny 1 na 1 od A1 do B2: příprava na písemky, maturitu i konverzaci. Vyber si volný termín v kalendáři.`);
     return null;
