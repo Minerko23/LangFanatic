@@ -118,9 +118,17 @@ function pagePlan() {
 const normWords = s => s.toLowerCase().replace(/ß/g, 'ss').replace(/[.,!?;:„“"()…–-]/g, ' ').split(/\s+/).filter(Boolean);
 const deUml = w => w.replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u');
 function pronScore(target, heard) {
-  const tw = normWords(target), hw = normWords(heard), pool = hw.map(deUml);
-  const marks = tw.map(w => { const k = pool.indexOf(deUml(w)); if (k >= 0) { pool[k] = null; return true; } return false; });
-  return { tw: target.replace(/[„“"]/g, '').split(/\s+/).filter(Boolean), marks, pct: tw.length ? Math.round(marks.filter(Boolean).length / tw.length * 100) : 0 };
+  /* každé zobrazené slovo se hodnotí samo; pomlčky a jiné znaky bez písmen se neznačí */
+  const pool = normWords(heard).map(deUml);
+  const tw = target.replace(/[„“"]/g, '').split(/\s+/).filter(Boolean);
+  let total = 0, hit = 0;
+  const marks = tw.map(tok => {
+    const parts = normWords(tok); if (!parts.length) return null;
+    const ok = parts.every(w => { const k = pool.indexOf(deUml(w)); if (k >= 0) { pool[k] = null; return true; } return false; });
+    total += parts.length; if (ok) hit += parts.length;
+    return ok;
+  });
+  return { tw, marks, pct: total ? Math.round(hit / total * 100) : 0 };
 }
 function pagePronounce() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -148,7 +156,7 @@ function pagePronounce() {
     const ok = best.pct >= 80; tries++; done++; if (ok) okCount++;
     if (tries === 1) record(ok);
     $('#pr-cnt').textContent = `${okCount} / ${done} správně`;
-    $('#pr-de').innerHTML = best.tw.map((w, i) => `<span class="${best.marks[i] ? 'pw-ok' : 'pw-bad'}">${esc(w)}</span>`).join(' ');
+    $('#pr-de').innerHTML = best.tw.map((w, i) => `<span class="${best.marks[i] == null ? '' : best.marks[i] ? 'pw-ok' : 'pw-bad'}">${esc(w)}</span>`).join(' ');
     $('#pr-res').innerHTML = `<div class="feedback ${ok ? 'ok' : best.pct >= 50 ? '' : 'bad'}">${ok ? icon('check') + ' <b>Výborně!</b>' : best.pct >= 50 ? '<b>Skoro.</b> Červená slova zkus vyslovit pečlivěji.' : icon('x') + ' <b>Tohle jsem nepochopil.</b> Poslechni si to a zkus to znovu.'} <span class="muted">(${best.pct} %)</span><span class="why">Slyšel jsem: „${esc(heard || '…')}“</span></div>`;
   };
   $('#pr-play').onclick = () => speak(cur.de);
