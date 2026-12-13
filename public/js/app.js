@@ -1355,6 +1355,20 @@ function pushProgress(now) {
   if (now) return go();
   syncTimer = setTimeout(go, 1500);
 }
+/* „Jsem tu“: přihlášený uživatel jednou za minutu (a při přechodu na jinou stránku) dá vědět, kde na webu je.
+   Ukládá se jen poslední čas a sekce, kterou vidí lektor v adminu (Právě teď). Při skryté záložce se nic neposílá. */
+let pingAt = 0, pingTimer = null;
+function ping() {
+  if (!ME || !authOnline || document.hidden) return;
+  clearTimeout(pingTimer);
+  pingTimer = setTimeout(() => {
+    if (!ME || document.hidden) return;
+    pingAt = Date.now();
+    jfetch('/api/me/ping', { method: 'POST', body: JSON.stringify({ page: location.pathname }) }).catch(() => {});
+  }, Math.max(1500, pingAt + 20000 - Date.now()));
+}
+setInterval(ping, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) ping(); });
 function renderAccountBtn() {
   const b = $('.account-btn'); if (!b) return;
   if (ME) b.innerHTML = `${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="Profilový obrázek" referrerpolicy="no-referrer">` : `<span class="av">${esc(ME.name[0] || '?').toUpperCase()}</span>`}<span class="ab-t"><b>${esc(ME.name.split(' ')[0])}</b><small>${S.level} · ${S.xp} XP</small></span>`;
@@ -1371,13 +1385,13 @@ async function initAuth() {
       if (nx && nx.startsWith('/') && !nx.startsWith('/ucet') && /^\/ucet\/?$/.test(location.pathname)) history.replaceState(null, '', nx);
     }
   } catch { authOnline = false; }
-  authReady = true; renderAccountBtn(); renderNavMenus();
+  authReady = true; renderAccountBtn(); renderNavMenus(); ping();
   if (/^\/(ucet|kalendar|materialy|testy\/)/.test(location.pathname) || (ME && /^\/(hry|test-urovne|diskuze)\/?$/.test(location.pathname))) route();
 }
 async function afterLogin(isNew) {
   const me = await jfetch('/api/auth/me');
   ME = me.user; S = mergeProgress(S, me.progress); save(); await pushProgress(true);
-  renderAccountBtn(); renderLevelSwitch();
+  renderAccountBtn(); renderLevelSwitch(); ping();
   let nx = null; try { nx = sessionStorage.getItem('lf_next'); sessionStorage.removeItem('lf_next'); } catch {}
   go(nx && nx.startsWith('/') && !nx.startsWith('/ucet') ? nx : isNew && !S.placed ? '/test-urovne?vitej=1' : '/ucet');
 }
@@ -1431,12 +1445,31 @@ async function loadAdminStats(box, headers = {}) {
     const d = await api('/api/admin/stats', { headers });
     const max = Math.max(1, ...d.days.map(x => x.n));
     const days = [...Array(14)].map((_, k) => { const dt = addDays(new Date(), k - 13), key = ymd(dt); return { key, dt, n: (d.days.find(x => x.d === key) || {}).n || 0 }; });
-    box.innerHTML = `<div class="st-grid">${[['users', d.total, 'registrovaných celkem', 'Všechny účty, které kdy na webu vznikly (e-mailem i přes Google).'], ['star', d.day, 'za posledních 24 h', 'Nové registrace za posledních 24 hodin, tedy od této chvíle včera. Hvězdička = čerstvé přírůstky.'], ['calendar', d.week, 'za 7 dní', 'Nové registrace za posledních 7 dní (včetně dneška).'], ['chart', d.month, 'za 30 dní', 'Nové registrace za posledních 30 dní (včetně dneška).']].map(([i, n, t, tip]) => `<div class="pstat" tabindex="0" data-tip="${tip}" aria-label="${n} ${t}. ${tip}">${icon(i)}<div><b>${n}</b><div class="muted">${t}</div></div></div>`).join('')}</div>
+    box.innerHTML = `<div class="adm-online"></div><div class="st-grid">${[['users', d.total, 'registrovaných celkem', 'Všechny účty, které kdy na webu vznikly (e-mailem i přes Google).'], ['star', d.day, 'za posledních 24 h', 'Nové registrace za posledních 24 hodin, tedy od této chvíle včera. Hvězdička = čerstvé přírůstky.'], ['calendar', d.week, 'za 7 dní', 'Nové registrace za posledních 7 dní (včetně dneška).'], ['chart', d.month, 'za 30 dní', 'Nové registrace za posledních 30 dní (včetně dneška).']].map(([i, n, t, tip]) => `<div class="pstat" tabindex="0" data-tip="${tip}" aria-label="${n} ${t}. ${tip}">${icon(i)}<div><b>${n}</b><div class="muted">${t}</div></div></div>`).join('')}</div>
       <h3 class="st-h" data-tip="Každý sloupec je jeden den. Výška ukazuje, kolik lidí se ten den zaregistrovalo. Po najetí na sloupec uvidíš přesné číslo." tabindex="0">Registrace po dnech (posledních 14 dní)</h3><div class="st-bars" aria-label="Registrace za posledních 14 dní">${days.map(x => `<div class="st-bar" title="${x.dt.getDate()}. ${x.dt.getMonth() + 1}.: ${x.n}"><span style="height:${Math.max(x.n ? 8 : 2, x.n / max * 100)}%"></span><small>${x.dt.getDate()}.</small></div>`).join('')}</div>
       <p class="muted small"><span data-tip="Kolik účtů se přihlašuje přes Google, ne e-mailem a heslem." tabindex="0">Přes Google: ${d.google}</span> · <span data-tip="Účty, které už získaly aspoň nějaké XP, tedy si něco opravdu procvičily." tabindex="0">s nějakým XP (opravdu se učí): ${d.active}</span></p>
       ${d.last.length ? `<h3>Poslední registrace</h3><ul class="st-last">${d.last.map(u => `<li><b>${esc(u.name)}</b><span class="muted">${esc(new Date(u.created_at.replace(' ', 'T') + 'Z').toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }))}${u.google ? ' · Google' : ''}</span></li>`).join('')}</ul>` : ''}<div class="adm-visits"></div>`;
     loadVisitMap(box.querySelector('.adm-visits'), headers);
+    loadOnline(box.querySelector('.adm-online'), headers);
   } catch (e) { box.innerHTML = `<p class="muted">Statistiky se nepodařilo načíst. ${esc(e.message || '')}</p>`; }
+}
+/* Admin: kdo je právě na webu a kdo se zrovna učí. Obnovuje se samo každých 30 s, dokud je panel vidět. */
+const SECTION_CZ = { '': 'Hlavní stránka', gramatika: 'Gramatika', slovicka: 'Slovíčka', cviceni: 'Cvičení', testy: 'Testy', materialy: 'Materiály', nemcina: 'Články', hledat: 'Hledání', hry: 'Hry', 'test-urovne': 'Test úrovně', situace: 'Situace', kalendar: 'Kalendář', ucet: 'Účet', slovesa: 'Slovesa', pokrok: 'Pokrok', plan: 'Plán', 'o-projektu': 'O projektu', diskuze: 'Diskuze', zemepis: 'Zeměpis', nemecko: 'Život v Německu' };
+const sectionCz = p => { const [a = '', b] = String(p || '').split('/'); return (SECTION_CZ[a] || a) + (b ? ' · ' + b.replace(/-/g, ' ') : ''); };
+const sqlAgo = t => t ? agoCz(t.replace(' ', 'T') + 'Z') : '';
+async function loadOnline(box, headers = {}) {
+  if (!box) return;
+  clearTimeout(loadOnline.t);
+  try {
+    const d = await api('/api/admin/online', { headers });
+    const learning = d.users.filter(u => u.learning), online = d.users.filter(u => u.seen && (Date.now() - new Date(u.seen.replace(' ', 'T') + 'Z')) / 6e4 <= d.onlineMin);
+    box.innerHTML = `<h3 class="st-h" tabindex="0" data-tip="Přihlášení lidé, kteří mají web otevřený a byli aktivní za poslední ${d.onlineMin} minuty. „Učí se“ = za posledních ${d.learnMin} minut získali XP (řeší cvičení, testy nebo hry). Obnovuje se samo každých 30 sekund.">${icon('users')} Právě teď</h3>
+      <div class="st-grid on-grid">${[['users', online.length, 'online teď', 'Přihlášení a s otevřeným webem (aktivní za poslední ' + d.onlineMin + ' min).'], ['star', learning.length, 'se zrovna učí', 'Za posledních ' + d.learnMin + ' minut získali XP.'], ['calendar', d.day, 'aktivních za 24 h', 'Přihlášení lidé, kteří byli na webu za posledních 24 hodin.']].map(([i, n, t, tip]) => `<div class="pstat" tabindex="0" data-tip="${tip}">${icon(i)}<div><b>${n}</b><div class="muted">${t}</div></div></div>`).join('')}</div>
+      ${d.users.length ? `<ul class="on-list">${d.users.map(u => `<li>${forumAv(u)}<span class="on-who"><b>${esc(u.name)}</b><span class="muted small">${esc(u.page != null ? sectionCz(u.page) : '')}${u.seen ? ' · ' + esc(sqlAgo(u.seen)) : ''}</span></span>${u.learning ? `<span class="on-tag learn" title="Naposledy získal(a) XP ${esc(sqlAgo(u.learn))}">Učí se</span>` : '<span class="on-tag">Online</span>'}<span class="muted small">${u.xp} XP</span></li>`).join('')}</ul>`
+        : '<p class="muted">Zrovna tu nikdo přihlášený není.</p>'}
+      <p class="muted small">Vidí se jen přihlášení. Nepřihlášené návštěvníky najdeš anonymně v mapě níže.</p>`;
+  } catch (e) { box.innerHTML = `<p class="muted">Přehled „Právě teď“ se nepodařilo načíst. ${esc(e.message || '')}</p>`; }
+  loadOnline.t = setTimeout(() => { if (box.isConnected) { if (document.hidden) loadOnline.t = setTimeout(() => box.isConnected && loadOnline(box, headers), 30000); else loadOnline(box, headers); } }, 30000);
 }
 async function loadAdminBookings() {
   const box = $('#admbook'); if (!box) return;
@@ -2592,6 +2625,7 @@ function route() {
     default: notFound();
   }
   updateMeta(parts);
+  ping();
   window.scrollTo(0, 0);
   if (app.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) app.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
 }

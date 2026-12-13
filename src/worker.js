@@ -6,6 +6,7 @@
  *           POST   /api/admin/slots  {starts:["2026-12-10T16:00", …], duration:60}
  *           DELETE /api/admin/slots/:id           smaže termín
  *           POST   /api/admin/slots/:id/release   zruší rezervaci (termín je zase volný)
+ *           GET    /api/admin/online              kdo je právě na webu a kdo se zrovna učí
  *           POST   /api/admin/test-email          pošle ukázkové e-maily o rezervaci na ADMIN_EMAILS
  * Účty a přihlášení: viz src/auth.js · Diskuze: viz src/forum.js
  * Časy se ukládají jako místní čas (Praha) ve tvaru YYYY-MM-DDTHH:MM.
@@ -32,6 +33,9 @@ async function migrate(env) {
   await env.DB.batch([...SCHEMA, ...AUTH_SCHEMA, ...FORUM_SCHEMA].map(s => env.DB.prepare(s)));
   const cols = (await env.DB.prepare('PRAGMA table_info(slots)').all()).results.map(c => c.name);
   if (!cols.includes('user_id')) await env.DB.prepare('ALTER TABLE slots ADD COLUMN user_id INTEGER').run();
+  /* Kdo je právě online a kdo se učí: jen poslední čas a sekce webu (každá aktualizace přepíše předchozí, žádná historie). */
+  const ucols = (await env.DB.prepare('PRAGMA table_info(users)').all()).results.map(c => c.name);
+  for (const c of ['last_seen', 'last_page', 'last_learn']) if (!ucols.includes(c)) await env.DB.prepare(`ALTER TABLE users ADD COLUMN ${c} TEXT`).run();
 }
 const ensureSchema = env => ready ??= migrate(env).catch(e => { ready = null; throw e; });
 
@@ -120,6 +124,7 @@ const START_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const PICK_FROM = 13, PICK_TO = 18;
 const PICK_DAYS = [1, 2]; // 0 = neděle … 1 = pondělí, 2 = úterý; jen v tyto dny si lze vybrat libovolný čas
+const ONLINE_MIN = 3, LEARN_MIN = 5; // „online“ = aktivní za poslední 3 min, „učí se“ = získal XP za posledních 5 min
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'nevím'];
 
 /* aktuální čas v Praze jako YYYY-MM-DDTHH:MM */
@@ -260,6 +265,17 @@ async function handleApi(req, env, url, ctx) {
       const { results: days } = await env.DB.prepare(`SELECT date(created_at, '+1 hour') AS d, COUNT(*) AS n FROM users WHERE created_at >= datetime('now', '-14 days') GROUP BY d ORDER BY d`).all();
       const { results: last } = await env.DB.prepare(`SELECT name, created_at, google_sub IS NOT NULL AS google FROM users ORDER BY id DESC LIMIT 8`).all();
       return json({ total: tot.n, day: d1.n, week: d7.n, month: d30.n, google: g.n, active: act.n, days, last });
+    }
+    // Kdo je právě na webu (aktivní za posledních pár minut) a kdo zrovna získává XP (jen pro lektora)
+    if (path === '/api/admin/online' && m === 'GET') {
+      const { results } = await env.DB.prepare(
+        `SELECT name, avatar, xp, last_page AS page, last_seen AS seen, last_learn AS learn,
+           last_learn >= datetime('now', '-${LEARN_MIN} minutes') AS learning
+         FROM users WHERE last_seen >= datetime('now', '-${ONLINE_MIN} minutes') OR last_learn >= datetime('now', '-${LEARN_MIN} minutes')
+         ORDER BY learning DESC, last_seen DESC LIMIT 100`).all();
+      const today = await env.DB.prepare(`SELECT COUNT(*) AS n FROM users WHERE last_seen >= datetime('now', '-1 day')`).first();
+      return json({ onlineMin: ONLINE_MIN, learnMin: LEARN_MIN, now: new Date().toISOString(), day: today.n,
+        users: results.map(u => ({ ...u, learning: !!u.learning })) });
     }
     if (path === '/api/admin/slots' && m === 'GET') {
       const r = range(url); if (!r) return err('Chybí rozsah from/to.');

@@ -1273,3 +1273,16 @@ h3{font-weight:700;letter-spacing:-.01em}
 .de-score{font-size:3rem;font-weight:800;color:var(--brand);line-height:1}
 .de-hint{margin-top:14px}
 @media (max-width:640px){.curious .sx-grid{grid-template-columns:1fr}.curious .sx{border-bottom:1px solid var(--line)!important}.curious .sx:last-child{border-bottom:0!important}}
+/* admin: Právě teď (kdo je online a kdo se učí) */
+.adm-online{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.on-grid{margin-bottom:10px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.on-grid .pstat{min-width:0;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px}.on-grid .pstat .muted{font-size:.85rem;line-height:1.25}
+.on-list{list-style:none;padding:0;margin:0}
+.on-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.on-list .fp-av{width:32px;height:32px;flex:none}
+.on-who{display:flex;flex-direction:column;min-width:0;flex:1}.on-who .small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.on-tag{font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.on-tag.learn{background:var(--brand);border-color:var(--brand);color:#fff}
+.on-tag.learn::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:middle;animation:onpulse 1.4s ease-in-out infinite}
+@keyframes onpulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.on-tag.learn::before{animation:none}}
