@@ -5,12 +5,12 @@
   const LF = (window.LF = window.LF || {});
   const OP = LF.operator = {
     name: 'David Rauk',
-    address: '[DOPLNIT: adresa pro doručování]',
+    address: '', // adresa pro doručování, pokud ji chceš uvést; jinak nech prázdné
     id: '', // IČO nebo německé Steuernummer/USt-IdNr., pokud je; jinak nech prázdné
     email: 'langfanatic@outlook.com'
   };
   const mail = OP.email.includes('@') ? `<a href="mailto:${OP.email}">${OP.email}</a>` : OP.email;
-  const opBox = `<div class="card legal-op"><p><b>Provozovatel:</b> ${OP.name}<br><b>Adresa:</b> ${OP.address}${OP.id ? `<br><b>IČO / daňové číslo:</b> ${OP.id}` : ''}<br><b>E-mail:</b> ${mail}</p></div>`;
+  const opBox = `<div class="card legal-op"><p><b>Provozovatel:</b> ${OP.name}${OP.address ? `<br><b>Adresa:</b> ${OP.address}` : ''}${OP.id ? `<br><b>IČO / daňové číslo:</b> ${OP.id}` : ''}<br><b>E-mail:</b> ${mail}</p></div>`;
   const UPDATED = '13. 12. 2026';
 
   LF.legal = {
