@@ -143,7 +143,8 @@ function pagePronounce() {
   <div class="pron card"><div class="pron-top"><span class="muted small" id="pr-src"></span><span class="muted small" id="pr-cnt"></span></div>
     <div class="pron-cz" id="pr-cz"></div><div class="pron-de" id="pr-de" lang="de"></div>
     <div class="pron-btns"><button class="btn" id="pr-play">${icon('volume')} Poslechnout</button><button class="btn primary pron-mic" id="pr-mic" ${SR ? '' : 'disabled'}>${icon('mic')} <span>Říct</span></button><button class="btn" id="pr-next">Další věta ${icon('right')}</button></div>
-    <div class="pron-res" id="pr-res" aria-live="polite"></div></div>`;
+    <div class="pron-res" id="pr-res" aria-live="polite"></div></div>
+  ${SR ? `<p class="muted small">Řeč rozpoznává tvůj prohlížeč. Chrome a Edge k tomu posílají nahrávku na servery Googlu nebo Microsoftu, Safari na servery Applu. LangFanatic nahrávku nedostává ani neukládá. Víc v <a href="/ochrana-soukromi">zásadách ochrany osobních údajů</a>.</p>` : ''}`;
   if (!pool.length) { $('#pr-de').textContent = 'Tady zatím nejsou žádné věty.'; return; }
   let cur, rec, tries = 0, okCount = 0, done = 0;
   const next = () => {
@@ -1226,7 +1227,7 @@ function bookForm(slot) {
       <label class="hp" aria-hidden="true">Web<input name="website" tabindex="-1" autocomplete="off"></label>
     </div>
     ${ME ? '' : `<p class="muted small">${icon('users')} Tip: <a href="/ucet">přihlas se</a> a rezervace uvidíš ve svém účtu.</p>`}
-    <p class="muted small">Odesláním souhlasíš, že jméno a e-mail použijeme jen k domluvě doučování.</p>
+    <p class="muted small">Jméno a e-mail použijeme jen k domluvě a potvrzení doučování. Rezervací přijímáš <a href="/podminky#doucovani">podmínky doučování</a>, víc o údajích najdeš v <a href="/ochrana-soukromi">zásadách ochrany osobních údajů</a>.</p>
     <div class="btn-row"><button class="btn primary" type="submit">${icon('check')} Zarezervovat termín</button><button class="btn" type="button" id="cancel">Zrušit</button></div>
     <div class="form-msg"></div></form>`;
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1421,7 +1422,8 @@ function pageAccount() {
         ${mode === 'reg' ? '<label>Jméno<input name="name" autocomplete="name" maxlength="60" required></label>' : ''}
         <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
         <label>Heslo<input name="password" type="password" autocomplete="${mode === 'reg' ? 'new-password' : 'current-password'}" minlength="8" required>${mode === 'reg' ? '<small class="muted">Aspoň 8 znaků.</small>' : ''}</label>
-        ${mode === 'reg' ? '<p class="muted small">Registrací souhlasíš, že e-mail použijeme jen pro tvůj účet a doučování. Tvůj dosavadní pokrok z tohoto prohlížeče se k účtu přidá.</p>' : ''}
+        ${mode === 'reg' ? '<p class="muted small">Tvůj dosavadní pokrok z tohoto prohlížeče se k účtu přidá. Křestní jméno s iniciálou příjmení se zobrazí v žebříčku a jméno u tvých příspěvků v diskuzi.</p>' : ''}
+        <p class="muted small">Vytvořením účtu (i přes Google) přijímáš <a href="/podminky">podmínky užívání</a>. Jak zacházíme s údaji, najdeš v <a href="/ochrana-soukromi">zásadách ochrany osobních údajů</a>. Účet si můžeš kdykoli smazat.</p>
         <button class="btn primary" type="submit" ${authOnline ? '' : 'disabled'}>${mode === 'reg' ? icon('check') + ' Vytvořit účet' : icon('right') + ' Přihlásit se'}</button>
         <div class="form-msg"></div>
       </form>
@@ -1511,8 +1513,17 @@ async function pageProfile(welcome) {
   <div class="profile-cols">
     <section><h2 class="h-ic">${icon('calendar')} Moje doučování</h2><div id="mybook" class="card"><p class="muted">Načítám…</p></div></section>
     <section><h2 class="h-ic">${icon('trophy')} Žebříček</h2><div id="board" class="card"><p class="muted">Načítám…</p></div></section>
-  </div>`;
+  </div>
+  <section class="card my-data"><h2 class="h-ic">${icon('key')} Moje údaje</h2>
+    <p class="muted">Co o tobě ukládáme a proč, najdeš v <a href="/ochrana-soukromi">zásadách ochrany osobních údajů</a>. Údaje si můžeš kdykoli stáhnout nebo účet smazat.</p>
+    <div class="btn-row"><a class="btn" href="/api/me/export" download>${icon('download')} Stáhnout moje údaje</a><button class="btn" id="delacc">${icon('trash')} Smazat účet</button></div></section>`;
   bindLevelChooser(app, () => pageProfile());
+  $('#delacc').onclick = async () => {
+    if (!confirm('Opravdu smazat účet? Smaže se tvůj profil, uložený pokrok, příspěvky v diskuzi i místo v žebříčku. Nejde to vrátit.')) return;
+    let r; try { r = await jfetch('/api/me', { method: 'DELETE' }); } catch (e) { r = { error: e.message }; }
+    if (!r || !r.ok) { alert('Účet se nepodařilo smazat. ' + ((r && r.error) || 'Zkus to prosím znovu.')); return; }
+    ME = null; S = defaults(); save(); renderAccountBtn(); renderLevelSwitch(); go('/ucet');
+  };
   $('#logout').onclick = async () => {
     await jfetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
     ME = null; S = defaults(); save(); renderAccountBtn(); renderLevelSwitch(); go('/ucet');
@@ -2530,6 +2541,10 @@ function gameWordChain(root) {
     <p class="muted">Za každé slovo dostaneš bod. Když počítač nenajde odpověď, dáváš gól a máš +5 bodů.</p><div class="btn-row" style="justify-content:center"><button class="btn primary big wf-go">${icon('play')} Výkop!</button></div></div>`;
   $('.wf-go', root).onclick = () => { const first = cpuPick('abdfghklmrst'[Math.random() * 12 | 0]); play(first, 'cpu'); startTurn(); };
 }
+function pageLegal(id) {
+  const d = (window.LF.legal || {})[id]; if (!d) return notFound();
+  app.innerHTML = `<article class="art legal"><h1>${esc(d.title)}</h1><p class="art-lead">${esc(d.lead)}</p>${d.html}</article>`;
+}
 function notFound() { app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="/">Zpět na úvod</a></p>`; }
 
 /* ---------- router ---------- */
@@ -2562,6 +2577,7 @@ function route() {
     case 'znacka': pageBrand(); break;
     case 'o-projektu': pageAbout(); break;
     case 'diskuze': pageForum(); break;
+    case 'ochrana-soukromi': case 'podminky': a ? notFound() : pageLegal(page); break;
     case 'zemepis': a === 'kviz' ? pageGeoQuiz() : a === 't' ? pageGeoTopic(b) : a ? pageGeoCountry(a) : pageGeoList(); break;
     default: notFound();
   }
