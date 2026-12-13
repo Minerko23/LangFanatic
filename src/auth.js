@@ -8,6 +8,9 @@
  *   GET  /api/auth/google/callback      návrat z Googlu
  *   PUT  /api/me/progress               {progress}
  *   GET  /api/me/bookings               moje rezervace doučování
+ *   GET  /api/me/export                 stažení všech mých údajů (GDPR čl. 15 a 20)
+ *   DELETE /api/me                      smazání účtu i se všemi údaji (GDPR čl. 17)
+ *   GET  /api/avatar/:id                profilový obrázek přes náš server (návštěvníci tak nekontaktují Google)
  *   GET  /api/leaderboard[?game=id]     žebříček podle XP nebo rekordů ve hře
  * Tajné proměnné na Cloudflare: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
  */
@@ -82,7 +85,9 @@ export async function currentUser(req, env) {
      FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?1 AND s.expires_at > ?2`
   ).bind(await sha256(token), new Date().toISOString()).first();
 }
-const publicUser = u => ({ id: u.id, name: u.name, email: u.email, avatar: u.avatar || null, google: !!u.google_sub, password: !!u.has_password || !!u.pass_hash });
+/* Profilové obrázky z Googlu posíláme přes vlastní adresu, aby prohlížeče návštěvníků nestahovaly nic přímo od Googlu. */
+export const avatarUrl = (id, avatar) => avatar ? `/api/avatar/${id}` : null;
+const publicUser = u => ({ id: u.id, name: u.name, email: u.email, avatar: avatarUrl(u.id, u.avatar), google: !!u.google_sub, password: !!u.has_password || !!u.pass_hash });
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const cleanName = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60);
@@ -200,6 +205,34 @@ export async function handleAuth(req, env, url) {
     const total = (await env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE xp > 0').first()).n;
     return json({ total, mine, top: results.map(r => ({ name: short(r.name), xp: r.xp, score: r.xp, me: !!me && r.id === me.id })) });
   }
+  const av = path.match(/^\/api\/avatar\/(\d+)$/);
+  if (av && m === 'GET') {
+    const row = await env.DB.prepare('SELECT avatar FROM users WHERE id = ?1').bind(Number(av[1])).first();
+    let src; try { src = row && row.avatar ? new URL(row.avatar) : null; } catch { src = null; }
+    if (!src || src.protocol !== 'https:' || !/(^|\.)googleusercontent\.com$/.test(src.hostname)) return new Response(null, { status: 404 });
+    const r = await fetch(src.toString(), { cf: { cacheTtl: 86400, cacheEverything: true } });
+    const type = r.headers.get('content-type') || '';
+    if (!r.ok || !type.startsWith('image/')) return new Response(null, { status: 404 });
+    return new Response(r.body, { headers: { 'content-type': type, 'cache-control': 'public, max-age=86400', 'x-content-type-options': 'nosniff' } });
+  }
+
+  if (path === '/api/me' && m === 'DELETE') {
+    const u = await currentUser(req, env);
+    if (!u) return err('Nejsi přihlášený.', 401);
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM post_likes WHERE user_id = ?1').bind(u.id),
+      env.DB.prepare('DELETE FROM post_reports WHERE user_id = ?1').bind(u.id),
+      env.DB.prepare('DELETE FROM post_likes WHERE post_id IN (SELECT id FROM posts WHERE user_id = ?1)').bind(u.id),
+      env.DB.prepare('DELETE FROM post_reports WHERE post_id IN (SELECT id FROM posts WHERE user_id = ?1)').bind(u.id),
+      env.DB.prepare('DELETE FROM posts WHERE user_id = ?1').bind(u.id),
+      // Rezervace doučování zůstávají lektorovi (jméno a e-mail z formuláře), jen se odpojí od účtu.
+      env.DB.prepare('UPDATE slots SET user_id = NULL WHERE user_id = ?1').bind(u.id),
+      env.DB.prepare('DELETE FROM sessions WHERE user_id = ?1').bind(u.id),
+      env.DB.prepare('DELETE FROM users WHERE id = ?1').bind(u.id)
+    ]);
+    return json({ ok: true }, 200, { 'set-cookie': cookie(COOKIE, '', 0) });
+  }
+
   if (path.startsWith('/api/me/')) {
     const u = await currentUser(req, env);
     if (!u) return err('Nejsi přihlášený.', 401);
@@ -211,6 +244,15 @@ export async function handleAuth(req, env, url) {
       const s = JSON.stringify(p);
       await env.DB.prepare('UPDATE users SET progress = ?1, xp = ?2 WHERE id = ?3').bind(s, xpOf(s), u.id).run();
       return json({ ok: true });
+    }
+    if (path === '/api/me/export' && m === 'GET') {
+      const full = await env.DB.prepare('SELECT id, email, name, avatar, google_sub IS NOT NULL AS google, xp, progress, created_at FROM users WHERE id = ?1').bind(u.id).first();
+      let progress = null; try { progress = full.progress ? JSON.parse(full.progress) : null; } catch {}
+      const [{ results: bookings }, { results: posts }] = await Promise.all([
+        env.DB.prepare('SELECT start, duration, name, email, level, note, booked_at FROM slots WHERE user_id = ?1 ORDER BY start').bind(u.id).all(),
+        env.DB.prepare('SELECT id, parent_id, topic, body, status, created_at FROM posts WHERE user_id = ?1 ORDER BY id').bind(u.id).all()]);
+      const data = { exported_at: new Date().toISOString(), account: { ...full, progress: undefined, google: !!full.google }, progress, bookings, forum_posts: posts };
+      return new Response(JSON.stringify(data, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'content-disposition': 'attachment; filename="langfanatic-moje-udaje.json"' } });
     }
     if (path === '/api/me/bookings' && m === 'GET') {
       const { results } = await env.DB.prepare(`SELECT id, start, duration, note FROM slots WHERE user_id = ?1 ORDER BY start DESC LIMIT 50`).bind(u.id).all();

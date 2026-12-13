@@ -100,6 +100,7 @@ window.LF_SEO = (() => {
     }
     if (page === 'diskuze') return r(`Diskuze o němčině – otázky, tipy a parťáci na učení | ${BRAND}`,
       `Veřejná diskuze pro všechny, kdo se učí německy. Zeptej se na gramatiku, nech si opravit větu, poraď ostatním nebo si najdi parťáka na učení.`);
+    if (LF.legal && LF.legal[page] && !a) return r(`${LF.legal[page].title} | ${BRAND}`, LF.legal[page].lead);
     if (page === 'o-projektu') return r(`O projektu – proč vznikl LangFanatic | ${BRAND}`,
       `Kdo stojí za LangFanatic: David Rauk, Čech, který žije a pracuje v Německu. Proč web vznikl, jak se tvoří obsah a jak ho můžeš podpořit.`);
     if (page === 'kalendar' && !a) return r(`Doučování němčiny online 1 na 1 – rezervace termínu | ${BRAND}`,

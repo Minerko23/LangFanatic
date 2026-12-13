@@ -1241,3 +1241,11 @@ h3{font-weight:700;letter-spacing:-.01em}
 .srch-g h3{text-transform:none;letter-spacing:0;font-size:.85rem}
 .fband{border-left-width:1px;border-left-color:var(--line)}
 .sx-ic{background:none;width:28px;height:40px;place-items:start center;padding-top:2px}
+
+/* právní stránky */
+.legal h3{margin:18px 0 4px;font-size:1.05rem}
+.legal .legal-op{margin:8px 0 20px}
+.legal .legal-op p{margin:0}
+.legal ul{padding-left:1.2em}
+.legal li{margin:4px 0}
+.my-data{margin-top:18px}
