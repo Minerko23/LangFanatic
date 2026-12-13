@@ -858,9 +858,9 @@ body.srch-lock{overflow:hidden}
 .st-h{font-size:.95rem;margin:4px 0 8px;display:inline-block}
 
 /* ================= Vzhled v4: dvě písma, přehlednost =================
-   Nadpisy: Bricolage Grotesque (výrazné, „lidské“), text: Figtree (dobře čitelné).
+   Nadpisy: Outfit (výrazné, přátelské; Bricolage Grotesque nahrazeno, protože ho používá clobrdo.online), text: Figtree (dobře čitelné).
    Barvy značky zůstávají, pozadí je teplejší, prvky ploché a přehledné. */
-:root{--font:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+:root{--font:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--display:"Outfit","Figtree",system-ui,sans-serif;
   --bg:#F7F5F1;--card:#FFFFFF;--line:#E7E2DA;--muted:#6B6560;--radius:12px;--hl:#FFE3E3}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111216;--card:#1A1C21;--line:#2C2F36;--muted:#A4A8B0;--hl:#4A1E20}}
 :root[data-theme=dark]{--bg:#111216;--card:#1A1C21;--line:#2C2F36;--muted:#A4A8B0;--hl:#4A1E20}
