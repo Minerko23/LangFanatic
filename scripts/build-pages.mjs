@@ -18,8 +18,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
-const GEN_DIRS = ['gramatika', 'slovicka', 'situace', 'zemepis', 'testy', 'nemcina'];
-const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html', 'nemcina.html'];
+const GEN_DIRS = ['nemecko', 'gramatika', 'slovicka', 'situace', 'zemepis', 'testy', 'nemcina'];
+const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html', 'nemcina.html', 'nemecko.html'];
 
 /* ---------- načtení dat stejně jako v prohlížeči ---------- */
 const template = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
@@ -86,7 +86,7 @@ add([], `<section class="h-hero"><div class="h-hero-text">
   <section class="home-sec"><h2>Slovíčka podle témat</h2>${linkList(LF.vocab, vHref, t => `${t.level}, ${t.words.length} slov`)}</section>
   <section class="home-sec"><h2>Situace ze života</h2>${linkList(SITU, sHref, t => t.level)}</section>
   <section class="home-sec"><h2>Zeměpis a reálie</h2>${linkList(GEO.countries.map(c => ({ ...c, title: c.cz })), c => `/zemepis/${c.id}`)}</section>
-  <p><a href="/slovesa">Tabulka sloves</a> · <a href="/cviceni">Procvičování</a> · <a href="/kalendar">Doučování 1 na 1</a> · <a href="/nemcina">Jak se učit němčinu</a> · <a href="/o-projektu">O projektu</a></p>`);
+  <p><a href="/slovesa">Tabulka sloves</a> · <a href="/cviceni">Procvičování</a> · <a href="/kalendar">Doučování 1 na 1</a> · <a href="/nemcina">Jak se učit němčinu</a> · <a href="/nemecko">Život v Německu</a> · <a href="/o-projektu">O projektu</a></p>`);
 
 // gramatika
 add(['gramatika'], `<h1>Německá gramatika A1–B2</h1><p class="muted">Každé téma má výklad v češtině s tabulkami a příklady a pod ním interaktivní cvičení.</p>${byLevel(LF.grammar, gHref, t => t.summary)}`, [['/gramatika', 'Gramatika']]);
@@ -197,6 +197,17 @@ add(['o-projektu'], `<h1>Němčinu chceme pochopit, ne se ji jen nazpaměť uči
   <p>Obsah průběžně opravuju a doplňuju. Když najdeš chybu, napiš do <a href="/diskuze">diskuze</a> nebo na <a href="https://www.instagram.com/langfanatic/">Instagram @langfanatic</a>.</p>
   <h2>Doučování</h2><p>První hodina doučování je zdarma, každá další stojí 10 € / 250 Kč.</p>${updatedP}`, [['/o-projektu', 'O projektu']]);
 add(['kalendar'], `<h1>Doučování němčiny 1 na 1</h1><p class="muted">Chceš to probrat osobně? Vyber si volný termín v kalendáři. Doučování od A1 do B2: příprava na písemky, maturitu i konverzaci. První hodina zdarma, další 10 € / 250 Kč.</p>`, [['/kalendar', 'Doučování']]);
+
+// Život v Německu: pro ty, kdo se německy neučí
+const DE = LF.germany || { cats: [], facts: [], quiz: [] };
+add(['nemecko'], `${crumbs(['/zemepis', 'Zeměpis'], [null, 'Život v Německu'])}<h1>Život v Německu: co tě překvapí</h1>
+  <p class="muted">Německo je hned vedle, a přesto tam spousta věcí funguje jinak než u nás. Tady jsou ty, které Čechy překvapí nejčastěji.</p>
+  <p><a href="/nemecko/kviz">Kvíz: Přežil(a) bys v Německu?</a></p>
+  ${DE.cats.map(c => `<section><h2>${esc(c.title)}</h2>${DE.facts.filter(f => f.cat === c.id).map(f => `<h3>${esc(f.title)}</h3><p>${esc(f.text)} <i>${esc(f.de)}</i> = ${esc(f.cz)}.</p>`).join('')}</section>`).join('')}
+  <p><a href="/test-urovne">Zjisti svoji úroveň němčiny</a> · <a href="/situace">Situace ze života</a> · <a href="/zemepis">Zeměpis a reálie</a></p>`, [['/zemepis', 'Zeměpis'], ['/nemecko', 'Život v Německu']]);
+add(['nemecko', 'kviz'], `${crumbs(['/nemecko', 'Život v Německu'], [null, 'Kvíz'])}<h1>Přežil(a) bys v Německu?</h1>
+  <p class="muted">10 situací z běžného života u sousedů. Němčinu umět nemusíš, stačí selský rozum a trocha štěstí.</p>
+  <ul class="seo-links">${DE.quiz.map(q => `<li>${esc(q.q)}</li>`).join('')}</ul>`, [['/nemecko', 'Život v Německu'], ['/nemecko/kviz', 'Kvíz']]);
 
 // články: jak a kde se učit němčinu
 const ARTS = LF.articles || [];

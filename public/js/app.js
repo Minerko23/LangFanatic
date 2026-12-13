@@ -637,6 +637,8 @@ function pageHome() {
 
   ${tipBand()}
 
+  ${homeCurious()}
+
   <section class="home-sec fband">
     <div class="fband-text">
       <span class="fband-k">${icon('message')} Diskuze</span>
@@ -1508,7 +1510,8 @@ function renderNavMenus() {
       + `<a href="/materialy">${icon('download')}<span>Pracovní listy a učebnice</span></a>` },
     hry: { title: 'Hry', all: ['/hry', 'Všechny hry'], body: col(GAMES, g => '/hry/' + g.id) },
     zemepis: { title: 'Zeměpis a reálie', all: ['/zemepis', 'Přehled'], body: window.GEO.countries.map(c => `<a href="/zemepis/${c.id}">${flag(c.flag)}<span>${esc(c.cz)}</span></a>`).join('')
-      + col(GEO_TOPICS, t => '/zemepis/t/' + t.id) + `<a href="/zemepis/kviz">${icon('quiz')}<span>Zeměpisný kvíz</span></a>` },
+      + col(GEO_TOPICS, t => '/zemepis/t/' + t.id) + `<a href="/zemepis/kviz">${icon('quiz')}<span>Zeměpisný kvíz</span></a>`
+      + `<a href="/nemecko">${icon('sparkle')}<span>Život v Německu</span></a><a href="/nemecko/kviz">${icon('trophy')}<span>Přežil(a) bys v Německu?</span></a>` },
     kalendar: { title: 'Doučování 1 na 1', all: ['/kalendar', 'Otevřít kalendář'], body:
       `<a href="/kalendar">${icon('calendar')}<span>Rezervovat termín</span></a><a href="/ucet">${icon('users')}<span>Moje rezervace</span></a>`
       + (ME && ME.admin ? `<a href="/kalendar/sprava">${icon('key')}<span>Spravovat termíny</span></a>` : '') }
@@ -1800,6 +1803,63 @@ function pageGeoTopic(id) {
   geoQuiz($('#quiz'), geoQuestions(id).slice(0, 6));
 }
 
+/* ---------- Život v Německu (i pro ty, kdo se německy neučí) ---------- */
+const DE_LIFE = window.LF.germany || { cats: [], facts: [], quiz: [] };
+function homeCurious() {
+  if (!DE_LIFE.facts.length) return '';
+  const f = DE_LIFE.facts[(dayNum() * 5) % DE_LIFE.facts.length];
+  const tiles = [
+    ['/nemecko/kviz', 'trophy', 'Přežil(a) bys v Německu?', '10 otázek ze života: neděle, záloha na lahve, narozeniny v práci.', 'kvíz'],
+    ['/nemecko', 'sparkle', 'Co tě v Německu překvapí', `${DE_LIFE.facts.length} zajímavostí o práci, jídle, úřadech a zvycích.`, '5 minut čtení'],
+    ['/zemepis', 'globe', 'Mapy a zeměpisný kvíz', 'Klikací mapy Německa, Rakouska a Švýcarska, města a památky česky.', '5 zemí'],
+    ['/zemepis/t/osobnosti', 'star', 'Slavné osobnosti a historie', 'Kdo je kdo u sousedů a dějiny v kostce.', 'reálie'],
+  ];
+  return `<section class="home-sec curious">
+    <div class="sec-head"><h2>Neučíš se němčinu? I tak tu je co objevovat</h2></div>
+    <p class="muted curious-lead">Jedeš do Německa na výlet, za prací, nebo tě jen zajímá, jak to u sousedů chodí? Tohle zvládneš bez jediného německého slova.</p>
+    <div class="curious-fact"><span class="curious-k">${icon('bulb')} Věděl(a) jsi?</span> <b>${esc(f.title)}.</b> ${esc(f.text)} <a href="/nemecko">Další zajímavosti ${icon('right')}</a></div>
+    <div class="sx-grid">${tiles.map(([h, ic, t, d, n]) => `<a class="sx" href="${h}"><span class="sx-ic">${icon(ic)}</span><span class="sx-t"><b>${t}</b><span>${d}</span></span><span class="sx-n">${n}</span></a>`).join('')}</div>
+  </section>`;
+}
+function pageGermany() {
+  const D = DE_LIFE;
+  app.innerHTML = `<div class="crumbs"><a href="/zemepis">Zeměpis</a> › Život v Německu</div>
+  <h1 class="h-ic">${icon('sparkle')} Život v Německu: co tě překvapí</h1>
+  <p class="muted">Německo je hned vedle, a přesto tam spousta věcí funguje jinak než u nás. Tady jsou ty, které Čechy překvapí nejčastěji. Němčinu k tomu umět nemusíš, u každé zajímavosti je jen jedno slovíčko navíc.</p>
+  <a class="de-quiz-cta" href="/nemecko/kviz"><span class="sx-ic">${icon('trophy')}</span><span class="sx-t"><b>Přežil(a) bys v Německu?</b><span>Otestuj se v 10 otázkách${S.deBest != null ? ` · tvůj nejlepší výsledek ${S.deBest}/10` : ''}</span></span>${icon('right')}</a>
+  <nav class="de-cats">${D.cats.map(c => `<a href="#de-${c.id}">${esc(c.title)}</a>`).join('')}</nav>
+  ${D.cats.map(c => `<section class="de-sec" id="de-${c.id}"><h2 class="h-ic">${icon(c.icon)} ${esc(c.title)}</h2>
+    <div class="grid de-grid">${D.facts.filter(f => f.cat === c.id).map(f => `<article class="tile de-fact"><div class="icon">${icon(f.icon)}</div><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p>
+      <div class="de-word">${speakBtn(f.de)}<span><b>${colorWord(f.de)}</b> = ${esc(f.cz)}</span></div></article>`).join('')}</div></section>`).join('')}
+  <section class="card de-end"><h2>Chceš se tam i domluvit?</h2><p>Začni s němčinou zdarma a česky. Rozřazovací test ti za pár minut řekne, kde začít, a v sekci Situace najdeš hotové rozhovory z obchodu, z úřadu nebo od lékaře.</p>
+    <div class="btn-row"><a class="btn primary" href="/test-urovne">Zjistit svoji úroveň ${icon('right')}</a><a class="btn" href="/situace">Situace ze života</a><a class="btn" href="/nemcina/nemcina-pro-praci-v-nemecku">Němčina pro práci v Německu</a></div></section>`;
+  $$('.de-cats a', app).forEach(a => a.onclick = e => { e.preventDefault(); const t = $(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+}
+function pageDeQuiz() {
+  app.innerHTML = `<div class="crumbs"><a href="/nemecko">Život v Německu</a> › Kvíz</div>
+  <h1 class="h-ic">${icon('trophy')} Přežil(a) bys v Německu?</h1><p class="muted">10 situací z běžného života u sousedů. Němčinu umět nemusíš, stačí selský rozum a trocha štěstí.${S.deBest != null ? ` Tvůj nejlepší výsledek: <b>${S.deBest}/10</b>.` : ''}</p>
+  <div id="quiz"></div>`;
+  const qs = shuffle(DE_LIFE.quiz).slice(0, 10).map(q => ({ ...q, opts: shuffle(q.opts) }));
+  const verdict = g => g >= 9 ? ['Klidně se stěhuj', 'Německá pravidla zvládáš líp než leckterý Němec.']
+    : g >= 7 ? ['Přežil(a) bys v pohodě', 'Pár drobností tě překvapí, ale sousedé si na tebe stěžovat nebudou.']
+    : g >= 4 ? ['Přežil(a) bys, ale s jizvami', 'Počítej s tím, že tě sousedka jednou upozorní na třídění odpadu.']
+    : ['Zatím radši jen na výlet', 'Projdi si zajímavosti, ať tě Německo nezaskočí.'];
+  geoQuiz($('#quiz'), qs, good => { if (S.deBest == null || good > S.deBest) { S.deBest = good; save(); } }, (g, n) => {
+    const [t, d] = verdict(g);
+    return `<div class="card geo-q de-result"><div class="de-score">${g}/${n}</div><h3>${t}</h3><p class="muted">${d}</p>
+      <div class="btn-row"><button class="btn primary" id="again">${icon('refresh')} Hrát znovu</button><button class="btn" id="deshare">${icon('users')} Vyzvat kamaráda</button><a class="btn" href="/nemecko">Všechny zajímavosti</a></div>
+      <p class="small muted de-hint">Chceš se v Německu i domluvit? <a href="/test-urovne">Zjisti svoji úroveň němčiny</a>, zabere to pár minut.</p></div>`;
+  });
+  const sh = e => {
+    const b = e.target.closest('#deshare'); if (!b) return;
+    const score = $('.de-score', app) ? $('.de-score', app).textContent : '';
+    const text = `Dal(a) jsem ${score} v kvízu „Přežil(a) bys v Německu?“ Zvládneš víc?`, url = location.origin + '/nemecko/kviz';
+    if (navigator.share) navigator.share({ title: 'Přežil(a) bys v Německu?', text, url }).catch(() => {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(() => { b.textContent = 'Odkaz zkopírován'; });
+  };
+  $('#quiz').addEventListener('click', sh);
+}
+
 /* otázky se generují z dat; scope = id země, id tématu, nebo nic (všechno) */
 function geoQuestions(scope) {
   const G = window.GEO, Q = [];
@@ -1837,14 +1897,14 @@ function geoQuestions(scope) {
   return shuffle(Q);
 }
 
-function geoQuiz(root, qs, onEnd) {
+function geoQuiz(root, qs, onEnd, endHtml) {
   root.dataset.gate = '1';
   let i = 0, res = qs.map(() => null);
   const good = () => res.filter(r => r && r.ok).length;
   const draw = () => {
     if (i >= qs.length) {
       const g = good();
-      root.innerHTML = `<div class="card geo-q"><h3>Hotovo: ${g} z ${qs.length}</h3><p class="muted">${g === qs.length ? 'Perfektní, tohle máš v malíčku!' : g >= qs.length * 0.6 ? 'Dobrá práce. Zkus to ještě jednou s jinými otázkami.' : 'Projdi si tabulky nahoře a zkus to znovu.'}</p>
+      root.innerHTML = endHtml ? endHtml(g, qs.length) : `<div class="card geo-q"><h3>Hotovo: ${g} z ${qs.length}</h3><p class="muted">${g === qs.length ? 'Perfektní, tohle máš v malíčku!' : g >= qs.length * 0.6 ? 'Dobrá práce. Zkus to ještě jednou s jinými otázkami.' : 'Projdi si tabulky nahoře a zkus to znovu.'}</p>
         <div class="btn-row"><button class="btn primary" id="again">${icon('refresh')} Nové otázky</button></div></div>`;
       if (onEnd) onEnd(g, qs.length);
       $('#again', root).onclick = () => { if (onEnd) route(); else { qs = shuffle(qs); i = 0; res = qs.map(() => null); draw(); } };
@@ -1866,7 +1926,7 @@ function geoQuiz(root, qs, onEnd) {
       res[i] = { ok, given: b.textContent };
       $$('.opt', root).forEach(x => { x.disabled = true; if (x.textContent === q.a) x.classList.add('ok'); });
       if (!ok) b.classList.add('bad');
-      $('.fb', root).innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}">${icon(ok ? 'check' : 'x')} ${ok ? 'Správně!' : `Správně je: <b>${esc(q.a)}</b>`}</div>`;
+      $('.fb', root).innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}">${icon(ok ? 'check' : 'x')} ${ok ? 'Správně!' : `Správně je: <b>${esc(q.a)}</b>`}</div>${q.note ? `<p class="geo-note">${esc(q.note)}</p>` : ''}`;
       $('.geo-nav', root).innerHTML = navBtns(true);
       const nx = bindNav(); if (nx) nx.focus();
     });
@@ -2358,6 +2418,7 @@ function searchIndex() {
     window.GEO.countries.forEach(c => idx.push({ g: 'Zeměpis', icon: 'globe', title: c.cz, sub: c.de, href: '/zemepis/' + c.id, key: fold(c.cz + ' ' + c.de + ' ' + c.capital), body: '' }));
     GEO_TOPICS.forEach(t => idx.push({ g: 'Zeměpis', icon: t.icon || 'globe', title: t.title, sub: t.summary || '', href: '/zemepis/t/' + t.id, key: fold(t.title), body: '' }));
   }
+  [['/nemecko', 'Život v Německu: co tě překvapí', 'sparkle'], ['/nemecko/kviz', 'Kvíz: Přežil(a) bys v Německu?', 'trophy']].forEach(([href, title, ic]) => idx.push({ g: 'Život v Německu', icon: ic, title, sub: 'I pro ty, kdo se německy neučí', href, key: fold(title + ' nemecko zivot zajimavosti kviz'), body: fold(DE_LIFE.facts.map(f => f.title + ' ' + f.text + ' ' + f.de).join(' ')) }));
   GAMES.forEach(g => idx.push({ g: 'Hry', icon: g.icon, title: g.title, sub: g.desc, href: '/hry/' + g.id, key: fold(g.title + ' hra hry'), body: fold(g.desc) }));
   [['/cviceni', 'Procvičování', 'target'], ['/testy', 'Didaktické testy', 'clipboard'], ['/materialy', 'Materiály ke stažení (PDF)', 'download'], ['/kalendar', 'Doučování 1 na 1', 'calendar'], ['/slovesa', 'Tabulka sloves', 'table'], ['/test-urovne', 'Rozřazovací test', 'target'], ['/o-projektu', 'O projektu', 'heart']]
     .forEach(([href, title, ic]) => idx.push({ g: 'Stránky', icon: ic, title, sub: '', href, key: fold(title + ' pdf ucebnice pracovni listy stazeni'.repeat(href === '/materialy' ? 1 : 0)), body: '' }));
@@ -2501,7 +2562,7 @@ function route() {
   gameCleanup();
   const parts = curParts();
   const [page, a, b] = parts;
-  const navKey = { slovesa: 'cviceni', pokrok: 'ucet', materialy: 'testy' }[page] || page || 'home';
+  const navKey = { slovesa: 'cviceni', pokrok: 'ucet', materialy: 'testy', nemecko: 'zemepis' }[page] || page || 'home';
   $$('.nav a, .account-btn').forEach(x => x.classList.toggle('active', x.dataset.nav === navKey));
   $('.nav').classList.remove('open');
   stopSpeech();
@@ -2526,6 +2587,7 @@ function route() {
     case 'znacka': pageBrand(); break;
     case 'o-projektu': pageAbout(); break;
     case 'diskuze': pageForum(); break;
+    case 'nemecko': a === 'kviz' ? pageDeQuiz() : pageGermany(); break;
     case 'zemepis': a === 'kviz' ? pageGeoQuiz() : a === 't' ? pageGeoTopic(b) : a ? pageGeoCountry(a) : pageGeoList(); break;
     default: notFound();
   }

@@ -74,6 +74,11 @@ window.LF_SEO = (() => {
         { h1: c.cz, kind: 'Zeměpis' });
     }
 
+    if (page === 'nemecko' && !a) return r(`Život v Německu: ${(LF.germany || { facts: [] }).facts.length} věcí, které Čechy překvapí | ${BRAND}`,
+      `Neděle bez obchodů, záloha na lahve, Feierabend, Mahlzeit a narozeniny v práci. Zajímavosti ze života v Německu, Rakousku a Švýcarsku česky, s kvízem.`);
+    if (page === 'nemecko' && a === 'kviz') return r(`Kvíz: Přežil(a) bys v Německu? 10 otázek ze života | ${BRAND}`,
+      `Zábavný kvíz o životě v Německu i pro ty, kdo neumí německy: nakupování v neděli, třídění odpadu, úřady, práce a zvyky. Výsledek hned a s vysvětlením.`);
+
     if (page === 'slovesa') return r(`Tabulka německých sloves: préteritum a perfektum | ${BRAND}`,
       `Přehled ${LF.verbs.length} nejdůležitějších německých sloves: přítomný čas, préteritum a perfektum. Nepravidelná slovesa zvýrazněná, s výslovností a českým významem.`);
     if (page === 'cviceni' && !a) return r(`Cvičení z němčiny online zdarma – testy, der/die/das, slovesa | ${BRAND}`,
