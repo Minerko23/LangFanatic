@@ -7,7 +7,7 @@
  *           DELETE /api/admin/slots/:id           smaže termín
  *           POST   /api/admin/slots/:id/release   zruší rezervaci (termín je zase volný)
  *           GET    /api/admin/online              kdo je právě na webu a kdo se zrovna učí
- *           POST   /api/admin/test-email          pošle ukázkové e-maily o rezervaci na ADMIN_EMAILS
+ *           POST   /api/admin/test-email          pošle ukázkové e-maily o rezervaci na NOTIFY_EMAILS
  * Účty a přihlášení: viz src/auth.js · Diskuze: viz src/forum.js
  * Časy se ukládají jako místní čas (Praha) ve tvaru YYYY-MM-DDTHH:MM.
  */
@@ -89,7 +89,7 @@ async function sendBookingMails(env, b) {
     try { await env.EMAIL.send({ from, ...msg }); }
     catch (e) { console.error('E-mail se nepodařilo odeslat:', e.code || '', e.message); return `${e.code || ''} ${e.message}`.trim(); }
   };
-  const admins = adminEmails(env);
+  const admins = notifyEmails(env);
   const jobs = [];
   if (admins.length) jobs.push(send({
     to: admins, replyTo: { email: b.email, name: b.name },
@@ -141,6 +141,9 @@ async function safeEqual(a, b) {
   let d = 0; for (let i = 0; i < x.length; i++) d |= x[i] ^ y[i];
   return d === 0;
 }
+// Kam chodí upozornění na rezervace a odpovědi studentů (Cloudflare proměnná NOTIFY_EMAILS, jinak výchozí adresa).
+const NOTIFY_DEFAULT = 'langfanatic@outlook.com';
+const notifyEmails = env => String(env.NOTIFY_EMAILS || NOTIFY_DEFAULT).toLowerCase().split(/[,;\s]+/).filter(Boolean);
 const adminEmails = env => String(env.ADMIN_EMAILS || '').toLowerCase().split(/[,;\s]+/).filter(Boolean);
 export const isAdminUser = (u, env) => !!u && adminEmails(env).includes(String(u.email).toLowerCase());
 async function isAdmin(req, env) {
@@ -236,10 +239,9 @@ async function handleApi(req, env, url, ctx) {
     if (!env.ADMIN_PASSWORD && !adminEmails(env).length) return err('Správa ještě není nastavená: na Cloudflare přidej proměnnou ADMIN_EMAILS (tvůj e-mail) nebo ADMIN_PASSWORD.', 503);
     if (!await isAdmin(req, env)) return err('Nemáš oprávnění ke správě. Přihlas se účtem lektora nebo zadej heslo.', 401);
 
-    // Testovací e-mail: pošle oba e-maily o rezervaci s ukázkovými údaji jen na ADMIN_EMAILS. Nic neukládá.
+    // Testovací e-mail: pošle oba e-maily o rezervaci s ukázkovými údaji jen na NOTIFY_EMAILS. Nic neukládá.
     if (path === '/api/admin/test-email' && m === 'POST') {
-      const admins = adminEmails(env);
-      if (!admins.length) return err('Chybí ADMIN_EMAILS.', 503);
+      const admins = notifyEmails(env);
       const errors = await sendBookingMails(env, { start: pragueNow().slice(0, 11) + '16:00', duration: 60, name: 'Ukázkový student', email: admins[0], level: 'B1', note: 'Toto je testovací e-mail – žádná rezervace nevznikla.' });
       return errors.length ? err('Odeslání selhalo: ' + errors.join('; '), 502) : json({ ok: true, to: admins });
     }
