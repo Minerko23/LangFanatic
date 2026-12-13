@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
 const GEN_DIRS = ['nemecko', 'gramatika', 'slovicka', 'situace', 'zemepis', 'testy', 'nemcina'];
-const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html', 'nemcina.html', 'nemecko.html'];
+const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html', 'nemcina.html', 'ochrana-soukromi.html', 'podminky.html', 'nemecko.html'];
 
 /* ---------- načtení dat stejně jako v prohlížeči ---------- */
 const template = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
@@ -208,6 +208,8 @@ add(['nemecko'], `${crumbs(['/zemepis', 'Zeměpis'], [null, 'Život v Německu']
 add(['nemecko', 'kviz'], `${crumbs(['/nemecko', 'Život v Německu'], [null, 'Kvíz'])}<h1>Přežil(a) bys v Německu?</h1>
   <p class="muted">10 situací z běžného života u sousedů. Němčinu umět nemusíš, stačí selský rozum a trocha štěstí.</p>
   <ul class="seo-links">${DE.quiz.map(q => `<li>${esc(q.q)}</li>`).join('')}</ul>`, [['/nemecko', 'Život v Německu'], ['/nemecko/kviz', 'Kvíz']]);
+// právní stránky (obsah v public/js/data/pravni.js)
+for (const [id, d] of Object.entries(LF.legal || {})) add([id], `<article class="art legal"><h1>${esc(d.title)}</h1><p class="art-lead">${esc(d.lead)}</p>${d.html}</article>`, [['/' + id, d.title]]);
 
 // články: jak a kde se učit němčinu
 const ARTS = LF.articles || [];
