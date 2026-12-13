@@ -17,7 +17,11 @@
   ],
   "observability": { "enabled": true },
   // E-maily o rezervaci (Cloudflare → Email → Email Sending, doména langfanatic.eu je zapnutá).
-  "send_email": [{ "name": "EMAIL" }]
+  "send_email": [{ "name": "EMAIL" }],
+  // Náhledy z pull requestů (Cloudflare spouští `wrangler preview`) vyžadují vlastní seznam vazeb.
+  "previews": {
+    "send_email": [{ "name": "EMAIL" }]
+  }
   // Heslo pro správu kalendáře: v Cloudflare → Workers → langfanatic → Settings →
   // Variables and Secrets přidej Secret s názvem ADMIN_PASSWORD.
 }
