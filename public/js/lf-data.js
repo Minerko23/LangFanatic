@@ -27045,7 +27045,7 @@ window.LF_TIPS = [
     name: 'David Rauk',
     address: '[DOPLNIT: adresa pro doručování]',
     id: '', // IČO nebo německé Steuernummer/USt-IdNr., pokud je; jinak nech prázdné
-    email: '[DOPLNIT: kontaktní e-mail]'
+    email: 'langfanatic@outlook.com'
   };
   const mail = OP.email.includes('@') ? `<a href="mailto:${OP.email}">${OP.email}</a>` : OP.email;
   const opBox = `<div class="card legal-op"><p><b>Provozovatel:</b> ${OP.name}<br><b>Adresa:</b> ${OP.address}${OP.id ? `<br><b>IČO / daňové číslo:</b> ${OP.id}` : ''}<br><b>E-mail:</b> ${mail}</p></div>`;
@@ -27142,8 +27142,8 @@ window.LF_TIPS = [
 <ul>
   <li>Doučování vede ${OP.name}. Lekce trvá 60 minut. Jestli proběhne online, nebo jinak, si domluvíme e-mailem.</li>
   <li><b>První hodina je zdarma.</b> Každá další stojí <b>250 Kč nebo 10 €</b>. Ceny jsou konečné, provozovatel není plátce DPH.</li>
-  <li>Rezervace v kalendáři je nezávazná. Placenou hodinu si potvrdíme e-mailem, kde se domluvíme i na způsobu platby: [DOPLNIT: převodem předem / po hodině].</li>
-  <li><b>Zrušení:</b> termín můžeš zrušit nebo přesunout odpovědí na potvrzovací e-mail. Zrušení méně než 24 hodin předem: [DOPLNIT: hodina propadá / bez poplatku].</li>
+  <li>Rezervace v kalendáři je nezávazná. Placenou hodinu si potvrdíme e-mailem, kde se domluvíme i na způsobu platby: převodem po hodině.</li>
+  <li><b>Zrušení:</b> termín můžeš zrušit nebo přesunout odpovědí na potvrzovací e-mail. Zrušení i méně než 24 hodin předem je bez poplatku.</li>
   <li><b>Odstoupení od smlouvy:</b> placenou hodinu objednanou na dálku můžeš zrušit bez udání důvodu do 14 dnů od jejího potvrzení. Pokud chceš, aby hodina proběhla už v této lhůtě, výslovně o to žádáš, a jakmile proběhne celá, právo odstoupit u ní zaniká. Odstoupit můžeš e-mailem na ${mail}, peníze za neodučenou hodinu vrátím do 14 dnů.</li>
   <li><b>Reklamace a stížnosti:</b> napiš na ${mail}, vyřídím je do 30 dnů. Pokud se nedohodneme, můžeš se jako spotřebitel obrátit na <a href="https://adr.coi.cz" rel="noopener">Českou obchodní inspekci</a> (mimosoudní řešení sporů).</li>
   <li>Nezletilým doučování domlouvám vždy i s rodičem, placenou hodinu potvrzuje rodič.</li>
