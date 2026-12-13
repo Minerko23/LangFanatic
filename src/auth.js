@@ -7,6 +7,7 @@
  *   GET  /api/auth/google               přesměrování na Google
  *   GET  /api/auth/google/callback      návrat z Googlu
  *   PUT  /api/me/progress               {progress}
+ *   POST /api/me/ping                   {page} „jsem tu“ – jednou za minutu, když je stránka otevřená (pro přehled online v adminu)
  *   GET  /api/me/bookings               moje rezervace doučování
  *   GET  /api/me/export                 stažení všech mých údajů (GDPR čl. 15 a 20)
  *   DELETE /api/me                      smazání účtu i se všemi údaji (GDPR čl. 17)
@@ -140,7 +141,12 @@ export async function handleAuth(req, env, url) {
 
   if (path === '/api/auth/logout' && m === 'POST') {
     const token = getCookie(req, COOKIE);
-    if (token) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?1').bind(await sha256(token)).run();
+    if (token) {
+      const h = await sha256(token);
+      await env.DB.batch([
+        env.DB.prepare('UPDATE users SET last_seen = NULL, last_page = NULL, last_learn = NULL WHERE id = (SELECT user_id FROM sessions WHERE token_hash = ?1)').bind(h),
+        env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?1').bind(h)]);
+    }
     return json({ ok: true }, 200, { 'set-cookie': cookie(COOKIE, '', 0) });
   }
 
@@ -241,8 +247,17 @@ export async function handleAuth(req, env, url) {
       if (body.length > 600000) return err('Pokrok je příliš velký.', 413);
       let p; try { p = JSON.parse(body).progress; } catch { return err('Neplatný požadavek.'); }
       if (!p || typeof p !== 'object') return err('Chybí pokrok.');
-      const s = JSON.stringify(p);
-      await env.DB.prepare('UPDATE users SET progress = ?1, xp = ?2 WHERE id = ?3').bind(s, xpOf(s), u.id).run();
+      const s = JSON.stringify(p), xp = xpOf(s);
+      /* přibylo XP = člověk se právě něco naučil → poznamenáme si jen čas (pro „kdo se zrovna učí“ v adminu) */
+      await env.DB.prepare(`UPDATE users SET progress = ?1, xp = ?2, last_learn = CASE WHEN ?2 > xp THEN datetime('now') ELSE last_learn END,
+        last_seen = CASE WHEN ?2 > xp THEN datetime('now') ELSE last_seen END WHERE id = ?3`).bind(s, xp, u.id).run();
+      return json({ ok: true });
+    }
+    if (path === '/api/me/ping' && m === 'POST') {
+      let b = {}; try { b = await req.json(); } catch {}
+      /* jen sekce webu (např. /gramatika/akuzativ), bez parametrů za otazníkem */
+      const page = String(b.page || '').split(/[?#]/)[0].toLowerCase().replace(/[^a-z0-9\-\/]/g, '').split('/').filter(Boolean).slice(0, 2).join('/').slice(0, 80);
+      await env.DB.prepare(`UPDATE users SET last_seen = datetime('now'), last_page = ?1 WHERE id = ?2`).bind(page, u.id).run();
       return json({ ok: true });
     }
     if (path === '/api/me/export' && m === 'GET') {

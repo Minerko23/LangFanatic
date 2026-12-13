@@ -18,7 +18,7 @@
   "observability": { "enabled": true },
   // E-maily o rezervaci (Cloudflare → Email → Email Sending, doména langfanatic.eu je zapnutá).
   "send_email": [{ "name": "EMAIL" }],
-  // Náhledy u pull requestů (npx wrangler preview) potřebují vlastní seznam vazeb.
+  // Náhledy z pull requestů (Cloudflare spouští `wrangler preview`) vyžadují vlastní seznam vazeb.
   "previews": {
     "send_email": [{ "name": "EMAIL" }]
   }
