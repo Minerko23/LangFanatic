@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
 const GEN_DIRS = ['gramatika', 'slovicka', 'situace', 'zemepis', 'testy', 'nemcina'];
-const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html', 'nemcina.html'];
+const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html', 'nemcina.html', 'ochrana-soukromi.html', 'podminky.html'];
 
 /* ---------- načtení dat stejně jako v prohlížeči ---------- */
 const template = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
@@ -197,6 +197,9 @@ add(['o-projektu'], `<h1>Němčinu chceme pochopit, ne se ji jen nazpaměť uči
   <p>Obsah průběžně opravuju a doplňuju. Když najdeš chybu, napiš do <a href="/diskuze">diskuze</a> nebo na <a href="https://www.instagram.com/langfanatic/">Instagram @langfanatic</a>.</p>
   <h2>Doučování</h2><p>První hodina doučování je zdarma, každá další stojí 10 € / 250 Kč.</p>${updatedP}`, [['/o-projektu', 'O projektu']]);
 add(['kalendar'], `<h1>Doučování němčiny 1 na 1</h1><p class="muted">Chceš to probrat osobně? Vyber si volný termín v kalendáři. Doučování od A1 do B2: příprava na písemky, maturitu i konverzaci. První hodina zdarma, další 10 € / 250 Kč.</p>`, [['/kalendar', 'Doučování']]);
+
+// právní stránky (obsah v public/js/data/pravni.js)
+for (const [id, d] of Object.entries(LF.legal || {})) add([id], `<article class="art legal"><h1>${esc(d.title)}</h1><p class="art-lead">${esc(d.lead)}</p>${d.html}</article>`, [['/' + id, d.title]]);
 
 // články: jak a kde se učit němčinu
 const ARTS = LF.articles || [];

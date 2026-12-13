@@ -1255,3 +1255,10 @@ h3{font-weight:700;letter-spacing:-.01em}
 .on-tag.learn::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:middle;animation:onpulse 1.4s ease-in-out infinite}
 @keyframes onpulse{50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.on-tag.learn::before{animation:none}}
+/* právní stránky */
+.legal h3{margin:18px 0 4px;font-size:1.05rem}
+.legal .legal-op{margin:8px 0 20px}
+.legal .legal-op p{margin:0}
+.legal ul{padding-left:1.2em}
+.legal li{margin:4px 0}
+.my-data{margin-top:18px}

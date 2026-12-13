@@ -5,6 +5,8 @@
  *   POST   /api/forum/:id/like              to se mi líbí / zrušit
  *   POST   /api/forum/:id/report            nahlásit nevhodný příspěvek (3 nahlášení = skryje se)
  */
+import { avatarUrl } from './auth.js';
+
 export const FORUM_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS posts (
      id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -51,7 +53,7 @@ export async function handleForum(req, env, url, { user, admin }) {
       replies = (await env.DB.prepare(`${q} WHERE p.parent_id IN (${ids.map(() => '?').join(',')}) AND p.status = 0 ORDER BY p.id LIMIT 600`).bind(uid, ...ids).all()).results;
     }
     const out = p => ({ id: p.id, parent_id: p.parent_id, topic: p.topic, body: p.body, at: p.created_at.replace(' ', 'T') + 'Z',
-      author: { name: p.name, avatar: p.avatar || null }, likes: p.likes, liked: !!p.liked, mine: !!uid && p.user_id === uid,
+      author: { name: p.name, avatar: avatarUrl(p.user_id, p.avatar) }, likes: p.likes, liked: !!p.liked, mine: !!uid && p.user_id === uid,
       ...(admin ? { reports: p.reports } : {}) });
     return json({ posts: top.map(p => ({ ...out(p), replies: replies.filter(r => r.parent_id === p.id).map(out) })), more, topics: TOPICS });
   }
