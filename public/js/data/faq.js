@@ -122,3 +122,17 @@ window.LF_INFO = {
 <h2>Jak materiály používat</h2>
 <p>Nejlíp funguje nejdřív si přečíst výklad tématu na webu, udělat online cvičení a pak si stáhnout pracovní list na upevnění. Materiály jsou zdarma, pro stažení PDF stačí bezplatný účet.</p>`
 };
+
+/* Časté otázky na úvodní stránce: [otázka, odpověď, odkaz, text odkazu].
+   Odpověď je čistý text (jde i do strukturovaných dat FAQPage pro Google). */
+window.LF_FAQ_HOME = [
+  ['Je to opravdu zdarma?', 'Ano, celý web je zdarma: gramatika, slovíčka, cvičení, testy, hry i materiály v PDF. Platí se jen doučování 1 na 1, a to až od druhé hodiny.', '/gramatika', 'Začít s gramatikou'],
+  ['Musím se registrovat?', 'Ne hned. Bez účtu zvládneš 20 cvičení, pak si vytvoříš bezplatný účet. Pokrok se ti uloží a uvidíš ho na mobilu i na počítači. Účet je potřeba i na testy a materiály v PDF.', '/ucet?rezim=registrace', 'Vytvořit účet zdarma'],
+  ['Nevím, jakou mám úroveň. Kde začít?', 'Udělej si rozřazovací test. Zabere pár minut a podle výsledku ti doporučí, čím začít.', '/test-urovne', 'Zjistit svoji úroveň'],
+  ['Pomůže mi to s maturitou?', 'Ano. Didaktické testy mají poslech, čtení a gramatiku jako u maturity, s časomírou, vyhodnocením a vysvětlením správných odpovědí. Témata odpovídají úrovním A1 až B2.', '/testy', 'Otevřít testy'],
+  ['Jak funguje doučování?', 'Lekce trvá 60 minut a termíny jsou v pondělí a úterý od 13:00 do 18:00. Vybereš si čas v kalendáři a já se ti ozvu e-mailem, abychom se domluvili na detailech.', '/kalendar', 'Vybrat termín'],
+  ['Kolik stojí doučování a jak se platí?', 'První hodina je zdarma, každá další stojí 250 Kč / 10 €. Platí se převodem po hodině a zrušení termínu je bez poplatku.', '/kalendar', 'Rezervovat první hodinu zdarma'],
+  ['Funguje to na mobilu?', 'Ano, web je udělaný i na mobil. Můžeš si ho přidat na plochu a otevírat jako aplikaci.'],
+  ['Kdo za tím stojí?', 'David Rauk, je mi 23 let a skoro tři roky žiju a pracuju v Německu. LangFanatic jsem začal psát, když jsem se do Německa chystal a nenašel jsem gramatiku vysvětlenou normálně česky.', '/o-projektu', 'Víc o mně'],
+  ['Můžou materiály používat učitelé?', 'Ano. Pracovní listy v PDF mají na konci klíč se správnými odpověďmi a učitelé je můžou volně používat ve výuce.', '/materialy', 'Materiály ke stažení']
+];
