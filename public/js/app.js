@@ -1375,12 +1375,16 @@ async function pageAdmin() {
 }
 
 /* ---------- účty a synchronizace pokroku ---------- */
-let ME = null, authReady = false, authOnline = false, googleOn = false, syncTimer = null;
+let ME = null, authReady = false, authOnline = false, authNetErr = false, googleOn = false, syncTimer = null;
+/* Na živém webu (langfanatic.eu) se nikdy nehlásí „náhled“: výpadek spojení (typicky mobilní data) se jen zopakuje. */
+const LIVE_SITE = /(^|\.)langfanatic\.eu$/i.test(location.hostname);
 async function jfetch(path, opt = {}) {
   let r;
-  try { r = await fetch(path, { credentials: 'same-origin', ...opt, headers: { 'content-type': 'application/json', ...(opt.headers || {}) } }); }
-  catch { return { offline: true }; }
-  if (!(r.headers.get('content-type') || '').includes('application/json')) return { offline: true };
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = ctl && setTimeout(() => ctl.abort(), 15000);
+  try { r = await fetch(path, { credentials: 'same-origin', ...(ctl ? { signal: ctl.signal } : {}), ...opt, headers: { 'content-type': 'application/json', ...(opt.headers || {}) } }); }
+  catch { return { offline: true, net: true }; }
+  finally { clearTimeout(tm); }
+  if (!(r.headers.get('content-type') || '').includes('application/json')) return { offline: true, net: LIVE_SITE || r.status >= 500 };
   const data = await r.json();
   if (!r.ok) { const e = new Error(data.error || 'Něco se pokazilo.'); e.status = r.status; throw e; }
   return data;
@@ -1431,20 +1435,39 @@ function renderAccountBtn() {
   if (ME) b.innerHTML = `${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="Profilový obrázek" referrerpolicy="no-referrer">` : `<span class="av">${esc(ME.name[0] || '?').toUpperCase()}</span>`}<span class="ab-t"><b>${esc(ME.name.split(' ')[0])}</b><small>${S.level} · ${S.xp} XP</small></span>`;
   else b.innerHTML = `${icon('users')}<span class="ab-t"><b>Přihlásit</b></span>`;
 }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function initAuth() {
   try {
-    const [me, cfg] = await Promise.all([jfetch('/api/auth/me'), jfetch('/api/auth/config')]);
-    authOnline = !me.offline; googleOn = !!cfg.google;
+    let me, cfg;
+    for (let i = 0; ; i++) {
+      [me, cfg] = await Promise.all([
+        jfetch('/api/auth/me').catch(e => (e.status >= 500 ? { offline: true, net: true } : Promise.reject(e))),
+        jfetch('/api/auth/config').catch(() => ({ offline: true, net: true }))]);
+      if (!me.net || i >= 3) break;
+      await sleep([800, 2000, 4000][i]);
+    }
+    authNetErr = !!me.net;
+    authOnline = LIVE_SITE || !me.offline;
+    googleOn = cfg.offline ? LIVE_SITE : !!cfg.google;
     if (me.user) {
       ME = me.user;
       S = mergeProgress(S, me.progress); save(); pushProgress(true);
       let nx = null; try { nx = sessionStorage.getItem('lf_next'); sessionStorage.removeItem('lf_next'); } catch {}
       if (nx && nx.startsWith('/') && !nx.startsWith('/ucet') && /^\/ucet\/?$/.test(location.pathname)) history.replaceState(null, '', nx);
     }
-  } catch { authOnline = false; }
+  } catch { authOnline = LIVE_SITE; authNetErr = LIVE_SITE; }
   authReady = true; renderAccountBtn(); renderNavMenus(); ping();
   if (/^\/(ucet|kalendar|materialy|testy\/)/.test(location.pathname) || (ME && /^\/(hry|test-urovne|diskuze)\/?$/.test(location.pathname))) route();
 }
+/* Když se přihlášení nenačetlo kvůli spojení, zkus to znovu, jakmile je síť zpátky. */
+let authRetrying = false;
+async function retryAuth() {
+  if (authRetrying || ME || !authNetErr) return;
+  authRetrying = true;
+  try { await initAuth(); } finally { authRetrying = false; }
+}
+addEventListener('online', retryAuth);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) retryAuth(); });
 async function afterLogin(isNew) {
   const me = await jfetch('/api/auth/me');
   ME = me.user; S = mergeProgress(S, me.progress); save(); await pushProgress(true);
@@ -1466,7 +1489,7 @@ function pageAccount() {
       <ul class="auth-perks"><li>${icon('star')} XP a série dní na všech zařízeních</li><li>${icon('chart')} Přehled pokroku od A1 do B2</li><li>${icon('trophy')} Žebříček nejpilnějších studentů</li><li>${icon('calendar')} Rychlejší rezervace doučování</li></ul>
     </div>
     <div class="card auth-card">
-      ${!authOnline ? `<div class="cal-demo">${icon('eye')} Účty fungují jen na živém webu, v tomto náhledu se přihlásit nedá.</div>` : ''}
+      ${!authOnline ? `<div class="cal-demo">${icon('eye')} Účty fungují jen na živém webu, v tomto náhledu se přihlásit nedá.</div>` : authNetErr ? `<div class="cal-demo">${icon('x')} Spojení se serverem je teď pomalé (asi slabý signál). Přihlásit se můžeš i tak, případně <a href="/ucet" class="auth-retry">načti stránku znovu</a>.</div>` : ''}
       ${errMsg ? `<div class="feedback bad">${icon('x')} ${esc(errMsg)}</div>` : ''}
       <div class="tabs auth-tabs"><button data-m="login" class="${mode === 'login' ? 'active' : ''}">Přihlášení</button><button data-m="reg" class="${mode === 'reg' ? 'active' : ''}">Registrace</button></div>
       <a class="btn google-btn ${authOnline && googleOn ? '' : 'disabled'}" href="/api/auth/google">
@@ -1483,6 +1506,7 @@ function pageAccount() {
         <div class="form-msg"></div>
       </form>
     </div></section>`;
+  const rt = $('.auth-retry'); if (rt) rt.onclick = e => { e.preventDefault(); retryAuth(); };
   $$('.auth-tabs button').forEach(b => b.onclick = () => { go('/ucet' + (b.dataset.m === 'reg' ? '?rezim=registrace' : '')); });
   if (!(authOnline && googleOn)) $('.google-btn').onclick = e => { e.preventDefault(); $('.form-msg').innerHTML = `<div class="feedback bad">${icon('x')} ${authOnline ? 'Přihlášení přes Google zatím není zapnuté. Použij prosím e-mail.' : 'V náhledu se přihlásit nedá.'}</div>`; };
   const f = $('.auth-form');
@@ -1492,7 +1516,8 @@ function pageAccount() {
     btn.disabled = true; msg.innerHTML = '';
     try {
       const r = await jfetch(mode === 'reg' ? '/api/auth/register' : '/api/auth/login', { method: 'POST', body: JSON.stringify(mode === 'reg' ? { ...v, progress: S } : v) });
-      if (r.offline) throw new Error('V náhledu se přihlásit nedá.');
+      if (r.offline) throw new Error(r.net ? 'Nepodařilo se spojit se serverem. Zkontroluj připojení a zkus to znovu.' : 'V náhledu se přihlásit nedá.');
+      authNetErr = false;
       await afterLogin(mode === 'reg');
     } catch (err) { msg.innerHTML = `<div class="feedback bad">${icon('x')} ${esc(err.message)}</div>`; btn.disabled = false; }
   };
