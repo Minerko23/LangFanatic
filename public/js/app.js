@@ -1181,7 +1181,7 @@ async function pageCalendar() {
   const mon = calWeek, sun = addDays(mon, 6);
   app.innerHTML = `<h1 class="h-ic">${icon('calendar')} Kalendář doučování</h1>
   <p class="muted">Vyber si čas, který ti vyhovuje, a zarezervuj si individuální doučování němčiny. Lekce trvá 60 minut a termíny jsou zatím <b>v pondělí a úterý od 13:00 do 18:00</b>. <b>První hodina je zdarma</b>, každá další stojí 10 € / 250 Kč. Po rezervaci se ti ozvu e-mailem a domluvíme se na detailech.</p>
-  <div class="cal-nav"><button class="btn" id="prev">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next">${icon('right')}</button><button class="btn" id="today">Tento týden</button>${ME && ME.admin ? `<a class="btn primary cal-admin" href="/kalendar/sprava">${icon('key')} Spravovat termíny</a>` : ''}</div>
+  <div class="cal-nav"><button class="btn" id="prev" aria-label="Předchozí týden" title="Předchozí týden">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next" aria-label="Další týden" title="Další týden">${icon('right')}</button><button class="btn" id="today">Tento týden</button>${ME && ME.admin ? `<a class="btn primary cal-admin" href="/kalendar/sprava">${icon('key')} Spravovat termíny</a>` : ''}</div>
   <div id="cal"><p class="muted">Načítám termíny…</p></div><div id="book"></div>`;
   const thisMon = mondayOf(new Date());
   $('#prev').disabled = mon <= thisMon;
@@ -1271,7 +1271,7 @@ async function pageAdmin() {
   const mon = adminWeek, sun = addDays(mon, 6);
   app.innerHTML = `<h1 class="h-ic">${icon('key')} Správa kalendáře</h1>
   <p class="muted">Klikni na políčko a označ, kdy můžeš učit (zelená = volný termín). Dalším kliknutím termín zase zrušíš. Rezervované termíny jsou červené, kliknutím uvidíš, kdo si je zabral.</p>
-  <div class="cal-nav"><button class="btn" id="prev">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next">${icon('right')}</button>
+  <div class="cal-nav"><button class="btn" id="prev" aria-label="Předchozí týden" title="Předchozí týden">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next" aria-label="Další týden" title="Další týden">${icon('right')}</button>
     <label class="dur">Délka lekce <select id="dur">${[30, 45, 60, 90].map(d => `<option ${d === adminDur ? 'selected' : ''}>${d}</option>`).join('')}</select> min</label>
     <button class="btn" id="copy">${icon('refresh')} Zkopírovat na další týden</button>${sessionStorage.getItem(ADMIN_KEY) ? '<button class="btn" id="logout">Odhlásit</button>' : ''}</div>
   <div id="grid"><p class="muted">Načítám…</p></div><div id="detail"></div><div id="list"></div><h2 class="h-ic">${icon('users')} Registrace na webu</h2><div id="admstats" class="card"><p class="muted">Načítám…</p></div>`;
@@ -2570,11 +2570,19 @@ function pageLegal(id) {
   const d = (window.LF.legal || {})[id]; if (!d) return notFound();
   app.innerHTML = `<article class="art legal"><h1>${esc(d.title)}</h1><p class="art-lead">${esc(d.lead)}</p>${d.html}</article>`;
 }
-function notFound() { app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="/">Zpět na úvod</a></p>`; }
+let isNotFound = false;
+function notFound() { isNotFound = true; app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="/">Zpět na úvod</a></p>`; }
+/* neexistující adresa vrací ze serveru úvodní stránku (200), proto ji vyhledávačům označíme noindex */
+function setNoindex(on) {
+  let r = $('meta[name="robots"][data-nf]');
+  if (on && !r) { r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; r.dataset.nf = '1'; document.head.appendChild(r); }
+  if (!on && r) r.remove();
+}
 
 /* ---------- router ---------- */
 function route() {
   gameCleanup();
+  isNotFound = false;
   const parts = curParts();
   const [page, a, b] = parts;
   const navKey = { slovesa: 'cviceni', pokrok: 'ucet', materialy: 'testy' }[page] || page || 'home';
@@ -2607,6 +2615,8 @@ function route() {
     default: notFound();
   }
   updateMeta(parts);
+  setNoindex(isNotFound);
+  if (isNotFound) document.title = 'Stránka nenalezena | LangFanatic';
   ping();
   window.scrollTo(0, 0);
   if (app.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) app.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
