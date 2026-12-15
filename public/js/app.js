@@ -1727,8 +1727,55 @@ function geoMap(key, title) {
       <span class="muted small">${key === 'overview' ? 'Klikni na zemi, pak na město nebo spolkovou zemi.' : 'Klikni na město nebo spolkovou zemi a mapa se přiblíží.'}</span></div>
     <div class="gmap-card" hidden></div></figure>`;
 }
+/* Fotky měst a spolkových zemí z Wikimedia Commons (jen volné licence, s autorem). Data: public/js/data/geo-foto.js,
+   obrázky jdou přes /api/foto/ na našem serveru, takže návštěvník nekontaktuje Wikimedii. */
+let geoFotoReady;
+function loadGeoFoto() {
+  if (window.GEO_FOTO) return Promise.resolve();
+  return geoFotoReady = geoFotoReady || new Promise((ok, bad) => {
+    const sc = document.createElement('script'); sc.src = '/js/data/geo-foto.js?v=' + (document.querySelector('script[src*="app.js?v="]')?.src.split('v=')[1] || '1');
+    sc.onload = ok; sc.onerror = () => { geoFotoReady = null; bad(); }; document.head.appendChild(sc);
+  });
+}
+const fotoSrc = (p, w) => { const [a, b, f] = p.split('/'), e = encodeURIComponent(f); return `/api/foto/${a}/${b}/${e}/${w}px-${e}`; };
+const LIC_URL = l => { const m = l.match(/^CC (BY(?:-SA)?) (\d\.\d)(?: ([a-z]{2}))?$/i); if (m) return `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3].toLowerCase() + '/' : ''}`; if (/^CC0/i.test(l)) return 'https://creativecommons.org/publicdomain/zero/1.0/'; return ''; };
+const fotoPage = p => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(p.split('/')[2]);
+function fotosFor(kind, name) {
+  const F = window.GEO_FOTO; if (!F) return [];
+  return (kind === 'r' ? F.r[name] || F.c[name] : F.c[name]) || [];
+}
+function fotoGrid(kind, name, title) {
+  const list = fotosFor(kind, name); if (!list.length) return '';
+  return `<div class="gm-fotos" data-fk="${kind}" data-fn="${esc(name)}" data-ft="${esc(title)}"><b>${icon('image')} Fotky</b>
+    <div class="gm-fgrid">${list.map(([p, cap, who], i) => `<button class="gm-fthumb" data-foto="${i}" title="${esc(cap)} · foto: ${esc(who)}"><img src="${fotoSrc(p, 330)}" alt="${esc(cap)}" loading="lazy" decoding="async"></button>`).join('')}</div>
+    <div class="gm-fsrc muted">Klikni na fotku pro zvětšení. Zdroj: Wikimedia Commons, autoři a licence u každé fotky.</div></div>`;
+}
+function openFotoBox(kind, name, title, start) {
+  const list = fotosFor(kind, name); if (!list.length) return;
+  let i = start, back = document.activeElement;
+  const box = h(`<div class="fbox" role="dialog" aria-modal="true" aria-label="Fotky: ${esc(title)}"><figure class="fbox-in">
+      <button class="fbox-x" aria-label="Zavřít">${icon('x')}</button>
+      <div class="fbox-img"><button class="fbox-nav prev" aria-label="Předchozí fotka">${icon('left')}</button><img alt=""><button class="fbox-nav next" aria-label="Další fotka">${icon('right')}</button></div>
+      <figcaption><div class="fbox-cap"></div><div class="fbox-credit muted small"></div></figcaption></figure></div>`);
+  const show = () => {
+    const [p, cap, who, lic] = list[i], lu = LIC_URL(lic);
+    const img = box.querySelector('.fbox-img img');
+    img.src = fotoSrc(p, 960); img.srcset = `${fotoSrc(p, 960)} 960w, ${fotoSrc(p, 1280)} 1280w`; img.sizes = 'min(1100px, 94vw)'; img.alt = cap;
+    box.querySelector('.fbox-cap').innerHTML = `<b>${esc(title)}</b> · ${esc(cap)} <span class="muted">(${i + 1}/${list.length})</span>`;
+    box.querySelector('.fbox-credit').innerHTML = `Foto: <a href="${fotoPage(p)}" target="_blank" rel="noopener">${esc(who)}</a>, ${lu ? `<a href="${lu}" target="_blank" rel="noopener">${esc(lic)}</a>` : esc(lic)}, Wikimedia Commons`;
+  };
+  const close = () => { box.remove(); document.removeEventListener('keydown', key); back && back.focus && back.focus(); };
+  const step = d => { i = (i + d + list.length) % list.length; show(); };
+  const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); };
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('.fbox-x')) close(); else if (e.target.closest('.prev')) step(-1); else if (e.target.closest('.next')) step(1); });
+  let x0 = null; box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; });
+  document.addEventListener('keydown', key);
+  document.body.appendChild(box); show(); box.querySelector('.fbox-x').focus();
+}
 function initGeoMaps() {
   const figs = $$('.gmap'); if (!figs.length) return;
+  loadGeoFoto().catch(() => {});
   loadGeoMaps().then(() => figs.forEach(drawGeoMap)).catch(() => figs.forEach(f => { f.querySelector('.gmap-load').textContent = 'Mapu se nepodařilo načíst.'; }));
 }
 const REG_KIND = { nemecko: 'Spolková země', rakousko: 'Spolková země', svycarsko: 'Kanton' };
@@ -1833,13 +1880,13 @@ function drawGeoMap(fig) {
         <div class="gmap-name">${speakBtn(c.de)} <b class="de">${esc(c.de)}</b></div>${c.cz && c.cz !== c.de ? `<div class="muted gmap-de">česky: ${esc(c.cz)}</div>` : ''}
         <div class="gmap-stats"><span>${icon('users')} ${fmtPop(c.pop)}</span>${c.state ? `<span>${icon('pin')} ${esc(c.stateCz || c.state)}${c.stateCz && c.stateCz !== c.state ? ` <i class="muted">(${esc(c.state)})</i>` : ''}</span>` : ''}</div>
         <p>${esc(c.fact)}</p>
-        ${c.sights && c.sights.length ? `<div class="gmap-trivia"><b>${icon('eye')} Co tam vidět</b><ul>${c.sights.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${backBtns()}`;
+        ${c.sights && c.sights.length ? `<div class="gmap-trivia"><b>${icon('eye')} Co tam vidět</b><ul>${c.sights.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}${fotoGrid('c', c.de, c.de)}${backBtns()}`;
     }
     if (view.region) {
       const r = curRegions().find(x => x.de === view.region), inR = cities.filter(c => c.state === r.de);
       return `<div class="gmap-kind">${kindOf()}</div><div class="gmap-name"><b>${esc(r.cz)}</b></div><div class="muted gmap-de">německy: ${speakBtn(r.de)} <span class="de">${esc(r.de)}</span></div>
         ${r.cap ? `<p>${icon('star')} Hlavní město: <b>${esc(r.cap)}</b></p>` : ''}${r.fact ? `<p>${esc(r.fact)}</p>` : ''}
-        ${inR.length ? `<p class="muted small">Města na mapě (klikni pro podrobnosti):</p>${chipsFor(inR)}` : ''}${backBtns()}`;
+        ${inR.length ? `<p class="muted small">Města na mapě (klikni pro podrobnosti):</p>${chipsFor(inR)}` : ''}${fotoGrid('r', r.de, r.de)}${backBtns()}`;
     }
     if (view.country) {
       const Z = M.zoom[view.country], f = el.querySelector(`.gm-f[data-id="${view.country}"]`), cap = Z.cities.find(c => c.type === 'cap');
@@ -1886,6 +1933,8 @@ function drawGeoMap(fig) {
   });
   el.addEventListener('keydown', e => { if (e.key === 'Enter') { const t = e.target.closest('[data-k="c"]'); if (t) go({ country: view.country, city: t.dataset.de }); } });
   fig.addEventListener('click', e => {
+    const ft = e.target.closest('[data-foto]');
+    if (ft) { const g = ft.closest('.gm-fotos'); return openFotoBox(g.dataset.fk, g.dataset.fn, g.dataset.ft, +ft.dataset.foto); }
     if (e.target.closest('[data-back]')) { if (stack.length) go(stack.pop(), false); }
     else if (e.target.closest('[data-reset]')) { stack = []; go({}, false); }
     else { const b = e.target.closest('[data-city]'); if (b) go({ country: view.country, city: b.dataset.city }); }

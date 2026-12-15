@@ -305,9 +305,30 @@ async function handleApi(req, env, url, ctx) {
   return err('Nenalezeno.', 404);
 }
 
+/* Fotky měst a regionů na mapě (public/js/data/geo-foto.js) jsou z Wikimedia Commons.
+   Posíláme je přes náš server, aby prohlížeč návštěvníka nekontaktoval Wikimedii (stejně jako písma a avatary).
+   Povolené jsou jen náhledy JPG ve třech šířkách; Cloudflare je drží v mezipaměti 30 dní. */
+const FOTO_RE = /^\/api\/foto\/([0-9a-f])\/([0-9a-f]{2})\/([^/]+\.jpe?g)\/(330|960|1280)px-([^/]+)$/i;
+async function foto(req, url, ctx) {
+  const m = url.pathname.match(FOTO_RE);
+  if (!m || m[3] !== m[5] || req.method !== 'GET') return new Response('Nenalezeno.', { status: 404 });
+  const cache = caches.default, key = new Request(url.origin + url.pathname);
+  let res = await cache.match(key);
+  if (res) return res;
+  const up = await fetch(`https://upload.wikimedia.org/wikipedia/commons/thumb/${m[1]}/${m[2]}/${m[3]}/${m[4]}px-${m[5]}`, {
+    headers: { 'User-Agent': 'LangFanatic/1.0 (+https://langfanatic.eu)' },
+    cf: { cacheTtl: 2592000, cacheEverything: true }
+  });
+  if (!up.ok || !/^image\//.test(up.headers.get('content-type') || '')) return new Response('Fotku se nepodařilo načíst.', { status: 502 });
+  res = new Response(up.body, { headers: { 'Content-Type': up.headers.get('content-type'), 'Cache-Control': 'public, max-age=2592000, immutable' } });
+  ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    if (url.pathname.startsWith('/api/foto/')) return foto(req, url, ctx);
     if (url.pathname.startsWith('/api/')) {
       try { return await handleApi(req, env, url, ctx); }
       catch (e) { console.error(e); return err('Chyba serveru. Zkus to prosím znovu.', 500); }
