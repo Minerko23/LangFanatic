@@ -2722,47 +2722,49 @@ function countVisit() {
     fetch('/api/hit', { method: 'POST', keepalive: true }).catch(() => {});
   } catch {}
 }
-let euMapReady;
-function loadEuMap() {
-  return euMapReady ??= new Promise((ok, bad) => {
-    if (window.LF_EUMAP) return ok(window.LF_EUMAP);
+let czMapReady;
+function loadCzMap() {
+  return czMapReady ??= new Promise((ok, bad) => {
+    if (window.LF_CZMAP) return ok(window.LF_CZMAP);
     const s = document.createElement('script');
-    s.src = '/js/eumap.js?v=1'; s.onload = () => ok(window.LF_EUMAP); s.onerror = () => { euMapReady = null; bad(new Error('Mapu se nepodařilo načíst.')); };
+    s.src = '/js/czmap.js?v=1'; s.onload = () => ok(window.LF_CZMAP); s.onerror = () => { czMapReady = null; bad(new Error('Mapu se nepodařilo načíst.')); };
     document.head.appendChild(s);
   });
 }
+/* Mapa návštěv jen pro Česko: tečky a seznam měst z ČR, ze zahraničí jen souhrnný řádek. */
 async function loadVisitMap(box, headers = {}, days = 30) {
   if (!box) return;
   box.innerHTML = `<p class="muted">Načítám mapu návštěv…</p>`;
   try {
-    const [d, M] = await Promise.all([api('/api/admin/visits?days=' + days, { headers }), loadEuMap()]);
+    const [d, M] = await Promise.all([api('/api/admin/visits?days=' + days, { headers }), loadCzMap()]);
     const total = d.places.reduce((a, x) => a + x.n, 0);
+    const cz = d.places.filter(x => x.country === 'CZ'), czTotal = cz.reduce((a, x) => a + x.n, 0);
     let names; try { names = new Intl.DisplayNames(['cs'], { type: 'region' }); } catch { names = { of: c => c }; }
-    const cname = c => { try { return c && c !== '??' ? names.of(c) : 'Neznámá země'; } catch { return c; } };
+    const cname = c => { try { return c && c !== '??' ? names.of(c) : 'neznámá země'; } catch { return c; } };
     const my = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
     const Y1 = my(M.b1), Y0 = my(M.b0);
     const P = (lon, lat) => [(lon - M.l0) / (M.l1 - M.l0) * M.w, (Y1 - my(lat)) / (Y1 - Y0) * M.h];
-    const max = Math.max(1, ...d.places.map(x => x.n));
-    const inMap = d.places.filter(x => x.lat != null && x.lon >= M.l0 && x.lon <= M.l1 && x.lat >= M.b0 && x.lat <= M.b1);
-    const outside = total - inMap.reduce((a, x) => a + x.n, 0);
+    const max = Math.max(1, ...cz.map(x => x.n));
+    const inMap = cz.filter(x => x.lat != null && x.lon >= M.l0 && x.lon <= M.l1 && x.lat >= M.b0 && x.lat <= M.b1);
     const dots = inMap.slice().sort((a, b) => b.n - a.n).map(x => {
-      const [cx, cy] = P(x.lon, x.lat), r = 5 + Math.sqrt(x.n / max) * 22;
-      return `<circle class="vm-dot" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}"><title>${esc((x.city || '?') + ', ' + cname(x.country))}: ${x.n}×</title></circle>`;
+      const [cx, cy] = P(x.lon, x.lat), r = 5 + Math.sqrt(x.n / max) * 20;
+      return `<circle class="vm-dot" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}"><title>${esc(x.city || 'Neznámé město')}: ${x.n}×</title></circle>`;
     }).join('');
+    const labels = M.kraje.map(k => `<text class="vm-kraj" x="${k.x}" y="${k.y}">${esc(k.n)}</text>`).join('');
     const byC = {};
-    d.places.forEach(x => { byC[x.country] = (byC[x.country] || 0) + x.n; });
-    const countries = Object.entries(byC).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    const cities = d.places.filter(x => x.city).slice(0, 8);
+    d.places.filter(x => x.country !== 'CZ').forEach(x => { byC[x.country] = (byC[x.country] || 0) + x.n; });
+    const abroad = Object.entries(byC).sort((a, b) => b[1] - a[1]), abroadTotal = total - czTotal;
+    const cities = cz.filter(x => x.city).slice(0, 10);
     const pmax = Math.max(1, ...d.perDay.map(x => x.n));
     const perDay = [...Array(14)].map((_, k) => { const dt = addDays(new Date(), k - 13), key = ymd(dt); return { dt, n: (d.perDay.find(x => x.d === key) || {}).n || 0 }; });
-    const list = rows => `<ul class="st-last">${rows.map(([a, n]) => `<li><b>${esc(a)}</b><span class="muted">${n}× (${Math.round(n / Math.max(1, total) * 100)} %)</span></li>`).join('')}</ul>`;
-    box.innerHTML = `<h3 class="st-h" data-tip="Každá návštěva se započítá jednou za otevření webu v prohlížeči. Neukládá se IP adresa ani nic, podle čeho by šel člověk poznat, jen město a země, které hlásí Cloudflare." tabindex="0">Odkud lidi chodí na web</h3>
-      <div class="vm-tabs">${[7, 30, 90].map(n => `<button class="vm-b${n === days ? ' on' : ''}" data-vd="${n}">${n} dní</button>`).join('')}<span class="muted small">${total} návštěv</span></div>
-      ${total ? `<div class="vm-map"><svg viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Mapa návštěv"><path class="vm-land" d="${M.d}"/>${dots}</svg></div>
-      ${outside ? `<p class="muted small">Mimo výřez mapy: ${outside} návštěv.</p>` : ''}
-      <div class="vm-cols"><div><h3>Země</h3>${list(countries.map(([c, n]) => [cname(c), n]))}</div><div><h3>Města</h3>${list(cities.map(x => [x.city, x.n]))}</div></div>`
-      : `<p class="muted">Zatím tu nic není. Návštěvy se začaly počítat až teď, takže mapa se bude plnit postupně.</p>`}
-      <h3 class="st-h" data-tip="Každý sloupec je jeden den. Výška ukazuje, kolikrát někdo otevřel web." tabindex="0">Návštěvy po dnech (posledních 14 dní)</h3><div class="st-bars">${perDay.map(x => `<div class="st-bar" title="${x.dt.getDate()}. ${x.dt.getMonth() + 1}.: ${x.n}"><span style="height:${Math.max(x.n ? 8 : 2, x.n / pmax * 100)}%"></span><small>${x.dt.getDate()}.</small></div>`).join('')}</div>`;
+    const list = rows => `<ul class="st-last">${rows.map(([a, n]) => `<li><b>${esc(a)}</b><span class="muted">${n}× (${Math.round(n / Math.max(1, czTotal) * 100)} %)</span></li>`).join('')}</ul>`;
+    box.innerHTML = `<h3 class="st-h" data-tip="Každá návštěva se započítá jednou za otevření webu v prohlížeči. Neukládá se IP adresa ani nic, podle čeho by šel člověk poznat, jen město a země, které hlásí Cloudflare." tabindex="0">Odkud lidi chodí na web (Česko)</h3>
+      <div class="vm-tabs">${[7, 30, 90].map(n => `<button class="vm-b${n === days ? ' on' : ''}" data-vd="${n}">${n} dní</button>`).join('')}<span class="muted small">${czTotal} návštěv z Česka</span></div>
+      <div class="vm-map"><svg viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Mapa návštěv v Česku"><path class="vm-land" d="${M.d}"/><path class="vm-mesh" d="${M.mesh}"/>${labels}${dots}</svg></div>
+      ${abroadTotal ? `<p class="muted small">Ze zahraničí: ${abroadTotal} návštěv (${esc(abroad.slice(0, 5).map(([c, n]) => cname(c) + ' ' + n).join(', '))}${abroad.length > 5 ? ', …' : ''}).</p>` : ''}
+      ${czTotal ? `<h3>Města</h3>${list(cities.map(x => [x.city, x.n]))}`
+      : `<p class="muted">Z Česka tu zatím nic není. Mapa se bude plnit postupně.</p>`}
+      <h3 class="st-h" data-tip="Každý sloupec je jeden den. Výška ukazuje, kolikrát někdo otevřel web (ze všech zemí)." tabindex="0">Návštěvy po dnech (posledních 14 dní)</h3><div class="st-bars">${perDay.map(x => `<div class="st-bar" title="${x.dt.getDate()}. ${x.dt.getMonth() + 1}.: ${x.n}"><span style="height:${Math.max(x.n ? 8 : 2, x.n / pmax * 100)}%"></span><small>${x.dt.getDate()}.</small></div>`).join('')}</div>`;
     box.querySelectorAll('[data-vd]').forEach(b => b.onclick = () => loadVisitMap(box, headers, Number(b.dataset.vd)));
   } catch (e) { box.innerHTML = `<p class="muted">Mapu návštěv se nepodařilo načíst. ${esc(e.message || '')}</p>`; }
 }
