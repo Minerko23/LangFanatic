@@ -216,13 +216,15 @@ const headStart = template.indexOf('<!--seo-->'), headEnd = template.indexOf('<!
 const mainRe = /<main id="app" tabindex="-1">[\s\S]*?<\/main>/;
 if (headStart < 0 || headEnd < 0 || !mainRe.test(template)) throw new Error('V public/index.html chybí značky <!--seo--> … <!--/seo--> nebo <main id="app">.');
 
+// Cílení: web je česky pro Česko, dál pro Slovensko a Česky mluvící v Německu.
+const AREA = [['CZ', 'Česko'], ['SK', 'Slovensko'], ['DE', 'Německo']].map(([identifier, name]) => ({ '@type': 'Country', identifier, name }));
 const urls = [];
 for (const p of pages) {
   const m = LF_SEO.meta(p.parts);
   if (!m) throw new Error('Chybí titulek pro /' + p.parts.join('/'));
   const ld = [];
-  if (!p.parts.length) ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'LangFanatic', alternateName: 'Lang Fanatic', url: LF_SEO.SITE + '/', inLanguage: 'cs', description: 'Němčina online zdarma pro Čechy od A1 do B2: gramatika, slovíčka, dialogy, cvičení a doučování.' });
-  if (!p.parts.length) ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: 'LangFanatic', url: LF_SEO.SITE + '/', logo: LF_SEO.SITE + '/brand/logo-square.png', sameAs: ['https://www.instagram.com/langfanatic/'] });
+  if (!p.parts.length) ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'LangFanatic', alternateName: 'Lang Fanatic', url: LF_SEO.SITE + '/', inLanguage: 'cs', audience: { '@type': 'Audience', audienceType: 'Česky mluvící studenti němčiny', geographicArea: AREA }, description: 'Němčina online zdarma pro Čechy od A1 do B2: gramatika, slovíčka, dialogy, cvičení a doučování.' });
+  if (!p.parts.length) ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: 'LangFanatic', url: LF_SEO.SITE + '/', logo: LF_SEO.SITE + '/brand/logo-square.png', sameAs: ['https://www.instagram.com/langfanatic/'], areaServed: AREA });
   if (p.bc.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['/', 'LangFanatic'], ...p.bc].map(([u, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: LF_SEO.SITE + u })) });
   if (p.parts[0] === 'gramatika' && (FAQ[p.parts[1]] || []).length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ[p.parts[1]].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   if (m.level) ld.push({ '@context': 'https://schema.org', '@type': 'LearningResource', name: m.h1, description: m.description, url: m.url, inLanguage: 'cs', educationalLevel: m.level, learningResourceType: m.kind, isAccessibleForFree: true, teaches: 'Němčina (' + m.level + ')', provider: { '@type': 'Organization', name: 'LangFanatic', url: LF_SEO.SITE + '/' } });
@@ -230,6 +232,9 @@ for (const p of pages) {
   <title>${esc(m.title)}</title>
   <meta name="description" content="${esc(m.description)}">
   <link rel="canonical" href="${m.url}">
+  <link rel="alternate" hreflang="cs" href="${m.url}">
+  <link rel="alternate" hreflang="x-default" href="${m.url}">
+  <meta http-equiv="content-language" content="cs">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LangFanatic">
   <meta property="og:title" content="${esc(m.title.replace(/ \| LangFanatic$/, ''))}">
