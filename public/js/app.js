@@ -732,13 +732,32 @@ const ILL_SPOT = {
   table: `<ellipse cx="32" cy="36" rx="27" ry="24" class="zs"/><rect x="7" y="14" width="50" height="38" rx="5" class="k"/><rect x="24" y="34" width="16" height="9" class="ys2"/><path class="r" d="M7 19a5 5 0 0 1 5-5h40a5 5 0 0 1 5 5v6H7z"/><rect x="7" y="14" width="50" height="38" rx="5" class="o"/><path class="o" d="M7 25h50M7 34h50M7 43h50M24 25v27M40 25v27"/>`
 };
 const spot = k => ILL_SPOT[k] ? `<svg class="ill" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${ILL_SPOT[k]}</svg>` : icon(k);
+/* David, autor webu, jako kreslená postavička (brýle, krátké vousy, tmavá bunda s bílými pruhy) */
+const DAVID_HEAD = `
+<path class="dv-jk" d="M14 120c2-22 16-34 46-34s44 12 46 34z"/>
+<path class="dv-tee" d="M46 88l14 24 14-24c-4-2-9-3-14-3s-10 1-14 3z"/>
+<path class="dv-st" d="M22 104c6-8 14-12 24-14l-4 8c-8 2-14 5-18 10zM98 104c-6-8-14-12-24-14l4 8c8 2 14 5 18 10z"/>
+<path class="dv-sk" d="M51 72h18v16c-3 3-6 4-9 4s-6-1-9-4z"/>
+<ellipse class="dv-sk" cx="37.5" cy="54" rx="5" ry="7"/><ellipse class="dv-sk" cx="82.5" cy="54" rx="5" ry="7"/>
+<path class="dv-sk" d="M60 22c14 0 23 10 23 26v8c0 16-10 28-23 28S37 72 37 56v-8c0-16 9-26 23-26z"/>
+<path class="dv-bd" d="M38 56c1 15 10 28 22 28s21-13 22-28c-2 5-4 8-7 9-3-3-8-4-15-4s-12 1-15 4c-3-1-5-4-7-9z"/>
+<path class="dv-sk" d="M50 69c3-2 6-2 10-2s7 0 10 2c-2 4-6 6-10 6s-8-2-10-6z"/>
+<path class="dv-mo" d="M52 69.5c2.5 3 5 4 8 4s5.5-1 8-4z"/>
+<path class="dv-hr" d="M36 50c-2-18 6-32 24-32 8 0 12 2 15 1 4 2 8 8 8 14v17c-1-7-3-12-6-15-5 3-14 4-22 2-6-1-11 1-14 4-3 3-4 6-5 9z"/>
+<path class="dv-hr" d="M42 24c4-8 14-12 24-10 6 1 9-1 11-3 0 5-2 8-5 10z"/>
+<path class="dv-br" d="M44 43.5c3-1.5 7-1.5 10 0M66 43.5c3-1.5 7-1.5 10 0"/>
+<rect class="dv-gl" x="42" y="47" width="15" height="11" rx="3.5"/><rect class="dv-gl" x="63" y="47" width="15" height="11" rx="3.5"/><path class="dv-gl" d="M57 51.5c2-1.5 4-1.5 6 0M42 50l-4-1M78 50l4-1"/>
+<circle class="dv-ey" cx="49.5" cy="52.5" r="2"/><circle class="dv-ey" cx="70.5" cy="52.5" r="2"/>`;
+const DAVID_WAVE = `<path class="dv-arm" d="M27 104L11 82l5-26"/><path class="dv-st2" d="M19 93l-8-11"/><ellipse class="dv-sk" cx="16" cy="47" rx="7.5" ry="9.5"/><path class="dv-sk" d="M10 42l-3-9M14 39l-1-10M18 39l1-10M22 42l3-8"/>`;
+const davidSvg = (cls, wave) => `<svg class="ill dv ${cls}" viewBox="${wave ? '0 14 120 106' : '28 14 64 64'}" aria-hidden="true" focusable="false">${DAVID_HEAD}${wave ? DAVID_WAVE : ''}</svg>`;
 /* dekorace kolem Slovíčka dne */
 function heroArt() {
   const s = (cls, vb, body) => `<svg class="ill ha ${cls}" viewBox="${vb}" aria-hidden="true" focusable="false">${body}</svg>`;
   return `<div class="ha-blob" aria-hidden="true"></div>`
     + s('ha-hallo', '0 0 124 66', `<path class="k o" d="M10 3h100a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H42L27 60V47H10a8 8 0 0 1-8-8V11a8 8 0 0 1 8-8z"/><text x="60" y="33.5" class="t tr" font-size="22">Hallo!</text>`)
     + s('ha-chips', '0 0 168 76', `<g transform="rotate(-9 30 50)"><rect x="4" y="36" width="54" height="28" rx="14" class="der"/><text x="31" y="55.5" class="t tw" font-size="17">der</text></g><g transform="rotate(5 86 24)"><rect x="59" y="8" width="54" height="28" rx="14" class="die"/><text x="86" y="27.5" class="t tw" font-size="17">die</text></g><g transform="rotate(-4 138 50)"><rect x="111" y="36" width="54" height="28" rx="14" class="das"/><text x="138" y="55.5" class="t tw" font-size="17">das</text></g>`)
-    + s('ha-brezel', '0 0 100 86', `<path class="brz" d="M50 38C44 20 24 11 15 29c-7 17 9 45 35 45s42-28 35-45C76 11 56 20 50 38z"/><path class="brz" d="M50 38c-3 10-8 18-15 28M50 38c3 10 8 18 15 28"/><g class="salt"><circle cx="22" cy="24" r="2"/><circle cx="31" cy="20" r="1.6"/><circle cx="72" cy="22" r="2"/><circle cx="80" cy="32" r="1.6"/><circle cx="20" cy="50" r="1.6"/><circle cx="80" cy="54" r="2"/><circle cx="50" cy="73" r="1.6"/></g>`)
+    + s('ha-brezel ha-brezel-r', '0 0 100 86', `<path class="brz" d="M50 38C44 20 24 11 15 29c-7 17 9 45 35 45s42-28 35-45C76 11 56 20 50 38z"/><path class="brz" d="M50 38c-3 10-8 18-15 28M50 38c3 10 8 18 15 28"/><g class="salt"><circle cx="22" cy="24" r="2"/><circle cx="31" cy="20" r="1.6"/><circle cx="72" cy="22" r="2"/><circle cx="80" cy="32" r="1.6"/><circle cx="20" cy="50" r="1.6"/><circle cx="80" cy="54" r="2"/><circle cx="50" cy="73" r="1.6"/></g>`)
+        + davidSvg('ha ha-david', true)
     + s('ha-servus', '0 0 120 64', `<path class="r" d="M10 2h100a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H96v15L80 46H10a8 8 0 0 1-8-8V10a8 8 0 0 1 8-8z"/><text x="60" y="32.5" class="t tw" font-size="20">Servus!</text>`)
     + s('ha-spark ha-s1', '0 0 24 24', `<path class="r" d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/>`)
     + s('ha-spark ha-s2', '0 0 24 24', `<path class="zf" d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/>`)
@@ -749,12 +768,12 @@ function forumEmptyArt() {
   return `<div class="fb-demo" aria-hidden="true">
     <span class="fbd-k">Takhle to tu může vypadat</span>
     <div class="fbd-row"><span class="fbd-av" style="background:var(--der)">K</span><p class="fbd-b">Ich <u>habe</u> gestern ins Kino gegangen. Je to dobře?</p></div>
-    <div class="fbd-row me"><p class="fbd-b">Skoro! U pohybu je <b>bin</b>: Ich <b>bin</b> ins Kino gegangen.</p><span class="fbd-av">D</span></div>
+    <div class="fbd-row me"><p class="fbd-b">Skoro! U pohybu je <b>bin</b>: Ich <b>bin</b> ins Kino gegangen.</p><span class="fbd-av fbd-dv" title="David">${davidSvg('', false)}</span></div>
     <div class="fbd-row"><span class="fbd-av" style="background:var(--der)">K</span><p class="fbd-b">Danke, už si to pamatuju!</p></div>
   </div><p class="fband-empty">Zatím je tu klid. Napiš první příspěvek a rozjeď to.</p>`;
 }
 /* doučování: notebook s videohovorem a kalendář */
-const ILL_TUTOR = `<svg class="ill tutor-ill" viewBox="0 0 170 124" aria-hidden="true" focusable="false"><ellipse cx="86" cy="66" rx="80" ry="54" class="rs"/><rect x="18" y="16" width="104" height="70" rx="7" class="k o"/><rect x="26" y="24" width="88" height="54" rx="4" class="b"/><circle cx="70" cy="45" r="10" class="r"/><path class="r" d="M50 78c2-13 11-19 20-19s18 6 20 19z"/><path class="k o" d="M6 90h128l-8 10H14z"/><path class="k o" d="M98 24h12a4 4 0 0 1 4 4v8H98z"/><circle cx="106" cy="30" r="2" class="okf"/><g transform="rotate(7 136 76)"><rect x="112" y="50" width="48" height="52" rx="7" class="k o"/><path class="r" d="M112 57a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v7h-48z"/><path class="o" d="M124 46v8M148 46v8"/><g class="i"><circle cx="122" cy="74" r="2"/><circle cx="132" cy="74" r="2"/><circle cx="142" cy="74" r="2"/><circle cx="152" cy="74" r="2"/><circle cx="122" cy="84" r="2"/><circle cx="132" cy="84" r="2"/><circle cx="152" cy="84" r="2"/><circle cx="122" cy="94" r="2"/><circle cx="132" cy="94" r="2"/></g><circle cx="142" cy="84" r="6.5" class="o sr"/></g></svg>`;
+const ILL_TUTOR = `<svg class="ill tutor-ill" viewBox="0 0 170 124" aria-hidden="true" focusable="false"><ellipse cx="86" cy="66" rx="80" ry="54" class="rs"/><rect x="18" y="16" width="104" height="70" rx="7" class="k o"/><rect x="26" y="24" width="88" height="54" rx="4" class="b"/><svg class="dv" x="38" y="26" width="64" height="52" viewBox="14 16 92 75" preserveAspectRatio="xMidYMin slice">${DAVID_HEAD}</svg><path class="k o" d="M6 90h128l-8 10H14z"/><path class="k o" d="M98 24h12a4 4 0 0 1 4 4v8H98z"/><circle cx="106" cy="30" r="2" class="okf"/><g transform="rotate(7 136 76)"><rect x="112" y="50" width="48" height="52" rx="7" class="k o"/><path class="r" d="M112 57a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v7h-48z"/><path class="o" d="M124 46v8M148 46v8"/><g class="i"><circle cx="122" cy="74" r="2"/><circle cx="132" cy="74" r="2"/><circle cx="142" cy="74" r="2"/><circle cx="152" cy="74" r="2"/><circle cx="122" cy="84" r="2"/><circle cx="132" cy="84" r="2"/><circle cx="152" cy="84" r="2"/><circle cx="122" cy="94" r="2"/><circle cx="132" cy="94" r="2"/></g><circle cx="142" cy="84" r="6.5" class="o sr"/></g></svg>`;
 /* panorama nad patičkou: Alpy, hrázděné domy, Braniborská brána, Fernsehturm, Kolínský dóm, vídeňské kolo */
 const ILL_SKYLINE = `<svg class="ill skyline-svg" viewBox="0 10 1200 131" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
 <g class="sk">
