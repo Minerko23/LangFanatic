@@ -27183,7 +27183,7 @@ window.LF_TIPS = [
   <li>Místní úložiště prohlížeče (localStorage): tvůj pokrok, nastavení úrovně a světlého nebo tmavého režimu. Zůstává jen ve tvém zařízení, dokud se nepřihlásíš, a smažeš ho v <a href="/pokrok">Můj pokrok</a> nebo v nastavení prohlížeče.</li>
   <li><code>lf_hit</code> (sessionStorage, do zavření okna): viz statistika návštěvnosti výše.</li>
 </ul>
-<p>Písma i obrázky načítáme z vlastního serveru, takže tvůj prohlížeč při běžném prohlížení nekontaktuje Google ani jiné cizí služby. Odkazy na Instagram vedou ven, Instagram se načte až po kliknutí.</p>
+<p>Písma i obrázky načítáme z vlastního serveru, takže tvůj prohlížeč při běžném prohlížení nekontaktuje Google ani jiné cizí služby. Fotky měst na mapách v zeměpisu pocházejí z Wikimedia Commons, ale stahuje je náš server, tvůj prohlížeč se s Wikimedií nespojuje. Odkaz na autora a licenci u fotky vede na Wikimedia Commons až po kliknutí. Odkazy na Instagram vedou ven, Instagram se načte až po kliknutí.</p>
 
 <h2>Kdo nám pomáhá (zpracovatelé)</h2>
 <ul>

@@ -1460,3 +1460,24 @@ body.scrolled .t-bar{top:52px}
 .hfaq-a p{margin:0 0 8px;color:var(--muted);line-height:1.55}
 .hfaq-a a{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--brand);text-decoration:none}
 .hfaq-a a .ic{width:16px;height:16px}
+
+/* Fotky měst a spolkových zemí na mapě (Wikimedia Commons) */
+.gm-fotos{margin-top:10px}
+.gm-fotos>b{display:flex;align-items:center;gap:6px;color:var(--brand);font-size:.85rem}
+.gm-fotos>b .ic{width:15px;height:15px}
+.gm-fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.gm-fthumb{padding:0;border:0;border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:var(--line);cursor:zoom-in;display:block}
+.gm-fthumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.gm-fthumb:hover img,.gm-fthumb:focus-visible img{transform:scale(1.06)}
+.gm-fsrc{font-size:.72rem;margin-top:6px;line-height:1.35}
+.fbox{position:fixed;inset:0;z-index:250;background:rgba(8,10,14,.88);display:flex;align-items:center;justify-content:center;padding:16px;animation:gmIn .2s ease-out}
+.fbox-in{margin:0;max-width:min(1100px,100%);width:100%;position:relative}
+.fbox-img{position:relative;display:flex;align-items:center;justify-content:center}
+.fbox-img img{max-width:100%;max-height:calc(100vh - 140px);border-radius:12px;display:block;background:#1a1d24;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.fbox figcaption{color:#ECEEF2;text-align:center;margin-top:10px;line-height:1.4}
+.fbox figcaption .muted{color:#9AA1AD}
+.fbox-credit a{color:inherit;text-decoration:underline}
+.fbox-x{position:absolute;top:-6px;right:-6px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.fbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#111;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.fbox-nav.prev{left:8px}.fbox-nav.next{right:8px}
+.fbox .ic{width:20px;height:20px}
