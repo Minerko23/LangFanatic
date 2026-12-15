@@ -1460,3 +1460,16 @@ body.scrolled .t-bar{top:52px}
 .hfaq-a p{margin:0 0 8px;color:var(--muted);line-height:1.55}
 .hfaq-a a{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--brand);text-decoration:none}
 .hfaq-a a .ic{width:16px;height:16px}
+/* David jako postavička v ilustracích */
+.dv .dv-jk,.dv .dv-arm{fill:#1E2742}.dv .dv-arm{fill:none;stroke:#1E2742;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.dv .dv-tee{fill:#15171C}.dv .dv-st{fill:#E9ECF2}.dv .dv-st2{fill:none;stroke:#E9ECF2;stroke-width:3;stroke-linecap:round}
+.dv .dv-sk{fill:#F1C3A0}.dv path.dv-sk[d^="M10 42"]{fill:none;stroke:#F1C3A0;stroke-width:5;stroke-linecap:round}
+.dv .dv-bd{fill:#6B4528;opacity:.7}.dv .dv-mo{fill:#fff;stroke:#7A3B2C;stroke-width:1.6;stroke-linejoin:round}
+.dv .dv-hr{fill:#5A3A22}.dv .dv-br{fill:none;stroke:#4A2F1C;stroke-width:2.6;stroke-linecap:round}
+.dv .dv-gl{fill:none;stroke:#15171C;stroke-width:2.4;stroke-linecap:round}.dv .dv-ey{fill:#15171C}
+.ha-david{width:146px;left:-48px;bottom:-12px;z-index:3}
+.ha-brezel-r{width:58px;left:auto;right:-14px;bottom:auto;top:52%;z-index:1}
+.fbd-av.fbd-dv{background:#FDECEC;overflow:hidden;padding:0}.fbd-dv .dv{width:30px;height:30px}
+@media (prefers-reduced-motion:no-preference){.ha-david{animation:ha-float 7s ease-in-out infinite;animation-delay:-3s}.ha-david path.dv-sk[d^="M10 42"],.ha-david ellipse.dv-sk[cx="16"]{transform-origin:16px 56px;animation:dv-wave 2.4s ease-in-out infinite}}
+@keyframes dv-wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(10deg)}90%{transform:rotate(-8deg)}}
+@media (max-width:860px){.ha-david{left:-40px}}@media (max-width:520px){.ha-david{width:96px;left:-10px;bottom:-16px}.ha-brezel-r{width:46px;right:-4px}}
