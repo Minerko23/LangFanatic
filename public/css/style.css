@@ -1266,6 +1266,8 @@ main:has(.t-bar:not(.done)) ~ .to-top{bottom:96px}
 .tile.tilting,.flash.tilting{transition:transform .08s linear,border-color .12s;will-change:transform}
 .flash{transition:transform .25s ease}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1}.rv-in{animation:none}}
+/* tisk: nic neschovávat kvůli animaci, bez plovoucího tlačítka */
+@media print{.rv{opacity:1!important}.rv-in{animation:none!important}.to-top,.lf-confetti{display:none!important}}
 body.scrolled .t-bar{top:52px}
 @media (max-width:860px){body.scrolled .t-bar{top:56px}}
 /* ---------- animace pro učení (js/motion.js, druhá várka) ---------- */
@@ -1397,3 +1399,33 @@ body.scrolled .t-bar{top:52px}
 @media (max-width:700px){.skyline{padding:0;margin-top:20px}.skyline-svg{height:78px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ha-blob{opacity:.6}}
 :root[data-theme=dark] .ha-blob{opacity:.6}
+/* ---------- úvod: „Ve zkratce“ a časté otázky ---------- */
+.key-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:22px 0 18px}
+.key-i{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border-right:1px solid var(--line)}
+.key-i:last-child{border-right:0}
+.key-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.key-ic .ic{width:18px;height:18px}
+.key-i > span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.key-i b{font-family:var(--display);font-size:1rem}
+.key-i > span:last-child > span{font-size:.86rem;color:var(--muted);line-height:1.45}
+@media (max-width:960px){
+  .key-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .key-i:nth-child(2n){border-right:0}
+  .key-i:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .key-strip{grid-template-columns:1fr}
+  .key-i{border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}
+  .key-i:last-child{border-bottom:0}
+}
+.hfaq{display:grid;gap:8px}
+.hfaq-i{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.hfaq-i summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700}
+.hfaq-i summary::-webkit-details-marker{display:none}
+.hfaq-i summary .ic{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .2s}
+.hfaq-i[open] summary .ic{transform:rotate(90deg);color:var(--brand)}
+.hfaq-i summary:hover{color:var(--brand)}
+.hfaq-a{padding:0 18px 16px}
+.hfaq-a p{margin:0 0 8px;color:var(--muted);line-height:1.55}
+.hfaq-a a{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--brand);text-decoration:none}
+.hfaq-a a .ic{width:16px;height:16px}
