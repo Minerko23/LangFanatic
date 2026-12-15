@@ -637,6 +637,8 @@ function pageHome() {
     </aside>` : ''}
   </section>
 
+  ${keyStrip(nf(words), situ)}
+
   ${planCard()}
 
   ${tipBand()}
@@ -656,6 +658,8 @@ function pageHome() {
     <div class="sx-grid">${sections.map(([h, ic, t, d, n]) => `<a class="sx" href="${h}"><span class="sx-ic">${icon(ic)}</span><span class="sx-t"><b>${t}</b><span>${d}</span></span><span class="sx-n">${n}</span></a>`).join('')}</div>
   </section>
 
+  ${homeFaq()}
+
   <section class="home-sec home-duo">
     ${ARTICLES.length ? `<div class="trio-box">
       <h3>Jak se učit němčinu</h3>
@@ -672,6 +676,25 @@ function pageHome() {
   homeForum();
   homeDemo();
   tipBind();
+}
+/* „Ve zkratce“: to nejdůležitější hned pod úvodem */
+function keyStrip(words, situ) {
+  const items = [
+    ['check', 'Všechno zdarma', 'Gramatika, slovíčka, cvičení i hry. Bez placení a bez reklam.'],
+    ['book', 'Česky, od A1 do B2', `${GRAMMAR.length} témat gramatiky, ${words} slovíček a ${situ} dialogů ze života.`],
+    ['key', 'Bezplatný účet', 'Zkusit to jde hned. Účet stačí na testy, PDF a uložení pokroku.'],
+    ['calendar', 'Doučování se mnou', 'První hodina zdarma, každá další 250 Kč / 10 €.']
+  ];
+  return `<section class="key-strip" aria-label="Ve zkratce">${items.map(([ic, t, d]) => `<div class="key-i"><span class="key-ic">${icon(ic)}</span><span><b>${t}</b><span>${d}</span></span></div>`).join('')}</section>`;
+}
+/* časté otázky na úvodní stránce (data v js/data/faq.js) */
+function homeFaq() {
+  const F = window.LF_FAQ_HOME || [];
+  if (!F.length) return '';
+  return `<section class="home-sec home-faq" id="caste-otazky">
+    <div class="sec-head"><h2>Časté otázky</h2></div>
+    <div class="hfaq">${F.map(([q, a, href, lab]) => `<details class="hfaq-i"><summary>${esc(q)}${icon('right')}</summary><div class="hfaq-a"><p>${esc(a)}</p>${href ? `<a href="${href}">${esc(lab)} ${icon('right')}</a>` : ''}</div></details>`).join('')}</div>
+  </section>`;
 }
 /* postavička s tipy na hlavní stránce */
 const TIPS = window.LF_TIPS || [];

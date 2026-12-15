@@ -34,7 +34,7 @@ ctx.window = ctx;
 vm.createContext(ctx);
 for (const s of scripts) vm.runInContext(fs.readFileSync(path.join(PUB, s), 'utf8'), ctx, { filename: s });
 const { LF, GEO, GEO_TOPICS, LF_SEO, GEO_SIMPLE } = ctx;
-const FAQ = ctx.LF_FAQ || {}, INFO = ctx.LF_INFO || {};
+const FAQ = ctx.LF_FAQ || {}, INFO = ctx.LF_INFO || {}, FAQ_HOME = ctx.LF_FAQ_HOME || [];
 /* datum poslední změny obsahu: z gitu (poslední commit v public/), jinak dnešek */
 let UPDATED = new Date().toISOString().slice(0, 10);
 try { const d = execSync('git log -1 --format=%cs -- public', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(d)) UPDATED = d; } catch {}
@@ -82,6 +82,7 @@ add([], `<section class="h-hero"><div class="h-hero-text">
   <p>Gramatika, ${LF.vocab.reduce((n, t) => n + t.words.length, 0)} slovíček a ${SITU.length} situací ze života. Krátký výklad, hned procvičení a výslovnost u všeho.</p>
   <div class="btn-row"><a class="btn primary" href="/test-urovne">Zjistit svoji úroveň</a><a class="btn" href="/gramatika">Rovnou na gramatiku</a></div></div>
   <aside class="wod-card" aria-hidden="true" style="visibility:hidden"></aside></section>
+  ${FAQ_HOME.length ? `<section class="home-sec"><h2>Časté otázky</h2>${FAQ_HOME.map(([q, a, href, lab]) => `<div class="faq-i"><h3>${esc(q)}</h3><p>${esc(a)}${href ? ` <a href="${href}">${esc(lab)}</a>` : ''}</p></div>`).join('')}</section>` : ''}
   <section class="home-sec"><h2>Gramatika</h2>${linkList(LF.grammar, gHref, t => t.level)}</section>
   <section class="home-sec"><h2>Slovíčka podle témat</h2>${linkList(LF.vocab, vHref, t => `${t.level}, ${t.words.length} slov`)}</section>
   <section class="home-sec"><h2>Situace ze života</h2>${linkList(SITU, sHref, t => t.level)}</section>
@@ -226,6 +227,7 @@ for (const p of pages) {
   if (!p.parts.length) ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'LangFanatic', alternateName: 'Lang Fanatic', url: LF_SEO.SITE + '/', inLanguage: 'cs', audience: { '@type': 'Audience', audienceType: 'Česky mluvící studenti němčiny', geographicArea: AREA }, description: 'Němčina online zdarma pro Čechy od A1 do B2: gramatika, slovíčka, dialogy, cvičení a doučování.' });
   if (!p.parts.length) ld.push({ '@context': 'https://schema.org', '@type': 'Organization', name: 'LangFanatic', url: LF_SEO.SITE + '/', logo: LF_SEO.SITE + '/brand/logo-square.png', sameAs: ['https://www.instagram.com/langfanatic/'], areaServed: AREA });
   if (p.bc.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['/', 'LangFanatic'], ...p.bc].map(([u, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: LF_SEO.SITE + u })) });
+  if (!p.parts.length && FAQ_HOME.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ_HOME.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   if (p.parts[0] === 'gramatika' && (FAQ[p.parts[1]] || []).length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ[p.parts[1]].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   if (m.level) ld.push({ '@context': 'https://schema.org', '@type': 'LearningResource', name: m.h1, description: m.description, url: m.url, inLanguage: 'cs', educationalLevel: m.level, learningResourceType: m.kind, isAccessibleForFree: true, teaches: 'Němčina (' + m.level + ')', provider: { '@type': 'Organization', name: 'LangFanatic', url: LF_SEO.SITE + '/' } });
   const head = `<!--seo-->
