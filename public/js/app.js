@@ -733,21 +733,21 @@ const ILL_SPOT = {
 };
 const spot = k => ILL_SPOT[k] ? `<svg class="ill" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${ILL_SPOT[k]}</svg>` : icon(k);
 /* David, autor webu, jako kreslená postavička (brýle, krátké vousy, tmavá bunda s bílými pruhy) */
-const DAVID_HEAD = `
+const DAVID_HEAD = `<g transform="translate(60 0) scale(.84 1) translate(-60 0)">
 <path class="dv-jk" d="M14 120c2-22 16-34 46-34s44 12 46 34z"/>
 <path class="dv-tee" d="M46 88l14 24 14-24c-4-2-9-3-14-3s-10 1-14 3z"/>
 <path class="dv-st" d="M22 104c6-8 14-12 24-14l-4 8c-8 2-14 5-18 10zM98 104c-6-8-14-12-24-14l4 8c8 2 14 5 18 10z"/>
-<path class="dv-sk" d="M51 72h18v16c-3 3-6 4-9 4s-6-1-9-4z"/>
+<path class="dv-sk" d="M53 72h14v16c-3 3-6 4-9 4s-6-1-9-4z"/>
 <ellipse class="dv-sk" cx="37.5" cy="54" rx="5" ry="7"/><ellipse class="dv-sk" cx="82.5" cy="54" rx="5" ry="7"/>
-<path class="dv-sk" d="M60 22c14 0 23 10 23 26v8c0 16-10 28-23 28S37 72 37 56v-8c0-16 9-26 23-26z"/>
-<path class="dv-bd" d="M38 56c1 15 10 28 22 28s21-13 22-28c-2 5-4 8-7 9-3-3-8-4-15-4s-12 1-15 4c-3-1-5-4-7-9z"/>
+<path class="dv-sk" d="M60 21c13 0 22 10 22 26v8c0 17-9 30-22 30S38 72 38 55v-8c0-16 9-26 22-26z"/>
+<path class="dv-bd" d="M40 60c2 14 9 24 20 24s18-10 20-24c-2 3-4 5-6 6-3-2-8-3-14-3s-11 1-14 3c-2-1-4-3-6-6z"/>
 <path class="dv-sk" d="M50 69c3-2 6-2 10-2s7 0 10 2c-2 4-6 6-10 6s-8-2-10-6z"/>
 <path class="dv-mo" d="M52 69.5c2.5 3 5 4 8 4s5.5-1 8-4z"/>
 <path class="dv-hr" d="M36 50c-2-18 6-32 24-32 8 0 12 2 15 1 4 2 8 8 8 14v17c-1-7-3-12-6-15-5 3-14 4-22 2-6-1-11 1-14 4-3 3-4 6-5 9z"/>
 <path class="dv-hr" d="M42 24c4-8 14-12 24-10 6 1 9-1 11-3 0 5-2 8-5 10z"/>
 <path class="dv-br" d="M44 43.5c3-1.5 7-1.5 10 0M66 43.5c3-1.5 7-1.5 10 0"/>
 <rect class="dv-gl" x="42" y="47" width="15" height="11" rx="3.5"/><rect class="dv-gl" x="63" y="47" width="15" height="11" rx="3.5"/><path class="dv-gl" d="M57 51.5c2-1.5 4-1.5 6 0M42 50l-4-1M78 50l4-1"/>
-<circle class="dv-ey" cx="49.5" cy="52.5" r="2"/><circle class="dv-ey" cx="70.5" cy="52.5" r="2"/>`;
+<circle class="dv-ey" cx="49.5" cy="52.5" r="2"/><circle class="dv-ey" cx="70.5" cy="52.5" r="2"/></g>`;
 const DAVID_WAVE = `<path class="dv-arm" d="M27 104L11 82l5-26"/><path class="dv-st2" d="M19 93l-8-11"/><ellipse class="dv-sk" cx="16" cy="47" rx="7.5" ry="9.5"/><path class="dv-sk" d="M10 42l-3-9M14 39l-1-10M18 39l1-10M22 42l3-8"/>`;
 const davidSvg = (cls, wave) => `<svg class="ill dv ${cls}" viewBox="${wave ? '0 14 120 106' : '28 14 64 64'}" aria-hidden="true" focusable="false">${DAVID_HEAD}${wave ? DAVID_WAVE : ''}</svg>`;
 /* dekorace kolem Slovíčka dne */
