@@ -1244,6 +1244,37 @@ h3{font-weight:700;letter-spacing:-.01em}
 .fband{border-left-width:1px;border-left-color:var(--line)}
 .sx-ic{background:none;width:28px;height:40px;place-items:start center;padding-top:2px}
 
+/* ---------- Život v Německu: pro ty, kdo se němčinu neučí ---------- */
+.curious-lead{margin:-4px 0 14px;max-width:70ch}
+.curious-fact{background:var(--brand-soft);border-radius:14px;padding:14px 18px;margin-bottom:14px;line-height:1.55}
+.curious-fact a{display:inline-flex;align-items:center;gap:3px;font-weight:600;color:var(--brand);text-decoration:none;white-space:nowrap}
+.curious-fact a svg,.curious-k svg{width:16px;height:16px}
+.curious-k{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--brand);margin-right:4px}
+.curious .sx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.curious .sx:nth-child(3n){border-right:1px solid var(--line)}
+.curious .sx:nth-child(2n){border-right:0}
+.curious .sx:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+.curious .sx:nth-last-child(-n+2){border-bottom:0}
+.de-quiz-cta{display:flex;align-items:center;gap:14px;margin:18px 0;padding:16px 20px;background:var(--card);border:1px solid var(--brand);border-radius:16px;text-decoration:none;color:var(--ink)}
+.de-quiz-cta .sx-t{flex:1;display:flex;flex-direction:column}
+.de-quiz-cta .sx-t span{color:var(--muted);font-size:.92rem}
+.de-quiz-cta:hover b{color:var(--brand)}
+.de-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.de-cats a{padding:6px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:.9rem;background:var(--card)}
+.de-cats a:hover{border-color:var(--brand);color:var(--brand)}
+.de-sec{margin-top:30px;scroll-margin-top:90px}
+.de-fact{display:flex;flex-direction:column}
+.de-fact:hover{transform:none;border-color:var(--line)}
+.de-fact p{flex:1}
+.de-word{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.92rem}
+.de-end{margin-top:36px}
+.de-end h2{margin-top:0}
+.geo-note{margin:10px 0 0;color:var(--muted);line-height:1.5}
+.de-result{text-align:center}
+.de-result .btn-row{justify-content:center}
+.de-score{font-size:3rem;font-weight:800;color:var(--brand);line-height:1}
+.de-hint{margin-top:14px}
+@media (max-width:640px){.curious .sx-grid{grid-template-columns:1fr}.curious .sx{border-bottom:1px solid var(--line)!important}.curious .sx:last-child{border-bottom:0!important}}
 /* ---------- jemné animace (js/motion.js) ---------- */
 /* objevení při scrollu */
 .rv{opacity:0}
