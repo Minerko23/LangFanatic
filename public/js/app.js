@@ -628,13 +628,13 @@ function pageHome() {
         : `<a class="btn primary" href="/test-urovne">Zjistit svoji úroveň ${icon('right')}</a><a class="btn" href="/gramatika">Rovnou na gramatiku</a>`}</div>
       <div class="h-sign"><span>David Rauk, autor webu · <a href="/o-projektu">víc o mně</a></span><a class="ig-cta" href="https://www.instagram.com/langfanatic/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span><b>Sleduj mě na Instagramu</b><small>@langfanatic · tipy a slovíčka z němčiny</small></span></a></div>
     </div>
-    ${wod ? `<aside class="wod-card">
+    ${wod ? `<div class="h-art">${heroArt()}<aside class="wod-card">
       <div class="wod-top"><span>Slovíčko dne</span><span class="badge ${lvl}">${lvl}</span></div>
       <div class="wod-de">${colorWord(wod.de, wod.pl)}</div>
       <div class="wod-cz">${esc(wod.cz)}${wod.pl && wod.pl !== '-' ? ` · <span class="muted">mn. č. ${esc(wod.pl)}</span>` : ''}</div>
       <p class="wod-ex">${esc(wod.ex)}</p>
       <div class="wod-act">${speakBtn(wod.de)}<a href="/slovicka/${wod.topic}">Celé téma ${icon('right')}</a></div>
-    </aside>` : ''}
+    </aside></div>` : ''}
   </section>
 
   ${keyStrip(nf(words), situ)}
@@ -650,12 +650,12 @@ function pageHome() {
       <p>Nech si opravit německou větu, poraď někomu jinému, nebo si najdi parťáka na učení. Číst může každý, psát po přihlášení.</p>
       <a class="btn primary" href="/diskuze">Otevřít diskuzi ${icon('right')}</a>
     </div>
-    <div class="fband-posts" id="hforum"><p class="fband-empty">Zatím je tu klid. Napiš první příspěvek a rozjeď to.</p></div>
+    <div class="fband-posts" id="hforum">${forumEmptyArt()}</div>
   </section>
 
   <section class="home-sec">
     <div class="sec-head"><h2>Co tu najdeš</h2></div>
-    <div class="sx-grid">${sections.map(([h, ic, t, d, n]) => `<a class="sx" href="${h}"><span class="sx-ic">${icon(ic)}</span><span class="sx-t"><b>${t}</b><span>${d}</span></span><span class="sx-n">${n}</span></a>`).join('')}</div>
+    <div class="sx-grid">${sections.map(([h, ic, t, d, n]) => `<a class="sx" href="${h}"><span class="sx-ic ill-spot">${spot(ic)}</span><span class="sx-t"><b>${t}</b><span>${d}</span></span><span class="sx-n">${n}</span></a>`).join('')}</div>
   </section>
 
   ${homeFaq()}
@@ -666,7 +666,8 @@ function pageHome() {
       <ul class="art-mini">${ARTICLES.slice(0, 4).map(a => `<li><a href="/nemcina/${a.id}">${esc(a.title)}</a></li>`).join('')}</ul>
       <a class="side-link" href="/nemcina">Všechny články ${icon('right')}</a>
     </div>` : ''}
-    <div class="trio-box tutor">
+    <div class="trio-box tutor has-ill">
+      ${ILL_TUTOR}
       <h3>Doučování 1 na 1</h3>
       <p>Chceš to probrat osobně? Vyber si termín v kalendáři, první hodina je zdarma.</p>
       <a class="btn primary" href="/kalendar">${icon('calendar')} Vybrat termín</a>
@@ -717,6 +718,60 @@ function tipBand() {
 function tipBind() {
   const b = $('.tip-next'); if (!b) return;
   b.onclick = () => { tipI = (tipI + 1) % TIPS.length; const body = $('.tip-body'); body.innerHTML = tipInner(tipI); body.classList.remove('tip-in'); void body.offsetWidth; body.classList.add('tip-in'); };
+}
+/* ---------- ilustrace: kreslené obrázky v barvách webu (fungují i v tmavém režimu) ---------- */
+const ILL_SPOT = {
+  book: `<ellipse cx="32" cy="36" rx="27" ry="24" class="rs"/><path class="k o" d="M8 19c8-3 17-3 24 3v28c-7-6-16-6-24-3z"/><path class="k o" d="M56 19c-8-3-17-3-24 3v28c7-6 16-6 24-3z"/><path class="o sd" d="M14 28h11"/><path class="o sz" d="M14 34h8"/><path class="o sa" d="M14 40h10"/><path class="o" d="M38 30h11M38 36h11M38 42h7"/><path class="r" d="M45 17.5v11l3-2.2 3 2.2V17.6z"/>`,
+  cards: `<ellipse cx="32" cy="36" rx="27" ry="24" class="ds"/><g transform="rotate(-11 26 34)"><rect x="11" y="15" width="30" height="38" rx="5" class="b o"/></g><g transform="rotate(7 38 34)"><rect x="23" y="15" width="30" height="38" rx="5" class="k o"/><rect x="28" y="22" width="13" height="7" rx="3.5" class="das"/><path class="o" d="M28 37h19M28 43h13"/></g><path class="r" d="M53 9l1.6 3.4L58 14l-3.4 1.6L53 19l-1.6-3.4L48 14l3.4-1.6z"/>`,
+  message: `<ellipse cx="32" cy="36" rx="27" ry="24" class="rs"/><path class="r" d="M10 11h26a6 6 0 0 1 6 6v11a6 6 0 0 1-6 6H21l-8 7v-7h-3a6 6 0 0 1-6-6V17a6 6 0 0 1 6-6z"/><circle cx="15" cy="22.5" r="2.2" class="k"/><circle cx="23" cy="22.5" r="2.2" class="k"/><circle cx="31" cy="22.5" r="2.2" class="k"/><path class="k o" d="M28 29h26a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6h-2v7l-8-7H28a6 6 0 0 1-6-6v-9a6 6 0 0 1 6-6z"/><path class="o sd" d="M29 37h18"/><path class="o" d="M29 43h11"/>`,
+  target: `<ellipse cx="32" cy="36" rx="27" ry="24" class="ys"/><circle cx="29" cy="36" r="20" class="k o"/><circle cx="29" cy="36" r="13" class="rs o"/><circle cx="29" cy="36" r="5.5" class="r"/><path class="o" d="M29 36L51 14"/><path class="o sr" d="M51 14V6M51 14h8M47 18v-8M47 18h8"/>`,
+  clipboard: `<ellipse cx="32" cy="36" rx="27" ry="24" class="ds"/><rect x="13" y="12" width="34" height="45" rx="5" class="k o"/><rect x="22" y="7.5" width="16" height="9" rx="3" class="r"/><path class="o sok" d="M19 27l3.5 3.5L28 24M19 40l3.5 3.5L28 37"/><path class="o" d="M32 28h9M32 41h9"/><g transform="rotate(45 52 32)"><rect x="48" y="16" width="8" height="26" rx="2" class="y o"/><path class="k o" d="M48 42h8l-4 7z"/></g>`,
+  dice: `<ellipse cx="32" cy="36" rx="27" ry="24" class="zs"/><g transform="rotate(-13 22 39)"><rect x="9" y="26" width="27" height="27" rx="6" class="k o"/><circle cx="16" cy="33" r="2.4" class="i"/><circle cx="22.5" cy="39.5" r="2.4" class="i"/><circle cx="29" cy="46" r="2.4" class="i"/></g><g transform="rotate(12 43 24)"><rect x="31" y="12" width="25" height="25" rx="6" class="r"/><circle cx="38" cy="19" r="2.3" class="k"/><circle cx="49" cy="19" r="2.3" class="k"/><circle cx="38" cy="30" r="2.3" class="k"/><circle cx="49" cy="30" r="2.3" class="k"/></g>`,
+  globe: `<ellipse cx="32" cy="36" rx="27" ry="24" class="ds"/><circle cx="28" cy="37" r="20" class="k o"/><path class="as" d="M14 29c4-3 9-2 11 1s-1 6 2 8 7 1 7 5-4 7-8 7c-2-4-6-5-8-8s-6-5-4-13zM34 20c4 0 8 2 10 6-3 1-6 0-8-2s-4-3-2-4z"/><circle cx="28" cy="37" r="20" class="o"/><path class="o" d="M9 37h38M28 17c-7 6-7 34 0 40M28 17c7 6 7 34 0 40"/><path class="r" d="M49 6a8.5 8.5 0 0 1 8.5 8.5c0 6.5-8.5 15-8.5 15s-8.5-8.5-8.5-15A8.5 8.5 0 0 1 49 6z"/><circle cx="49" cy="14.5" r="3.2" class="k"/>`,
+  download: `<ellipse cx="32" cy="36" rx="27" ry="24" class="rs"/><path class="k o" d="M17 7h21l12 12v33a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4z"/><path class="o" d="M38 7v12h12M21 23h10M21 29h16"/><rect x="5" y="33" width="27" height="13" rx="3.5" class="r"/><text x="18.5" y="42.6" class="t tw" font-size="9">PDF</text><circle cx="48" cy="49" r="10" class="okf"/><path class="o sw" d="M48 43.5v10M43.8 49.5l4.2 4.2 4.2-4.2"/>`,
+  table: `<ellipse cx="32" cy="36" rx="27" ry="24" class="zs"/><rect x="7" y="14" width="50" height="38" rx="5" class="k"/><rect x="24" y="34" width="16" height="9" class="ys2"/><path class="r" d="M7 19a5 5 0 0 1 5-5h40a5 5 0 0 1 5 5v6H7z"/><rect x="7" y="14" width="50" height="38" rx="5" class="o"/><path class="o" d="M7 25h50M7 34h50M7 43h50M24 25v27M40 25v27"/>`
+};
+const spot = k => ILL_SPOT[k] ? `<svg class="ill" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${ILL_SPOT[k]}</svg>` : icon(k);
+/* dekorace kolem Slovíčka dne */
+function heroArt() {
+  const s = (cls, vb, body) => `<svg class="ill ha ${cls}" viewBox="${vb}" aria-hidden="true" focusable="false">${body}</svg>`;
+  return `<div class="ha-blob" aria-hidden="true"></div>`
+    + s('ha-hallo', '0 0 124 66', `<path class="k o" d="M10 3h100a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H42L27 60V47H10a8 8 0 0 1-8-8V11a8 8 0 0 1 8-8z"/><text x="60" y="33.5" class="t tr" font-size="22">Hallo!</text>`)
+    + s('ha-chips', '0 0 168 76', `<g transform="rotate(-9 30 50)"><rect x="4" y="36" width="54" height="28" rx="14" class="der"/><text x="31" y="55.5" class="t tw" font-size="17">der</text></g><g transform="rotate(5 86 24)"><rect x="59" y="8" width="54" height="28" rx="14" class="die"/><text x="86" y="27.5" class="t tw" font-size="17">die</text></g><g transform="rotate(-4 138 50)"><rect x="111" y="36" width="54" height="28" rx="14" class="das"/><text x="138" y="55.5" class="t tw" font-size="17">das</text></g>`)
+    + s('ha-brezel', '0 0 100 86', `<path class="brz" d="M50 38C44 20 24 11 15 29c-7 17 9 45 35 45s42-28 35-45C76 11 56 20 50 38z"/><path class="brz" d="M50 38c-3 10-8 18-15 28M50 38c3 10 8 18 15 28"/><g class="salt"><circle cx="22" cy="24" r="2"/><circle cx="31" cy="20" r="1.6"/><circle cx="72" cy="22" r="2"/><circle cx="80" cy="32" r="1.6"/><circle cx="20" cy="50" r="1.6"/><circle cx="80" cy="54" r="2"/><circle cx="50" cy="73" r="1.6"/></g>`)
+    + s('ha-servus', '0 0 120 64', `<path class="r" d="M10 2h100a8 8 0 0 1 8 8v28a8 8 0 0 1-8 8H96v15L80 46H10a8 8 0 0 1-8-8V10a8 8 0 0 1 8-8z"/><text x="60" y="32.5" class="t tw" font-size="20">Servus!</text>`)
+    + s('ha-spark ha-s1', '0 0 24 24', `<path class="r" d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/>`)
+    + s('ha-spark ha-s2', '0 0 24 24', `<path class="zf" d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/>`)
+    + s('ha-spark ha-s3', '0 0 24 24', `<circle cx="12" cy="12" r="6" class="df"/>`);
+}
+/* malá ukázka diskuze, když tam ještě nic není */
+function forumEmptyArt() {
+  return `<div class="fb-demo" aria-hidden="true">
+    <span class="fbd-k">Takhle to tu může vypadat</span>
+    <div class="fbd-row"><span class="fbd-av" style="background:var(--der)">K</span><p class="fbd-b">Ich <u>habe</u> gestern ins Kino gegangen. Je to dobře?</p></div>
+    <div class="fbd-row me"><p class="fbd-b">Skoro! U pohybu je <b>bin</b>: Ich <b>bin</b> ins Kino gegangen.</p><span class="fbd-av">D</span></div>
+    <div class="fbd-row"><span class="fbd-av" style="background:var(--der)">K</span><p class="fbd-b">Danke, už si to pamatuju!</p></div>
+  </div><p class="fband-empty">Zatím je tu klid. Napiš první příspěvek a rozjeď to.</p>`;
+}
+/* doučování: notebook s videohovorem a kalendář */
+const ILL_TUTOR = `<svg class="ill tutor-ill" viewBox="0 0 170 124" aria-hidden="true" focusable="false"><ellipse cx="86" cy="66" rx="80" ry="54" class="rs"/><rect x="18" y="16" width="104" height="70" rx="7" class="k o"/><rect x="26" y="24" width="88" height="54" rx="4" class="b"/><circle cx="70" cy="45" r="10" class="r"/><path class="r" d="M50 78c2-13 11-19 20-19s18 6 20 19z"/><path class="k o" d="M6 90h128l-8 10H14z"/><path class="k o" d="M98 24h12a4 4 0 0 1 4 4v8H98z"/><circle cx="106" cy="30" r="2" class="okf"/><g transform="rotate(7 136 76)"><rect x="112" y="50" width="48" height="52" rx="7" class="k o"/><path class="r" d="M112 57a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v7h-48z"/><path class="o" d="M124 46v8M148 46v8"/><g class="i"><circle cx="122" cy="74" r="2"/><circle cx="132" cy="74" r="2"/><circle cx="142" cy="74" r="2"/><circle cx="152" cy="74" r="2"/><circle cx="122" cy="84" r="2"/><circle cx="132" cy="84" r="2"/><circle cx="152" cy="84" r="2"/><circle cx="122" cy="94" r="2"/><circle cx="132" cy="94" r="2"/></g><circle cx="142" cy="84" r="6.5" class="o sr"/></g></svg>`;
+/* panorama nad patičkou: Alpy, hrázděné domy, Braniborská brána, Fernsehturm, Kolínský dóm, vídeňské kolo */
+const ILL_SKYLINE = `<svg class="ill skyline-svg" viewBox="0 10 1200 131" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<g class="sk">
+<path class="skf" d="M0 140L46 88l22 20 44-58 38 46 18-16 40 60z"/><path class="sks" d="M112 50l-16 21 9-3 7 6 8-7 10 4zM46 88l-12 14 7-2 5 4 6-5z"/><path d="M0 140L46 88l22 20 44-58 38 46 18-16 40 60"/>
+<path class="skf" d="M232 140v-46h40v46zM284 140v-58h44v58z"/><path class="skr" d="M226 96l26-26 26 26zM278 84l28-28 28 28z"/>
+<path d="M232 140v-46h40v46M226 96l26-26 26 26M232 110h40M245 94v46M259 94v46M232 94l13 16M259 110l13-16M284 140v-58h44v58M278 84l28-28 28 28M284 100h44M284 118h44M298 82v58M314 82v58M247 122h10v18h-10z"/>
+<path class="skf" d="M372 140V92h176v48z"/><path d="M366 92h188M372 82h176v10M372 82l20-12h136l20 12M380 140V92M402 140V92M426 140V92M494 140V92M518 140V92M540 140V92M426 140v-26h68v26"/><path class="skr" d="M446 70c4-10 10-14 14-14s10 4 14 14z"/><path d="M460 56v-8"/>
+<path d="M612 140V60M606 140l6-80 6 80"/><circle class="skr" cx="612" cy="54" r="13"/><circle cx="612" cy="54" r="13"/><path d="M599 54h26M612 41V20M612 67v4"/><circle class="skr" cx="612" cy="26" r="3.5"/>
+<path class="skf" d="M700 140V74l14-46 14 46v66zM756 140V74l14-46 14 46v66zM728 140v-40h28v40z"/><path d="M700 140V74l14-46 14 46v66M756 140V74l14-46 14 46v66M728 100h28v40M714 28V16M770 28V16M714 90v14M770 90v14M736 140v-20a6 6 0 0 1 12 0v20M700 74h28M756 74h28"/>
+<circle cx="890" cy="78" r="44"/><circle cx="890" cy="78" r="5"/><path d="M890 34v88M846 78h88M859 47l62 62M921 47l-62 62M872 140l18-62 18 62M864 140h52"/><g class="skr"><circle cx="890" cy="34" r="5"/><circle cx="934" cy="78" r="5"/><circle cx="890" cy="122" r="5"/><circle cx="846" cy="78" r="5"/><circle cx="921" cy="47" r="5"/><circle cx="859" cy="109" r="5"/><circle cx="921" cy="109" r="5"/><circle cx="859" cy="47" r="5"/></g>
+<path class="skf" d="M968 140v-52h36v52z"/><path d="M968 140v-52h36v52M986 88V70M976 70c0-8 4-13 10-17 6 4 10 9 10 17zM986 53v-9M980 108h12v14h-12z"/><path class="skr" d="M976 70c0-8 4-13 10-17 6 4 10 9 10 17z"/>
+<path class="skf" d="M1030 140l50-62 26 30 30-56 64 88z"/><path class="sks" d="M1136 52l-12 22 8-4 6 5 6-6 6 3zM1080 78l-11 14 7-2 4 3 5-4z"/><path d="M1030 140l50-62 26 30 30-56 64 88"/>
+</g></svg>`;
+function initSkyline() {
+  const f = document.querySelector('footer.footer');
+  if (!f || document.querySelector('.skyline')) return;
+  f.insertAdjacentHTML('beforebegin', `<div class="skyline" aria-hidden="true">${ILL_SKYLINE}</div>`);
 }
 /* ukázka „Který člen?“ na úvodní stránce: po každé odpovědi nové slovo */
 const DEMO_RULES = [[/(chen|lein)$/, 'das', 'Slova na -chen a -lein jsou vždy das.'], [/(ung|heit|keit|schaft|ion|tät)$/, 'die', 'Slova na -ung, -heit, -keit, -schaft, -ion a -tät jsou vždy die.'], [/(ling|ismus)$/, 'der', 'Slova na -ling a -ismus jsou vždy der.'], [/(um|ment)$/, 'das', 'Slova na -um a -ment bývají das.']];
@@ -2830,7 +2885,7 @@ async function loadVisitMap(box, headers = {}, days = 30) {
   } catch (e) { box.innerHTML = `<p class="muted">Mapu návštěv se nepodařilo načíst. ${esc(e.message || '')}</p>`; }
 }
 countVisit();
-renderLevelSwitch(); renderAccountBtn(); renderNavMenus(); route(); initAuth();
+renderLevelSwitch(); renderAccountBtn(); renderNavMenus(); route(); initAuth(); initSkyline();
 })();
 
 /* Přepínač světlého / tmavého režimu – volba se pamatuje v prohlížeči */
