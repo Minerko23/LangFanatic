@@ -352,7 +352,7 @@ const TYPES = {
       body.append(h(`<div class="quiz-q">${fmtQ(ex.q)}</div>`));
       const inp = h('<input class="answer-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Napiš odpověď…">');
       body.append(inp, umlautBar(inp));
-      setTimeout(() => inp.focus(), 30);
+      setTimeout(() => inp.focus({ preventScroll: true }), 30);
       return {
         needsCheck: true, input: inp,
         check() {
@@ -458,7 +458,8 @@ function runQuiz(root, items, opts = {}) {
       fb.innerHTML = (ok ? icon('check') + ' Správně!' : icon('x') + ' Špatně.' + (correct ? ` Správně: <b>${esc(correct)}</b>` : '')) +
         (note ? `<span class="why">${esc(note)}</span>` : '') + (ex.explain ? `<span class="why">${icon('bulb')} ${esc(ex.explain)}</span>` : '');
       if (correct && /[a-zäöüß]/i.test(correct) && ex.speakAnswer !== false) fb.insertAdjacentHTML('beforeend', ' ' + speakBtn(ex.sayText || fullSentence(ex, correct)));
-      checkBtn.classList.add('hidden'); nextBtn.classList.remove('hidden'); nextBtn.focus();
+      checkBtn.classList.add('hidden'); nextBtn.classList.remove('hidden'); nextBtn.focus({ preventScroll: true });
+      document.dispatchEvent(new CustomEvent('lf:answer', { detail: { ok, wrap, correct } }));
     };
     delete ex._opts; delete ex._order;
     const api = TYPES[ex.type].render(body, ex, done);
@@ -474,6 +475,7 @@ function runQuiz(root, items, opts = {}) {
     wrap.innerHTML = resultHtml(pct, score(), items.length, wrong.length, opts) + reviewHtml(log);
     bindResult(wrap, root, items, wrong.map(w => w.ex), opts);
     if (opts.onFinish) opts.onFinish(pct);
+    document.dispatchEvent(new CustomEvent('lf:finish', { detail: { pct, wrap } }));
   };
   render();
 }
@@ -530,7 +532,7 @@ function runExam(root, items, opts) {
       inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (i < items.length - 1) { i++; render(); } } };
       body.append(inp, umlautBar(inp));
       $$('.umlauts button', body).forEach(b => b.addEventListener('click', () => save(inp.value.trim())));
-      setTimeout(() => inp.focus(), 30);
+      setTimeout(() => inp.focus({ preventScroll: true }), 30);
     } else if (ex.type === 'order') {
       const words = ex.answer[0].replace(/[.,!?]/g, '').split(/\s+/).filter(Boolean);
       body.append(h(`<div class="quiz-q">Sestav větu:</div>`));
@@ -561,6 +563,7 @@ function runExam(root, items, opts) {
     wrap.innerHTML = resultHtml(pct, score, items.length, items.length - score, opts) + reviewHtml(log);
     bindResult(wrap, root, items, log.filter(l => !l.ok).map(l => l.ex), opts);
     if (opts.onFinish) opts.onFinish(pct);
+    document.dispatchEvent(new CustomEvent('lf:finish', { detail: { pct, wrap } }));
     wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   render();
@@ -853,7 +856,7 @@ function articleQuiz(nouns, n = 15) {
 function flashcards(root, words) {
   let deck = shuffle(words), i = 0, deFirst = true;
   const draw = () => {
-    if (!deck.length) { root.innerHTML = `<div class="card result"><div class="big">${icon('trophy')}</div><p>Všechna slovíčka z balíčku umíš!</p><button class="btn primary">Začít znovu</button></div>`; $('button', root).onclick = () => { deck = shuffle(words); i = 0; draw(); }; return; }
+    if (!deck.length) { root.innerHTML = `<div class="card result"><div class="big">${icon('trophy')}</div><p>Všechna slovíčka z balíčku umíš!</p><button class="btn primary">Začít znovu</button></div>`; $('button', root).onclick = () => { deck = shuffle(words); i = 0; draw(); }; document.dispatchEvent(new CustomEvent('lf:finish', { detail: { pct: 100, wrap: root } })); return; }
     i %= deck.length; const w = deck[i];
     const front = deFirst ? `<div class="word">${colorWord(w.de, w.pl)}</div>${w.pl ? `<div class="sub">mn. č.: ${esc(w.pl)}</div>` : ''}` : `<div class="word">${esc(w.cz)}</div>`;
     const back = deFirst ? `<div class="word">${esc(w.cz)}</div>${w.ex ? `<div class="sub">${esc(w.ex)}</div>` : ''}` : `<div class="word">${colorWord(w.de, w.pl)}</div>${w.ex ? `<div class="sub">${esc(w.ex)}</div>` : ''}`;
