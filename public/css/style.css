@@ -1266,6 +1266,8 @@ main:has(.t-bar:not(.done)) ~ .to-top{bottom:96px}
 .tile.tilting,.flash.tilting{transition:transform .08s linear,border-color .12s;will-change:transform}
 .flash{transition:transform .25s ease}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1}.rv-in{animation:none}}
+/* tisk: nic neschovávat kvůli animaci, bez plovoucího tlačítka */
+@media print{.rv{opacity:1!important}.rv-in{animation:none!important}.to-top,.lf-confetti{display:none!important}}
 body.scrolled .t-bar{top:52px}
 @media (max-width:860px){body.scrolled .t-bar{top:56px}}
 /* ---------- animace pro učení (js/motion.js, druhá várka) ---------- */

@@ -1204,7 +1204,7 @@ async function pageCalendar() {
   const mon = calWeek, sun = addDays(mon, 6);
   app.innerHTML = `<h1 class="h-ic">${icon('calendar')} Kalendář doučování</h1>
   <p class="muted">Vyber si čas, který ti vyhovuje, a zarezervuj si individuální doučování němčiny. Lekce trvá 60 minut a termíny jsou zatím <b>v pondělí a úterý od 13:00 do 18:00</b>. <b>První hodina je zdarma</b>, každá další stojí 10 € / 250 Kč. Po rezervaci se ti ozvu e-mailem a domluvíme se na detailech.</p>
-  <div class="cal-nav"><button class="btn" id="prev">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next">${icon('right')}</button><button class="btn" id="today">Tento týden</button>${ME && ME.admin ? `<a class="btn primary cal-admin" href="/kalendar/sprava">${icon('key')} Spravovat termíny</a>` : ''}</div>
+  <div class="cal-nav"><button class="btn" id="prev" aria-label="Předchozí týden" title="Předchozí týden">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next" aria-label="Další týden" title="Další týden">${icon('right')}</button><button class="btn" id="today">Tento týden</button>${ME && ME.admin ? `<a class="btn primary cal-admin" href="/kalendar/sprava">${icon('key')} Spravovat termíny</a>` : ''}</div>
   <div id="cal"><p class="muted">Načítám termíny…</p></div><div id="book"></div>`;
   const thisMon = mondayOf(new Date());
   $('#prev').disabled = mon <= thisMon;
@@ -1294,7 +1294,7 @@ async function pageAdmin() {
   const mon = adminWeek, sun = addDays(mon, 6);
   app.innerHTML = `<h1 class="h-ic">${icon('key')} Správa kalendáře</h1>
   <p class="muted">Klikni na políčko a označ, kdy můžeš učit (zelená = volný termín). Dalším kliknutím termín zase zrušíš. Rezervované termíny jsou červené, kliknutím uvidíš, kdo si je zabral.</p>
-  <div class="cal-nav"><button class="btn" id="prev">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next">${icon('right')}</button>
+  <div class="cal-nav"><button class="btn" id="prev" aria-label="Předchozí týden" title="Předchozí týden">${icon('left')}</button><b>${fmtDay(mon)} – ${fmtDay(sun)} ${sun.getFullYear()}</b><button class="btn" id="next" aria-label="Další týden" title="Další týden">${icon('right')}</button>
     <label class="dur">Délka lekce <select id="dur">${[30, 45, 60, 90].map(d => `<option ${d === adminDur ? 'selected' : ''}>${d}</option>`).join('')}</select> min</label>
     <button class="btn" id="copy">${icon('refresh')} Zkopírovat na další týden</button>${sessionStorage.getItem(ADMIN_KEY) ? '<button class="btn" id="logout">Odhlásit</button>' : ''}</div>
   <div id="grid"><p class="muted">Načítám…</p></div><div id="detail"></div><div id="list"></div><h2 class="h-ic">${icon('users')} Registrace na webu</h2><div id="admstats" class="card"><p class="muted">Načítám…</p></div>`;
@@ -1343,12 +1343,16 @@ async function pageAdmin() {
 }
 
 /* ---------- účty a synchronizace pokroku ---------- */
-let ME = null, authReady = false, authOnline = false, googleOn = false, syncTimer = null;
+let ME = null, authReady = false, authOnline = false, authNetErr = false, googleOn = false, syncTimer = null;
+/* Na živém webu (langfanatic.eu) se nikdy nehlásí „náhled“: výpadek spojení (typicky mobilní data) se jen zopakuje. */
+const LIVE_SITE = /(^|\.)langfanatic\.eu$/i.test(location.hostname);
 async function jfetch(path, opt = {}) {
   let r;
-  try { r = await fetch(path, { credentials: 'same-origin', ...opt, headers: { 'content-type': 'application/json', ...(opt.headers || {}) } }); }
-  catch { return { offline: true }; }
-  if (!(r.headers.get('content-type') || '').includes('application/json')) return { offline: true };
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = ctl && setTimeout(() => ctl.abort(), 15000);
+  try { r = await fetch(path, { credentials: 'same-origin', ...(ctl ? { signal: ctl.signal } : {}), ...opt, headers: { 'content-type': 'application/json', ...(opt.headers || {}) } }); }
+  catch { return { offline: true, net: true }; }
+  finally { clearTimeout(tm); }
+  if (!(r.headers.get('content-type') || '').includes('application/json')) return { offline: true, net: LIVE_SITE || r.status >= 500 };
   const data = await r.json();
   if (!r.ok) { const e = new Error(data.error || 'Něco se pokazilo.'); e.status = r.status; throw e; }
   return data;
@@ -1399,20 +1403,39 @@ function renderAccountBtn() {
   if (ME) b.innerHTML = `${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="Profilový obrázek" referrerpolicy="no-referrer">` : `<span class="av">${esc(ME.name[0] || '?').toUpperCase()}</span>`}<span class="ab-t"><b>${esc(ME.name.split(' ')[0])}</b><small>${S.level} · ${S.xp} XP</small></span>`;
   else b.innerHTML = `${icon('users')}<span class="ab-t"><b>Přihlásit</b></span>`;
 }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function initAuth() {
   try {
-    const [me, cfg] = await Promise.all([jfetch('/api/auth/me'), jfetch('/api/auth/config')]);
-    authOnline = !me.offline; googleOn = !!cfg.google;
+    let me, cfg;
+    for (let i = 0; ; i++) {
+      [me, cfg] = await Promise.all([
+        jfetch('/api/auth/me').catch(e => (e.status >= 500 ? { offline: true, net: true } : Promise.reject(e))),
+        jfetch('/api/auth/config').catch(() => ({ offline: true, net: true }))]);
+      if (!me.net || i >= 3) break;
+      await sleep([800, 2000, 4000][i]);
+    }
+    authNetErr = !!me.net;
+    authOnline = LIVE_SITE || !me.offline;
+    googleOn = cfg.offline ? LIVE_SITE : !!cfg.google;
     if (me.user) {
       ME = me.user;
       S = mergeProgress(S, me.progress); save(); pushProgress(true);
       let nx = null; try { nx = sessionStorage.getItem('lf_next'); sessionStorage.removeItem('lf_next'); } catch {}
       if (nx && nx.startsWith('/') && !nx.startsWith('/ucet') && /^\/ucet\/?$/.test(location.pathname)) history.replaceState(null, '', nx);
     }
-  } catch { authOnline = false; }
+  } catch { authOnline = LIVE_SITE; authNetErr = LIVE_SITE; }
   authReady = true; renderAccountBtn(); renderNavMenus(); ping();
   if (/^\/(ucet|kalendar|materialy|testy\/)/.test(location.pathname) || (ME && /^\/(hry|test-urovne|diskuze)\/?$/.test(location.pathname))) route();
 }
+/* Když se přihlášení nenačetlo kvůli spojení, zkus to znovu, jakmile je síť zpátky. */
+let authRetrying = false;
+async function retryAuth() {
+  if (authRetrying || ME || !authNetErr) return;
+  authRetrying = true;
+  try { await initAuth(); } finally { authRetrying = false; }
+}
+addEventListener('online', retryAuth);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) retryAuth(); });
 async function afterLogin(isNew) {
   const me = await jfetch('/api/auth/me');
   ME = me.user; S = mergeProgress(S, me.progress); save(); await pushProgress(true);
@@ -1434,7 +1457,7 @@ function pageAccount() {
       <ul class="auth-perks"><li>${icon('star')} XP a série dní na všech zařízeních</li><li>${icon('chart')} Přehled pokroku od A1 do B2</li><li>${icon('trophy')} Žebříček nejpilnějších studentů</li><li>${icon('calendar')} Rychlejší rezervace doučování</li></ul>
     </div>
     <div class="card auth-card">
-      ${!authOnline ? `<div class="cal-demo">${icon('eye')} Účty fungují jen na živém webu, v tomto náhledu se přihlásit nedá.</div>` : ''}
+      ${!authOnline ? `<div class="cal-demo">${icon('eye')} Účty fungují jen na živém webu, v tomto náhledu se přihlásit nedá.</div>` : authNetErr ? `<div class="cal-demo">${icon('x')} Spojení se serverem je teď pomalé (asi slabý signál). Přihlásit se můžeš i tak, případně <a href="/ucet" class="auth-retry">načti stránku znovu</a>.</div>` : ''}
       ${errMsg ? `<div class="feedback bad">${icon('x')} ${esc(errMsg)}</div>` : ''}
       <div class="tabs auth-tabs"><button data-m="login" class="${mode === 'login' ? 'active' : ''}">Přihlášení</button><button data-m="reg" class="${mode === 'reg' ? 'active' : ''}">Registrace</button></div>
       <a class="btn google-btn ${authOnline && googleOn ? '' : 'disabled'}" href="/api/auth/google">
@@ -1451,6 +1474,7 @@ function pageAccount() {
         <div class="form-msg"></div>
       </form>
     </div></section>`;
+  const rt = $('.auth-retry'); if (rt) rt.onclick = e => { e.preventDefault(); retryAuth(); };
   $$('.auth-tabs button').forEach(b => b.onclick = () => { go('/ucet' + (b.dataset.m === 'reg' ? '?rezim=registrace' : '')); });
   if (!(authOnline && googleOn)) $('.google-btn').onclick = e => { e.preventDefault(); $('.form-msg').innerHTML = `<div class="feedback bad">${icon('x')} ${authOnline ? 'Přihlášení přes Google zatím není zapnuté. Použij prosím e-mail.' : 'V náhledu se přihlásit nedá.'}</div>`; };
   const f = $('.auth-form');
@@ -1460,7 +1484,8 @@ function pageAccount() {
     btn.disabled = true; msg.innerHTML = '';
     try {
       const r = await jfetch(mode === 'reg' ? '/api/auth/register' : '/api/auth/login', { method: 'POST', body: JSON.stringify(mode === 'reg' ? { ...v, progress: S } : v) });
-      if (r.offline) throw new Error('V náhledu se přihlásit nedá.');
+      if (r.offline) throw new Error(r.net ? 'Nepodařilo se spojit se serverem. Zkontroluj připojení a zkus to znovu.' : 'V náhledu se přihlásit nedá.');
+      authNetErr = false;
       await afterLogin(mode === 'reg');
     } catch (err) { msg.innerHTML = `<div class="feedback bad">${icon('x')} ${esc(err.message)}</div>`; btn.disabled = false; }
   };
@@ -2568,11 +2593,19 @@ function pageLegal(id) {
   const d = (window.LF.legal || {})[id]; if (!d) return notFound();
   app.innerHTML = `<article class="art legal"><h1>${esc(d.title)}</h1><p class="art-lead">${esc(d.lead)}</p>${d.html}</article>`;
 }
-function notFound() { app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="/">Zpět na úvod</a></p>`; }
+let isNotFound = false;
+function notFound() { isNotFound = true; app.innerHTML = `<h1>Stránka nenalezena</h1><p><a href="/">Zpět na úvod</a></p>`; }
+/* neexistující adresa vrací ze serveru úvodní stránku (200), proto ji vyhledávačům označíme noindex */
+function setNoindex(on) {
+  let r = $('meta[name="robots"][data-nf]');
+  if (on && !r) { r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; r.dataset.nf = '1'; document.head.appendChild(r); }
+  if (!on && r) r.remove();
+}
 
 /* ---------- router ---------- */
 function route() {
   gameCleanup();
+  isNotFound = false;
   const parts = curParts();
   const [page, a, b] = parts;
   const navKey = { slovesa: 'cviceni', pokrok: 'ucet', materialy: 'testy' }[page] || page || 'home';
@@ -2605,6 +2638,8 @@ function route() {
     default: notFound();
   }
   updateMeta(parts);
+  setNoindex(isNotFound);
+  if (isNotFound) document.title = 'Stránka nenalezena | LangFanatic';
   ping();
   window.scrollTo(0, 0);
   if (app.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) app.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
