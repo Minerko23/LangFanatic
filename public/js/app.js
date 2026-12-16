@@ -2497,11 +2497,11 @@ function playCity(root, pool) {
   const img = $('.pm-img img', root), box = $('.pm-img', root), info = $('.pm-info', root), nextRow = $('.pm-next', root);
   img.onload = () => box.classList.remove('loading');
   const show = () => {
-    const { foto, opts } = rounds[r], [p, , who, lic] = foto, lu = LIC_URL(lic);
+    const { foto, opts } = rounds[r], [p] = foto;
     lock = false; info.hidden = true; nextRow.hidden = true;
     box.classList.add('loading');
     img.sizes = '(max-width: 760px) 94vw, 680px'; img.srcset = big(foto); img.src = fotoSrc(p, 960);
-    $('.pm-credit', root).innerHTML = `Foto: <a href="${fotoPage(p)}" target="_blank" rel="noopener" tabindex="-1">${esc(who)}</a>, ${lu ? `<a href="${lu}" target="_blank" rel="noopener" tabindex="-1">${esc(lic)}</a>` : esc(lic)}, Wikimedia Commons`;
+    $('.pm-credit', root).textContent = 'Autor a zdroj fotky uvidíš po odpovědi (Wikimedia Commons).';
     $('.pm-n', root).textContent = r + 1;
     $('.pm-opts', root).innerHTML = opts.map((o, i) => `<button data-i="${i}"><span class="pm-name">${esc(o.cz)}${o.cz !== o.de ? `<small>${esc(o.de)}</small>` : ''}</span><kbd>${i + 1}</kbd></button>`).join('');
     $$('.pm-opts button', root).forEach(b => b.onclick = () => answer(+b.dataset.i));
@@ -2517,6 +2517,8 @@ function playCity(root, pool) {
       <p><b>${esc(c.cz)}</b>${c.cz !== c.de ? ` (německy <i>${esc(c.de)}</i>)` : ''} · ${GEO_LAND[c.land]}${c.stateCz && c.stateCz !== c.cz ? `, ${esc(c.stateCz)}` : ''}</p>
       ${c.fact ? `<p class="muted">${esc(c.fact.replace(/^Hlavní město\./, `Hlavní město ${GEO_LAND_GEN[c.land]}.`))}</p>` : ''}
       <p class="small muted">Na fotce: ${esc(foto[1])}. <a href="/zemepis/${c.land}">Ukázat na mapě</a></p>`;
+    const [p, , who, lic] = foto, lu = LIC_URL(lic);
+    $('.pm-credit', root).innerHTML = `Foto: <a href="${fotoPage(p)}" target="_blank" rel="noopener">${esc(who)}</a>, ${lu ? `<a href="${lu}" target="_blank" rel="noopener">${esc(lic)}</a>` : esc(lic)}, Wikimedia Commons`;
     info.className = 'pm-info ' + (good ? 'ok' : 'bad'); info.hidden = false; nextRow.hidden = false;
     $('span', nextRow).textContent = r === N - 1 ? 'Výsledek' : 'Další fotka';
     $('button', nextRow).focus({ preventScroll: true });
