@@ -1515,3 +1515,4 @@ body.scrolled .t-bar{top:52px}
 .pm-next{justify-content:center;margin-top:14px}
 @media (hover:none){.pm-next kbd{display:none}}
 @media (max-width:560px){.pm-opts.three{grid-template-columns:1fr}.pm-name{flex-direction:row;gap:8px;align-items:baseline}}
+.pm-next[hidden],.pm-info[hidden]{display:none}
