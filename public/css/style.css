@@ -1494,3 +1494,23 @@ body.scrolled .t-bar{top:52px}
 @media (prefers-reduced-motion:no-preference){.ha-david{animation:ha-float 7s ease-in-out infinite;animation-delay:-3s}.ha-david path.dv-sk[d^="M10 42"],.ha-david ellipse.dv-sk[cx="16"]{transform-origin:16px 56px;animation:dv-wave 2.4s ease-in-out infinite}}
 @keyframes dv-wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(10deg)}90%{transform:rotate(-8deg)}}
 @media (max-width:860px){.ha-david{left:-40px}}@media (max-width:520px){.ha-david{width:96px;left:-10px;bottom:-16px}.ha-brezel-r{width:46px;right:-4px}}
+
+/* hra Poznáš město? */
+.pm-photo{margin:16px 0 0}
+.pm-img{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--line)}
+.pm-img img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.pm-img.loading img{opacity:0}
+.pm-img.loading::after{content:'Načítám fotku…';position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.9rem}
+.pm-credit{font-size:.72rem;margin-top:6px;line-height:1.35}
+.pm-credit a{color:inherit}
+.pm-opts button{font-size:1.05rem;padding:12px 8px;line-height:1.2;text-align:center}
+.pm-opts button:disabled{cursor:default}
+.pm-name{display:flex;flex-direction:column;align-items:center}
+.pm-name small{font-weight:600;font-size:.78rem;color:var(--muted);margin-top:2px}
+.pm-info{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--brand-soft)}
+.pm-info p{margin:0 0 6px}.pm-info p:last-child{margin:0}
+.pm-verdict{font-weight:800}.pm-verdict.ok{color:var(--ok)}.pm-verdict.bad{color:var(--bad)}
+.pm-verdict svg{width:18px;height:18px;vertical-align:-3px}
+.pm-next{justify-content:center;margin-top:14px}
+@media (hover:none){.pm-next kbd{display:none}}
+@media (max-width:560px){.pm-opts.three{grid-template-columns:1fr}.pm-name{flex-direction:row;gap:8px;align-items:baseline}}

@@ -27337,7 +27337,7 @@ window.LF_SEO = (() => {
     if (page === 'test-urovne') return r(`Rozřazovací test z němčiny zdarma – zjisti svou úroveň A1–B2 | ${BRAND}`,
       `Zjisti za 5–10 minut, jestli máš z němčiny A1, A2, B1 nebo B2. Rozřazovací test zdarma s okamžitým výsledkem a tipem, kde začít.`);
     if (page === 'hry' && !a) return r(`Hry na učení němčiny zdarma – pexeso, der/die/das, přesmyčky | ${BRAND}`,
-      `Němčina hrou: pexeso se slovíčky, členová smršť der/die/das na čas, přesmyčky a kvíz pravda/lež. Zdarma, od A1 do B2.`);
+      `Němčina hrou: pexeso se slovíčky, členová smršť der/die/das na čas, přesmyčky, kvíz pravda/lež a Poznáš město? s fotkami. Zdarma, od A1 do B2.`);
     if (page === 'nemcina' && !a) return r(`Jak se učit němčinu – aplikace, weby zdarma, maturita i práce | ${BRAND}`,
       `Jak se naučit německy: srovnání aplikací jako Duolingo a webů zdarma, plán od nuly do B1, příprava na maturitu a němčina pro práci v Německu.`);
     if (page === 'nemcina') {
