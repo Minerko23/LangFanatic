@@ -1008,7 +1008,7 @@ function pageReview() {
   const soon = all.filter(c => c[1] > n && c[1] <= n + 7).length;
   const solid = all.filter(c => c[0] >= 4).length;
   app.innerHTML = `<div class="crumbs"><a href="/cviceni">Cvičení</a></div><h1 class="h-ic">${icon('refresh')} Opakování slovíček</h1>
-  <p class="muted">Slovíčko, které ti nejde, uvidíš brzy znovu. To, které umíš, se vrátí za 1, 3, 7, 14, 30 a nakonec 60 dní. Stačí pár minut denně a slovíčka zůstanou v hlavě natrvalo.</p>
+  <p class="muted">Slovíčko, které ti nejde, uvidíš brzy znovu. To, které umíš, se vrátí za 1, 3, 7, 14, 30 a nakonec 60 dní. Stačí pár minut denně a slovíčka ti v hlavě vydrží.</p>
   <div class="about-nums srs-nums">
     <div><b>${due.length}</b><span>dnes k opakování</span></div>
     <div><b>${soon}</b><span>v příštích 7 dnech</span></div>
@@ -1130,14 +1130,14 @@ function pageProgress() {
 
 function pageBrand() {
   app.innerHTML = `<h1>Značka LangFanatic</h1>
-  <p class="muted">Jednoduchá, čistá a sebevědomá. Jedna výrazná červená, hodně bílé a jasná typografie.</p>
+  <p class="muted">Jedna výrazná červená, hodně bílé a čitelné písmo.</p>
   <section class="brand-hero card">
     <img src="/brand/logo.svg" alt="Logo LangFanatic" width="300" height="64">
     <div class="brand-dark"><img src="/brand/logo-white.svg" alt="Logo LangFanatic na tmavém pozadí" width="300" height="64"></div>
   </section>
   <h2>Logo</h2>
   <div class="brand-grid">
-    <div class="card"><img src="/brand/logo-mark.svg" alt="Symbol" width="96" height="96"><h3>Symbol</h3><p class="muted">Písmeno L s přehláskou – německé „¨“ je nejznámější znak jazyka. Používej jako ikonu aplikace a favicon.</p></div>
+    <div class="card"><img src="/brand/logo-mark.svg" alt="Symbol" width="96" height="96"><h3>Symbol</h3><p class="muted">Písmeno L s přehláskou, protože „¨“ je pro němčinu nejtypičtější znak. Používá se jako ikona aplikace a favicon.</p></div>
     <div class="card"><div class="wordmark">lang<span>fanatic</span></div><h3>Logotyp</h3><p class="muted">Vždy malými písmeny, Inter ExtraBold, „fanatic“ v červené. V textu píšeme LangFanatic.</p></div>
     <div class="card"><div class="clear"><img src="/brand/logo-mark.svg" alt="LangFanatic logo" width="64" height="64"></div><h3>Ochranná zóna</h3><p class="muted">Kolem loga nech volné místo alespoň o šířce jedné tečky přehlásky. Nedeformuj, neotáčej, nepřebarvuj.</p></div>
   </div>
@@ -1149,13 +1149,13 @@ function pageAbout() {
   app.innerHTML = `
   <section class="about-hero">
     <div>
-      <h1>Němčinu chceme pochopit, ne se ji jen nazpaměť učit</h1>
-      <p class="about-lead">LangFanatic vznikl, aby pomohl studentům s němčinou. Chceme studium zjednodušit tak, aby každý pochopil, jak němčina funguje jako celek, a nejen si zapamatoval pár pravidel před písemkou.</p>
+      <h1>Němčina, která dává smysl</h1>
+      <p class="about-lead">LangFanatic je pro každého, kdo se učí německy a chce vědět, proč se věci říkají tak, jak se říkají. Pravidla vysvětluju tak, aby na sebe navazovala a dávala smysl i po písemce.</p>
       <div class="btn-row"><a class="btn primary" href="/gramatika">${icon('book')} Začít s gramatikou</a><a class="btn" href="/slovicka">${icon('cards')} Slovíčka</a></div>
     </div>
     <div class="about-figure" aria-hidden="true">
       <div class="af-row"><span class="af-chip">Ich</span><span class="af-chip v">habe</span><span class="af-chip">gestern</span><span class="af-chip v">gelernt</span></div>
-      <div class="af-note">${icon('bulb')} Sloveso na 2. místě, příčestí na konci. Jedno pravidlo, stovky vět.</div>
+      <div class="af-note">${icon('bulb')} Sloveso je na 2. místě, příčestí na konci. Stejně to funguje ve stovkách dalších vět.</div>
     </div>
   </section>
   <section class="about-me card">
@@ -1164,34 +1164,34 @@ function pageAbout() {
       <span class="eyebrow">Kdo za tím stojí</span>
       <h2>Ahoj, jsem David</h2>
       <p>Jmenuju se David Rauk, je mi 23 let a skoro tři roky pracuju v Německu. LangFanatic jsem založil na začátku roku 2024, kdy jsem se do Německa chystal poprvé.</p>
-      <p>Ze začátku pro mě bylo dost náročné se vůbec domluvit. Na úroveň, na které jsem dneska, jsem se dostával postupně a ten začátek si pamatuju moc dobře. Proto věřím, že tahle stránka pomůže každému, kdo to s němčinou potřebuje, ať už se učíš na maturitu, chystáš se za prací, nebo se chceš prostě konečně domluvit.</p>
+      <p>Ze začátku pro mě bylo dost náročné se vůbec domluvit. Na úroveň, na které jsem dneska, jsem se dostával postupně a ten začátek si pamatuju moc dobře. Proto tu věci vysvětluju tak, jak bych je tehdy potřeboval sám, ať se učíš na maturitu, nebo se chystáš za prací.</p>
       <p>Všechno tady na webu je zdarma. Kdo chce jít víc do hloubky, může se mnou mít doučování.</p>
     </div>
   </section>
   <section class="about-tutor card">
     <div>
       <h2>${icon('calendar')} Doučování se mnou</h2>
-      <p>Nebude to jen hodina povídání a pak čau. Předám ti zkušenosti, které jsem tady za ty roky nasbíral, a uslyšíš správnou výslovnost od někoho, kdo s němčinou žije každý den. Podle mě je to pro každého, kdo se učí jazyk, obrovská výhoda.</p>
+      <p>Na hodině ti předám, co jsem se za ty roky v Německu naučil, a uslyšíš výslovnost od někoho, kdo německy mluví každý den. Probereme, co potřebuješ ty: písemku, maturitu nebo konverzaci.</p>
       <ul class="about-price"><li><b>První hodina</b><span>zdarma</span></li><li><b>Každá další hodina (60 min)</b><span>10 € / 250 Kč</span></li></ul>
     </div>
     <a class="btn primary big" href="/kalendar">${icon('calendar')} Rezervovat první hodinu zdarma</a>
   </section>
   <section class="about-trust">
-    <h2>Proč tomuhle webu můžeš věřit</h2>
+    <h2>Odkud to všechno vím</h2>
     <div class="grid">
-      <div class="card"><h3>${icon('globe')} Němčinu používám každý den</h3><p class="muted">Žiju a pracuju v Německu, takže vím, jak se věci opravdu říkají v práci, na úřadě nebo u doktora. Proto jsou tu i rozhovory ze života, ne jen věty z učebnice.</p></div>
+      <div class="card"><h3>${icon('globe')} Němčinu používám každý den</h3><p class="muted">Žiju a pracuju v Německu, takže vím, jak se věci opravdu říkají v práci, na úřadě nebo u doktora. Proto jsou tu i rozhovory z běžných situací.</p></div>
       <div class="card"><h3>${icon('book')} Výklad podle úrovní A1–B2</h3><p class="muted">Témata odpovídají Společnému evropskému referenčnímu rámci, podle kterého jsou postavené maturita i zkoušky Goethe-Zertifikat. Každé má výklad, tabulky, příklady a cvičení.</p></div>
       <div class="card"><h3>${icon('refresh')} Obsah průběžně opravuju</h3><p class="muted">Když najdeš chybu nebo ti něco není jasné, napiš do <a href="/diskuze">diskuze</a> nebo mi na <a href="https://www.instagram.com/langfanatic/" target="_blank" rel="noopener me">Instagram</a>.</p></div>
     </div>
   </section>
-  <h2>Na čem stavíme</h2>
+  <h2>Jak to tu funguje</h2>
   <div class="brand-grid about-values">
-    <div class="card"><h3>${icon('message')} Srozumitelně a česky</h3><p class="muted">Bez zbytečných odborných pojmů. Gramatiku vysvětlujeme tak, jak by ji vysvětlil kamarád, který jí rozumí.</p></div>
-    <div class="card"><h3>${icon('layers2')} Souvislosti, ne izolovaná pravidla</h3><p class="muted">Témata na sebe navazují od A1 do B2. Vidíš, jak nové učivo zapadá do toho, co už znáš.</p></div>
+    <div class="card"><h3>${icon('message')} Srozumitelně a česky</h3><p class="muted">Odborné pojmy používám, jen když jsou potřeba. Gramatiku vysvětluju tak, jak by ti ji vysvětlil kamarád, který jí rozumí.</p></div>
+    <div class="card"><h3>${icon('layers2')} Témata na sebe navazují</h3><p class="muted">Jdou od A1 do B2 a u každého vidíš, jak zapadá do toho, co už znáš.</p></div>
     <div class="card"><h3>${icon('target')} Hned si to vyzkoušíš</h3><p class="muted">Každé téma končí interaktivním cvičením. Okamžitě vidíš, co umíš, a chyby si můžeš procvičit znovu.</p></div>
     <div class="card"><h3>${icon('volume')} Slyšíš, jak se to říká</h3><p class="muted">Příklady a slovíčka mají výslovnost, takže se učíš i poslouchat a mluvit.</p></div>
-    <div class="card"><h3>${icon('tag')} Barvy, které pomáhají</h3><p class="muted">Členy der, die, das mají vlastní barvy. Rod si zapamatuješ očima, ne jen biflováním.</p></div>
-    <div class="card"><h3>${icon('heart')} Zdarma a bez registrace</h3><p class="muted">Stačí otevřít web a začít. Pokrok se ukládá ve tvém prohlížeči.</p></div>
+    <div class="card"><h3>${icon('tag')} Členy v barvách</h3><p class="muted">der, die a das mají každý svou barvu, takže si rod pamatuješ i očima.</p></div>
+    <div class="card"><h3>${icon('heart')} Zdarma</h3><p class="muted">Web je celý zdarma. Prvních ${GUEST_LIMIT} cvičení zvládneš i bez účtu, pak si založíš bezplatný účet a pokrok se ti uloží.</p></div>
   </div>
   <h2>Co tu teď najdeš</h2>
   <div class="about-nums">
@@ -1201,11 +1201,11 @@ function pageAbout() {
     <div><b>${VERBS.length}</b><span>sloves v přehledu</span></div>
   </div>
   <div class="card about-cta">
-    <div><h3>Pro koho je LangFanatic</h3><p class="muted">Pro studenty středních a vysokých škol, pro ty, kdo se chystají na maturitu nebo zkoušku Goethe-Zertifikat, a pro každého, kdo chce němčině konečně porozumět. Projekt dál roste a přibývat budou další témata a cvičení.</p></div>
+    <div><h3>Pro koho je LangFanatic</h3><p class="muted">Pro studenty středních a vysokých škol, pro ty, kdo se chystají na maturitu nebo zkoušku Goethe-Zertifikat, a pro dospělé, kteří jedou pracovat do Německa nebo Rakouska. Témata a cvičení průběžně přidávám.</p></div>
     <a class="btn primary" href="/">${icon('right')} Vybrat si úroveň</a>
   </div>
   <div class="card about-cta about-ig">
-    <div><h3>Sleduj nás na Instagramu</h3><p class="muted">Slovíčka, tipy a novinky z LangFanaticu najdeš i na Instagramu.</p></div>
+    <div><h3>Sleduj mě na Instagramu</h3><p class="muted">Dávám tam slovíčka, tipy a novinky z webu.</p></div>
     <a class="btn" href="https://www.instagram.com/langfanatic/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> @langfanatic</a>
   </div>`;
 }

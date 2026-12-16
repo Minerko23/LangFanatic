@@ -17,7 +17,7 @@
 <h2>Weby s gramatikou vysvětlenou česky</h2>
 <p>Tady dává smysl <a href="/gramatika">LangFanatic</a>: každé téma je vysvětlené česky, s tabulkou, příklady a hned s cvičením. Je tu přes 17 000 <a href="/slovicka">slovíček podle témat</a> s výslovností, <a href="/situace">dialogy ze života</a> a <a href="/testy">testy jako u maturity</a>. Je to zdarma a jde to v mobilu i v počítači.</p>
 <h2>Videa, seriály a podcasty</h2>
-<p>Od úrovně A2 pomáhá poslouchat. Krátká videa s titulky, německé seriály nebo podcasty pro studenty. Nejde o to rozumět všemu, ale zvyknout si na rychlost a melodii jazyka.</p>
+<p>Od úrovně A2 pomáhá poslouchat. Krátká videa s titulky, německé seriály nebo podcasty pro studenty. Rozumět všemu nemusíš, stačí si zvykat na rychlost a melodii jazyka.</p>
 <h2>Doučování a mluvení</h2>
 <p>Žádná aplikace tě nenaučí mluvit tak dobře jako rozhovor s člověkem. Pokud se chystáš do práce v Německu nebo k maturitě, vyplatí se aspoň pár hodin s někým, kdo tě opraví. <a href="/kalendar">První hodina doučování na LangFanatic je zdarma.</a></p>
 <h2>Jak to zkombinovat</h2>
@@ -31,7 +31,7 @@
     lead: 'Duolingo je fajn na návyk, ale u němčiny lidi často narazí na gramatiku. Pokud chceš rozumět tomu, proč se co říká, zkus to jinak.',
     html: `
 <h2>Proč lidi hledají něco jiného</h2>
-<ul><li>Chtějí vysvětlení gramatiky v češtině, ne jen opakování vět.</li><li>Potřebují konkrétní cíl: maturitu, zkoušku Goethe nebo práci v Německu.</li><li>Chtějí slovíčka podle témat, která opravdu použijí.</li></ul>
+<ul><li>Chtějí, aby jim někdo gramatiku vysvětlil česky.</li><li>Potřebují konkrétní cíl: maturitu, zkoušku Goethe nebo práci v Německu.</li><li>Chtějí slovíčka podle témat, která opravdu použijí.</li></ul>
 <h2>Co najdeš na LangFanatic</h2>
 <ul>
 <li><a href="/gramatika">Gramatika A1 až B2</a> česky: členy, pády, perfektum, slovosled, vedlejší věty a další, vždy s tabulkou a cvičením.</li>
@@ -39,7 +39,7 @@
 <li><a href="/situace">Situace ze života</a>: u doktora, na úřadě, v práci, v restauraci.</li>
 <li><a href="/hry">Hry</a>: pexeso, der/die/das na čas a slovní fotbal proti počítači, se žebříčkem.</li>
 <li><a href="/testy">Didaktické testy</a> s poslechem a vyhodnocením a <a href="/materialy">PDF učebnice</a> ke stažení.</li>
-<li>Série dní, XP a <a href="/pokrok">přehled pokroku</a>, takže motivace jako v aplikaci zůstává.</li>
+<li>Série dní, XP a <a href="/pokrok">přehled pokroku</a> jako v aplikaci.</li>
 </ul>
 <h2>Můžu používat obojí?</h2>
 <p>Klidně. Hodně lidí dělá v aplikaci denní lekci a na LangFanatic si dohledá a procvičí gramatiku, kterou v aplikaci nepochopili. Začni <a href="/test-urovne">rozřazovacím testem</a>, za 5 až 10 minut zjistíš, kde začít.</p>`
@@ -126,7 +126,7 @@
     desc: 'Němčina pro začátečníky zdarma a online: co se naučit jako první, v jakém pořadí jít na gramatiku a slovíčka a jak to stihnout za 15 minut denně. Česky a od nuly.',
     lead: 'Úplně od nuly? Nejtěžší je první týden. Tady je přesně, co dělat, ať se nezasekneš hned na začátku.',
     html: `
-<h2>Nejdřív výslovnost a pár vět, ne tabulky</h2>
+<h2>Začni výslovností a pár větami</h2>
 <p>Na začátku nemusíš znát všechny pády. Potřebuješ se umět pozdravit, představit a zeptat se, jak se má druhý. Začni situací <a href="/situace/seznameni">Seznámení na party</a>: pusť si dialog nahlas a opakuj po něm. Němčina se čte skoro tak, jak se píše, takže výslovnost chytneš rychle.</p>
 <h2>Plán na první týden (15 minut denně)</h2>
 <ol>
@@ -156,7 +156,7 @@
     html: `
 <h2>Co funguje</h2>
 <ul>
-<li><b>Krátce a každý den.</b> Mozek si pamatuje opakování, ne maratony. Na LangFanatic ti web sám připomene slovíčka, která je potřeba zopakovat.</li>
+<li><b>Krátce a každý den.</b> Co často opakuješ, pamatuješ si líp než to, co se naučíš za jeden dlouhý večer. Na LangFanatic ti web sám připomene slovíčka, která je potřeba zopakovat.</li>
 <li><b>Gramatika až když ji potřebuješ.</b> Nejdřív věty, pak pravidlo, proč to tak je. Každé <a href="/gramatika">téma gramatiky</a> má krátký výklad česky a hned cvičení.</li>
 <li><b>Mluvit nahlas.</b> Pusť si <a href="/situace">dialog ze života</a> a opakuj po něm. Zní to hloupě, ale funguje to.</li>
 <li><b>Číst a poslouchat věci, které tě baví.</b> Seriál s německými titulky, písničky, YouTube o tom, co tě zajímá.</li>
