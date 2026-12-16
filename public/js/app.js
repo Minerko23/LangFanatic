@@ -2234,7 +2234,7 @@ const GAMES = [
   { id: 'slovni-fotbal', icon: 'flame', title: 'Slovní fotbal', desc: 'Přihrávej si s počítačem slova: každé musí začínat na poslední písmeno toho předchozího.', best: v => `${v} bodů` },
   { id: 'presmycky', icon: 'shuffle', title: 'Přesmyčky', desc: 'Poskládej německé slovo z přeházených písmen.', best: v => `${v} bodů` },
   { id: 'pravda-lez', icon: 'check', title: 'Pravda, nebo lež?', desc: 'Sedí překlad? Rozhodni co nejrychleji, máš 45 sekund.', best: v => `${v} bodů` },
-  { id: 'poznas-mesto', icon: 'landmark', title: 'Poznáš město?', desc: 'Fotka z města v Německu, Rakousku nebo Švýcarsku. Poznáš, odkud je?', best: v => `${v} bodů`, note: 'Fotky jsou z Wikimedia Commons, u každé je autor. Po odpovědi uvidíš německý název města a zajímavost.' }
+  { id: 'poznas-mesto', icon: 'landmark', title: 'Poznáš město?', desc: 'Fotka z města v Německu, Rakousku nebo Švýcarsku. Poznáš, odkud je?', best: v => `${v} bodů`, note: 'Na fotkách jsou nejznámější památky. Po odpovědi uvidíš německý název města a zajímavost.' }
 ];
 const gameNouns = () => allWords(S.level).filter(w => isNoun(w) && /^(der|die|das) [A-ZÄÖÜ][a-zäöüß]{2,13}$/.test(w.de));
 const gameBest = (id, v, lower) => {
@@ -2459,16 +2459,25 @@ function gameTrueFalse(root) {
   });
 }
 
-/* Poznáš město? Fotky měst ze zeměpisu (data/geo-foto.js), české názvy, země a zajímavosti z map (data/geo-maps.js). */
+/* Poznáš město? Nejznámější památky měst (data/geo-ikony.js), české názvy, země a zajímavosti z map (data/geo-maps.js). */
+let geoIkonyReady;
+function loadGeoIkony() {
+  if (window.GEO_IKONY) return Promise.resolve();
+  return geoIkonyReady = geoIkonyReady || new Promise((ok, bad) => {
+    const sc = document.createElement('script'); sc.src = '/js/data/geo-ikony.js?v=' + (document.querySelector('script[src*="app.js?v="]')?.src.split('v=')[1] || '1');
+    sc.onload = ok; sc.onerror = () => { geoIkonyReady = null; bad(); }; document.head.appendChild(sc);
+  });
+}
+const GEO_LAND_GEN = { nemecko: 'Německa', rakousko: 'Rakouska', svycarsko: 'Švýcarska', lichtenstejnsko: 'Lichtenštejnska', lucembursko: 'Lucemburska' };
 const GEO_LAND = { nemecko: 'Německo', rakousko: 'Rakousko', svycarsko: 'Švýcarsko', lichtenstejnsko: 'Lichtenštejnsko', lucembursko: 'Lucembursko' };
 function cityGamePool() {
-  const F = window.GEO_FOTO, M = window.GEO_MAPS, meta = {};
+  const F = window.GEO_IKONY, M = window.GEO_MAPS, meta = {};
   for (const land of Object.keys(GEO_LAND)) for (const c of (M[land] || {}).cities || []) if (!meta[c.de]) meta[c.de] = { ...c, land };
-  return Object.keys(F.c).filter(de => meta[de]).map(de => ({ ...meta[de], fotos: F.c[de].slice(0, 3) }));
+  return Object.keys(F).filter(de => meta[de]).map(de => ({ ...meta[de], fotos: F[de] }));
 }
 function gameCity(root) {
   root.innerHTML = `<div class="game card g-start"><p class="muted">${icon('image')} Načítám fotky…</p></div>`;
-  Promise.all([loadGeoFoto(), loadGeoMaps()]).then(() => {
+  Promise.all([loadGeoIkony(), loadGeoMaps()]).then(() => {
     const pool = cityGamePool(); if (pool.length < 10) { root.innerHTML = '<p class="muted">Fotky se nepodařilo načíst.</p>'; return; }
     startScreen(root, `Uvidíš 10 fotek z měst v Německu, Rakousku, Švýcarsku, Lichtenštejnsku a Lucembursku. Poznáš, odkud jsou? Vybírej myší nebo klávesami <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>.`, () => playCity(root, pool));
   }).catch(() => { root.innerHTML = '<p class="muted">Fotky se nepodařilo načíst. Zkus stránku obnovit.</p>'; });
@@ -2480,7 +2489,7 @@ function playCity(root, pool) {
     return { c, foto: c.fotos[Math.random() * c.fotos.length | 0], opts: shuffle(opts) };
   });
   let r = 0, score = 0, streak = 0, ok = 0, lock = false; const wrong = [];
-  const big = p => `${fotoSrc(p, 960)} 960w, ${fotoSrc(p, 1280)} 1280w`;
+  const big = ([p, , , , small]) => small ? fotoSrc(p, 960) + ' 960w' : `${fotoSrc(p, 960)} 960w, ${fotoSrc(p, 1280)} 1280w`;
   root.innerHTML = `<div class="game card pm"><div class="g-bar"><span>${icon('image')} <b class="pm-n">1</b>/${N}</span><span class="g-streak"></span><span class="g-score"><b>0</b> bodů</span></div>
     <figure class="pm-photo"><div class="pm-img"><img alt="Fotka města, které máš poznat" decoding="async"></div><figcaption class="pm-credit muted"></figcaption></figure>
     <div class="g-opts three pm-opts"></div><div class="pm-info" hidden></div>
@@ -2491,12 +2500,12 @@ function playCity(root, pool) {
     const { foto, opts } = rounds[r], [p, , who, lic] = foto, lu = LIC_URL(lic);
     lock = false; info.hidden = true; nextRow.hidden = true;
     box.classList.add('loading');
-    img.sizes = '(max-width: 760px) 94vw, 680px'; img.srcset = big(p); img.src = fotoSrc(p, 960);
+    img.sizes = '(max-width: 760px) 94vw, 680px'; img.srcset = big(foto); img.src = fotoSrc(p, 960);
     $('.pm-credit', root).innerHTML = `Foto: <a href="${fotoPage(p)}" target="_blank" rel="noopener" tabindex="-1">${esc(who)}</a>, ${lu ? `<a href="${lu}" target="_blank" rel="noopener" tabindex="-1">${esc(lic)}</a>` : esc(lic)}, Wikimedia Commons`;
     $('.pm-n', root).textContent = r + 1;
     $('.pm-opts', root).innerHTML = opts.map((o, i) => `<button data-i="${i}"><span class="pm-name">${esc(o.cz)}${o.cz !== o.de ? `<small>${esc(o.de)}</small>` : ''}</span><kbd>${i + 1}</kbd></button>`).join('');
     $$('.pm-opts button', root).forEach(b => b.onclick = () => answer(+b.dataset.i));
-    const nx = rounds[r + 1]; if (nx) { const pre = new Image(); pre.sizes = img.sizes; pre.srcset = big(nx.foto[0]); pre.src = fotoSrc(nx.foto[0], 960); }
+    const nx = rounds[r + 1]; if (nx) { const pre = new Image(); pre.sizes = img.sizes; pre.srcset = big(nx.foto); pre.src = fotoSrc(nx.foto[0], 960); }
   };
   const answer = i => {
     if (lock) return; lock = true;
@@ -2504,11 +2513,11 @@ function playCity(root, pool) {
     btns.forEach((b, j) => { b.disabled = true; if (opts[j].de === c.de) b.classList.add('ok'); else if (j === i) b.classList.add('bad'); });
     if (good) { ok++; streak++; score += 10 + Math.min(streak - 1, 5); S.xp += 1; } else { streak = 0; wrong.push(c); }
     $('.g-score b', root).textContent = score; $('.g-streak', root).innerHTML = streak >= 3 ? `${icon('flame')} ${streak}× v řadě` : '';
-    info.innerHTML = `<p class="pm-verdict ${good ? 'ok' : 'bad'}">${good ? `${icon('check')} Správně!` : `${icon('x')} Tohle je ${esc(c.cz)}.`}</p>
+    info.innerHTML = `<p class="pm-verdict ${good ? 'ok' : 'bad'}">${good ? `${icon('check')} Správně!` : `${icon('x')} Vedle. Správná odpověď: ${esc(c.cz)}.`}</p>
       <p><b>${esc(c.cz)}</b>${c.cz !== c.de ? ` (německy <i>${esc(c.de)}</i>)` : ''} · ${GEO_LAND[c.land]}${c.stateCz && c.stateCz !== c.cz ? `, ${esc(c.stateCz)}` : ''}</p>
-      ${c.fact ? `<p class="muted">${esc(c.fact)}</p>` : ''}
-      <p class="small muted">Na fotce: ${esc(foto[1])} · <a href="/zemepis/${c.land}">Ukázat na mapě</a></p>`;
-    info.hidden = false; nextRow.hidden = false;
+      ${c.fact ? `<p class="muted">${esc(c.fact.replace(/^Hlavní město\./, `Hlavní město ${GEO_LAND_GEN[c.land]}.`))}</p>` : ''}
+      <p class="small muted">Na fotce: ${esc(foto[1])}. <a href="/zemepis/${c.land}">Ukázat na mapě</a></p>`;
+    info.className = 'pm-info ' + (good ? 'ok' : 'bad'); info.hidden = false; nextRow.hidden = false;
     $('span', nextRow).textContent = r === N - 1 ? 'Výsledek' : 'Další fotka';
     $('button', nextRow).focus({ preventScroll: true });
   };
