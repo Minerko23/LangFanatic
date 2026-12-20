@@ -188,12 +188,12 @@ add(['test-urovne'], `<h1>Rozřazovací test z němčiny</h1><p class="muted">Zj
 add(['hry'], `<h1>Hry na učení němčiny</h1><p class="muted">Němčina hrou a zdarma: krátké hry, u kterých se naučíš slovíčka a členy der, die, das skoro mimochodem.</p>
   <ul class="seo-links"><li><a href="/hry/clenova-smrst">Členová smršť: der, die, das na čas</a></li><li><a href="/hry/pexeso">Pexeso se slovíčky</a></li><li><a href="/hry/presmycky">Přesmyčky: poskládej německé slovo</a></li><li><a href="/hry/pravda-lez">Pravda, nebo lež? Rychlý kvíz překladů</a></li><li><a href="/hry/poznas-mesto">Poznáš město? Hra s fotkami německých měst</a></li></ul>`, [['/hry', 'Hry']]);
 add(['diskuze'], `<h1>Diskuze o němčině</h1><p class="muted">Veřejná diskuze pro všechny, kdo se učí německy: otázky ke gramatice, tipy na učení, opravy vět a hledání parťáka na učení.</p>`, [['/diskuze', 'Diskuze']]);
-add(['o-projektu'], `<h1>Němčinu chceme pochopit, ne se ji jen nazpaměť učit</h1>
-  <p class="about-lead">LangFanatic vznikl, aby pomohl studentům s němčinou. Chceme studium zjednodušit tak, aby každý pochopil, jak němčina funguje jako celek, a nejen si zapamatoval pár pravidel před písemkou.</p>
-  <p>Každé téma vysvětlujeme česky, jednoduše a na příkladech z běžného života. Gramatika, slovíčka, situace i cvičení jsou zdarma a bez registrace.</p>
+add(['o-projektu'], `<h1>Němčina, která dává smysl</h1>
+  <p class="about-lead">LangFanatic je pro každého, kdo se učí německy a chce vědět, proč se věci říkají tak, jak se říkají. Pravidla vysvětluju tak, aby na sebe navazovala a dávala smysl i po písemce.</p>
+  <p>Každé téma vysvětluju česky a na příkladech z běžného života. Gramatika, slovíčka, situace i cvičení jsou zdarma.</p>
   <h2>Kdo za tím stojí</h2><p>Jmenuju se David Rauk, je mi 23 let a skoro tři roky pracuju v Německu. LangFanatic jsem založil na začátku roku 2024, kdy jsem se do Německa chystal poprvé.</p>
-  <p>Ze začátku pro mě bylo dost náročné se vůbec domluvit. Na úroveň, na které jsem dneska, jsem se dostával postupně, a proto vím, co začátečníky trápí nejvíc.</p>
-  <h2>Proč tomuhle webu můžeš věřit</h2>
+  <p>Ze začátku pro mě bylo dost náročné se vůbec domluvit. Na úroveň, na které jsem dneska, jsem se dostával postupně, takže vím, co začátečníky trápí nejvíc.</p>
+  <h2>Odkud to všechno vím</h2>
   <p>Němčinu používám každý den v práci i v běžném životě v Německu, takže vím, jak se věci opravdu říkají v práci, na úřadě nebo u doktora. Témata odpovídají úrovním A1 až B2 Společného evropského referenčního rámce, podle kterého jsou postavené maturita i zkoušky Goethe-Zertifikat. Každé téma má výklad česky, tabulky, příklady a cvičení.</p>
   <p>Obsah průběžně opravuju a doplňuju. Když najdeš chybu, napiš do <a href="/diskuze">diskuze</a> nebo na <a href="https://www.instagram.com/langfanatic/">Instagram @langfanatic</a>.</p>
   <h2>Doučování</h2><p>První hodina doučování je zdarma, každá další stojí 10 € / 250 Kč.</p>${updatedP}`, [['/o-projektu', 'O projektu']]);

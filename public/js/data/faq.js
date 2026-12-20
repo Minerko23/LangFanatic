@@ -113,7 +113,7 @@ window.LF_INFO = {
 <p>Test začíná jednoduchými otázkami z úrovně A1 a postupně přidává těžší z A2, B1 a B2. Když se v nějaké úrovni začneš často plést, test skončí a ukáže ti, kde jsi. Většina lidí ho má hotový za 5 až 10 minut.</p>
 <h2>Co se dozvíš</h2>
 <p>Na konci uvidíš svou úroveň podle Společného evropského referenčního rámce (A1, A2, B1 nebo B2) a doporučení, kterými tématy gramatiky a slovíček začít. Web si úroveň zapamatuje a podle ní ti nabízí cvičení i denní plán.</p>
-<h2>Pro koho je test vhodný</h2>
+<h2>Komu se test hodí</h2>
 <p>Pro každého, kdo se němčinu už nějakou dobu učí a neví, kde přesně je: studenty před maturitou, lidi, kteří se k němčině vrací po letech, i ty, kdo se chystají na zkoušku Goethe-Zertifikat. Test je zdarma a nemusíš se registrovat.</p>`,
   materialy: `<h2>Co si můžeš stáhnout</h2>
 <p>Ke každému tématu gramatiky a slovíček je pracovní list v PDF s cvičeními a klíčem na konci. Jsou tu i didaktické testy A1 až B2 ve stylu maturity a učebnice, které shrnují celou úroveň na jednom místě.</p>
@@ -133,6 +133,6 @@ window.LF_FAQ_HOME = [
   ['Jak funguje doučování?', 'Lekce trvá 60 minut a termíny jsou v pondělí a úterý od 13:00 do 18:00. Vybereš si čas v kalendáři a já se ti ozvu e-mailem, abychom se domluvili na detailech.', '/kalendar', 'Vybrat termín'],
   ['Kolik stojí doučování a jak se platí?', 'První hodina je zdarma, každá další stojí 250 Kč / 10 €. Platí se převodem po hodině a zrušení termínu je bez poplatku.', '/kalendar', 'Rezervovat první hodinu zdarma'],
   ['Funguje to na mobilu?', 'Ano, web je udělaný i na mobil. Můžeš si ho přidat na plochu a otevírat jako aplikaci.'],
-  ['Kdo za tím stojí?', 'David Rauk, je mi 23 let a skoro tři roky žiju a pracuju v Německu. LangFanatic jsem začal psát, když jsem se do Německa chystal a nenašel jsem gramatiku vysvětlenou normálně česky.', '/o-projektu', 'Víc o mně'],
+  ['Kdo za tím stojí?', 'Já, David Rauk. Je mi 23 let a skoro tři roky žiju a pracuju v Německu. LangFanatic jsem začal psát, když jsem se tam chystal a nenašel jsem gramatiku vysvětlenou normálně česky.', '/o-projektu', 'Víc o mně'],
   ['Můžou materiály používat učitelé?', 'Ano. Pracovní listy v PDF mají na konci klíč se správnými odpověďmi a učitelé je můžou volně používat ve výuce.', '/materialy', 'Materiály ke stažení']
 ];
