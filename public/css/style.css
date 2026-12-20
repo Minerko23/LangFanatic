@@ -1062,6 +1062,9 @@ h3{font-weight:700;letter-spacing:-.01em}
 .fband-empty{margin:0;padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 .home-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .home-duo .tutor{align-self:stretch}
+.home-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home-three .home-board{align-self:stretch}
+.home-board .board{margin-bottom:14px}
 .nav a[data-nav=diskuze]{position:relative}
 .nav a[data-nav=diskuze]::after{content:"";position:absolute;top:7px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--brand)}
 @media (max-width:960px){.fband{grid-template-columns:1fr;padding:22px}.home-duo{grid-template-columns:1fr}}
@@ -1419,6 +1422,7 @@ body.scrolled .t-bar{top:52px}
 .tutor.has-ill>:not(svg){grid-column:1}
 .tutor.has-ill .btn{justify-self:start}
 @media (max-width:420px){.tutor.has-ill{grid-template-columns:1fr}.tutor.has-ill .tutor-ill{grid-column:1;grid-row:auto;width:150px;order:-1}}
+.home-three .tutor.has-ill{grid-template-columns:1fr}.home-three .tutor.has-ill .tutor-ill{grid-column:1;grid-row:auto;width:140px;order:-1}
 /* panorama nad patičkou */
 .skyline{width:100%;max-width:1160px;margin:28px auto -1px;padding:0 20px;pointer-events:none}
 .skyline-svg{width:100%;height:auto}
