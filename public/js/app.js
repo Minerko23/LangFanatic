@@ -662,12 +662,17 @@ function pageHome() {
 
   ${homeFaq()}
 
-  <section class="home-sec home-duo">
+  <section class="home-sec home-duo home-three">
     ${ARTICLES.length ? `<div class="trio-box">
       <h3>Jak se učit němčinu</h3>
       <ul class="art-mini">${ARTICLES.slice(0, 4).map(a => `<li><a href="/nemcina/${a.id}">${esc(a.title)}</a></li>`).join('')}</ul>
       <a class="side-link" href="/nemcina">Všechny články ${icon('right')}</a>
     </div>` : ''}
+    <div class="trio-box home-board">
+      <h3 class="h-ic">${icon('trophy')} Žebříček</h3>
+      <div id="hboard"><p class="muted">Načítám žebříček…</p></div>
+      <a class="side-link" href="/hry#sin-slavy">Celá síň slávy ${icon('right')}</a>
+    </div>
     <div class="trio-box tutor has-ill">
       ${ILL_TUTOR}
       <h3>Doučování 1 na 1</h3>
@@ -679,6 +684,7 @@ function pageHome() {
   homeForum();
   homeDemo();
   tipBind();
+  gameBoard($('#hboard'), '', 5);
 }
 /* „Ve zkratce“: to nejdůležitější hned pod úvodem */
 function keyStrip(words, situ) {
@@ -2261,7 +2267,7 @@ function pageGames(id) {
   }
   app.innerHTML = `<h1>Hry</h1><p class="muted">Němčina hrou: krátké hry na pár minut, u kterých se slovíčka a členy naučíš skoro mimochodem. Vybírají ze slovíček tvé úrovně (${S.level}).</p>
   <div class="grid">${GAMES.map(g => `<a class="tile" href="/hry/${g.id}"><div class="icon">${icon(g.icon)}</div><h3>${g.title}</h3><p>${g.desc}</p>${S.games && S.games[g.id] != null ? `<span class="score-pill">${icon('trophy')} ${g.best(S.games[g.id])}</span>` : ''}</a>`).join('')}</div>
-  <section class="hof"><h2 class="h-ic">${icon('trophy')} Síň slávy</h2>
+  <section class="hof" id="sin-slavy"><h2 class="h-ic">${icon('trophy')} Síň slávy</h2>
   <p class="muted">Nejlepší hráči z celého webu. Zapisují se sem rekordy všech přihlášených a registrovaných hráčů.</p>
   <div class="tabs" id="hof-tabs"><button data-g="">${icon('star')} Celkem XP</button>${GAMES.map(g => `<button data-g="${g.id}">${g.title}</button>`).join('')}</div>
   <div id="hof" class="card"></div></section>`;
@@ -2269,6 +2275,7 @@ function pageGames(id) {
   const pick = id => { tabs.forEach(b => b.classList.toggle('active', b.dataset.g === id)); gameBoard($('#hof'), id, 10); };
   tabs.forEach(b => b.onclick = () => pick(b.dataset.g));
   pick('');
+  if (location.hash === '#sin-slavy') setTimeout(() => $('#sin-slavy')?.scrollIntoView({ block: 'start' }), 0);
 }
 /* žebříček (id hry, nebo '' = celkové XP) */
 async function gameBoard(el, id, limit = 5) {
