@@ -132,6 +132,12 @@ p{margin:.5em 0 .9em}
 .m{color:var(--der);font-weight:700}.f{color:var(--die);font-weight:700}.n{color:var(--das);font-weight:700}.p{color:var(--pl);font-weight:700}
 .speak{border:0;background:none;cursor:pointer;padding:4px 6px;border-radius:6px;color:var(--muted);vertical-align:middle;line-height:0}
 .speak:hover{color:var(--brand);background:var(--brand-soft)}
+/* větší plocha pro prst (aspoň 40 × 40 px), vzhled tlačítka zůstává stejný */
+@media (pointer:coarse){.speak{position:relative}.speak::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,42px);height:max(100%,42px);transform:translate(-50%,-50%)}}
+/* načítání slovíček při přechodu na jinou stránku */
+html.lf-loading::before{content:'';position:fixed;z-index:9999;top:0;left:0;height:3px;width:40%;background:var(--brand);animation:lf-load 1s ease-in-out infinite alternate}
+@keyframes lf-load{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){html.lf-loading::before{animation:none;width:100%;opacity:.6}}
 /* quiz */
 .quiz{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);max-width:720px}
 .quiz-top{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--muted);font-weight:600}

@@ -22,17 +22,48 @@ const GEN_DIRS = ['nemecko', 'gramatika', 'slovicka', 'situace', 'zemepis', 'tes
 const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html', 'nemcina.html', 'ochrana-soukromi.html', 'podminky.html', 'nemecko.html'];
 
 /* ---------- načtení dat stejně jako v prohlížeči ---------- */
-const template = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
-/* Data a pomocné skripty: zdrojový seznam je ve scripts/js-files.json. Pro prohlížeč je slepíme
-   do jednoho souboru js/lf-data.js (jeden požadavek místo ~50) s otiskem obsahu v ?v=. */
+const template = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8').replace(/<link rel="preload" as="script" href="\/js\/lf-words[^>]*>\n\s*/g, '');
+/* Data a pomocné skripty: zdrojový seznam je ve scripts/js-files.json. Nejdřív je načteme celé
+   (stejně jako dřív v prohlížeči), aby z nich šly vygenerovat stránky. */
 const scripts = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'js-files.json'), 'utf8'));
-const bundle = scripts.map(s => `/* ${s} */\n` + fs.readFileSync(path.join(PUB, s), 'utf8')).join('\n;\n');
-fs.writeFileSync(path.join(PUB, 'js', 'lf-data.js'), bundle);
-const bundleVer = crypto.createHash('sha1').update(bundle).digest('hex').slice(0, 10);
 const ctx = { console };
 ctx.window = ctx;
 vm.createContext(ctx);
 for (const s of scripts) vm.runInContext(fs.readFileSync(path.join(PUB, s), 'utf8'), ctx, { filename: s });
+
+/* Pro prohlížeč data rozdělíme do dvou souborů s otiskem obsahu v ?v=:
+   - js/lf-data.js: vše kromě seznamů slov – gramatika, situace, testy, články, názvy témat slovíček
+     (s počtem slov v `n`). Načítá ho každá stránka, proto má být malý.
+   - js/lf-words.js: slova všech témat a další varianty dialogů v situacích (většina dat).
+     Aplikace si ho stáhne až pro stránky, které slova potřebují (viz WORDLESS v app.js). */
+const hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 10);
+const isWords = s => /^js\/data\/(vocab-|situace-var-)/.test(s);
+/* slova i dialogy ve stejném tvaru jako ve zdrojových souborech: řádky „de|pl|cz|ex“ a „X|německy|česky“ */
+const lines = (rows, keys) => rows.map(r => { if (keys.some(k => /[|\n]/.test(r[k] || ''))) throw new Error('Znak | nebo nový řádek ve slově: ' + JSON.stringify(r)); return keys.map(k => r[k] || '').join('|').replace(/\|+$/, ''); }).join('\n');
+const words = JSON.stringify({
+  v: Object.fromEntries(ctx.LF.vocab.map(t => [t.id, lines(t.words, ['de', 'pl', 'cz', 'ex'])])),
+  s: Object.fromEntries((ctx.LF.situations || []).filter(t => t.variants).map(t => [t.id, t.variants.map(x => [x.title, x.roles, lines(x.dialog, ['who', 'de', 'cz'])])]))
+}).replace(/</g, '\\u003c');
+const wordsJs = `/* Vygenerováno skriptem scripts/build-pages.mjs ze souborů js/data/vocab-*.js a situace-var-*.js – neupravovat ručně. */\nLF._fill(${words});\n`;
+fs.writeFileSync(path.join(PUB, 'js', 'lf-words.js'), wordsJs);
+const WORDS_SRC = `/js/lf-words.js?v=${hash(wordsJs)}`;
+const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky']);
+const meta = `/* názvy témat slovíček (slova jsou v js/lf-words.js) */
+LF.vocab.push(...${JSON.stringify(ctx.LF.vocab.map(({ words, ...t }) => ({ ...t, n: words.length, words: [] })))});
+LF.wordsSrc = '${WORDS_SRC}';
+LF._fill = d => {
+  const rows = s => s ? s.split('\\n').map(l => l.split('|')) : [];
+  LF.vocab.forEach(t => { t.words = rows(d.v[t.id]).map(([de = '', pl = '', cz = '', ex = '']) => ({ de, pl, cz, ex })); });
+  (LF.situations || []).forEach(t => { if (d.s[t.id]) t.variants = d.s[t.id].map(([title, roles, dl]) => ({ title, roles, dialog: rows(dl).map(([who = '', de = '', cz = '']) => ({ who, de, cz })) })); });
+  LF.full = true;
+};`;
+const firstWords = scripts.findIndex(isWords);
+const bundle = scripts.map((s, i) => i === firstWords ? meta : isWords(s) ? null : `/* ${s} */\n` + fs.readFileSync(path.join(PUB, s), 'utf8')).filter(Boolean).join('\n;\n');
+fs.writeFileSync(path.join(PUB, 'js', 'lf-data.js'), bundle);
+const bundleVer = hash(bundle);
+/* Ostatní skripty a styly dostanou v ?v= taky otisk obsahu, takže si je prohlížeč může
+   uložit natrvalo (viz public/_headers) a po každé změně si stáhne novou verzi. */
+const assetVer = Object.fromEntries(['js/app.js', 'js/motion.js', 'css/style.css'].map(f => [f, hash(fs.readFileSync(path.join(PUB, f)))]));
 const { LF, GEO, GEO_TOPICS, LF_SEO, GEO_SIMPLE } = ctx;
 const FAQ = ctx.LF_FAQ || {}, INFO = ctx.LF_INFO || {}, FAQ_HOME = ctx.LF_FAQ_HOME || [];
 /* datum poslední změny obsahu: z gitu (poslední commit v public/), jinak dnešek */
@@ -229,6 +260,15 @@ if (headStart < 0 || headEnd < 0 || !mainRe.test(template)) throw new Error('V p
 
 // Cílení: web je česky pro Česko, dál pro Slovensko a Česky mluvící v Německu.
 const AREA = [['CZ', 'Česko'], ['SK', 'Slovensko'], ['DE', 'Německo']].map(([identifier, name]) => ({ '@type': 'Country', identifier, name }));
+/* obrázek náhledu pro sdílení z public/og/ (vytváří scripts/build-og.mjs), jinak logo */
+const ogImage = parts => {
+  const rel = 'og/' + (parts.length ? parts.join('/') : 'uvod') + '.jpg';
+  if (!fs.existsSync(path.join(PUB, rel))) return `  <meta property="og:image" content="${LF_SEO.SITE}/brand/logo-square.png">`;
+  return `  <meta property="og:image" content="${LF_SEO.SITE}/${rel}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">`;
+};
 const urls = [];
 for (const p of pages) {
   const m = LF_SEO.meta(p.parts);
@@ -253,12 +293,15 @@ for (const p of pages) {
   <meta property="og:description" content="${esc(m.description)}">
   <meta property="og:url" content="${m.url}">
   <meta property="og:locale" content="cs_CZ">
-  <meta property="og:image" content="${LF_SEO.SITE}/brand/logo-square.png">
+${ogImage(p.parts)}
   <meta name="lf-updated" content="${UPDATED}">
 ${ld.map(x => `  <script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
   `;
   let html = template.slice(0, headStart) + head + template.slice(headEnd);
   html = html.replace(/\/js\/lf-data\.js\?v=[^"]*/, '/js/lf-data.js?v=' + bundleVer);
+  for (const [f, v] of Object.entries(assetVer)) html = html.replace(new RegExp('/' + f.replace('.', '\\.') + '\\?v=[^"]*'), `/${f}?v=${v}`);
+  /* stránky, které slova potřebují, si je stáhnou hned souběžně s ostatními skripty (stejný seznam jako WORDLESS v app.js) */
+  if (!WORDLESS.has(p.parts[0])) html = html.replace('<script src="/js/lf-data.js', `<link rel="preload" as="script" href="${WORDS_SRC}">\n  <script src="/js/lf-data.js`);
   html = html.replace(mainRe, () => `<main id="app" tabindex="-1">\n${p.body}\n</main>`);
   const file = p.parts.length ? path.join(PUB, ...p.parts) + '.html' : path.join(PUB, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });

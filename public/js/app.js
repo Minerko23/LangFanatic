@@ -18,6 +18,30 @@ const { grammar: GRAMMAR, vocab: VOCAB, verbs: VERBS } = window.LF;
 const SITU = window.LF.situations || [];
 const app = $('#app');
 
+/* ---------- slova se načítají zvlášť ----------
+   Seznamy slov (js/lf-words.js) jsou většina dat webu, proto je stahujeme jen pro stránky,
+   které je potřebují. Stránky v WORDLESS se vykreslí hned, bez nich. */
+if (!window.LF.wordsSrc) window.LF.full = true;
+/* stejný seznam je ve scripts/build-pages.mjs (kvůli přednačtení slov) */
+const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky']);
+let wordsP = null;
+function loadWords() {
+  if (window.LF.full) return Promise.resolve();
+  return wordsP || (wordsP = new Promise((ok, bad) => {
+    const sc = document.createElement('script'); sc.src = window.LF.wordsSrc;
+    sc.onload = () => window.LF.full ? ok() : bad(new Error('Slovíčka se nenačetla.'));
+    sc.onerror = () => { wordsP = null; sc.remove(); bad(new Error('Slovíčka se nenačetla.')); };
+    document.head.append(sc);
+  }));
+}
+const needsWords = href => { try { const p = new URL(href, location.href); return p.origin === location.origin && !WORDLESS.has(p.pathname.split('/').filter(Boolean)[0]); } catch { return false; } };
+/* předem: když uživatel míří na odkaz, který slova potřebuje, a jinak po chvíli v klidu */
+['pointerover', 'touchstart', 'focusin'].forEach(ev => document.addEventListener(ev, e => {
+  const a = e.target.closest && e.target.closest('a[href], .search-btn, [data-search]');
+  if (a && (!a.href || needsWords(a.href))) loadWords().catch(() => {});
+}, { passive: true }));
+addEventListener('load', () => { if (!(navigator.connection && navigator.connection.saveData)) setTimeout(() => (window.requestIdleCallback || setTimeout)(() => loadWords().catch(() => {})), 4000); });
+
 /* ---------- adresy ---------- */
 const curParts = () => decodeURIComponent(location.pathname).split('/').filter(Boolean).map(x => x.replace(/\.html$/, ''));
 function go(href) {
@@ -1151,7 +1175,7 @@ function pageBrand() {
 }
 
 function pageAbout() {
-  const g = GRAMMAR.length, ex = GRAMMAR.reduce((a, t) => a + t.exercises.length, 0), w = allWords().length;
+  const g = GRAMMAR.length, ex = GRAMMAR.reduce((a, t) => a + t.exercises.length, 0), w = VOCAB.reduce((a, t) => a + (window.LF.full ? t.words.length : t.n || 0), 0);
   app.innerHTML = `
   <section class="about-hero">
     <div>
@@ -2732,6 +2756,7 @@ function searchIndex() {
     .forEach(([href, title, ic]) => idx.push({ g: 'Stránky', icon: ic, title, sub: '', href, key: fold(title + ' pdf ucebnice pracovni listy stazeni'.repeat(href === '/materialy' ? 1 : 0)), body: '' }));
   const seen = new Set();
   VOCAB.forEach(t => t.words.forEach(w => { const k = w.de.toLowerCase(); if (seen.has(k)) return; seen.add(k); idx.push({ g: 'Slovíčka', word: w, topic: t, href: '/slovicka/' + t.id, key: fold(w.de.replace(/^(der|die|das) /, '') + ' | ' + w.cz), body: '' }); }));
+  if (!window.LF.full) return idx;
   return SEARCH_IDX = idx;
 }
 function searchAll(q) {
@@ -2776,6 +2801,7 @@ function openSearch(initial = '') {
   ov.classList.add('open'); document.body.classList.add('srch-lock');
   const inp = $('input', ov); inp.value = initial; $('.srch-res', ov).innerHTML = searchResultsHtml(initial);
   setTimeout(() => inp.focus(), 20);
+  if (!window.LF.full) loadWords().then(() => { if (ov.classList.contains('open')) $('.srch-res', ov).innerHTML = searchResultsHtml(inp.value); }, () => {});
 }
 function closeSearch() { const ov = $('#srch'); if (ov) ov.classList.remove('open'); document.body.classList.remove('srch-lock'); }
 document.addEventListener('click', e => { if (e.target.closest('.search-btn')) { e.preventDefault(); openSearch(); } });
@@ -2877,7 +2903,20 @@ function setNoindex(on) {
 }
 
 /* ---------- router ---------- */
+let routeTok = 0;
 function route() {
+  const tok = ++routeTok;
+  if (!window.LF.full && !WORDLESS.has(curParts()[0])) {
+    document.documentElement.classList.add('lf-loading');
+    loadWords().then(() => { document.documentElement.classList.remove('lf-loading'); if (tok === routeTok) route(); }, () => {
+      document.documentElement.classList.remove('lf-loading');
+      if (tok !== routeTok) return;
+      app.innerHTML = `<div class="card"><h1>Stránku se nepodařilo načíst</h1><p>Zkontroluj připojení k internetu a zkus to znovu.</p><p><button class="btn primary" id="lf-retry">Zkusit znovu</button></p></div>`;
+      $('#lf-retry').onclick = () => route();
+    });
+    return;
+  }
+  document.documentElement.classList.remove('lf-loading');
   gameCleanup();
   isNotFound = false;
   const parts = curParts();
