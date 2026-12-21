@@ -28,7 +28,7 @@ window.LF_SEO = (() => {
     const [page, a, b] = parts || [];
     const path = '/' + (parts || []).join('/');
     const r = (title, description, extra = {}) => ({ title, description: cut(description), url: SITE + (path === '/' ? '/' : path), ...extra });
-    const words = LF.vocab.reduce((n, t) => n + t.words.length, 0);
+    const words = LF.vocab.reduce((n, t) => n + (t.words.length || t.n || 0), 0);
 
     if (!page) return r('Němčina zdarma online od A1 do B2, vysvětlená česky | LangFanatic',
       `Němčina zdarma a online od A1 do B2. Gramatika vysvětlená česky, přes ${Math.floor(words / 1000) * 1000} slovíček s výslovností, cvičení a testy. Začni se učit hned.`);
