@@ -630,7 +630,7 @@ function pageHome() {
   const mist = mistList().length;
   const nf = n => n.toLocaleString('cs-CZ');
   const sections = [
-    ['/gramatika', 'book', 'Gramatika', 'Pravidla vysvětlená česky, tabulky a cvičení ke každému tématu.', `${GRAMMAR.length} témat`],
+    ['/gramatika', 'book', 'Gramatika', 'Pravidla srozumitelně, tabulky a cvičení ke každému tématu.', `${GRAMMAR.length} témat`],
     ['/slovicka', 'cards', 'Slovíčka', 'Slova podle témat s výslovností, kartičkami a kvízy.', `${nf(words)} slov`],
     ['/situace', 'message', 'Situace ze života', 'Dialogy z restaurace, od lékaře, z úřadu nebo z práce.', `${situ} situací`],
     ['/cviceni', 'target', 'Procvičování', 'der/die/das, slovesa, doplňování a opakování slovíček.', 'každý den'],
@@ -644,8 +644,8 @@ function pageHome() {
   <section class="h-hero">
     <div class="h-hero-text">
       <p class="h-kicker">Němčina online zdarma · od A1 do B2</p>
-      <h1>Němčina zdarma online, vysvětlená česky</h1>
-      <p class="h-sub">Tak, jak bych ji chtěl mít <em>já</em>.</p>
+      <h1>Všechno, co k němčině potřebuješ, na jednom místě</h1>
+      <p class="h-sub">Tak, jak bych to chtěl mít <em>já</em>.</p>
       <p class="h-lead">Ahoj, jsem David. Skoro tři roky žiju a pracuju v Německu a když jsem se tam chystal, nikde jsem nenašel gramatiku vysvětlenou normálně, česky a bez zbytečných řečí. Tak jsem si ji začal psát sám. Dneska je tu všechno od A1 po B2 a je to zdarma.</p>
       <div class="btn-row">${S.placed || S.answered
         ? `<a class="btn primary" href="/${rec[0] ? (rec[0].kind === 'g' ? 'gramatika' : 'slovicka') + '/' + rec[0].t.id : 'gramatika'}">Pokračovat v učení ${icon('right')}</a><a class="btn" href="/ucet">Můj pokrok</a>`

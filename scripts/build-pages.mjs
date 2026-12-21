@@ -107,8 +107,8 @@ const gHref = t => `/gramatika/${t.id}`, vHref = t => `/slovicka/${t.id}`, sHref
 // úvod
 add([], `<section class="h-hero"><div class="h-hero-text">
   <p class="h-kicker">Němčina online zdarma · od A1 do B2</p>
-  <h1>Němčina zdarma online, vysvětlená česky</h1>
-  <p class="h-sub">Tak, jak bych ji chtěl mít <em>já</em>.</p>
+  <h1>Všechno, co k němčině potřebuješ, na jednom místě</h1>
+  <p class="h-sub">Tak, jak bych to chtěl mít <em>já</em>.</p>
   <p class="h-lead">Ahoj, jsem David. Skoro tři roky žiju a pracuju v Německu a když jsem se tam chystal, nikde jsem nenašel gramatiku vysvětlenou normálně, česky a bez zbytečných řečí. Tak jsem si ji začal psát sám. Dneska je tu všechno od A1 po B2 a je to zdarma.</p>
   <p>Gramatika, ${LF.vocab.reduce((n, t) => n + t.words.length, 0)} slovíček a ${SITU.length} situací ze života. Krátký výklad, hned procvičení a výslovnost u všeho.</p>
   <div class="btn-row"><a class="btn primary" href="/test-urovne">Zjistit svoji úroveň</a><a class="btn" href="/gramatika">Rovnou na gramatiku</a></div></div>

@@ -30,8 +30,8 @@ window.LF_SEO = (() => {
     const r = (title, description, extra = {}) => ({ title, description: cut(description), url: SITE + (path === '/' ? '/' : path), ...extra });
     const words = LF.vocab.reduce((n, t) => n + (t.words.length || t.n || 0), 0);
 
-    if (!page) return r('Němčina zdarma online od A1 do B2, vysvětlená česky | LangFanatic',
-      `Němčina zdarma a online od A1 do B2. Gramatika vysvětlená česky, přes ${Math.floor(words / 1000) * 1000} slovíček s výslovností, cvičení a testy. Začni se učit hned.`);
+    if (!page) return r('Němčina zdarma online od A1 do B2, vše na jednom místě | LangFanatic',
+      `Všechno, co k němčině potřebuješ, na jednom místě a zdarma: gramatika od A1 do B2, přes ${Math.floor(words / 1000) * 1000} slovíček s výslovností, cvičení a testy. Začni se učit hned.`);
 
     if (page === 'gramatika' && !a) return r(`Německá gramatika A1–B2 česky – ${LF.grammar.length} témat s cvičeními | ${BRAND}`,
       `Německá gramatika česky a srozumitelně: ${LF.grammar.length} témat od A1 do B2 s tabulkami, příklady a cvičeními. Pády, slovesa, perfektum i konjunktiv.`);
@@ -82,7 +82,7 @@ window.LF_SEO = (() => {
     if (page === 'slovesa') return r(`Tabulka německých sloves: préteritum a perfektum | ${BRAND}`,
       `Přehled ${LF.verbs.length} nejdůležitějších německých sloves: přítomný čas, préteritum a perfektum. Nepravidelná slovesa zvýrazněná, s výslovností a českým významem.`);
     if (page === 'cviceni' && !a) return r(`Cvičení z němčiny online zdarma – testy, der/die/das, slovesa | ${BRAND}`,
-      `Procvič si němčinu zdarma: der/die/das, časování sloves, perfektum, préteritum, výslovnost a testy A1–B2. Vyhodnocení hned a vysvětlené česky.`);
+      `Procvič si němčinu zdarma: der/die/das, časování sloves, perfektum, préteritum, výslovnost a testy A1–B2. Vyhodnocení hned, všechno na jednom místě.`);
     if (page === 'testy' && !a) return r(`Didaktické testy z němčiny online – jako u maturity, A1–B2 | ${BRAND}`,
       `Didaktické testy z němčiny zdarma: poslech, čtení s porozuměním, doplňování a gramatika. ${(LF.tests || []).length} testů od A1 do B2 s časomírou, vyhodnocením a vysvětlením.`);
     if (page === 'testy') {
