@@ -283,10 +283,11 @@ function utter(text, { voice = deVoice, rate = .95, pitch = 1 } = {}) {
 }
 // Nahrávky stahujeme celé (fetch → blob): Safari by u přímé adresy chtělo stahování po částech, které statický hosting neumí.
 const SND_NOTE = 'Hlasy v nahrávkách vytvořil počítač.';
+const SND_V = 2; // zvednout po výměně hlasů u stejných textů, jinak prohlížeče měsíc hrají staré nahrávky
 const sndUrls = new Map();
 let sndEl = null, sayNow = null;
 function sndLoad(key) {
-  if (!sndUrls.has(key)) sndUrls.set(key, fetch(`/audio/${key}.mp3`)
+  if (!sndUrls.has(key)) sndUrls.set(key, fetch(`/audio/${key}.mp3?v=${SND_V}`)
     .then(r => r.ok && /^audio\//.test(r.headers.get('content-type') || '') ? r.blob() : Promise.reject())
     .then(b => URL.createObjectURL(b)).catch(() => { sndUrls.delete(key); return null; }));
   return sndUrls.get(key);
