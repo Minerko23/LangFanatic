@@ -47,3 +47,4 @@ Framework preset: *None*, build command prázdný, **build output directory: `pu
 - Gramatika: `public/js/data/grammar-*.js` – pomocné funkce `C()` (výběr), `I()` (doplň), `O()` (seřaď), `M()` (spoj) viz `core.js`
 - Slovíčka: `public/js/data/vocab-*.js` – řádek `německy | množné č. | česky | příklad`
 - Slovesa: `public/js/data/verbs.js`
+- Nahrávky (dialogy a fráze v situacích, poslechy v testech): po změně nebo přidání textu namluv nové věty podle `scripts/hlasy/nahraj.py`. Obsazení hlasů je ve `scripts/hlasy/obsazeni.json`. Věta bez nahrávky se přečte hlasem prohlížeče.

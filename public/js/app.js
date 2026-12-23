@@ -184,7 +184,7 @@ function pagePronounce() {
     $('#pr-de').innerHTML = best.tw.map((w, i) => `<span class="${best.marks[i] == null ? '' : best.marks[i] ? 'pw-ok' : 'pw-bad'}">${esc(w)}</span>`).join(' ');
     $('#pr-res').innerHTML = `<div class="feedback ${ok ? 'ok' : best.pct >= 50 ? '' : 'bad'}">${ok ? icon('check') + ' <b>Výborně!</b>' : best.pct >= 50 ? '<b>Skoro.</b> Červená slova zkus vyslovit pečlivěji.' : icon('x') + ' <b>Tohle jsem nepochopil.</b> Poslechni si to a zkus to znovu.'} <span class="muted">(${best.pct} %)</span><span class="why">Slyšel jsem: „${esc(heard || '…')}“</span></div>`;
   };
-  $('#pr-play').onclick = () => speak(cur.de);
+  $('#pr-play').onclick = () => speak(cur.de, sndKey('f', cur.de));
   $('#pr-next').onclick = () => { if (rec) rec.abort(); next(); };
   $('#pr-mic').onclick = () => {
     const b = $('#pr-mic');
@@ -245,6 +245,15 @@ function pageMistakes() {
 }
 
 /* ---------- výslovnost ---------- */
+// Namluvené nahrávky (situace, fráze, poslechy v testech) leží v /audio/<klíč>.mp3. Klíč je otisk textu a toho, kdo ho říká;
+// stejně ho počítá scripts/hlasy/seznam.mjs. Když nahrávka chybí, přečte text hlas prohlížeče.
+function sndKey(...parts) {
+  const s = parts.join('|'); let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+}
 let deVoice = null, deVoices = [];
 // Hodnocení hlasů: přednost mají neurální / „přirozené“ hlasy (Edge Natural, Google, Apple Premium/Enhanced, Siri),
 // robotické syntezátory (eSpeak apod.) jdou až na konec.
@@ -272,29 +281,61 @@ function utter(text, { voice = deVoice, rate = .95, pitch = 1 } = {}) {
   u.lang = 'de-DE'; u.rate = rate; u.pitch = pitch; if (voice) u.voice = voice;
   return u;
 }
-// Přehraje řadu replik postupně s krátkou pauzou, jako když mluví člověk.
+// Nahrávky stahujeme celé (fetch → blob): Safari by u přímé adresy chtělo stahování po částech, které statický hosting neumí.
+const SND_NOTE = 'Hlasy v nahrávkách vytvořil počítač.';
+const sndUrls = new Map();
+let sndEl = null, sayNow = null;
+function sndLoad(key) {
+  if (!sndUrls.has(key)) sndUrls.set(key, fetch(`/audio/${key}.mp3`)
+    .then(r => r.ok && /^audio\//.test(r.headers.get('content-type') || '') ? r.blob() : Promise.reject())
+    .then(b => URL.createObjectURL(b)).catch(() => { sndUrls.delete(key); return null; }));
+  return sndUrls.get(key);
+}
+// Mobily dovolí zvuk jen přímo po klepnutí, proto přehrávač hned pustí ticho a další nahrávky hraje tentýž prvek.
+function sndUnlock() {
+  if (sndEl) return;
+  sndEl = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA');
+  sndEl.play().catch(() => {});
+}
+// Přehraje řadu replik postupně s krátkou pauzou, jako když mluví člověk. Replika s `snd` má nahrávku, ostatní čte prohlížeč.
 let sayQueueId = 0;
 function sayQueue(items, onEnd) {
-  speechSynthesis.cancel();
-  const id = ++sayQueueId;
-  const next = i => {
+  stopSpeech();
+  const id = sayQueueId;
+  if (items.some(it => it.snd)) sndUnlock();
+  const next = async i => {
     if (id !== sayQueueId) return;
     if (i >= items.length) { onEnd && onEnd(true); return; }
-    const it = items[i], u = utter(it.text, it);
-    let done = false;
-    const go = () => { if (done) return; done = true; it.onend && it.onend(); setTimeout(() => next(i + 1), it.pause ?? 350); };
-    u.onstart = () => it.onstart && it.onstart();
-    u.onend = go; u.onerror = go;
-    speechSynthesis.speak(u);
+    const it = items[i];
+    let done = false, started = false;
+    const start = () => { if (!started && !done) { started = true; it.onstart && it.onstart(); } };
+    const go = () => { if (done) return; done = true; sayNow = null; it.onend && it.onend(); setTimeout(() => next(i + 1), it.pause ?? 350); };
+    sayNow = go;
+    const read = () => {
+      if (done || id !== sayQueueId) return;
+      if (!('speechSynthesis' in window)) { go(); return; }
+      const u = utter(it.text, it);
+      u.onstart = start; u.onend = go; u.onerror = go;
+      speechSynthesis.speak(u);
+    };
+    if (!it.snd) { read(); return; }
+    if (items[i + 1] && items[i + 1].snd) sndLoad(items[i + 1].snd);
+    const url = await sndLoad(it.snd);
+    if (done || id !== sayQueueId) return;
+    if (!url) { read(); return; }
+    sndEl.onended = go; sndEl.onerror = read;
+    sndEl.src = url;
+    sndEl.play().then(start, read);
   };
   next(0);
 }
-function stopSpeech() { sayQueueId++; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
-function speak(text) {
-  if (!('speechSynthesis' in window)) return;
-  sayQueueId++; speechSynthesis.cancel();
-  speechSynthesis.speak(utter(text));
+function stopSpeech() {
+  sayQueueId++;
+  if (sndEl) { sndEl.onended = sndEl.onerror = null; sndEl.pause(); }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (sayNow) sayNow();
 }
+function speak(text, snd) { sayQueue([{ text, snd }]); }
 /* ---------- registrace: limit cvičení bez účtu, zamčené testy a materiály ---------- */
 const GUEST_LIMIT = 20;
 const guestN = () => +(localStorage.getItem('lf_guest_n') || 0);
@@ -321,8 +362,8 @@ document.addEventListener('click', e => { if (e.target.closest('[data-next]')) r
   if (t === 'keydown' && !['Enter', ' '].includes(e.key) && !e.target.closest('#game')) return;
   e.preventDefault(); e.stopImmediatePropagation(); showGate();
 }, true));
-const speakBtn = text => `<button class="speak" data-say="${esc(text)}" title="Přehrát výslovnost" aria-label="Přehrát">${icon('volume')}</button>`;
-document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); e.stopPropagation(); speak(b.dataset.say); } });
+const speakBtn = (text, snd) => `<button class="speak" data-say="${esc(text)}"${snd ? ` data-snd="${snd}"` : ''} title="Přehrát výslovnost" aria-label="Přehrát">${icon('volume')}</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); e.stopPropagation(); speak(b.dataset.say, b.dataset.snd); } });
 
 /* ---------- pomůcky pro slovíčka ---------- */
 function gender(de) {
@@ -1247,7 +1288,7 @@ function pageSituation(id) {
       <div class="vchips" id="vchips">${vars.map((v, i) => `<button class="vchip" data-v="${i}" title="${esc(v.title)}">${i + 1}</button>`).join('')}<button class="vchip" id="vrand">${icon('shuffle')} Jiná</button></div></section>` : ''}
     <section class="card situ-dialog" id="sdlg"></section>
     <section><h2 class="h-ic">${icon('bookmark')} Užitečné fráze</h2><p><a class="btn" href="/cviceni/vyslovnost?s=${t.id}">${icon('mic')} Procvičit výslovnost těchto frází</a></p>
-      <table class="vtable"><tbody>${t.phrases.map(p => `<tr><td>${speakBtn(p.de)} <span class="de">${esc(p.de)}</span></td><td>${esc(p.cz)}</td></tr>`).join('')}</tbody></table></section>
+      <table class="vtable"><tbody>${t.phrases.map(p => `<tr><td>${speakBtn(p.de, sndKey('f', p.de))} <span class="de">${esc(p.de)}</span></td><td>${esc(p.cz)}</td></tr>`).join('')}</tbody></table></section>
     ${t.tip ? `<div class="card situ-tip">${icon('bulb')}<p>${esc(t.tip)}</p></div>` : ''}
     <section><h2 class="h-ic">${icon('target')} Procvič si to (<span id="qn"></span> úloh)</h2><div id="quiz"></div></section>
     <div class="btn-row">${idx > 0 ? `<a class="btn" href="/situace/${list[idx - 1].id}">← ${esc(list[idx - 1].title)}</a>` : ''}${next ? `<a class="btn" href="/situace/${next.id}">${esc(next.title)} →</a>` : ''}</div>
@@ -1259,23 +1300,24 @@ function pageSituation(id) {
     const v = vars[i], roleKeys = Object.keys(v.roles);
     const side = who => roleKeys.indexOf(who) === roleKeys.length - 1 ? 'me' : 'them';
     $$('#vchips .vchip[data-v]').forEach(c => c.classList.toggle('on', +c.dataset.v === i));
+    const snd = l => sndKey(t.id, v.title, l.who, l.de);
     const box = $('#sdlg');
     box.innerHTML = `<div class="situ-head"><div class="situ-roles">${roleKeys.map(k => `<span class="role ${side(k)}">${esc(v.roles[k])}</span>`).join('')}</div>
         <div class="btn-row"><button class="btn" id="playall">${icon('play')} Přehrát dialog</button><button class="btn" id="tr">${icon('eye')} <span>${hideCz ? 'Zobrazit překlad' : 'Skrýt překlad'}</span></button></div></div>
       ${vars.length > 1 ? `<h3 class="situ-vtitle">${i + 1}. ${esc(v.title)}</h3>` : ''}
       <div class="dialog${hideCz ? ' hide-cz' : ''}">${v.dialog.map((l, k) => `<div class="bubble ${side(l.who)}" data-i="${k}">
         <div class="who">${esc(v.roles[l.who] || l.who)}</div>
-        <div class="de">${esc(l.de)} ${speakBtn(l.de)}</div><div class="cz">${esc(l.cz)}</div></div>`).join('')}</div>`;
+        <div class="de">${esc(l.de)} ${speakBtn(l.de, snd(l))}</div><div class="cz">${esc(l.cz)}</div></div>`).join('')}</div>
+      <p class="muted small situ-note">${SND_NOTE}</p>`;
     const dlg = $('.dialog', box);
     $('#tr').onclick = e => { hideCz = !hideCz; dlg.classList.toggle('hide-cz', hideCz); $('span', e.currentTarget).textContent = hideCz ? 'Zobrazit překlad' : 'Skrýt překlad'; };
     $('#playall').onclick = () => {
-      if (!('speechSynthesis' in window)) return;
       const bubbles = $$('.bubble', dlg);
-      // Každá postava má jiný hlas (pokud jich prohlížeč nabízí víc), jinak aspoň jinou výšku hlasu.
+      // Kdyby nahrávka chyběla, čte prohlížeč: každá postava jiným hlasem, nebo aspoň v jiné výšce.
       const whos = [...new Set(v.dialog.map(l => l.who))];
       const alt = deVoices.find(x => x !== deVoice && voiceScore(x) >= voiceScore(deVoice) - 15);
       const cast = who => { const k = whos.indexOf(who); return k % 2 === 0 ? { voice: deVoice, pitch: 1 } : (alt ? { voice: alt, pitch: 1 } : { voice: deVoice, pitch: .85 }); };
-      sayQueue(v.dialog.map((l, k) => ({ text: l.de, rate: .95, ...cast(l.who), pause: 500,
+      sayQueue(v.dialog.map((l, k) => ({ text: l.de, snd: snd(l), rate: .95, ...cast(l.who), pause: 500,
         onstart: () => { bubbles.forEach(b => b.classList.toggle('playing', b === bubbles[k])); },
         onend: () => bubbles[k].classList.toggle('playing', false) })));
     };
@@ -2738,7 +2780,11 @@ const TESTS = window.LF.tests || [];
 const PASS_PCT = 44;
 const KIND_LABEL = { listen: 'Poslech', read: 'Čtení s porozuměním', tf: 'Richtig / falsch', cloze: 'Doplňování do textu', mc: 'Gramatika a slovní zásoba', match: 'Přiřazování' };
 const testCount = t => t.parts.reduce((a, p) => a + p.items.length, 0);
-function speakLong(text, onEnd) {
+async function speakLong(text, onEnd) {
+  stopSpeech(); sndUnlock();
+  const id = sayQueueId, snd = sndKey('t', text), url = await sndLoad(snd);
+  if (id !== sayQueueId) return;
+  if (url) { sayQueue([{ text, snd }], onEnd); return; }
   if (!('speechSynthesis' in window)) { onEnd && onEnd(false); return; }
   const parts = text.replace(/\s+/g, ' ').match(/[^.!?–]+[.!?–]*/g).map(s => s.trim()).filter(Boolean);
   sayQueue(parts.map(s => ({ text: s, rate: .92, pause: /[.!?]$/.test(s) ? 450 : 200 })), onEnd);
@@ -2776,7 +2822,7 @@ function pageTest(id) {
       return `<div class="t-item" data-item="${qid}"><div class="t-q"><b>${qid}</b> ${esc(q).replace(/___/g, '<span class="t-blank">_____</span>')}</div>${optBtns(qid, shuffle(opts))}<div class="t-fb"></div></div>`;
     }).join('');
     let lead = '';
-    if (p.kind === 'listen') lead = `<div class="t-audio"><button class="btn primary" type="button" data-play="${pi}">${icon('play')} Přehrát nahrávku</button><span class="muted" data-left="${pi}">Můžeš přehrát ještě 2×</span></div>
+    if (p.kind === 'listen') lead = `<div class="t-audio"><button class="btn primary" type="button" data-play="${pi}">${icon('play')} Přehrát nahrávku</button><span class="muted" data-left="${pi}">Můžeš přehrát ještě 2×</span><span class="muted small">${SND_NOTE}</span></div>
       <details class="t-transcript" hidden><summary>Přepis nahrávky</summary><p>${esc(p.audio)}</p></details>`;
     else if (p.kind === 'cloze') { let k = start - 1; lead = `<div class="t-text">${esc(p.text).replace(/\{\d+\}/g, () => `<span class="t-gap" data-gap="${++k}">(${k}) ______</span>`)}</div>`; }
     else if (p.kind === 'match') lead = `<div class="t-ads">${p.ads.map(a => `<div class="t-ad"><b>${a[0]}</b><span>${esc(a[1])}</span></div>`).join('')}</div>`;
@@ -2807,10 +2853,10 @@ function pageTest(id) {
     if (pl) {
       const pi = pl.dataset.play; plays[pi] = plays[pi] || 0;
       if (!finished && plays[pi] >= 2) return;
-      if (!('speechSynthesis' in window)) { $(`[data-left="${pi}"]`).textContent = 'Tvůj prohlížeč neumí přehrávat řeč. Po vyhodnocení uvidíš přepis.'; return; }
       plays[pi]++; pl.disabled = true;
       $(`[data-left="${pi}"]`).textContent = 'Přehrávám…';
-      speakLong(t.parts[pi].audio, () => {
+      speakLong(t.parts[pi].audio, ok => {
+        if (!ok) { pl.disabled = false; plays[pi]--; $(`[data-left="${pi}"]`).textContent = 'Nahrávku se nepodařilo přehrát. Po vyhodnocení uvidíš přepis.'; return; }
         pl.disabled = !finished && plays[pi] >= 2;
         $(`[data-left="${pi}"]`).textContent = finished ? '' : plays[pi] >= 2 ? 'Nahrávku už jsi slyšel(a) dvakrát.' : 'Můžeš přehrát ještě 1×';
       });
