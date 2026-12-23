@@ -666,7 +666,7 @@ function pageHome() {
   ${planCard()}
 
   <a class="plan-card fx-cta" href="/foto-prekladac"><span class="fx-cta-ic">${icon('camera')}</span>
-    <div class="plan-txt"><b>Vyfoť a přelož</b><span>Nevíš, co je v menu nebo na ceduli? Vyfoť to a hned uvidíš, co to znamená.</span></div>${icon('right')}</a>
+    <div class="plan-txt"><b>Vyfoť a přelož</b><span>Menu, cedule nebo dopis: vyfoť to a přelož do češtiny, nebo do němčiny.</span></div>${icon('right')}</a>
 
   ${tipBand()}
 
@@ -998,7 +998,7 @@ function pageMyWords(mode = 'list') {
   app.innerHTML = `<div class="crumbs"><a href="/slovicka">Slovíčka</a></div><h1 class="h-ic">${icon('bookmark')} Moje slovíčka</h1>
   <p class="muted">Slova, která sis uložil(a) z <a href="/foto-prekladac">překladače fotek</a>. Vrací se ti i v <a href="/cviceni/opakovani">opakování</a>, jakmile si je jednou procvičíš.</p>
   ${words.length ? `<div class="tabs" id="modes"><button data-m="list">${icon('list')} Seznam</button><button data-m="cards">${icon('cards')} Kartičky</button><button data-m="quiz">${icon('quiz')} Kvíz</button><button data-m="write">${icon('pen')} Psaní</button></div><div id="vbody"></div>`
-    : `<div class="card"><p>Zatím tu nic není. Vyfoť německé menu nebo ceduli a ulož si slovo, které tě zaujme.</p><a class="btn primary" href="/foto-prekladac">${icon('camera')} Vyfoť a přelož</a></div>`}`;
+    : `<div class="card"><p>Zatím tu nic není. Vyfoť menu nebo ceduli a ulož si slovo, které tě zaujme.</p><a class="btn primary" href="/foto-prekladac">${icon('camera')} Vyfoť a přelož</a></div>`}`;
   if (!words.length) return;
   $$('#modes button').forEach(b => { b.classList.toggle('active', b.dataset.m === mode); b.onclick = () => pageMyWords(b.dataset.m); });
   const body = $('#vbody');
@@ -1011,7 +1011,7 @@ function pageMyWords(mode = 'list') {
 
 /* ---------- vyfoť a přelož ----------
    Fotka se zmenší v prohlížeči (tím z ní zmizí i poloha) a pošle na /api/foto-prekladac (src/foto.js). */
-const FOTO_DEMO = {
+const FOTO_DEMO = { cs: {
   title: 'Jídelní lístek', summary: 'Menu švábské restaurace: polévka, dvě hlavní jídla, příloha a nápoj.',
   items: [
     { de: 'Maultaschen in der Brühe', cz: 'plněné taštičky ve vývaru', info: 'Švábská specialita: těsto plněné mletým masem a špenátem, něco jako velké ravioli. V horkém vývaru je to spíš polévka.', word: 'die Maultasche', plural: 'Maultaschen', word_cz: 'plněná taštička' },
@@ -1020,7 +1020,17 @@ const FOTO_DEMO = {
     { de: 'Beilagensalat', cz: 'malý salát jako příloha', info: 'Miska míchaného salátu k hlavnímu jídlu, ne samostatné jídlo.', word: 'die Beilage', plural: 'Beilagen', word_cz: 'příloha' },
     { de: 'Apfelschorle', cz: 'jablečný džus s perlivou vodou', info: 'V Německu úplně běžný nealkoholický nápoj. Schorle je cokoli ředěného perlivou vodou, i víno.', word: 'die Schorle', plural: 'Schorlen', word_cz: 'střik, nápoj ředěný perlivou vodou' }
   ]
-};
+}, de: {
+  title: 'Jídelní lístek', summary: 'České menu: polévka, dvě hlavní jídla a nápoj. Takhle ho vysvětlíš kamarádovi z Německa.',
+  items: [
+    { cz: 'Svíčková na smetaně', de: 'Rinderbraten in Sahnesoße mit Semmelknödeln', info: 'Němci svíčkovou neznají, proto ji popiš: hovězí ve smetanové omáčce z kořenové zeleniny.', word: 'die Sahnesoße', plural: 'Sahnesoßen', word_cz: 'smetanová omáčka' },
+    { cz: 'Česnečka', de: 'Knoblauchsuppe', info: 'Německy prostě česneková polévka. Der Knoblauch je česnek.', word: 'der Knoblauch', plural: '', word_cz: 'česnek' },
+    { cz: 'Smažený sýr s hranolky', de: 'Panierter Käse mit Pommes', info: 'Paniert znamená obalený ve strouhance. Gebratener Käse by si Němec představil spíš jako sýr opečený na pánvi.', word: 'die Pommes', plural: 'Pommes', word_cz: 'hranolky' },
+    { cz: 'Točené pivo', de: 'Bier vom Fass', info: 'Doslova pivo ze sudu. Slovo točené se do němčiny nepřekládá doslova.', word: 'das Fass', plural: 'Fässer', word_cz: 'sud' }
+  ]
+} };
+/* do jakého jazyka se překládá: cs = z němčiny do češtiny, de = z češtiny do němčiny */
+let fotoTo = localStorage.getItem('lf_foto_to') === 'de' ? 'de' : 'cs';
 let fotoLast = null, fotoBusy = false; // poslední výsledek zůstává, dokud se web neobnoví
 function shrinkPhoto(file, max = 1800) {
   return new Promise((ok, bad) => {
@@ -1036,10 +1046,10 @@ function shrinkPhoto(file, max = 1800) {
     img.src = url;
   });
 }
-async function sendPhoto(blob) {
+async function sendPhoto(blob, to) {
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 90000);
   try {
-    const r = await fetch('/api/foto-prekladac', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'image/jpeg' }, body: blob, signal: ctl.signal });
+    const r = await fetch('/api/foto-prekladac?to=' + to, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'image/jpeg' }, body: blob, signal: ctl.signal });
     const d = (r.headers.get('content-type') || '').includes('application/json') ? await r.json() : null;
     if (!r.ok || !d) throw new Error(d && d.error || 'Překladač teď neodpovídá. Zkus to prosím za chvíli.');
     return d;
@@ -1052,11 +1062,12 @@ async function sendPhoto(blob) {
 const fotoWord = x => ({ de: x.word, pl: gender(x.word) ? x.plural || '-' : '', cz: x.word_cz || x.cz, ex: x.de });
 const saveLabel = on => on ? `${icon('check')} Uloženo ve slovíčkách` : `${icon('bookmark')} Uložit do slovíček`;
 function fotoResult(root, d, demo) {
+  const de = d.to === 'de'; // na fotce je čeština, překlad je německy
   const n = d.items.length;
   root.innerHTML = `<section class="fx-res"><div class="fx-sum"><h2>${esc(d.title || 'Co je na fotce')}</h2><p>${esc(d.summary)}</p></div>
-  ${n ? `<p class="muted small">Klepni na řádek a zjistíš, co to doopravdy je.</p>
-  <div class="fx-list">${d.items.map((x, i) => { const w = fotoWord(x); return `<details><summary><span class="fx-de" lang="de">${esc(x.de)}</span><span class="fx-cz">${esc(x.cz)}</span></summary>
-    <div class="fx-det"><p>${esc(x.info)}</p><p class="fx-say">${speakBtn(x.de)} <span class="muted small">Přehrát celý text</span></p>
+  ${n ? `<p class="muted small">${de ? 'Klepni na řádek a zjistíš, jak překlad použít a jak zní.' : 'Klepni na řádek a zjistíš, co to doopravdy je.'}</p>
+  <div class="fx-list">${d.items.map((x, i) => { const w = fotoWord(x); return `<details><summary><span class="fx-a" lang="${de ? 'cs' : 'de'}">${esc(de ? x.cz : x.de)}</span><span class="fx-b" lang="${de ? 'de' : 'cs'}">${esc(de ? x.de : x.cz)}</span></summary>
+    <div class="fx-det"><p>${esc(x.info)}</p><p class="fx-say">${speakBtn(x.de)} <span class="muted small">${de ? 'Přehrát německy' : 'Přehrát celý text'}</span></p>
     ${w.de ? `<div class="fx-word"><div>${speakBtn(w.de)} <b>${colorWord(w.de, w.pl)}</b>${x.plural ? ` <span class="muted small">mn. č. ${esc(x.plural)}</span>` : ''}<br><span>${esc(w.cz)}</span></div><button class="btn small" data-save="${i}" aria-pressed="${hasMine(w.de)}">${saveLabel(hasMine(w.de))}</button></div>` : ''}</div></details>`; }).join('')}</div>
   <p class="muted small fx-ai">${demo ? 'Tohle je ukázka. ' : ''}Překládá umělá inteligence a může se splést. U alergií, léků a úředních dopisů si to vždycky ověř.</p>` : ''}</section>`;
   $$('[data-save]', root).forEach(b => b.onclick = () => {
@@ -1068,7 +1079,8 @@ function fotoResult(root, d, demo) {
 function pageFoto() {
   const locked = gateOn();
   app.innerHTML = `<h1 class="h-ic">${icon('camera')} Vyfoť a přelož</h1>
-  <p class="muted">Nevíš, co je v německém menu, na ceduli nebo v dopise? Vyfoť to a hned uvidíš překlad i vysvětlení, co to doopravdy je.</p>
+  <p class="muted">Vyfoť menu, ceduli nebo dopis a vyber si, jestli chceš překlad do češtiny, nebo do němčiny. Hned uvidíš i vysvětlení.</p>
+  <div class="tabs fx-to" role="group" aria-label="Do jakého jazyka přeložit"><span>Přeložit do</span><button type="button" data-to="cs">češtiny</button><button type="button" data-to="de">němčiny</button></div>
   ${locked ? lockCard('Vyfoť si první text', 'Překlad fotek je zdarma, jen k němu potřebuješ účet, aby se dal hlídat denní počet fotek. Dole si můžeš prohlédnout ukázku.') : `<div class="card fx-pick">
     <div class="btn-row"><label class="btn primary big fx-cam">${icon('camera')} Vyfotit<input type="file" accept="image/*" capture="environment"></label>
     <label class="btn big">${icon('image')} Vybrat fotku<input type="file" accept="image/*"></label></div>
@@ -1077,20 +1089,27 @@ function pageFoto() {
   <div id="fx-out" aria-live="polite"></div>
   <p><a href="/slovicka/moje">${icon('bookmark')} Moje slovíčka z fotek</a></p>`;
   const out = $('#fx-out'), left = $('#fx-left');
-  const demo = () => { out.innerHTML = `<h2>Ukázka</h2><div></div>`; fotoResult(out.lastElementChild, FOTO_DEMO, true); $('details', out).open = true; };
+  const demo = () => { out.innerHTML = `<h2>Ukázka</h2><div></div>`; fotoResult(out.lastElementChild, { ...FOTO_DEMO[fotoTo], to: fotoTo }, true); $('details', out).open = true; };
   const show = () => {
     out.innerHTML = `<img class="fx-photo" src="${fotoLast.src}" alt="Tvoje fotka"><div></div>`;
     fotoResult(out.lastElementChild, fotoLast.data);
   };
   const setLeft = d => { if (left) left.textContent = d.on === false ? 'Čtení fotek se právě připravuje, zatím si prohlédni ukázku.' : d.left ? `Dnes ti zbývá ${d.left} z ${d.limit} fotek.` : 'Dnešní fotky máš vyčerpané. Zítra můžeš fotit dál.'; };
   if (fotoLast && !locked) show(); else demo();
+  const mark = () => $$('[data-to]').forEach(b => { b.classList.toggle('active', b.dataset.to === fotoTo); b.setAttribute('aria-pressed', b.dataset.to === fotoTo); b.disabled = fotoBusy; });
+  mark();
+  $$('[data-to]').forEach(b => b.onclick = () => {
+    if (fotoTo === b.dataset.to) return;
+    fotoTo = b.dataset.to; try { localStorage.setItem('lf_foto_to', fotoTo); } catch {}
+    mark(); if (!fotoLast || locked) demo();
+  });
   if (locked) return;
   if (authReady && !authOnline) left.textContent = 'Překladač funguje jen na langfanatic.eu, tady vidíš ukázku.';
   if (ME) jfetch('/api/foto-prekladac').then(d => { if (!d.offline && left.isConnected && !fotoBusy) setLeft(d); }).catch(() => {});
   $$('.fx-pick input').forEach(inp => inp.onchange = async () => {
     const file = inp.files[0]; inp.value = '';
     if (!file || fotoBusy) return;
-    fotoBusy = true;
+    fotoBusy = true; mark();
     const pick = $('.fx-pick'); pick.classList.add('busy');
     $$('input', pick).forEach(x => { x.disabled = true; });
     let src = null;
@@ -1099,7 +1118,7 @@ function pageFoto() {
       src = URL.createObjectURL(blob);
       out.innerHTML = `<div class="fx-wait"><img class="fx-photo" src="${src}" alt="Tvoje fotka"><p role="status">Čtu fotku a překládám. Delší menu může trvat i půl minuty.</p></div>`;
       out.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      const data = await sendPhoto(blob);
+      const data = await sendPhoto(blob, fotoTo);
       if (fotoLast) URL.revokeObjectURL(fotoLast.src);
       fotoLast = { src, data };
       if (out.isConnected) { show(); setLeft(data); } else if (curParts()[0] === 'foto-prekladac') pageFoto();
@@ -1107,7 +1126,7 @@ function pageFoto() {
       if (src) URL.revokeObjectURL(src);
       out.innerHTML = `<div class="note-box" role="alert">${icon('x')}<span>${esc(e.message)}</span></div>`;
     } finally {
-      fotoBusy = false; pick.classList.remove('busy');
+      fotoBusy = false; mark(); pick.classList.remove('busy');
       $$('input', pick).forEach(x => { x.disabled = false; });
     }
   });

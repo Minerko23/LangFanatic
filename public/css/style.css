@@ -1538,6 +1538,7 @@ body.scrolled .t-bar{top:52px}
 .fx-pick label:focus-within{outline:3px solid var(--brand);outline-offset:2px}
 .fx-pick.busy label{opacity:.5;pointer-events:none}
 .fx-pick p{margin:8px 0 0}
+.fx-to{align-items:center;margin:14px 0}.fx-to span{font-weight:600;margin-right:4px}.fx-to button{min-height:44px}
 #fx-out{max-width:760px;margin:22px 0;scroll-margin-top:80px}
 .fx-photo{display:block;max-width:100%;max-height:300px;border-radius:14px;border:1px solid var(--line)}
 .fx-wait p{font-weight:600}
@@ -1550,7 +1551,7 @@ body.scrolled .t-bar{top:52px}
 .fx-list details[open] summary::after{transform:rotate(-135deg)}
 .fx-list summary:hover{background:var(--bg)}
 .fx-list summary:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
-.fx-de{font-weight:700;overflow-wrap:anywhere}.fx-cz{color:var(--muted);grid-column:1;overflow-wrap:anywhere}
+.fx-a{font-weight:700;overflow-wrap:anywhere}.fx-b{color:var(--muted);grid-column:1;overflow-wrap:anywhere}
 .fx-det{padding:2px 16px 16px}
 .fx-det p{margin:0 0 8px}.fx-say .speak{margin-left:-6px}
 .fx-word{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--bg)}
