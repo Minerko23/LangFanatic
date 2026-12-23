@@ -14,6 +14,7 @@
 import { AUTH_SCHEMA, handleAuth, currentUser } from './auth.js';
 import { FORUM_SCHEMA, handleForum } from './forum.js';
 import { FOTO_SCHEMA, handleFoto } from './foto.js';
+import { LIMITS_SCHEMA, clientIp, takeTry, giveBackTry, purgeTries } from './limits.js';
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS visits (
@@ -31,12 +32,15 @@ const SCHEMA = [
 ];
 let ready = null;
 async function migrate(env) {
-  await env.DB.batch([...SCHEMA, ...AUTH_SCHEMA, ...FORUM_SCHEMA, ...FOTO_SCHEMA].map(s => env.DB.prepare(s)));
+  await env.DB.batch([...SCHEMA, ...AUTH_SCHEMA, ...FORUM_SCHEMA, ...FOTO_SCHEMA, ...LIMITS_SCHEMA].map(s => env.DB.prepare(s)));
   const cols = (await env.DB.prepare('PRAGMA table_info(slots)').all()).results.map(c => c.name);
   if (!cols.includes('user_id')) await env.DB.prepare('ALTER TABLE slots ADD COLUMN user_id INTEGER').run();
   /* Kdo je právě online a kdo se učí: jen poslední čas a sekce webu (každá aktualizace přepíše předchozí, žádná historie). */
   const ucols = (await env.DB.prepare('PRAGMA table_info(users)').all()).results.map(c => c.name);
   for (const c of ['last_seen', 'last_page', 'last_learn']) if (!ucols.includes(c)) await env.DB.prepare(`ALTER TABLE users ADD COLUMN ${c} TEXT`).run();
+  /* Den a stav XP na jeho začátku: podle toho server hlídá, kolik bodů smí za den přibýt (src/auth.js). */
+  if (!ucols.includes('xp_day')) await env.DB.prepare('ALTER TABLE users ADD COLUMN xp_day TEXT').run();
+  if (!ucols.includes('xp_base')) await env.DB.prepare('ALTER TABLE users ADD COLUMN xp_base INTEGER NOT NULL DEFAULT 0').run();
 }
 const ensureSchema = env => ready ??= migrate(env).catch(e => { ready = null; throw e; });
 
@@ -126,6 +130,9 @@ const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const PICK_FROM = 13, PICK_TO = 18;
 const PICK_DAYS = [1, 2]; // 0 = neděle … 1 = pondělí, 2 = úterý; jen v tyto dny si lze vybrat libovolný čas
 const ONLINE_MIN = 3, LEARN_MIN = 5; // „online“ = aktivní za poslední 3 min, „učí se“ = získal XP za posledních 5 min
+const BOOK_IP = 5, BOOK_EMAIL = 3; // rezervací z jedné sítě za den a nadcházejících termínů na jeden e-mail
+/* Jméno jde do e-mailu z naší domény, proto v něm nesmí být odkaz (jinak by šlo rozesílat podvodné zprávy). */
+const LINK_RE = /[\/@<>]|www\.|\.(com|cz|eu|net|org|de|sk|info|xyz|io|ru|top|shop|online|site|app|link)\b/i;
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'nevím'];
 
 /* aktuální čas v Praze jako YYYY-MM-DDTHH:MM */
@@ -147,10 +154,16 @@ const NOTIFY_DEFAULT = 'langfanatic@outlook.com';
 const notifyEmails = env => String(env.NOTIFY_EMAILS || NOTIFY_DEFAULT).toLowerCase().split(/[,;\s]+/).filter(Boolean);
 const adminEmails = env => String(env.ADMIN_EMAILS || '').toLowerCase().split(/[,;\s]+/).filter(Boolean);
 export const isAdminUser = (u, env) => !!u && adminEmails(env).includes(String(u.email).toLowerCase());
+const ADMIN_TRIES = 10;
+/* true = správce, false = ne, null = moc špatných pokusů o heslo */
 async function isAdmin(req, env) {
   const h = req.headers.get('authorization') || '';
   const token = h.startsWith('Bearer ') ? h.slice(7) : '';
-  if (token && env.ADMIN_PASSWORD && await safeEqual(token, env.ADMIN_PASSWORD)) return true;
+  if (token && env.ADMIN_PASSWORD) {
+    const key = ['admin', clientIp(req)];
+    if (!await takeTry(env, key, ADMIN_TRIES, 15 * 60)) return null; // moc špatných hesel
+    if (await safeEqual(token, env.ADMIN_PASSWORD)) { await giveBackTry(env, key); return true; }
+  }
   return isAdminUser(await currentUser(req, env), env);
 }
 
@@ -188,7 +201,7 @@ async function handleApi(req, env, url, ctx) {
       const country = String(cf.country || '??').slice(0, 2), city = String(cf.city || '').slice(0, 80);
       const lat = Number(cf.latitude) || null, lon = Number(cf.longitude) || null;
       const q = env.DB.prepare(`INSERT INTO visits (day, country, city, lat, lon, n) VALUES (?1, ?2, ?3, ?4, ?5, 1)
-        ON CONFLICT (day, country, city) DO UPDATE SET n = n + 1`).bind(day, country, city, lat, lon).run();
+        ON CONFLICT (day, country, city) DO UPDATE SET n = n + 1`).bind(day, country, city, lat, lon).run().then(() => purgeTries(env));
       if (ctx && ctx.waitUntil) ctx.waitUntil(q.catch(e => console.error(e))); else await q;
     }
     return new Response(null, { status: 204 });
@@ -207,15 +220,20 @@ async function handleApi(req, env, url, ctx) {
     let b; try { b = await req.json(); } catch { return err('Neplatný požadavek.'); }
     if (b.website) return json({ ok: true }); // past na roboty
     let id = Number(b.slot_id) || 0;
-    const name = String(b.name || '').trim().slice(0, 80);
+    const name = String(b.name || '').replace(/\s+/g, ' ').trim().slice(0, 80);
     const email = String(b.email || '').trim().slice(0, 120);
     const level = LEVELS.includes(b.level) ? b.level : 'nevím';
     const note = String(b.note || '').trim().slice(0, 500);
     const start = START_RE.test(String(b.start || '')) ? b.start : null;
     if (!id && !start) return err('Vyber prosím termín.');
     if (name.length < 2) return err('Vyplň prosím jméno.');
+    if (LINK_RE.test(name)) return err('Do jména prosím nepiš odkaz ani e-mail.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('Zadej prosím platný e-mail.');
-    const user = await currentUser(req, env);
+    const user = await currentUser(req, env), staff = isAdminUser(user, env);
+    if (!staff) {
+      const mine = await env.DB.prepare(`SELECT COUNT(*) AS n FROM slots WHERE status = 'booked' AND start > ?1 AND lower(email) = lower(?2)`).bind(pragueNow(), email).first();
+      if (mine.n >= BOOK_EMAIL) return err(`Na tento e-mail už jsou ${BOOK_EMAIL} nadcházející termíny. Další si domluv e-mailem na ${NOTIFY_DEFAULT}.`, 429);
+    }
     if (!id) {
       /* návštěvník si vybral libovolný čas (celé hodiny 13–18, max. 90 dní dopředu) */
       const now = pragueNow(), h = Number(start.slice(11, 13));
@@ -230,10 +248,13 @@ async function handleApi(req, env, url, ctx) {
       const row = await env.DB.prepare('SELECT id FROM slots WHERE start=?1').bind(start).first();
       id = row.id;
     }
+    const tries = ['book', clientIp(req)];
+    if (!staff && !await takeTry(env, tries, BOOK_IP, 86400)) return err(`Dnes už od tebe přišlo hodně rezervací. Zkus to zítra, nebo napiš na ${NOTIFY_DEFAULT}.`, 429);
     const res = await env.DB.prepare(
       `UPDATE slots SET status='booked', name=?1, email=?2, level=?3, note=?4, booked_at=datetime('now'), user_id=?7
        WHERE id=?5 AND status='free' AND start > ?6`
     ).bind(name, email, level, note, id, pragueNow(), user ? user.id : null).run();
+    if (!res.meta.changes && !staff) await giveBackTry(env, tries);
     if (!res.meta.changes) return err('Tento termín už bohužel někdo zabral. Vyber si prosím jiný.', 409);
     const slot = await env.DB.prepare('SELECT id, start, duration FROM slots WHERE id=?1').bind(id).first();
     const mails = sendBookingMails(env, { start: slot.start, duration: slot.duration, name, email, level, note });
@@ -243,7 +264,9 @@ async function handleApi(req, env, url, ctx) {
 
   if (path.startsWith('/api/admin')) {
     if (!env.ADMIN_PASSWORD && !adminEmails(env).length) return err('Správa ještě není nastavená: na Cloudflare přidej proměnnou ADMIN_EMAILS (tvůj e-mail) nebo ADMIN_PASSWORD.', 503);
-    if (!await isAdmin(req, env)) return err('Nemáš oprávnění ke správě. Přihlas se účtem lektora nebo zadej heslo.', 401);
+    const admin = await isAdmin(req, env);
+    if (admin === null) return err('Moc špatných pokusů. Zkus to prosím za 15 minut.', 429);
+    if (!admin) return err('Nemáš oprávnění ke správě. Přihlas se účtem lektora nebo zadej heslo.', 401);
 
     // Testovací e-mail: pošle oba e-maily o rezervaci s ukázkovými údaji jen na NOTIFY_EMAILS. Nic neukládá.
     if (path === '/api/admin/test-email' && m === 'POST') {
@@ -331,13 +354,23 @@ async function foto(req, url, ctx) {
   return res;
 }
 
+/* Statické stránky mají bezpečnostní hlavičky v public/_headers, odpovědi serveru je dostanou tady. */
+function secured(res) {
+  const out = new Response(res.body, res);
+  out.headers.set('X-Content-Type-Options', 'nosniff');
+  out.headers.set('X-Frame-Options', 'DENY');
+  out.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  out.headers.set('Strict-Transport-Security', 'max-age=31536000');
+  return out;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if (url.pathname.startsWith('/api/foto/')) return foto(req, url, ctx);
+    if (url.pathname.startsWith('/api/foto/')) return secured(await foto(req, url, ctx));
     if (url.pathname.startsWith('/api/')) {
-      try { return await handleApi(req, env, url, ctx); }
-      catch (e) { console.error(e); return err('Chyba serveru. Zkus to prosím znovu.', 500); }
+      try { return secured(await handleApi(req, env, url, ctx)); }
+      catch (e) { console.error(e); return secured(err('Chyba serveru. Zkus to prosím znovu.', 500)); }
     }
     // PDF materiály jen pro přihlášené (jinak přesměruje na registraci)
     if (/^\/materialy\/.+\.pdf$/i.test(url.pathname)) {
