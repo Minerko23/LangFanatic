@@ -176,7 +176,7 @@ async function handleApi(req, env, url, ctx) {
 
   if (path === '/api/foto-prekladac') {
     const user = await currentUser(req, env);
-    return handleFoto(req, env, { user, admin: isAdminUser(user, env), today: pragueNow().slice(0, 10) });
+    return handleFoto(req, env, { user, admin: isAdminUser(user, env), today: pragueNow().slice(0, 10), to: url.searchParams.get('to') === 'de' ? 'de' : 'cs' });
   }
 
   // Návštěva webu: ukládá jen součty po dnech, zemích a městech (žádná IP ani identifikace).
