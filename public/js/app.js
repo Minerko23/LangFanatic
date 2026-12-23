@@ -23,7 +23,7 @@ const app = $('#app');
    které je potřebují. Stránky v WORDLESS se vykreslí hned, bez nich. */
 if (!window.LF.wordsSrc) window.LF.full = true;
 /* stejný seznam je ve scripts/build-pages.mjs (kvůli přednačtení slov) */
-const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky']);
+const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky', 'foto-prekladac']);
 let wordsP = null;
 function loadWords() {
   if (window.LF.full) return Promise.resolve();
@@ -52,7 +52,7 @@ function go(href) {
 
 /* ---------- úložiště pokroku ---------- */
 const KEY = 'langfanatic-v1';
-const defaults = () => ({ level: 'A1', grammar: {}, vocab: {}, known: {}, xp: 0, days: [], answered: 0, correct: 0, situ: {}, srs: {}, games: {}, mist: {} });
+const defaults = () => ({ level: 'A1', grammar: {}, vocab: {}, known: {}, xp: 0, days: [], answered: 0, correct: 0, situ: {}, srs: {}, games: {}, mist: {}, mine: {} });
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = defaults(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} afterSave(); };
@@ -74,7 +74,7 @@ function srsMark(de, ok) {
   S.srs[de] = [b, n + (ok ? SRS_DAYS[b] : 0), n];
 }
 function srsDue() {
-  const n = dayNum(), map = new Map(allWords().map(w => [w.de, w]));
+  const n = dayNum(), map = new Map([...myWords(), ...allWords()].map(w => [w.de, w]));
   return Object.entries(S.srs).filter(([de, c]) => c[1] <= n && map.has(de)).sort((a, b) => a[1][0] - b[1][0] || a[1][1] - b[1][1]).map(([de]) => map.get(de));
 }
 function record(ok) { guestCount(); S.answered++; if (ok) { S.correct++; S.xp += 10; } touchDay(); save(); }
@@ -665,6 +665,9 @@ function pageHome() {
 
   ${planCard()}
 
+  <a class="plan-card fx-cta" href="/foto-prekladac"><span class="fx-cta-ic">${icon('camera')}</span>
+    <div class="plan-txt"><b>Vyfoť a přelož</b><span>Nevíš, co je v menu nebo na ceduli? Vyfoť to a hned uvidíš, co to znamená.</span></div>${icon('right')}</a>
+
   ${tipBand()}
 
   ${homeCurious()}
@@ -900,7 +903,8 @@ function addSpeakers(root) {
 
 function pageVocabList() {
   app.innerHTML = `<h1>Slovíčka</h1><p class="muted">Podstatná jména mají člen v barvě: <span class="m">der</span> (mužský rod), <span class="f">die</span> (ženský), <span class="n">das</span> (střední). Kliknutím na ${icon('volume')} uslyšíš výslovnost.</p>
-  <label class="search-wrap">${icon('search')}<input class="search" type="search" placeholder="Hledat slovíčko česky nebo německy…" aria-label="Hledat"></label><div id="sres"></div>`;
+  <label class="search-wrap">${icon('search')}<input class="search" type="search" placeholder="Hledat slovíčko česky nebo německy…" aria-label="Hledat"></label><div id="sres"></div>
+  <div class="btn-row"><a class="btn" href="/foto-prekladac">${icon('camera')} Vyfoť a přelož</a><a class="btn" href="/slovicka/moje">${icon('bookmark')} Moje slovíčka${myWords().length ? ` (${myWords().length})` : ''}</a></div>`;
   const tabs = levelTabs(S.level, l => { S.level = l; save(); renderLevelSwitch(); pageVocabList(); });
   app.append(tabs);
   app.append(h(`<div class="grid">${VOCAB.filter(t => t.level === S.level).map(t => tile({ kind: 'v', t })).join('')}</div>`));
@@ -919,6 +923,7 @@ function wordTable(words, showTopic) {
     <td class="known">${S.known[w.de] ? icon('check') : ''}</td></tr>`).join('')}</tbody></table>`;
 }
 function pageVocab(id, mode = 'list') {
+  if (id === 'moje') return pageMyWords(mode);
   const t = VOCAB.find(x => x.id === id); if (!t) return notFound();
   app.innerHTML = `<div class="crumbs"><a href="/slovicka">Slovíčka</a> › ${t.level}</div>
     <h1 class="h-ic">${icon(t.icon)} ${esc(t.title)}</h1>
@@ -977,6 +982,135 @@ function flashcards(root, words) {
     $('#dir', root).onchange = e => { deFirst = !e.target.checked; draw(); };
   };
   draw();
+}
+
+/* ---------- moje slovíčka ----------
+   Slova uložená z překladače. S.mine[de] = { pl, cz, ex, t: čas změny, x: 1 = smazané }.
+   Smazané slovo tu zůstává jako značka, aby se při synchronizaci nevrátilo z jiného zařízení. */
+const myWords = () => Object.entries(S.mine || {}).filter(([, w]) => !w.x).sort((a, b) => b[1].t - a[1].t).map(([de, w]) => ({ de, pl: w.pl, cz: w.cz, ex: w.ex, topic: 'moje' }));
+const hasMine = de => !!(S.mine && S.mine[de] && !S.mine[de].x);
+function setMine(w, on) {
+  (S.mine ||= {})[w.de] = on ? { pl: w.pl, cz: w.cz, ex: w.ex, t: Date.now() } : { t: Date.now(), x: 1 };
+  save();
+}
+function pageMyWords(mode = 'list') {
+  const words = myWords();
+  app.innerHTML = `<div class="crumbs"><a href="/slovicka">Slovíčka</a></div><h1 class="h-ic">${icon('bookmark')} Moje slovíčka</h1>
+  <p class="muted">Slova, která sis uložil(a) z <a href="/foto-prekladac">překladače fotek</a>. Vrací se ti i v <a href="/cviceni/opakovani">opakování</a>, jakmile si je jednou procvičíš.</p>
+  ${words.length ? `<div class="tabs" id="modes"><button data-m="list">${icon('list')} Seznam</button><button data-m="cards">${icon('cards')} Kartičky</button><button data-m="quiz">${icon('quiz')} Kvíz</button><button data-m="write">${icon('pen')} Psaní</button></div><div id="vbody"></div>`
+    : `<div class="card"><p>Zatím tu nic není. Vyfoť německé menu nebo ceduli a ulož si slovo, které tě zaujme.</p><a class="btn primary" href="/foto-prekladac">${icon('camera')} Vyfoť a přelož</a></div>`}`;
+  if (!words.length) return;
+  $$('#modes button').forEach(b => { b.classList.toggle('active', b.dataset.m === mode); b.onclick = () => pageMyWords(b.dataset.m); });
+  const body = $('#vbody');
+  if (mode === 'cards') return flashcards(body, words);
+  if (mode === 'quiz') return runQuiz(body, vocabQuiz(words), { regenerate: () => vocabQuiz(words) });
+  if (mode === 'write') return runQuiz(body, writeQuiz(words), { regenerate: () => writeQuiz(words) });
+  body.innerHTML = `<ul class="fx-mine">${words.map((w, i) => `<li>${speakBtn(w.de)}<div><b>${colorWord(w.de, w.pl)}</b>${w.pl && w.pl !== '-' ? ` <span class="muted small">mn. č. ${esc(w.pl)}</span>` : ''}<br>${esc(w.cz)}${w.ex ? `<br><span class="muted small">${esc(w.ex)}</span>` : ''}</div><button class="speak" data-del="${i}" title="Smazat" aria-label="Smazat ${esc(w.de)}">${icon('trash')}</button></li>`).join('')}</ul>`;
+  $$('[data-del]', body).forEach(b => b.onclick = () => { setMine(words[b.dataset.del], false); pageMyWords(); });
+}
+
+/* ---------- vyfoť a přelož ----------
+   Fotka se zmenší v prohlížeči (tím z ní zmizí i poloha) a pošle na /api/foto-prekladac (src/foto.js). */
+const FOTO_DEMO = {
+  title: 'Jídelní lístek', summary: 'Menu švábské restaurace: polévka, dvě hlavní jídla, příloha a nápoj.',
+  items: [
+    { de: 'Maultaschen in der Brühe', cz: 'plněné taštičky ve vývaru', info: 'Švábská specialita: těsto plněné mletým masem a špenátem, něco jako velké ravioli. V horkém vývaru je to spíš polévka.', word: 'die Maultasche', plural: 'Maultaschen', word_cz: 'plněná taštička' },
+    { de: 'Zwiebelrostbraten mit Spätzle', cz: 'roštěná s cibulkou a špeclemi', info: 'Plátek hovězího na pánvi s opečenou cibulí a omáčkou. Spätzle jsou měkké vaječné nočky, typická příloha na jihu Německa.', word: 'der Rostbraten', plural: 'Rostbraten', word_cz: 'roštěná' },
+    { de: 'Käsespätzle mit Röstzwiebeln', cz: 'sýrové nočky s osmaženou cibulkou', info: 'Bezmasé jídlo: nočky zapečené s hodně sýrem. Podobá se haluškám se sýrem, jen je jemnější.', word: 'die Röstzwiebel', plural: 'Röstzwiebeln', word_cz: 'smažená cibulka' },
+    { de: 'Beilagensalat', cz: 'malý salát jako příloha', info: 'Miska míchaného salátu k hlavnímu jídlu, ne samostatné jídlo.', word: 'die Beilage', plural: 'Beilagen', word_cz: 'příloha' },
+    { de: 'Apfelschorle', cz: 'jablečný džus s perlivou vodou', info: 'V Německu úplně běžný nealkoholický nápoj. Schorle je cokoli ředěného perlivou vodou, i víno.', word: 'die Schorle', plural: 'Schorlen', word_cz: 'střik, nápoj ředěný perlivou vodou' }
+  ]
+};
+let fotoLast = null, fotoBusy = false; // poslední výsledek zůstává, dokud se web neobnoví
+function shrinkPhoto(file, max = 1800) {
+  return new Promise((ok, bad) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onerror = () => { URL.revokeObjectURL(url); bad(new Error('Tuhle fotku prohlížeč neumí otevřít. Zkus ji vyfotit znovu nebo vyber jinou (JPG nebo PNG).')); };
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? ok(b) : bad(new Error('Fotku se nepodařilo připravit. Zkus jinou.')), 'image/jpeg', .85);
+    };
+    img.src = url;
+  });
+}
+async function sendPhoto(blob) {
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 90000);
+  try {
+    const r = await fetch('/api/foto-prekladac', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'image/jpeg' }, body: blob, signal: ctl.signal });
+    const d = (r.headers.get('content-type') || '').includes('application/json') ? await r.json() : null;
+    if (!r.ok || !d) throw new Error(d && d.error || 'Překladač teď neodpovídá. Zkus to prosím za chvíli.');
+    return d;
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('Trvalo to moc dlouho. Zkus vyfotit jen část textu.');
+    if (e instanceof TypeError) throw new Error('Nejsi připojený k internetu. Zkus to znovu, až budeš mít signál.');
+    throw e;
+  } finally { clearTimeout(tm); }
+}
+const fotoWord = x => ({ de: x.word, pl: gender(x.word) ? x.plural || '-' : '', cz: x.word_cz || x.cz, ex: x.de });
+const saveLabel = on => on ? `${icon('check')} Uloženo ve slovíčkách` : `${icon('bookmark')} Uložit do slovíček`;
+function fotoResult(root, d, demo) {
+  const n = d.items.length;
+  root.innerHTML = `<section class="fx-res"><div class="fx-sum"><h2>${esc(d.title || 'Co je na fotce')}</h2><p>${esc(d.summary)}</p></div>
+  ${n ? `<p class="muted small">Klepni na řádek a zjistíš, co to doopravdy je.</p>
+  <div class="fx-list">${d.items.map((x, i) => { const w = fotoWord(x); return `<details><summary><span class="fx-de" lang="de">${esc(x.de)}</span><span class="fx-cz">${esc(x.cz)}</span></summary>
+    <div class="fx-det"><p>${esc(x.info)}</p><p class="fx-say">${speakBtn(x.de)} <span class="muted small">Přehrát celý text</span></p>
+    ${w.de ? `<div class="fx-word"><div>${speakBtn(w.de)} <b>${colorWord(w.de, w.pl)}</b>${x.plural ? ` <span class="muted small">mn. č. ${esc(x.plural)}</span>` : ''}<br><span>${esc(w.cz)}</span></div><button class="btn small" data-save="${i}" aria-pressed="${hasMine(w.de)}">${saveLabel(hasMine(w.de))}</button></div>` : ''}</div></details>`; }).join('')}</div>
+  <p class="muted small fx-ai">${demo ? 'Tohle je ukázka. ' : ''}Překládá umělá inteligence a může se splést. U alergií, léků a úředních dopisů si to vždycky ověř.</p>` : ''}</section>`;
+  $$('[data-save]', root).forEach(b => b.onclick = () => {
+    const w = fotoWord(d.items[b.dataset.save]), on = !hasMine(w.de);
+    setMine(w, on);
+    $$('[data-save]', root).forEach(o => { const v = hasMine(fotoWord(d.items[o.dataset.save]).de); o.innerHTML = saveLabel(v); o.setAttribute('aria-pressed', v); });
+  });
+}
+function pageFoto() {
+  const locked = gateOn();
+  app.innerHTML = `<h1 class="h-ic">${icon('camera')} Vyfoť a přelož</h1>
+  <p class="muted">Nevíš, co je v německém menu, na ceduli nebo v dopise? Vyfoť to a hned uvidíš překlad i vysvětlení, co to doopravdy je.</p>
+  ${locked ? lockCard('Vyfoť si první text', 'Překlad fotek je zdarma, jen k němu potřebuješ účet, aby se dal hlídat denní počet fotek. Dole si můžeš prohlédnout ukázku.') : `<div class="card fx-pick">
+    <div class="btn-row"><label class="btn primary big fx-cam">${icon('camera')} Vyfotit<input type="file" accept="image/*" capture="environment"></label>
+    <label class="btn big">${icon('image')} Vybrat fotku<input type="file" accept="image/*"></label></div>
+    <p class="muted small" id="fx-left" aria-live="polite"></p>
+    <p class="muted small">Foť zblízka, rovně a na světle. Fotku nikam neukládáme, jen ji přečte umělá inteligence. Jména, adresy a čísla účtů radši zakryj. <a href="/ochrana-soukromi">Víc o soukromí</a></p></div>`}
+  <div id="fx-out" aria-live="polite"></div>
+  <p><a href="/slovicka/moje">${icon('bookmark')} Moje slovíčka z fotek</a></p>`;
+  const out = $('#fx-out'), left = $('#fx-left');
+  const demo = () => { out.innerHTML = `<h2>Ukázka</h2><div></div>`; fotoResult(out.lastElementChild, FOTO_DEMO, true); $('details', out).open = true; };
+  const show = () => {
+    out.innerHTML = `<img class="fx-photo" src="${fotoLast.src}" alt="Tvoje fotka"><div></div>`;
+    fotoResult(out.lastElementChild, fotoLast.data);
+  };
+  const setLeft = d => { if (left) left.textContent = d.on === false ? 'Čtení fotek se právě připravuje, zatím si prohlédni ukázku.' : d.left ? `Dnes ti zbývá ${d.left} z ${d.limit} fotek.` : 'Dnešní fotky máš vyčerpané. Zítra můžeš fotit dál.'; };
+  if (fotoLast && !locked) show(); else demo();
+  if (locked) return;
+  if (authReady && !authOnline) left.textContent = 'Překladač funguje jen na langfanatic.eu, tady vidíš ukázku.';
+  if (ME) jfetch('/api/foto-prekladac').then(d => { if (!d.offline && left.isConnected && !fotoBusy) setLeft(d); }).catch(() => {});
+  $$('.fx-pick input').forEach(inp => inp.onchange = async () => {
+    const file = inp.files[0]; inp.value = '';
+    if (!file || fotoBusy) return;
+    fotoBusy = true;
+    const pick = $('.fx-pick'); pick.classList.add('busy');
+    $$('input', pick).forEach(x => { x.disabled = true; });
+    let src = null;
+    try {
+      const blob = await shrinkPhoto(file);
+      src = URL.createObjectURL(blob);
+      out.innerHTML = `<div class="fx-wait"><img class="fx-photo" src="${src}" alt="Tvoje fotka"><p role="status">Čtu fotku a překládám. Delší menu může trvat i půl minuty.</p></div>`;
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const data = await sendPhoto(blob);
+      if (fotoLast) URL.revokeObjectURL(fotoLast.src);
+      fotoLast = { src, data };
+      if (out.isConnected) { show(); setLeft(data); } else if (curParts()[0] === 'foto-prekladac') pageFoto();
+    } catch (e) {
+      if (src) URL.revokeObjectURL(src);
+      out.innerHTML = `<div class="note-box" role="alert">${icon('x')}<span>${esc(e.message)}</span></div>`;
+    } finally {
+      fotoBusy = false; pick.classList.remove('busy');
+      $$('input', pick).forEach(x => { x.disabled = false; });
+    }
+  });
 }
 
 /* ---------- trenažéry ---------- */
@@ -1475,6 +1609,8 @@ function mergeProgress(a, b) {
   for (const [de, c] of Object.entries(a.srs || {})) { const o = out.srs[de]; if (!o || c[2] > o[2] || (c[2] === o[2] && c[1] >= o[1])) out.srs[de] = c; }
   if (!a.placed && b.placed) { out.placed = b.placed; out.level = b.level || out.level; }
   out.mist = { ...(b.mist || {}), ...(a.mist || {}) };
+  out.mine = { ...(b.mine || {}) };
+  for (const [de, w] of Object.entries(a.mine || {})) if (!out.mine[de] || w.t >= out.mine[de].t) out.mine[de] = w;
   out.games = { ...(b.games || {}) };
   for (const [id, v] of Object.entries(a.games || {})) out.games[id] = out.games[id] == null ? v : id === 'pexeso' ? Math.min(v, out.games[id]) : Math.max(v, out.games[id]);
   for (const k of ['grammar', 'vocab', 'situ']) {
@@ -1531,7 +1667,7 @@ async function initAuth() {
     }
   } catch { authOnline = LIVE_SITE; authNetErr = LIVE_SITE; }
   authReady = true; renderAccountBtn(); renderNavMenus(); ping();
-  if (/^\/(ucet|kalendar|materialy|testy\/)/.test(location.pathname) || (ME && /^\/(hry|test-urovne|diskuze)\/?$/.test(location.pathname))) route();
+  if (/^\/(ucet|kalendar|materialy|foto-prekladac|slovicka\/moje|testy\/)/.test(location.pathname) || (ME && /^\/(hry|test-urovne|diskuze)\/?$/.test(location.pathname))) route();
 }
 /* Když se přihlášení nenačetlo kvůli spojení, zkus to znovu, jakmile je síť zpátky. */
 let authRetrying = false;
@@ -1611,7 +1747,7 @@ async function loadAdminStats(box, headers = {}) {
   } catch (e) { box.innerHTML = `<p class="muted">Statistiky se nepodařilo načíst. ${esc(e.message || '')}</p>`; }
 }
 /* Admin: kdo je právě na webu a kdo se zrovna učí. Obnovuje se samo každých 30 s, dokud je panel vidět. */
-const SECTION_CZ = { '': 'Hlavní stránka', gramatika: 'Gramatika', slovicka: 'Slovíčka', cviceni: 'Cvičení', testy: 'Testy', materialy: 'Materiály', nemcina: 'Články', hledat: 'Hledání', hry: 'Hry', 'test-urovne': 'Test úrovně', situace: 'Situace', kalendar: 'Kalendář', ucet: 'Účet', slovesa: 'Slovesa', pokrok: 'Pokrok', plan: 'Plán', 'o-projektu': 'O projektu', diskuze: 'Diskuze', zemepis: 'Zeměpis', nemecko: 'Život v Německu' };
+const SECTION_CZ = { '': 'Hlavní stránka', gramatika: 'Gramatika', slovicka: 'Slovíčka', cviceni: 'Cvičení', testy: 'Testy', materialy: 'Materiály', nemcina: 'Články', hledat: 'Hledání', hry: 'Hry', 'test-urovne': 'Test úrovně', situace: 'Situace', kalendar: 'Kalendář', ucet: 'Účet', slovesa: 'Slovesa', pokrok: 'Pokrok', plan: 'Plán', 'o-projektu': 'O projektu', diskuze: 'Diskuze', zemepis: 'Zeměpis', nemecko: 'Život v Německu', 'foto-prekladac': 'Vyfoť a přelož' };
 const sectionCz = p => { const [a = '', b] = String(p || '').split('/'); return (SECTION_CZ[a] || a) + (b ? ' · ' + b.replace(/-/g, ' ') : ''); };
 const sqlAgo = t => t ? agoCz(t.replace(' ', 'T') + 'Z') : '';
 async function loadOnline(box, headers = {}) {
@@ -1698,7 +1834,7 @@ function renderNavMenus() {
   const col = (items, href) => items.map(t => `<a href="${href(t)}">${t.icon ? icon(t.icon) : ''}<span>${esc(t.title)}</span></a>`).join('');
   const menus = {
     gramatika: { title: `Gramatika ${lvl}`, all: ['/gramatika', 'Všechna témata'], body: col(GRAMMAR.filter(t => t.level === lvl).map(t => ({ ...t, icon: 'book' })), t => '/gramatika/' + t.id) },
-    slovicka: { title: `Slovíčka ${lvl}`, all: ['/slovicka', 'Všechna témata a hledání'], body: col(VOCAB.filter(t => t.level === lvl), t => '/slovicka/' + t.id) },
+    slovicka: { title: `Slovíčka ${lvl}`, all: ['/slovicka', 'Všechna témata a hledání'], body: `<a href="/foto-prekladac">${icon('camera')}<span>Vyfoť a přelož</span></a><a href="/slovicka/moje">${icon('bookmark')}<span>Moje slovíčka</span></a>` + col(VOCAB.filter(t => t.level === lvl), t => '/slovicka/' + t.id) },
     situace: { title: `Situace ${lvl}`, all: ['/situace', 'Všechny situace'], body: col(SITU.filter(t => t.level === lvl), t => '/situace/' + t.id) },
     cviceni: { title: 'Procvičování', all: ['/cviceni', 'Všechny trenažéry'], body: col([
       { id: 'test', icon: 'clipboard', title: `Souhrnný test ${lvl}` }, { id: 'clen', icon: 'tag', title: 'der / die / das' },
@@ -2752,7 +2888,7 @@ function searchIndex() {
   }
   [['/nemecko', 'Život v Německu: co tě překvapí', 'sparkle'], ['/nemecko/kviz', 'Kvíz: Přežil(a) bys v Německu?', 'trophy']].forEach(([href, title, ic]) => idx.push({ g: 'Život v Německu', icon: ic, title, sub: 'I pro ty, kdo se německy neučí', href, key: fold(title + ' nemecko zivot zajimavosti kviz'), body: fold(DE_LIFE.facts.map(f => f.title + ' ' + f.text + ' ' + f.de).join(' ')) }));
   GAMES.forEach(g => idx.push({ g: 'Hry', icon: g.icon, title: g.title, sub: g.desc, href: '/hry/' + g.id, key: fold(g.title + ' hra hry'), body: fold(g.desc) }));
-  [['/cviceni', 'Procvičování', 'target'], ['/testy', 'Didaktické testy', 'clipboard'], ['/materialy', 'Materiály ke stažení (PDF)', 'download'], ['/kalendar', 'Doučování 1 na 1', 'calendar'], ['/slovesa', 'Tabulka sloves', 'table'], ['/test-urovne', 'Rozřazovací test', 'target'], ['/o-projektu', 'O projektu', 'heart']]
+  [['/cviceni', 'Procvičování', 'target'], ['/testy', 'Didaktické testy', 'clipboard'], ['/materialy', 'Materiály ke stažení (PDF)', 'download'], ['/kalendar', 'Doučování 1 na 1', 'calendar'], ['/slovesa', 'Tabulka sloves', 'table'], ['/foto-prekladac', 'Vyfoť a přelož: překladač z fotky', 'camera'], ['/slovicka/moje', 'Moje slovíčka', 'bookmark'], ['/test-urovne', 'Rozřazovací test', 'target'], ['/o-projektu', 'O projektu', 'heart']]
     .forEach(([href, title, ic]) => idx.push({ g: 'Stránky', icon: ic, title, sub: '', href, key: fold(title + ' pdf ucebnice pracovni listy stazeni'.repeat(href === '/materialy' ? 1 : 0)), body: '' }));
   const seen = new Set();
   VOCAB.forEach(t => t.words.forEach(w => { const k = w.de.toLowerCase(); if (seen.has(k)) return; seen.add(k); idx.push({ g: 'Slovíčka', word: w, topic: t, href: '/slovicka/' + t.id, key: fold(w.de.replace(/^(der|die|das) /, '') + ' | ' + w.cz), body: '' }); }));
@@ -2921,7 +3057,7 @@ function route() {
   isNotFound = false;
   const parts = curParts();
   const [page, a, b] = parts;
-  const navKey = { slovesa: 'cviceni', pokrok: 'ucet', materialy: 'testy', nemecko: 'zemepis' }[page] || page || 'home';
+  const navKey = { slovesa: 'cviceni', pokrok: 'ucet', materialy: 'testy', nemecko: 'zemepis', 'foto-prekladac': 'slovicka' }[page] || page || 'home';
   $$('.nav a, .account-btn').forEach(x => x.classList.toggle('active', x.dataset.nav === navKey));
   $('.nav').classList.remove('open');
   stopSpeech();
@@ -2946,6 +3082,7 @@ function route() {
     case 'znacka': pageBrand(); break;
     case 'o-projektu': pageAbout(); break;
     case 'diskuze': pageForum(); break;
+    case 'foto-prekladac': a ? notFound() : pageFoto(); break;
     case 'nemecko': a === 'kviz' ? pageDeQuiz() : pageGermany(); break;
     case 'ochrana-soukromi': case 'podminky': a ? notFound() : pageLegal(page); break;
     case 'zemepis': a === 'kviz' ? pageGeoQuiz() : a === 't' ? pageGeoTopic(b) : a ? pageGeoCountry(a) : pageGeoList(); break;

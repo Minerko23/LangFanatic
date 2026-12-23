@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
 const GEN_DIRS = ['nemecko', 'gramatika', 'slovicka', 'situace', 'zemepis', 'testy', 'nemcina'];
-const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html', 'nemcina.html', 'ochrana-soukromi.html', 'podminky.html', 'nemecko.html'];
+const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html', 'nemcina.html', 'ochrana-soukromi.html', 'podminky.html', 'nemecko.html', 'foto-prekladac.html'];
 
 /* ---------- načtení dat stejně jako v prohlížeči ---------- */
 const template = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8').replace(/<link rel="preload" as="script" href="\/js\/lf-words[^>]*>\n\s*/g, '');
@@ -47,7 +47,7 @@ const words = JSON.stringify({
 const wordsJs = `/* Vygenerováno skriptem scripts/build-pages.mjs ze souborů js/data/vocab-*.js a situace-var-*.js – neupravovat ručně. */\nLF._fill(${words});\n`;
 fs.writeFileSync(path.join(PUB, 'js', 'lf-words.js'), wordsJs);
 const WORDS_SRC = `/js/lf-words.js?v=${hash(wordsJs)}`;
-const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky']);
+const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky', 'foto-prekladac']);
 const meta = `/* názvy témat slovíček (slova jsou v js/lf-words.js) */
 LF.vocab.push(...${JSON.stringify(ctx.LF.vocab.map(({ words, ...t }) => ({ ...t, n: words.length, words: [] })))});
 LF.wordsSrc = '${WORDS_SRC}';
@@ -219,6 +219,9 @@ add(['test-urovne'], `<h1>Rozřazovací test z němčiny</h1><p class="muted">Zj
 add(['hry'], `<h1>Hry na učení němčiny</h1><p class="muted">Němčina hrou a zdarma: krátké hry, u kterých se naučíš slovíčka a členy der, die, das skoro mimochodem.</p>
   <ul class="seo-links"><li><a href="/hry/clenova-smrst">Členová smršť: der, die, das na čas</a></li><li><a href="/hry/pexeso">Pexeso se slovíčky</a></li><li><a href="/hry/presmycky">Přesmyčky: poskládej německé slovo</a></li><li><a href="/hry/pravda-lez">Pravda, nebo lež? Rychlý kvíz překladů</a></li><li><a href="/hry/poznas-mesto">Poznáš město? Hra s fotkami německých měst</a></li></ul>`, [['/hry', 'Hry']]);
 add(['diskuze'], `<h1>Diskuze o němčině</h1><p class="muted">Veřejná diskuze pro všechny, kdo se učí německy: otázky ke gramatice, tipy na učení, opravy vět a hledání parťáka na učení.</p>`, [['/diskuze', 'Diskuze']]);
+add(['foto-prekladac'], `<h1>Vyfoť a přelož</h1><p class="muted">Nevíš, co je v německém menu, na ceduli nebo v dopise? Vyfoť to a hned uvidíš český překlad i vysvětlení, co to doopravdy je.</p>
+  <h2>Jak to funguje</h2><ol><li>Vyfoť německý text mobilem nebo vyber fotku z galerie.</li><li>Uvidíš přehled všeho, co na fotce je, s českým překladem.</li><li>Klepni na řádek a dozvíš se, co to je, jak se to vyslovuje a které slovo se vyplatí naučit.</li></ol>
+  <p>Příklad: <i>Maultaschen in der Brühe</i> jsou plněné taštičky ve vývaru, švábská specialita podobná velkým raviolám.</p>`, [['/foto-prekladac', 'Vyfoť a přelož']]);
 add(['o-projektu'], `<h1>Němčina, která dává smysl</h1>
   <p class="about-lead">LangFanatic je pro každého, kdo se učí německy a chce vědět, proč se věci říkají tak, jak se říkají. Pravidla vysvětluju tak, aby na sebe navazovala a dávala smysl i po písemce.</p>
   <p>Každé téma vysvětluju česky a na příkladech z běžného života. Gramatika, slovíčka, situace i cvičení jsou zdarma.</p>

@@ -5,6 +5,7 @@ const P = {
   home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
   book:'<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h14"/><path d="M8 7h8M8 11h5"/>',
   cards:'<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',
+  camera:'<path d="M4 8h3.5L9 5h6l1.5 3H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
   mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
   target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
@@ -5003,7 +5004,7 @@ window.LF_TIPS = [
   };
   const mail = OP.email.includes('@') ? `<a href="mailto:${OP.email}">${OP.email}</a>` : OP.email;
   const opBox = `<div class="card legal-op"><p><b>Provozovatel:</b> ${OP.name}${OP.address ? `<br><b>Adresa:</b> ${OP.address}` : ''}${OP.id ? `<br><b>IČO / daňové číslo:</b> ${OP.id}` : ''}<br><b>E-mail:</b> ${mail}</p></div>`;
-  const UPDATED = '13. 12. 2026';
+  const UPDATED = '23. 12. 2026';
 
   LF.legal = {
     'ochrana-soukromi': {
@@ -5045,6 +5046,11 @@ window.LF_TIPS = [
 <h3>6. Výslovnost s mikrofonem</h3>
 <p>Rozpoznávání řeči v cvičení <a href="/cviceni/vyslovnost">Výslovnost</a> dělá tvůj prohlížeč. Chrome a Edge k tomu posílají nahrávku na servery Googlu nebo Microsoftu, Safari na servery Applu, podle jejich vlastních zásad. LangFanatic nahrávku nedostává ani neukládá. Mikrofon se zapne jen po tvém klepnutí a prohlížeč se tě nejdřív zeptá na povolení.</p>
 
+<h3>7. Překladač z fotky</h3>
+<p>Fotku v <a href="/foto-prekladac">překladači</a> nejdřív zmenší tvůj prohlížeč, čímž z ní zmizí i údaj o místě a čase pořízení. Pak ji pošle na náš server a text z ní přečte umělá inteligence ve službě Cloudflare Workers AI. Fotku ani přečtený text neukládáme. Cloudflare podle svých podmínek obsah po zpracování neuchovává a nepoužívá ho k učení umělé inteligence. Ukládáme jen to, kolik fotek jsi v daný den nechal(a) přeložit, kvůli dennímu limitu. Slovíčka, která si z překladu uložíš, jsou součástí tvého pokroku v učení.</p>
+<p>Na fotce mohou být osobní údaje, třeba v dopise z úřadu. Jména, adresy a čísla dokladů nebo účtů prosím před focením zakryj a nefoť doklady ani cizí dopisy bez souhlasu.</p>
+<p><b>Proč:</b> abychom ti mohli fotku přeložit, o což sis řekl(a) (plnění smlouvy), a aby službu nikdo nezneužíval (oprávněný zájem). <b>Jak dlouho:</b> fotka jen po dobu zpracování, denní počet několik dní, uložená slovíčka, dokud je nebo účet nesmažeš.</p>
+
 <h2>Cookies a úložiště v prohlížeči</h2>
 <p>Používáme jen to, bez čeho web nefunguje tak, jak sis vyžádal(a). Na to podle zákona o elektronických komunikacích a směrnice ePrivacy souhlas potřeba není.</p>
 <ul>
@@ -5057,7 +5063,7 @@ window.LF_TIPS = [
 
 <h2>Kdo nám pomáhá (zpracovatelé)</h2>
 <ul>
-  <li><b>Cloudflare, Inc.</b>: hosting webu, databáze, rozesílání e-mailů a ochrana před útoky. Data jsou uložena v datových centrech Cloudflare, i mimo EU. Cloudflare je certifikován v rámci EU-US Data Privacy Framework a má se zpracovateli uzavřené standardní smluvní doložky.</li>
+  <li><b>Cloudflare, Inc.</b>: hosting webu, databáze, rozesílání e-mailů, čtení fotek v překladači a ochrana před útoky. Data jsou uložena v datových centrech Cloudflare, i mimo EU. Cloudflare je certifikován v rámci EU-US Data Privacy Framework a má se zpracovateli uzavřené standardní smluvní doložky.</li>
   <li><b>Google Ireland Ltd. / Google LLC</b>: jen pokud se přihlásíš přes Google. Google je také certifikován v rámci EU-US Data Privacy Framework.</li>
 </ul>
 
@@ -5078,6 +5084,7 @@ window.LF_TIPS = [
 <h2>Užívání webu</h2>
 <ul>
   <li>LangFanatic je zdarma. Obsah připravujeme pečlivě, ale nemůžeme zaručit, že je bez chyb nebo že web poběží vždy. Když najdeš chybu, napiš nám.</li>
+  <li><a href="/foto-prekladac">Překladač z fotky</a> používá umělou inteligenci a může se splést. Nespoléhej na něj u alergií, léků, smluv ani úředních lhůt, tam si text ověř u obsluhy, úřadu nebo překladatele.</li>
   <li>Texty, cvičení, obrázky a materiály ke stažení jsou chráněné autorským právem. Pro vlastní učení a výuku je klidně používej, jejich další šíření nebo prodej bez souhlasu není dovolené.</li>
   <li>Účet je osobní. Heslo nikomu nedávej. Účet si můžeš kdykoli smazat v <a href="/ucet">Můj účet</a>. Účet, který porušuje tato pravidla, můžeme zablokovat nebo smazat.</li>
   <li>Pokud je ti méně než 15 let, používej účet se souhlasem rodiče.</li>
@@ -5214,6 +5221,8 @@ window.LF_SEO = (() => {
       const t = (LF.articles || []).find(x => x.id === a); if (!t) return null;
       return r(`${t.title} | ${BRAND}`, t.desc, { h1: t.title });
     }
+    if (page === 'foto-prekladac' && !a) return r(`Překladač z fotky: vyfoť německý text a hned mu rozumíš | ${BRAND}`,
+      `Vyfoť německé menu, ceduli, obal nebo dopis z úřadu. Dostaneš český překlad, vysvětlení, co to doopravdy je, a slovíčka k naučení. Zdarma.`);
     if (page === 'diskuze') return r(`Diskuze o němčině – otázky, tipy a parťáci na učení | ${BRAND}`,
       `Veřejná diskuze pro všechny, kdo se učí německy. Zeptej se na gramatiku, nech si opravit větu, poraď ostatním nebo si najdi parťáka na učení.`);
     if (LF.legal && LF.legal[page] && !a) return r(`${LF.legal[page].title} | ${BRAND}`, LF.legal[page].lead);

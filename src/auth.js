@@ -232,6 +232,7 @@ export async function handleAuth(req, env, url) {
       env.DB.prepare('DELETE FROM post_likes WHERE post_id IN (SELECT id FROM posts WHERE user_id = ?1)').bind(u.id),
       env.DB.prepare('DELETE FROM post_reports WHERE post_id IN (SELECT id FROM posts WHERE user_id = ?1)').bind(u.id),
       env.DB.prepare('DELETE FROM posts WHERE user_id = ?1').bind(u.id),
+      env.DB.prepare('DELETE FROM photo_uses WHERE user_id = ?1').bind(u.id),
       // Rezervace doučování zůstávají lektorovi (jméno a e-mail z formuláře), jen se odpojí od účtu.
       env.DB.prepare('UPDATE slots SET user_id = NULL WHERE user_id = ?1').bind(u.id),
       env.DB.prepare('DELETE FROM sessions WHERE user_id = ?1').bind(u.id),
@@ -264,10 +265,11 @@ export async function handleAuth(req, env, url) {
     if (path === '/api/me/export' && m === 'GET') {
       const full = await env.DB.prepare('SELECT id, email, name, avatar, google_sub IS NOT NULL AS google, xp, progress, created_at FROM users WHERE id = ?1').bind(u.id).first();
       let progress = null; try { progress = full.progress ? JSON.parse(full.progress) : null; } catch {}
-      const [{ results: bookings }, { results: posts }] = await Promise.all([
+      const [{ results: bookings }, { results: posts }, { results: photos }] = await Promise.all([
         env.DB.prepare('SELECT start, duration, name, email, level, note, booked_at FROM slots WHERE user_id = ?1 ORDER BY start').bind(u.id).all(),
-        env.DB.prepare('SELECT id, parent_id, topic, body, status, created_at FROM posts WHERE user_id = ?1 ORDER BY id').bind(u.id).all()]);
-      const data = { exported_at: new Date().toISOString(), account: { ...full, progress: undefined, google: !!full.google }, progress, bookings, forum_posts: posts };
+        env.DB.prepare('SELECT id, parent_id, topic, body, status, created_at FROM posts WHERE user_id = ?1 ORDER BY id').bind(u.id).all(),
+        env.DB.prepare('SELECT day, n FROM photo_uses WHERE user_id = ?1 ORDER BY day').bind(u.id).all()]);
+      const data = { exported_at: new Date().toISOString(), account: { ...full, progress: undefined, google: !!full.google }, progress, bookings, forum_posts: posts, photo_translations_per_day: photos };
       return new Response(JSON.stringify(data, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'content-disposition': 'attachment; filename="langfanatic-moje-udaje.json"' } });
     }
     if (path === '/api/me/bookings' && m === 'GET') {

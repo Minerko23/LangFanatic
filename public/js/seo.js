@@ -103,6 +103,8 @@ window.LF_SEO = (() => {
       const t = (LF.articles || []).find(x => x.id === a); if (!t) return null;
       return r(`${t.title} | ${BRAND}`, t.desc, { h1: t.title });
     }
+    if (page === 'foto-prekladac' && !a) return r(`Překladač z fotky: vyfoť německý text a hned mu rozumíš | ${BRAND}`,
+      `Vyfoť německé menu, ceduli, obal nebo dopis z úřadu. Dostaneš český překlad, vysvětlení, co to doopravdy je, a slovíčka k naučení. Zdarma.`);
     if (page === 'diskuze') return r(`Diskuze o němčině – otázky, tipy a parťáci na učení | ${BRAND}`,
       `Veřejná diskuze pro všechny, kdo se učí německy. Zeptej se na gramatiku, nech si opravit větu, poraď ostatním nebo si najdi parťáka na učení.`);
     if (LF.legal && LF.legal[page] && !a) return r(`${LF.legal[page].title} | ${BRAND}`, LF.legal[page].lead);

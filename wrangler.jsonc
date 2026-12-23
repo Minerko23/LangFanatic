@@ -18,8 +18,11 @@
   "observability": { "enabled": true },
   // E-maily o rezervaci (Cloudflare → Email → Email Sending, doména langfanatic.eu je zapnutá).
   "send_email": [{ "name": "EMAIL" }],
+  // Čtení fotek v překladači (/foto-prekladac): Workers AI, bez klíče. Limity jsou v src/foto.js.
+  "ai": { "binding": "AI" },
   // Náhledy z pull requestů (Cloudflare spouští `wrangler preview`) vyžadují vlastní seznam vazeb.
   "previews": {
+    "ai": { "binding": "AI" },
     "send_email": [{ "name": "EMAIL" }]
   }
   // Heslo pro správu kalendáře: v Cloudflare → Workers → langfanatic → Settings →
