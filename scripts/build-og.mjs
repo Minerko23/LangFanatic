@@ -20,7 +20,7 @@ const PUB = path.join(ROOT, 'public');
 const SITE = 'https://langfanatic.eu';
 const only = process.argv[2]; // volitelně jen adresy začínající např. /slovicka
 
-const KIND = { gramatika: 'Gramatika', slovicka: 'Slovíčka', situace: 'Situace ze života', zemepis: 'Zeměpis a reálie', testy: 'Testy', nemcina: 'Jak se učit němčinu', nemecko: 'Život v Německu', slovesa: 'Slovesa', cviceni: 'Procvičování', hry: 'Hry', materialy: 'Ke stažení', kalendar: 'Doučování 1 na 1', 'test-urovne': 'Rozřazovací test' };
+const KIND = { gramatika: 'Gramatika', slovicka: 'Slovíčka', situace: 'Situace ze života', zemepis: 'Zeměpis a reálie', testy: 'Testy', nemcina: 'Jak se učit němčinu', nemecko: 'Život v Německu', slovesa: 'Slovesa', cviceni: 'Procvičování', hry: 'Hry', materialy: 'Ke stažení', kalendar: 'Doučování 1 na 1', 'test-urovne': 'Rozřazovací test', 'foto-prekladac': 'Překladač z fotky' };
 const unesc = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const meta = (html, prop) => { const m = html.match(new RegExp(`<meta (?:property|name)="${prop}" content="([^"]*)"`)); return m ? unesc(m[1]) : ''; };
 

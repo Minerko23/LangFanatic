@@ -8,11 +8,12 @@
  *           POST   /api/admin/slots/:id/release   zruší rezervaci (termín je zase volný)
  *           GET    /api/admin/online              kdo je právě na webu a kdo se zrovna učí
  *           POST   /api/admin/test-email          pošle ukázkové e-maily o rezervaci na NOTIFY_EMAILS
- * Účty a přihlášení: viz src/auth.js · Diskuze: viz src/forum.js
+ * Účty a přihlášení: viz src/auth.js · Diskuze: viz src/forum.js · Překladač z fotky: viz src/foto.js
  * Časy se ukládají jako místní čas (Praha) ve tvaru YYYY-MM-DDTHH:MM.
  */
 import { AUTH_SCHEMA, handleAuth, currentUser } from './auth.js';
 import { FORUM_SCHEMA, handleForum } from './forum.js';
+import { FOTO_SCHEMA, handleFoto } from './foto.js';
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS visits (
@@ -30,7 +31,7 @@ const SCHEMA = [
 ];
 let ready = null;
 async function migrate(env) {
-  await env.DB.batch([...SCHEMA, ...AUTH_SCHEMA, ...FORUM_SCHEMA].map(s => env.DB.prepare(s)));
+  await env.DB.batch([...SCHEMA, ...AUTH_SCHEMA, ...FORUM_SCHEMA, ...FOTO_SCHEMA].map(s => env.DB.prepare(s)));
   const cols = (await env.DB.prepare('PRAGMA table_info(slots)').all()).results.map(c => c.name);
   if (!cols.includes('user_id')) await env.DB.prepare('ALTER TABLE slots ADD COLUMN user_id INTEGER').run();
   /* Kdo je právě online a kdo se učí: jen poslední čas a sekce webu (každá aktualizace přepíše předchozí, žádná historie). */
@@ -171,6 +172,11 @@ async function handleApi(req, env, url, ctx) {
   if (path.startsWith('/api/forum')) {
     const user = await currentUser(req, env);
     return handleForum(req, env, url, { user, admin: isAdminUser(user, env) });
+  }
+
+  if (path === '/api/foto-prekladac') {
+    const user = await currentUser(req, env);
+    return handleFoto(req, env, { user, admin: isAdminUser(user, env), today: pragueNow().slice(0, 10) });
   }
 
   // Návštěva webu: ukládá jen součty po dnech, zemích a městech (žádná IP ani identifikace).
