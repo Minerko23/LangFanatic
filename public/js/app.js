@@ -2243,7 +2243,7 @@ function pageDeQuiz() {
   app.innerHTML = `<div class="crumbs"><a href="/nemecko">Život v Německu</a> › Kvíz</div>
   <h1 class="h-ic">${icon('trophy')} Přežil(a) bys v Německu?</h1><p class="muted">10 situací z běžného života u sousedů. Němčinu umět nemusíš, stačí selský rozum a trocha štěstí.${S.deBest != null ? ` Tvůj nejlepší výsledek: <b>${S.deBest}/10</b>.` : ''}</p>
   <div id="quiz"></div>`;
-  const qs = shuffle(DE_LIFE.quiz).slice(0, 10).map(q => ({ ...q, opts: shuffle(q.opts) }));
+  const qs = shuffle(DE_LIFE.quiz).sort((a, b) => !!b.video - !!a.video).slice(0, 10).map(q => ({ ...q, opts: shuffle(q.opts) }));
   const verdict = g => g >= 9 ? ['Klidně se stěhuj', 'Německá pravidla zvládáš líp než leckterý Němec.']
     : g >= 7 ? ['Přežil(a) bys v pohodě', 'Pár drobností tě překvapí, ale sousedé si na tebe stěžovat nebudou.']
     : g >= 4 ? ['Přežil(a) bys, ale s jizvami', 'Počítej s tím, že tě sousedka jednou upozorní na třídění odpadu.']
