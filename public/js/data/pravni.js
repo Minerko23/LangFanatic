@@ -35,7 +35,7 @@
 <p><b>Proč:</b> abychom ti mohli poskytovat účet a ukládat pokrok, o který sis řekl(a) (plnění smlouvy, čl. 6 odst. 1 písm. b) GDPR). <b>Jak dlouho:</b> dokud účet nesmažeš.</p>
 
 <h3>2. Žebříček a diskuze</h3>
-<p>V žebříčku se ostatním ukazuje tvoje křestní jméno s iniciálou příjmení a počet bodů nebo rekord ve hře. U příspěvků v <a href="/diskuze">diskuzi</a> se zobrazuje tvoje jméno a profilový obrázek a příspěvek si může přečíst kdokoli na internetu. Ukládáme také, čemu jsi dal(a) „líbí se“ a které příspěvky jsi nahlásil(a).</p>
+<p>V žebříčku se ostatním ukazuje tvoje křestní jméno s iniciálou příjmení a počet bodů s hodností, nebo rekord ve hře. U příspěvků v <a href="/diskuze">diskuzi</a> se zobrazuje tvoje jméno a profilový obrázek a příspěvek si může přečíst kdokoli na internetu. Ukládáme také, čemu jsi dal(a) „líbí se“ a které příspěvky jsi nahlásil(a).</p>
 <p><b>Proč:</b> jsou to funkce, které používáš (plnění smlouvy) a ochrana diskuze před nevhodným obsahem (oprávněný zájem, čl. 6 odst. 1 písm. f) GDPR). <b>Jak dlouho:</b> příspěvek můžeš kdykoli smazat, se smazáním účtu zmizí všechny.</p>
 
 <h3>3. Rezervace doučování</h3>

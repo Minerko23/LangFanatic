@@ -47,7 +47,7 @@ const words = JSON.stringify({
 const wordsJs = `/* Vygenerováno skriptem scripts/build-pages.mjs ze souborů js/data/vocab-*.js a situace-var-*.js – neupravovat ručně. */\nLF._fill(${words});\n`;
 fs.writeFileSync(path.join(PUB, 'js', 'lf-words.js'), wordsJs);
 const WORDS_SRC = `/js/lf-words.js?v=${hash(wordsJs)}`;
-const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky', 'foto-prekladac']);
+const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky', 'foto-prekladac', 'odmeny']);
 const meta = `/* názvy témat slovíček (slova jsou v js/lf-words.js) */
 LF.vocab.push(...${JSON.stringify(ctx.LF.vocab.map(({ words, ...t }) => ({ ...t, n: words.length, words: [] })))});
 LF.wordsSrc = '${WORDS_SRC}';

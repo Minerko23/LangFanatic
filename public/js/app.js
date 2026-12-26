@@ -23,7 +23,7 @@ const app = $('#app');
    které je potřebují. Stránky v WORDLESS se vykreslí hned, bez nich. */
 if (!window.LF.wordsSrc) window.LF.full = true;
 /* stejný seznam je ve scripts/build-pages.mjs (kvůli přednačtení slov) */
-const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky', 'foto-prekladac']);
+const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky', 'foto-prekladac', 'odmeny']);
 let wordsP = null;
 function loadWords() {
   if (window.LF.full) return Promise.resolve();
@@ -1346,6 +1346,7 @@ function pageSituation(id) {
 function pageProgress() {
   app.innerHTML = `<h1>Můj pokrok</h1>
   <div class="stats" style="margin-bottom:20px">${[['flame', streak(), 'dní v řadě'], ['star', S.xp, 'XP'], ['quiz', S.correct + ' / ' + S.answered, 'správných odpovědí'], ['bookmark', Object.keys(S.known).length, 'naučených slovíček']].map(([i, b, s]) => `<div class="card pstat">${icon(i)}<div><b>${b}</b><div class="muted">${s}</div></div></div>`).join('')}</div>
+  ${rankCard()}
   ${LEVELS.map(l => `<h2><span class="badge ${l}">${l}</span> ${LEVEL_INFO[l].name} – ${levelProgress(l)} %</h2><div class="progress"><div style="width:${levelProgress(l)}%"></div></div>
   <table class="vtable" style="margin-top:12px"><tbody>
   ${GRAMMAR.filter(t => t.level === l).map(t => `<tr><td class="td-ic">${icon('book')} <a href="/gramatika/${t.id}">${esc(t.title)}</a></td><td>${S.grammar[t.id] != null ? S.grammar[t.id] + ' %' : '<span class="muted">–</span>'}</td></tr>`).join('')}
@@ -1675,6 +1676,8 @@ function mergeProgress(a, b) {
   out.srs = { ...(b.srs || {}) };
   for (const [de, c] of Object.entries(a.srs || {})) { const o = out.srs[de]; if (!o || c[2] > o[2] || (c[2] === o[2] && c[1] >= o[1])) out.srs[de] = c; }
   if (!a.placed && b.placed) { out.placed = b.placed; out.level = b.level || out.level; }
+  out.rw = Math.max(a.rw || 0, b.rw || 0);
+  out.look = ((a.look && a.look.t) || 0) >= ((b.look && b.look.t) || 0) ? a.look || b.look : b.look;
   out.mist = { ...(b.mist || {}), ...(a.mist || {}) };
   out.mine = { ...(b.mine || {}) };
   for (const [de, w] of Object.entries(a.mine || {})) if (!out.mine[de] || w.t >= out.mine[de].t) out.mine[de] = w;
@@ -1709,7 +1712,7 @@ setInterval(ping, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) ping(); });
 function renderAccountBtn() {
   const b = $('.account-btn'); if (!b) return;
-  if (ME) b.innerHTML = `${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="Profilový obrázek" referrerpolicy="no-referrer">` : `<span class="av">${esc(ME.name[0] || '?').toUpperCase()}</span>`}<span class="ab-t"><b>${esc(ME.name.split(' ')[0])}</b><small>${S.level} · ${S.xp} XP</small></span>`;
+  if (ME) b.innerHTML = `<span class="ab-av ${lookFrame()}">${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="Profilový obrázek" referrerpolicy="no-referrer">` : `<span class="av">${esc(ME.name[0] || '?').toUpperCase()}</span>`}</span><span class="ab-t"><b>${esc(ME.name.split(' ')[0])}</b><small>${S.level} · ${S.xp} XP</small></span>`;
   else b.innerHTML = `${icon('users')}<span class="ab-t"><b>Přihlásit</b></span>`;
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1733,8 +1736,8 @@ async function initAuth() {
       if (nx && nx.startsWith('/') && !nx.startsWith('/ucet') && /^\/ucet\/?$/.test(location.pathname)) history.replaceState(null, '', nx);
     }
   } catch { authOnline = LIVE_SITE; authNetErr = LIVE_SITE; }
-  authReady = true; renderAccountBtn(); renderNavMenus(); ping();
-  if (/^\/(ucet|kalendar|materialy|foto-prekladac|slovicka\/moje|testy\/)/.test(location.pathname) || (ME && /^\/(hry|test-urovne|diskuze)\/?$/.test(location.pathname))) route();
+  authReady = true; renderAccountBtn(); renderNavMenus(); ping(); rankParty();
+  if (/^\/(ucet|kalendar|materialy|foto-prekladac|odmeny|slovicka\/moje|testy\/)/.test(location.pathname) || (ME && /^\/(hry|test-urovne|diskuze)\/?$/.test(location.pathname))) route();
 }
 /* Když se přihlášení nenačetlo kvůli spojení, zkus to znovu, jakmile je síť zpátky. */
 let authRetrying = false;
@@ -1763,7 +1766,7 @@ function pageAccount() {
     <div class="auth-side">
       <h1>${mode === 'reg' ? 'Vytvoř si účet' : 'Přihlas se'}</h1>
       <p class="muted">S účtem máš XP, sérii dní a pokrok v gramatice i slovíčkách uložené bezpečně a vidíš je na mobilu i na počítači. Uvidíš taky své rezervace doučování.</p>
-      <ul class="auth-perks"><li>${icon('star')} XP a série dní na všech zařízeních</li><li>${icon('chart')} Přehled pokroku od A1 do B2</li><li>${icon('trophy')} Žebříček nejpilnějších studentů</li><li>${icon('calendar')} Rychlejší rezervace doučování</li></ul>
+      <ul class="auth-perks"><li>${icon('star')} XP a série dní na všech zařízeních</li><li>${icon('chart')} Přehled pokroku od A1 do B2</li><li>${icon('trophy')} Žebříček nejpilnějších studentů a <a href="/odmeny">odměny za XP</a></li><li>${icon('calendar')} Rychlejší rezervace doučování</li></ul>
     </div>
     <div class="card auth-card">
       ${!authOnline ? `<div class="cal-demo">${icon('eye')} Účty fungují jen na živém webu, v tomto náhledu se přihlásit nedá.</div>` : authNetErr ? `<div class="cal-demo">${icon('x')} Spojení se serverem je teď pomalé (asi slabý signál). Přihlásit se můžeš i tak, případně <a href="/ucet" class="auth-retry">načti stránku znovu</a>.</div>` : ''}
@@ -1814,7 +1817,7 @@ async function loadAdminStats(box, headers = {}) {
   } catch (e) { box.innerHTML = `<p class="muted">Statistiky se nepodařilo načíst. ${esc(e.message || '')}</p>`; }
 }
 /* Admin: kdo je právě na webu a kdo se zrovna učí. Obnovuje se samo každých 30 s, dokud je panel vidět. */
-const SECTION_CZ = { '': 'Hlavní stránka', gramatika: 'Gramatika', slovicka: 'Slovíčka', cviceni: 'Cvičení', testy: 'Testy', materialy: 'Materiály', nemcina: 'Články', hledat: 'Hledání', hry: 'Hry', 'test-urovne': 'Test úrovně', situace: 'Situace', kalendar: 'Kalendář', ucet: 'Účet', slovesa: 'Slovesa', pokrok: 'Pokrok', plan: 'Plán', 'o-projektu': 'O projektu', diskuze: 'Diskuze', zemepis: 'Zeměpis', nemecko: 'Život v Německu', 'foto-prekladac': 'Vyfoť a přelož' };
+const SECTION_CZ = { '': 'Hlavní stránka', gramatika: 'Gramatika', slovicka: 'Slovíčka', cviceni: 'Cvičení', testy: 'Testy', materialy: 'Materiály', nemcina: 'Články', hledat: 'Hledání', hry: 'Hry', 'test-urovne': 'Test úrovně', situace: 'Situace', kalendar: 'Kalendář', ucet: 'Účet', slovesa: 'Slovesa', pokrok: 'Pokrok', odmeny: 'Odměny', plan: 'Plán', 'o-projektu': 'O projektu', diskuze: 'Diskuze', zemepis: 'Zeměpis', nemecko: 'Život v Německu', 'foto-prekladac': 'Vyfoť a přelož' };
 const sectionCz = p => { const [a = '', b] = String(p || '').split('/'); return (SECTION_CZ[a] || a) + (b ? ' · ' + b.replace(/-/g, ' ') : ''); };
 const sqlAgo = t => t ? agoCz(t.replace(' ', 'T') + 'Z') : '';
 async function loadOnline(box, headers = {}) {
@@ -1856,13 +1859,14 @@ async function pageProfile(welcome) {
   const knownN = Object.keys(S.known).length;
   app.innerHTML = `${welcome ? `<div class="feedback ok">${icon('check')} Vítej, ${esc(ME.name.split(' ')[0])}! Jsi přihlášený a tvůj pokrok se teď ukládá k účtu.</div>` : ''}
   <section class="profile-head card">
-    ${ME.avatar ? `<img class="pf-av" src="${esc(ME.avatar)}" alt="Profilový obrázek" referrerpolicy="no-referrer">` : `<div class="pf-av">${esc((ME.name[0] || '?').toUpperCase())}</div>`}
+    <span id="pf-look">${rwAvatar()}</span>
     <div><h1>${esc(ME.name)}</h1><p class="muted">${esc(ME.email)} · ${ME.google ? 'přihlášení přes Google' : 'přihlášení e-mailem'}</p></div>
     <button class="btn" id="logout">${icon('left')} Odhlásit se</button>
   </section>
   ${ME.admin ? `<section class="adm-bk"><h2 class="h-ic">${icon('users')} Registrace na webu</h2><div id="admstats" class="card"><p class="muted">Načítám…</p></div></section>` : ''}
   ${ME.admin ? `<section class="adm-bk"><h2 class="h-ic">${icon('key')} Rezervace studentů</h2><div id="admbook" class="card"><p class="muted">Načítám…</p></div></section>` : ''}
   <div class="stats" style="margin:18px 0">${[['star', S.xp, 'XP'], ['flame', streak(), 'dní v řadě'], ['bookmark', knownN, 'naučených slovíček'], ['target', (S.answered ? Math.round(S.correct / S.answered * 100) : 0) + ' %', 'úspěšnost']].map(([i, b, s]) => `<div class="card pstat">${icon(i)}<div><b>${b}</b><div class="muted">${s}</div></div></div>`).join('')}</div>
+  ${rankCard()}
   <section class="my-level card"><div><h2 class="h-ic">${icon('target')} Moje úroveň: ${S.level}</h2><p class="muted">${S.placed && S.placed.scores ? 'Podle rozřazovacího testu' : S.placed ? 'Nastaveno ručně' : 'Ještě jsi nedělal(a) rozřazovací test.'}. Podle úrovně ti web vybírá látku, slovíčka a hry.</p></div>
     ${levelChooser()}<a class="btn ${S.placed && S.placed.scores ? '' : 'primary'}" href="/test-urovne">${icon('target')} ${S.placed && S.placed.scores ? 'Udělat test znovu' : 'Udělat rozřazovací test'}</a></section>
   <h2>Pokrok podle úrovní</h2>
@@ -1891,8 +1895,125 @@ async function pageProfile(welcome) {
     const now = nowLocal(), up = (bk.bookings || []).filter(b => b.start > now), past = (bk.bookings || []).filter(b => b.start <= now);
     $('#mybook').innerHTML = (up.length ? `<ul class="mybook">${up.map(b => `<li><b>${esc(fmtStart(b.start))}</b><span class="muted">${b.duration} min${b.note ? ' · ' + esc(b.note) : ''}</span></li>`).join('')}</ul>` : '<p class="muted">Nemáš žádný nadcházející termín.</p>')
       + (past.length ? `<p class="muted small">Proběhlo: ${past.length}</p>` : '') + `<a class="btn primary" href="/kalendar">${icon('calendar')} Rezervovat termín</a>`;
-    $('#board').innerHTML = lb.top && lb.top.length ? `<ol class="board">${lb.top.map((r, i) => `<li class="${r.me ? 'me' : ''}"><span class="pos">${i + 1}</span><span>${esc(r.name)}</span><b>${r.xp} XP</b></li>`).join('')}</ol>` : '<p class="muted">Zatím tu nikdo není. Buď první!</p>';
+    $('#board').innerHTML = lb.top && lb.top.length ? `<ol class="board">${lb.top.map((r, i) => `<li class="${r.me ? 'me' : ''}"><span class="pos">${i + 1}</span>${boardName(r.name, r.xp)}<b>${r.xp} XP</b></li>`).join('')}</ol>` : '<p class="muted">Zatím tu nikdo není. Buď první!</p>';
   } catch { $('#mybook').innerHTML = '<p class="muted">Nepodařilo se načíst.</p>'; }
+}
+
+/* ---------- odměny za XP ----------
+   Hodnosti a obrázky jsou v js/data/odmeny.js. S.rw = poslední oslavená hodnost,
+   S.look = { f: rámeček, h: klobouk, t: kdy byl vybrán } (platí jen to, co už je odemčené). */
+const RW = window.LF.rewards, RANKS = RW.RANKS;
+const nf = n => Number(n || 0).toLocaleString('cs-CZ');
+const rwHas = (kind, id) => !!id && RANKS.some(r => r[kind] === id && S.xp >= r.xp);
+const lookFrame = () => S.look && rwHas('frame', S.look.f) ? 'rwf-' + S.look.f : '';
+const lookHat = () => S.look && rwHas('hat', S.look.h) ? RW.HATS[S.look.h][1] : '';
+const boardName = (name, xp) => {
+  if (xp == null) return `<span>${esc(name)}</span>`;
+  const r = RANKS[RW.rankOf(xp)];
+  return `<span class="rw-mini" title="${esc(r.de)} (${esc(r.cz)})">${r.medal}</span><span class="${RANKS.some(x => x.gold && xp >= x.xp) ? 'rw-gold' : ''}">${esc(name)}</span>`;
+};
+function rwAvatar(frame = lookFrame(), hat = lookHat()) {
+  const n = ME ? ME.name : 'Ty';
+  return `<span class="rw-av ${frame}">${ME && ME.avatar ? `<img class="pf-av" src="${esc(ME.avatar)}" alt="Profilový obrázek" referrerpolicy="no-referrer">` : `<span class="pf-av">${esc((n[0] || '?').toUpperCase())}</span>`}${hat}</span>`;
+}
+function rankCard(big) {
+  const i = RW.rankOf(S.xp), r = RANKS[i], q = RANKS[i + 1];
+  return `<section class="card rw-now ${big ? 'big' : ''}">${r.medal}<div><p class="muted">Tvoje hodnost</p><h2>${esc(r.de)}</h2><p class="muted">${esc(r.cz)} · ${nf(S.xp)} XP</p>
+    <div class="progress"><div style="width:${q ? (S.xp - r.xp) / (q.xp - r.xp) * 100 : 100}%"></div></div>
+    <p>${q ? `Do hodnosti <b>${esc(q.de)}</b> chybí ${nf(q.xp - S.xp)} XP. Odměna: ${esc(q.reward.charAt(0).toLowerCase() + q.reward.slice(1))}.` : 'Máš nejvyšší hodnost a všechny odměny.'}</p>
+    ${big ? '' : `<a class="btn" href="/odmeny">${icon('trophy')} Všechny odměny</a>`}</div></section>`;
+}
+function rwPreview(r) {
+  if (r.file) return `<div class="rw-file">${r.hat ? rwAvatar('', RW.HATS[r.hat][1]) : ''}<button class="btn small" data-file="${r.file}" ${S.xp >= r.xp ? '' : 'disabled'}>${icon('download')} Stáhnout</button></div>`;
+  if (r.frame) return rwAvatar('rwf-' + r.frame, '');
+  if (r.hat) return rwAvatar('', RW.HATS[r.hat][1]);
+  return `<span class="rw-mini">${r.medal}</span>`;
+}
+function pageRewards() {
+  const i = RW.rankOf(S.xp);
+  const pick = (kind, names, none, cur) => {
+    const got = RANKS.filter(r => r[kind] && S.xp >= r.xp);
+    return got.length ? `<div class="btn-row">${[['', none], ...got.map(r => [r[kind], names(r[kind])])].map(([id, t]) => `<button class="btn small ${cur === id ? 'on' : ''}" data-k="${kind}" data-id="${id}" aria-pressed="${cur === id}">${esc(t)}</button>`).join('')}</div>` : '';
+  };
+  const f = lookFrame() ? S.look.f : '', ht = lookHat() ? S.look.h : '';
+  const picks = pick('hat', id => RW.HATS[id][0], 'Bez klobouku', ht) + pick('frame', id => RW.FRAMES[id], 'Bez rámečku', f);
+  app.innerHTML = `<h1>Odměny za XP</h1>
+  <p class="muted">Každý začíná jako turista a za XP postupuje výš. Jedno cvičení s 10 správnými odpověďmi je 100 XP. XP se neutrácí, takže o nic nepřijdeš.</p>
+  ${rankCard(true)}
+  <section class="card rw-look"><h2>Tvoje profilovka</h2><div class="rw-look-in">${rwAvatar()}<div>${picks || '<p class="muted">První klobouk získáš za 400 XP a první rámeček za 750 XP.</p>'}${ME ? '' : '<p class="muted small">Profilovku uvidíš ve svém účtu. <a href="/ucet" data-next>Přihlas se</a> a odměny ti zůstanou na všech zařízeních.</p>'}</div></div></section>
+  <h2>${RANKS.length} hodností a co za ně je</h2>
+  <ol class="rw-list card">${RANKS.map((r, k) => `<li class="${k === i ? 'me' : k > i ? 'locked' : ''}"><span class="rw-medal">${r.medal}</span>
+    <div><h3>${esc(r.de)}</h3><p class="muted">${esc(r.cz)}</p><p><b>${nf(r.xp)} XP</b> <span class="muted small">${k === i ? '· tady jsi teď' : k < i ? '· získáno' : '· zatím zamčeno'}</span></p></div>
+    <div><b>${esc(r.reward)}</b><p class="muted">${esc(r.note)}</p></div><div class="rw-pv">${rwPreview(r)}</div></li>`).join('')}</ol>`;
+  $$('[data-k]').forEach(b => b.onclick = () => {
+    S.look = { f, h: ht, [b.dataset.k === 'hat' ? 'h' : 'f']: b.dataset.id, t: Date.now() };
+    save(); const y = scrollY, sel = `[data-k="${b.dataset.k}"][data-id="${b.dataset.id}"]`; pageRewards(); scrollTo({ top: y, behavior: 'instant' }); $(sel).focus({ preventScroll: true });
+  });
+  $$('[data-file]').forEach(b => b.onclick = async () => {
+    const r = RANKS.find(x => x.file === b.dataset.file);
+    if (r.file === 'diplom') return diplomaDialog(r);
+    b.disabled = true; try { await rwDownload(r); } catch { alert('Obrázek se nepodařilo vytvořit. Zkus to prosím znovu.'); } b.disabled = false;
+  });
+}
+/* Okno přes celou stránku (nová hodnost, jméno na diplom). */
+function rwDialog(html) {
+  const d = h(`<dialog class="rw-dialog">${html}</dialog>`);
+  d.addEventListener('close', () => d.remove());
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close], a')) d.close(); });
+  document.body.append(d); d.showModal(); return d;
+}
+/* Nová hodnost se oslaví až po cvičení nebo při přechodu na jinou stránku, aby nerušila uprostřed otázky nebo hry. */
+function rankParty(delay = 400) {
+  if (!authReady || RW.rankOf(S.xp) <= (S.rw || 0)) return;
+  setTimeout(() => {
+    const i = RW.rankOf(S.xp), r = RANKS[i];
+    if (i <= (S.rw || 0) || $('.rw-dialog') || $('#gate')) return;
+    const got = RANKS.slice((S.rw || 0) + 1, i + 1).map(x => x.reward);
+    S.rw = i; save();
+    rwDialog(`${r.medal}<p class="muted">Nová hodnost</p><h2>${esc(r.de)}</h2><p>${esc(r.cz)} · ${nf(S.xp)} XP</p>
+      <p>Odemyká se:<br><b>${got.map(esc).join('<br>')}</b></p>
+      <div class="btn-row"><button class="btn primary" data-close>Pokračovat</button><a class="btn" href="/odmeny">${icon('trophy')} Moje odměny</a></div>`);
+    document.dispatchEvent(new CustomEvent('lf:party'));
+  }, delay);
+}
+document.addEventListener('lf:finish', () => rankParty(1500));
+function diplomaDialog(r) {
+  const d = rwDialog(`${r.medal}<h2>Diplom</h2><form><label>Jméno na diplom<input name="n" maxlength="40" required autocomplete="name" value="${esc(ME ? ME.name : '')}"></label>
+    <div class="btn-row"><button class="btn primary" type="submit">${icon('download')} Stáhnout</button><button class="btn" type="button" data-close>Zavřít</button></div><p class="muted small" role="status"></p></form>`);
+  $('form', d).onsubmit = async e => {
+    e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return;
+    try { await rwDownload(r, n); d.close(); } catch { $('[role=status]', d).textContent = 'Diplom se nepodařilo vytvořit. Zkus to prosím znovu.'; }
+  };
+}
+/* Tapety a diplom se kreslí přímo v prohlížeči, nic se nikam neposílá. */
+async function rwDownload(r, name) {
+  const svgImg = async svg => { const im = new Image(); im.src = 'data:image/svg+xml,' + encodeURIComponent(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" ')); await im.decode(); return im; };
+  await Promise.all([document.fonts.load('800 80px Outfit', 'Příliš'), document.fonts.load('500 40px Figtree', 'Příliš')]);
+  const medal = await svgImg(r.medal), dip = r.file === 'diplom';
+  const c = document.createElement('canvas'), W = c.width = dip ? 2480 : 1170, H = c.height = dip ? 1754 : 2532, g = c.getContext('2d');
+  const text = (t, y, size, color, font = 'Outfit', w = 800) => { do { g.font = `${w} ${size}px ${font}, sans-serif`; size -= 4; } while (g.measureText(t).width > W * .8 && size > 20); g.fillStyle = color; g.textAlign = 'center'; g.fillText(t, W / 2, y); };
+  if (dip) {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#E5383B'; g.lineWidth = 14; g.strokeRect(70, 70, W - 140, H - 140); g.lineWidth = 4; g.strokeRect(100, 100, W - 200, H - 200);
+    g.drawImage(medal, W / 2 - 190, 170, 380, 380);
+    text('Diplom', 740, 170, '#15171C'); text('Tento diplom získává', 860, 54, '#5B616D', 'Figtree', 500);
+    text(name, 1030, 140, '#C42B2E');
+    text('za 100 000 XP nasbíraných při učení němčiny', 1160, 54, '#15171C', 'Figtree', 500);
+    text('a za nejvyšší hodnost LangFanatic.', 1235, 54, '#15171C', 'Figtree', 500);
+    text('Herzlichen Glückwunsch!', 1390, 72, '#15171C');
+    text(`${new Date().toLocaleDateString('cs-CZ')} · langfanatic.eu`, 1550, 44, '#5B616D', 'Figtree', 500);
+  } else {
+    const ball = r.file === 'tapeta-fotbal';
+    g.fillStyle = ball ? '#2C7A35' : '#E5383B'; g.fillRect(0, 0, W, H);
+    g.fillStyle = ball ? '#1F5C27' : '#C42B2E'; g.beginPath(); g.moveTo(0, 1750); g.quadraticCurveTo(W / 2, 1500, W, 1750); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+    g.drawImage(medal, W / 2 - 370, 850, 740, 740);
+    text(ball ? 'Tor! Tor! Tor!' : 'pünktlich', 1850, 130, '#fff');
+    text(ball ? 'das Tor = gól i brána' : 'dochvilný, přesně na čas', 1945, 56, '#fff', 'Figtree', 500);
+    text('langfanatic.eu', 2200, 44, '#fff', 'Figtree', 600);
+  }
+  const blob = await new Promise((ok, bad) => c.toBlob(b => b ? ok(b) : bad(new Error('toBlob')), 'image/png'));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `langfanatic-${r.file}.png`; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 
 /* ---------- rolovací nabídky v menu ---------- */
@@ -2474,7 +2595,7 @@ const gameBest = (id, v, lower) => {
   S.games = S.games || {};
   const old = S.games[id], better = old == null || (lower ? v < old : v > old);
   if (better) S.games[id] = v;
-  touchDay(); save();
+  touchDay(); save(); rankParty(1200);
   let tries = 0; const load = () => { const el = $(`.g-board[data-g="${id}"] div`); if (el) gameBoard(el, id, 5); else if (tries++ < 12) setTimeout(load, 150); }; setTimeout(load, 50);
   return better && old != null ? 'new' : better ? 'first' : '';
 };
@@ -2495,7 +2616,7 @@ function pageGames(id) {
   app.innerHTML = `<h1>Hry</h1><p class="muted">Němčina hrou: krátké hry na pár minut, u kterých se slovíčka a členy naučíš skoro mimochodem. Vybírají ze slovíček tvé úrovně (${S.level}).</p>
   <div class="grid">${GAMES.map(g => `<a class="tile" href="/hry/${g.id}"><div class="icon">${icon(g.icon)}</div><h3>${g.title}</h3><p>${g.desc}</p>${S.games && S.games[g.id] != null ? `<span class="score-pill">${icon('trophy')} ${g.best(S.games[g.id])}</span>` : ''}</a>`).join('')}</div>
   <section class="hof" id="sin-slavy"><h2 class="h-ic">${icon('trophy')} Síň slávy</h2>
-  <p class="muted">Nejlepší hráči z celého webu. Zapisují se sem rekordy všech přihlášených a registrovaných hráčů.</p>
+  <p class="muted">Nejlepší hráči z celého webu. Zapisují se sem rekordy všech přihlášených a registrovaných hráčů. Za XP jsou i <a href="/odmeny">hodnosti a odměny</a>.</p>
   <div class="tabs" id="hof-tabs"><button data-g="">${icon('star')} Celkem XP</button>${GAMES.map(g => `<button data-g="${g.id}">${g.title}</button>`).join('')}</div>
   <div id="hof" class="card"></div></section>`;
   const tabs = $$('#hof-tabs button');
@@ -2514,7 +2635,7 @@ async function gameBoard(el, id, limit = 5) {
     const r = await jfetch('/api/leaderboard' + (id ? '?game=' + encodeURIComponent(id) : ''));
     const top = (r.top || []).slice(0, limit);
     el.innerHTML = top.length
-      ? `<ol class="board">${top.map((x, i) => `<li class="${x.me ? 'me' : ''}"><span class="pos">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span><span>${esc(x.name)}${x.me ? ' (ty)' : ''}</span><b>${fmt(x.score)}</b></li>`).join('')}</ol>`
+      ? `<ol class="board">${top.map((x, i) => `<li class="${x.me ? 'me' : ''}"><span class="pos">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span>${boardName(x.name + (x.me ? ' (ty)' : ''), g ? null : x.score)}<b>${fmt(x.score)}</b></li>`).join('')}</ol>`
         + (r.mine && !top.some(x => x.me) ? `<p class="board-me">Ty jsi na <b>${r.mine.rank}. místě</b> z ${r.total} s výsledkem ${fmt(r.mine.score)}.</p>` : '')
         + (!ME ? `<p class="muted small"><a href="/ucet">Přihlas se</a> a zapiš se do žebříčku.</p>` : '')
       : `<p class="muted">Zatím tu nikdo není. ${ME ? 'Zahraj si a buď první!' : '<a href="/ucet">Přihlas se</a> a buď první!'}</p>`;
@@ -3129,7 +3250,7 @@ function route() {
   isNotFound = false;
   const parts = curParts();
   const [page, a, b] = parts;
-  const navKey = { slovesa: 'cviceni', pokrok: 'ucet', materialy: 'testy', nemecko: 'zemepis', 'foto-prekladac': 'slovicka' }[page] || page || 'home';
+  const navKey = { slovesa: 'cviceni', pokrok: 'ucet', odmeny: 'ucet', materialy: 'testy', nemecko: 'zemepis', 'foto-prekladac': 'slovicka' }[page] || page || 'home';
   $$('.nav a, .account-btn').forEach(x => x.classList.toggle('active', x.dataset.nav === navKey));
   $('.nav').classList.remove('open');
   stopSpeech();
@@ -3151,6 +3272,7 @@ function route() {
     case 'slovesa': pageVerbs(); break;
     case 'pokrok': pageProgress(); break;
     case 'plan': pagePlan(); break;
+    case 'odmeny': a ? notFound() : pageRewards(); break;
     case 'znacka': pageBrand(); break;
     case 'o-projektu': pageAbout(); break;
     case 'diskuze': pageForum(); break;
@@ -3164,6 +3286,7 @@ function route() {
   setNoindex(isNotFound);
   if (isNotFound) document.title = 'Stránka nenalezena | LangFanatic';
   ping();
+  rankParty();
   window.scrollTo(0, 0);
   if (app.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) app.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
 }
