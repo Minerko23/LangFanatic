@@ -5,7 +5,7 @@
   const LF = (window.LF = window.LF || {});
   const OP = LF.operator = {
     name: 'David Rauk',
-    address: '', // adresa pro doručování, pokud ji chceš uvést; jinak nech prázdné
+    address: 'An der Ziegenbuche 6, 31848 Bad Münder, Německo', // adresa, kam chodí pošta (povinná v Impressu)
     id: '', // IČO nebo německé Steuernummer/USt-IdNr., pokud je; jinak nech prázdné
     email: 'langfanatic@outlook.com'
   };
@@ -87,7 +87,8 @@
     impressum: {
       title: 'Kontakt a provozovatel (Impressum)',
       lead: 'Kdo za webem LangFanatic stojí a jak se se mnou spojíš.',
-      html: `${opBox}
+      html: `<p class="muted small">Angaben gemäß § 5 DDG</p>
+${opBox}
 <p>Na e-mail odpovídám česky, německy i anglicky. Doučování na webu nabízím sám, ceny a pravidla najdeš v <a href="/podminky#doucovani">podmínkách</a>.</p>
 <p>Jak zacházím s osobními údaji, popisují <a href="/ochrana-soukromi">zásady ochrany osobních údajů</a>. Nevhodný příspěvek v diskuzi nahlas tlačítkem <b>Nahlásit</b>, nebo mi napiš.</p>
 <p class="muted small">Poslední změna: ${UPDATED}</p>`
