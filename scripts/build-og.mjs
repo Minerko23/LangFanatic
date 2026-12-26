@@ -18,20 +18,21 @@ const require = createRequire(import.meta.url);
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
 const SITE = 'https://langfanatic.eu';
-const only = process.argv[2]; // volitelně jen adresy začínající např. /slovicka
+const only = process.argv[2]; // volitelně jen adresy začínající např. /slovicka, nebo / jen pro úvod
 
 const KIND = { gramatika: 'Gramatika', slovicka: 'Slovíčka', situace: 'Situace ze života', zemepis: 'Zeměpis a reálie', testy: 'Testy', nemcina: 'Jak se učit němčinu', nemecko: 'Život v Německu', slovesa: 'Slovesa', cviceni: 'Procvičování', hry: 'Hry', materialy: 'Ke stažení', kalendar: 'Doučování 1 na 1', 'test-urovne': 'Rozřazovací test', 'foto-prekladac': 'Překladač z fotky' };
 const unesc = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const meta = (html, prop) => { const m = html.match(new RegExp(`<meta (?:property|name)="${prop}" content="([^"]*)"`)); return m ? unesc(m[1]) : ''; };
 
 const urls = [...fs.readFileSync(path.join(PUB, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].slice(SITE.length) || '/');
-const items = urls.filter(u => !only || u.startsWith(only)).map(u => {
+const items = urls.filter(u => !only || (only === '/' ? u === '/' : u.startsWith(only))).map(u => {
   const parts = u.split('/').filter(Boolean);
   const html = fs.readFileSync(parts.length ? path.join(PUB, ...parts) + '.html' : path.join(PUB, 'index.html'), 'utf8');
   const name = (html.match(/"@type":"LearningResource","name":"((?:[^"\\]|\\.)*)"/) || [])[1];
   const h1 = name ? JSON.parse(`"${name}"`) : (html.match(/<main id="app"[^>]*>[\s\S]*?<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1];
   const level = (html.match(/"educationalLevel":"(A1|A2|B1|B2)"/) || [])[1] || '';
   return {
+    home: !parts.length,
     out: path.join(PUB, 'og', ...(parts.length ? parts : ['uvod'])) + '.jpg',
     title: h1 ? unesc(h1.replace(/<[^>]+>/g, '')).trim() : meta(html, 'og:title'),
     desc: meta(html, 'og:description'),
@@ -62,6 +63,10 @@ p{font-size:29px;line-height:1.4;color:#4B5160;margin-top:20px;max-width:1000px;
 .bot{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
 .url{font-family:Outfit;font-weight:700;font-size:30px;background:#E5383B;color:#fff;padding:12px 28px;border-radius:16px}
 .chips{display:flex;gap:10px}.chips b{font-family:Outfit;font-weight:800;font-size:26px;color:#fff;padding:6px 18px;border-radius:999px}
+/* úvod: jen logo a jedna věta uprostřed, zbytek už říká titulek pod náhledem */
+.home{background:#fff}.home .c{align-items:center;justify-content:center;padding:0}.home .c::after,.home .tags,.home .bot{display:none}
+.home .top{gap:20px}.home .top svg{width:76px;height:76px}.home .wm{font-size:50px}
+.home h1{font-size:128px;line-height:1.1;margin-top:44px;max-width:none}.home p{font-size:44px;margin-top:14px}
 </style></head><body><div class="c">
 <div class="top"><svg width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#E5383B"/><path d="M17 20h9v19h21v9H17z" fill="#fff"/><circle cx="35" cy="24" r="4.5" fill="#fff"/><circle cx="46" cy="24" r="4.5" fill="#fff"/></svg><div class="wm">lang<span>fanatic</span></div></div>
 <div class="tags"><span class="tag" id="kind"></span><span class="tag lv" id="lv"></span></div>
@@ -78,15 +83,16 @@ await tab.goto(pathToFileURL(tmp).href);
 await tab.evaluate(() => document.fonts.ready);
 try {
   for (const it of items) {
-    await tab.evaluate(({ title, desc, kind, level }) => {
-      document.getElementById('t').textContent = title;
-      document.getElementById('d').textContent = desc;
+    await tab.evaluate(({ home, title, desc, kind, level }) => {
+      document.body.className = home ? 'home' : '';
+      document.getElementById('t').textContent = home ? 'Němčina zdarma' : title;
+      document.getElementById('d').textContent = home ? 'od A1 do B2' : desc;
       document.getElementById('kind').textContent = kind;
       const lv = document.getElementById('lv'); lv.textContent = level; lv.className = 'tag lv ' + level;
       return document.fonts.ready;
     }, it);
     fs.mkdirSync(path.dirname(it.out), { recursive: true });
-    await tab.screenshot({ path: it.out, type: 'jpeg', quality: 80 });
+    await tab.screenshot({ path: it.out, type: 'jpeg', quality: it.home ? 92 : 80 });
   }
 } finally {
   await browser.close();
