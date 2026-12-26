@@ -142,8 +142,13 @@ html.lf-loading::before{content:'';position:fixed;z-index:9999;top:0;left:0;heig
 .quiz{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);max-width:720px}
 .quiz-top{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--muted);font-weight:600}
 .quiz-top .progress{flex:1;margin:0}
+.quiz-task{margin:20px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.quiz-task h2{margin:0;font-size:1.3rem;line-height:1.25}
+.quiz-task p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.quiz-task + .quiz-type{margin-top:14px}
 .quiz-type{font-size:.85rem;color:var(--muted);margin:18px 0 2px;font-weight:600}
 .quiz-q{font-size:1.25rem;font-weight:700;margin:4px 0 16px}
+.rv-t{font-size:.82rem;font-weight:600;color:var(--muted)}
 .quiz-q .gap{display:inline-block;min-width:60px;border-bottom:2px solid var(--brand);text-align:center;color:var(--muted)}
 .opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:48px;font:inherit;font-size:1.03rem;cursor:pointer;text-align:left}
@@ -698,6 +703,7 @@ kbd{display:inline-block;font:600 .72rem/1 Inter,sans-serif;padding:3px 6px;bord
 .t-gaps{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .t-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .t-item.ok{border-color:var(--ok);background:var(--ok-soft)}.t-item.bad{border-color:var(--bad);background:var(--bad-soft)}
+.t-task{font-size:.95rem;font-weight:700}.t-item>.t-task{display:block;margin-bottom:6px}
 .t-q{margin-bottom:8px}.t-q b{display:inline-flex;min-width:26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--line);align-items:center;justify-content:center;font-size:.8rem;margin-right:6px}
 .t-blank{color:var(--brand);font-weight:700}
 .t-opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -1311,6 +1317,7 @@ main:has(.t-bar:not(.done)) ~ .to-top{bottom:96px}
 @media print{.rv{opacity:1!important}.rv-in{animation:none!important}.to-top,.lf-confetti{display:none!important}}
 body.scrolled .t-bar{top:52px}
 @media (max-width:860px){body.scrolled .t-bar{top:56px}}
+@media (max-width:640px){body.scrolled .t-bar:not(.done){top:auto}} /* na mobilu je lišta dole, s top by zakryla celou obrazovku */
 /* ---------- animace pro učení (js/motion.js, druhá várka) ---------- */
 @keyframes lfShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
 @keyframes lfPop{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(22,163,74,.45)}40%{transform:scale(1.04)}100%{transform:scale(1);box-shadow:0 0 0 14px rgba(22,163,74,0)}}
