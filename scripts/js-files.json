@@ -51,5 +51,6 @@
  "js/data/tipy.js",
  "js/data/nemecko.js",
  "js/data/pravni.js",
+ "js/data/odmeny.js",
  "js/seo.js"
 ]

@@ -133,6 +133,7 @@
     };
     requestAnimationFrame(frame);
   }
+  document.addEventListener('lf:party', () => { if (!reduce.matches) confetti(); });
   document.addEventListener('lf:finish', e => {
     const { pct, wrap } = e.detail || {};
     const big = wrap && wrap.querySelector('.result .big');
