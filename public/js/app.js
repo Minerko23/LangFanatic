@@ -494,6 +494,9 @@ function umlautBar(inp) {
 }
 
 /* ---------- engine kvízu ---------- */
+/* Nadpis úlohy z gramatiky (js/data/ulohy.js), aby bylo jasné, o čem otázka je. */
+const taskOf = ex => { const key = exKeys().get(ex); if (!key || !window.LF.taskOf) return null; const [id, k] = key.split('#'); return window.LF.taskOf(id, k); };
+const taskHtml = ex => { const t = taskOf(ex); return t ? `<div class="quiz-task"><h2>${esc(t[0])}</h2><p>${esc(t[1])}</p></div>` : ''; };
 function runQuiz(root, items, opts = {}) {
   root.dataset.gate = '1';
   if (opts.exam) return runExam(root, items.filter(e => e.type !== 'match'), opts);
@@ -506,6 +509,7 @@ function runQuiz(root, items, opts = {}) {
     const ex = items[i], prev = res[i];
     wrap.innerHTML = `
       <div class="quiz-top"><span>${i + 1} / ${items.length}</span><div class="progress"><div style="width:${res.filter(Boolean).length / items.length * 100}%"></div></div><span>✓ ${score()}</span></div>
+      ${opts.noTask ? '' : taskHtml(ex)}
       <div class="quiz-type">${ex.label || TYPE_LABEL[ex.type]}</div>
       ${prev ? `<p class="muted small quiz-again">${icon('left')} Vracíš se k otázce. Minule: <b>${prev.ok ? 'správně' : 'špatně'}</b>${prev.given ? ` (${esc(prev.given)})` : ''}. Můžeš odpovědět znovu, nebo pokračovat dál.</p>` : ''}
       <div class="quiz-body"></div>
@@ -538,7 +542,7 @@ function runQuiz(root, items, opts = {}) {
   const finish = () => {
     const log = res.filter(Boolean), wrong = log.filter(r => !r.ok);
     const pct = Math.round(score() / items.length * 100);
-    wrap.innerHTML = resultHtml(pct, score(), items.length, wrong.length, opts) + reviewHtml(log);
+    wrap.innerHTML = resultHtml(pct, score(), items.length, wrong.length, opts) + reviewHtml(log, opts.noTask);
     bindResult(wrap, root, items, wrong.map(w => w.ex), opts);
     if (opts.onFinish) opts.onFinish(pct);
     document.dispatchEvent(new CustomEvent('lf:finish', { detail: { pct, wrap } }));
@@ -549,8 +553,8 @@ const quizMsg = pct => pct === 100 ? 'Perfektní!' : pct >= 80 ? 'Výborně!' : 
 const resultHtml = (pct, score, n, nWrong, opts) => `<div class="result"><div class="big">${pct} %</div><p>${score} z ${n} správně · ${quizMsg(pct)}</p>
   <div class="btn-row" style="justify-content:center"><button class="btn primary again">Znovu</button>${nWrong ? '<button class="btn redo">Procvičit chyby</button>' : ''}${opts.nextHref ? `<a class="btn gold" href="${opts.nextHref}">${opts.nextLabel || 'Pokračovat'} →</a>` : ''}</div></div>`;
 const qText = ex => ex.q || (ex.type === 'match' ? 'Spojování dvojic' : ex.type === 'order' ? 'Sestav větu' : '');
-const reviewHtml = log => `<div class="review"><h3>Přehled odpovědí</h3><ol>${log.map(l => `<li class="${l.ok ? 'ok' : 'bad'}">
-  <span class="rv-ic">${icon(l.ok ? 'check' : 'x')}</span><div><div class="rv-q">${fmtQ(qText(l.ex))}</div>
+const reviewHtml = (log, noTask) => `<div class="review"><h3>Přehled odpovědí</h3><ol>${log.map(l => `<li class="${l.ok ? 'ok' : 'bad'}">
+  <span class="rv-ic">${icon(l.ok ? 'check' : 'x')}</span><div>${noTask || !taskOf(l.ex) ? '' : `<div class="rv-t">${esc(taskOf(l.ex)[0])}</div>`}<div class="rv-q">${fmtQ(qText(l.ex))}</div>
   <div class="rv-a">${l.ex.type === 'match' ? (l.ok ? 'Bez chyby' : esc(l.note || 'S chybami')) : `Tvoje odpověď: <b>${l.given == null || l.given === '' ? '<i>bez odpovědi</i>' : esc(l.given)}</b>${l.ok ? '' : `${l.correct ? ` · správně: <b class="rv-c">${esc(l.correct)}</b>` : ''}`}`}</div>
   ${!l.ok && l.ex.explain ? `<div class="rv-x">${icon('bulb')} ${esc(l.ex.explain)}</div>` : ''}</div></li>`).join('')}</ol></div>`;
 function bindResult(wrap, root, items, wrongEx, opts) {
@@ -574,6 +578,7 @@ function runExam(root, items, opts) {
     wrap.innerHTML = `
       <div class="quiz-top"><span>${i + 1} / ${items.length}</span><div class="progress"><div style="width:${answered() / items.length * 100}%"></div></div><span>${answered()} zodpovězeno</span></div>
       <div class="exam-dots">${items.map((_, k) => `<button class="${k === i ? 'cur' : ''} ${ans[k] != null && ans[k] !== '' ? 'done' : ''}" data-go="${k}" aria-label="Otázka ${k + 1}">${k + 1}</button>`).join('')}</div>
+      ${taskHtml(ex)}
       <div class="quiz-type">${ex.label || TYPE_LABEL[ex.type]}</div>
       <div class="quiz-body"></div>
       <p class="muted small exam-hint">Odpověď můžeš kdykoli změnit. Výsledek uvidíš na konci.</p>
@@ -931,6 +936,7 @@ function pageGrammar(id) {
   </div>`;
   addSpeakers($('.explain'));
   runQuiz($('#quiz'), t.exercises.slice(), {
+    noTask: true, // téma je v nadpisu stránky
     onFinish: pct => { S.grammar[t.id] = Math.max(S.grammar[t.id] || 0, pct); if (S.plan && S.plan.d === dayNum() && S.plan.g === t.id) planMark('g'); save(); },
     nextHref: /plan=1/.test(location.search) ? '/plan' : next ? '/gramatika/' + next.id : null, nextLabel: /plan=1/.test(location.search) ? 'Zpět na plán' : 'Další téma'
   });
@@ -2817,10 +2823,11 @@ function pageTest(id) {
         return `<div class="t-item" data-item="${qid}"><div class="t-q"><b>${qid}</b> ${esc(it[0])}</div>${optBtns(qid, ['richtig', 'falsch'])}<div class="t-fb"></div></div>`; }
       if (p.kind === 'match') { items.push({ qid, pi, answer: it[1], explain: '' });
         return `<div class="t-item" data-item="${qid}"><div class="t-q"><b>${qid}</b> ${esc(it[0])}</div>${optBtns(qid, p.ads.map(a => a[0]))}<div class="t-fb"></div></div>`; }
+      const task = ((window.LF.testTasks || {})[t.id]?.[p.kind] || [])[ii], taskEl = task ? `<span class="t-task">${esc(task)}</span>` : '';
       if (p.kind === 'cloze') { const [opts, ex] = it; items.push({ qid, pi, answer: opts[0], explain: ex });
-        return `<div class="t-item t-gapq" data-item="${qid}"><div class="t-q"><b>${qid}</b></div>${optBtns(qid, shuffle(opts))}<div class="t-fb"></div></div>`; }
+        return `<div class="t-item t-gapq" data-item="${qid}"><div class="t-q"><b>${qid}</b>${taskEl}</div>${optBtns(qid, shuffle(opts))}<div class="t-fb"></div></div>`; }
       const [q, opts, ex] = it; items.push({ qid, pi, answer: opts[0], explain: ex });
-      return `<div class="t-item" data-item="${qid}"><div class="t-q"><b>${qid}</b> ${esc(q).replace(/___/g, '<span class="t-blank">_____</span>')}</div>${optBtns(qid, shuffle(opts))}<div class="t-fb"></div></div>`;
+      return `<div class="t-item" data-item="${qid}">${taskEl}<div class="t-q"><b>${qid}</b> ${esc(q).replace(/___/g, '<span class="t-blank">_____</span>')}</div>${optBtns(qid, shuffle(opts))}<div class="t-fb"></div></div>`;
     }).join('');
     let lead = '';
     if (p.kind === 'listen') lead = `<div class="t-audio"><button class="btn primary" type="button" data-play="${pi}">${icon('play')} Přehrát nahrávku</button><span class="muted" data-left="${pi}">Můžeš přehrát ještě 2×</span><span class="muted small">${SND_NOTE}</span></div>
