@@ -5041,6 +5041,7 @@ window.LF_TIPS = [
 
 <h3>5. Technické záznamy</h3>
 <p>Při každém načtení stránky zpracovává Cloudflare tvoji IP adresu a údaje o prohlížeči, aby ti mohl stránku doručit a chránit web před útoky. Chybové záznamy serveru se uchovávají jen několik dní.</p>
+<p>Při přihlášení, registraci a rezervaci si na chvíli uložíme otisk IP adresy a počet pokusů, u přihlášení i v kombinaci se zadaným e-mailem. Samotnou IP adresu do databáze neukládáme. Brání to hádání hesel a hromadným falešným rezervacím. Limit platí 15 minut až jeden den a potom se záznam smaže.</p>
 <p><b>Proč:</b> bez toho web nefunguje a nebyl by bezpečný (oprávněný zájem).</p>
 
 <h3>6. Výslovnost s mikrofonem</h3>
