@@ -703,6 +703,7 @@ kbd{display:inline-block;font:600 .72rem/1 Inter,sans-serif;padding:3px 6px;bord
 .t-gaps{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .t-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .t-item.ok{border-color:var(--ok);background:var(--ok-soft)}.t-item.bad{border-color:var(--bad);background:var(--bad-soft)}
+.t-task{font-size:.95rem;font-weight:700}.t-item>.t-task{display:block;margin-bottom:6px}
 .t-q{margin-bottom:8px}.t-q b{display:inline-flex;min-width:26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--line);align-items:center;justify-content:center;font-size:.8rem;margin-right:6px}
 .t-blank{color:var(--brand);font-weight:700}
 .t-opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -1316,6 +1317,7 @@ main:has(.t-bar:not(.done)) ~ .to-top{bottom:96px}
 @media print{.rv{opacity:1!important}.rv-in{animation:none!important}.to-top,.lf-confetti{display:none!important}}
 body.scrolled .t-bar{top:52px}
 @media (max-width:860px){body.scrolled .t-bar{top:56px}}
+@media (max-width:640px){body.scrolled .t-bar:not(.done){top:auto}} /* na mobilu je lišta dole, s top by zakryla celou obrazovku */
 /* ---------- animace pro učení (js/motion.js, druhá várka) ---------- */
 @keyframes lfShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
 @keyframes lfPop{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(22,163,74,.45)}40%{transform:scale(1.04)}100%{transform:scale(1);box-shadow:0 0 0 14px rgba(22,163,74,0)}}

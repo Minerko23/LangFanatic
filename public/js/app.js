@@ -2822,10 +2822,11 @@ function pageTest(id) {
         return `<div class="t-item" data-item="${qid}"><div class="t-q"><b>${qid}</b> ${esc(it[0])}</div>${optBtns(qid, ['richtig', 'falsch'])}<div class="t-fb"></div></div>`; }
       if (p.kind === 'match') { items.push({ qid, pi, answer: it[1], explain: '' });
         return `<div class="t-item" data-item="${qid}"><div class="t-q"><b>${qid}</b> ${esc(it[0])}</div>${optBtns(qid, p.ads.map(a => a[0]))}<div class="t-fb"></div></div>`; }
+      const task = ((window.LF.testTasks || {})[t.id]?.[p.kind] || [])[ii], taskEl = task ? `<span class="t-task">${esc(task)}</span>` : '';
       if (p.kind === 'cloze') { const [opts, ex] = it; items.push({ qid, pi, answer: opts[0], explain: ex });
-        return `<div class="t-item t-gapq" data-item="${qid}"><div class="t-q"><b>${qid}</b></div>${optBtns(qid, shuffle(opts))}<div class="t-fb"></div></div>`; }
+        return `<div class="t-item t-gapq" data-item="${qid}"><div class="t-q"><b>${qid}</b>${taskEl}</div>${optBtns(qid, shuffle(opts))}<div class="t-fb"></div></div>`; }
       const [q, opts, ex] = it; items.push({ qid, pi, answer: opts[0], explain: ex });
-      return `<div class="t-item" data-item="${qid}"><div class="t-q"><b>${qid}</b> ${esc(q).replace(/___/g, '<span class="t-blank">_____</span>')}</div>${optBtns(qid, shuffle(opts))}<div class="t-fb"></div></div>`;
+      return `<div class="t-item" data-item="${qid}">${taskEl}<div class="t-q"><b>${qid}</b> ${esc(q).replace(/___/g, '<span class="t-blank">_____</span>')}</div>${optBtns(qid, shuffle(opts))}<div class="t-fb"></div></div>`;
     }).join('');
     let lead = '';
     if (p.kind === 'listen') lead = `<div class="t-audio"><button class="btn primary" type="button" data-play="${pi}">${icon('play')} Přehrát nahrávku</button><span class="muted" data-left="${pi}">Můžeš přehrát ještě 2×</span><span class="muted small">${SND_NOTE}</span></div>

@@ -1297,6 +1297,34 @@ LF.taskOf = (id, k) => {
   for (const key in t[2] || {}) if (key.split(',').includes(String(k))) return t[2][key];
   return [t[0], t[1]];
 };
+/* Didaktické testy: co zkouší jednotlivé úlohy v doplňování a v gramatice.
+   id testu: { cloze: [nadpis úlohy 1, 2…], mc: [nadpis úlohy 1, 2…] } – pořadí jako v testy.js */
+LF.testTasks = {
+  'a1-1': {
+    cloze: ['Sloveso být (sein)', 'Předložka místa: kde?', 'Přítomný čas: koncovka slovesa', 'Osobní zájmeno: kdo?', 'Přítomný čas: koncovka slovesa', 'Přivlastňovací zájmeno: čí?'],
+    mc: ['Přítomný čas: koncovka slovesa', 'Neurčitý člen', 'Přivlastňovací zájmeno: můj, moje', 'Předložka místa: kam?', 'Neurčitý člen ve 4. pádě', 'Modální sloveso: muset', 'Tázací slovo', 'Zápor: žádný, nebo ne?'] },
+  'a1-2': {
+    cloze: ['Ustálená fráze: jak se máš?', 'Předložka místa: kde?', 'Počasí: sloveso, nebo podstatné jméno?', 'Přítomný čas: koncovka slovesa', 'Předložka: u koho?', 'Slovní zásoba: rozloučení'],
+    mc: ['Přítomný čas: koncovka slovesa', 'Přítomný čas: koncovka slovesa', 'Předložka místa: kde?', 'Neurčitý člen ve 4. pádě', 'Slovní zásoba: čas a kalendář', 'Tvar slovesa po modálním slovese', 'Slovní zásoba: nakupování oblečení', 'Předložka: čím jedu?'] },
+  'a2-1': {
+    cloze: ['Minulý čas (perfektum): pomocné sloveso', 'Předložka: o čem, odkud, kam?', 'Srovnávání dvou věcí', 'Předložka místa: kde?', 'Spojka: důvod', 'Minulý čas (perfektum): tvar slovesa'],
+    mc: ['3. pád (dativ): komu?', 'Osobní zájmeno: komu?', 'Spojka ve vedlejší větě', 'Minulý čas (perfektum): tvar slovesa', 'Stupňování přídavných jmen', 'Kam? Předložka a pád', 'Minulý čas (préteritum)', 'Sloveso s předložkou: zajímat se o'] },
+  'a2-2': {
+    cloze: ['Srovnávání dvou věcí', 'Spojka podle významu věty', 'Sloveso polohy: kde co je?', 'Kam? Předložka a pád', 'Osobní zájmeno: komu?', 'Předložka: pozvat na co?'],
+    mc: ['Minulý čas (perfektum): pomocné sloveso', 'Slovní zásoba: co mě bolí', 'Spojka ve vedlejší větě', 'Minulý čas (perfektum): ležet, nebo položit?', 'Sloveso s předložkou: těšit se na', 'Spojka: když', 'Stupňování přídavných jmen', 'Sloveso s odlučitelnou předponou'] },
+  'b1-1': {
+    cloze: ['Spojka: důvod', 'Spojka ve vedlejší větě', 'Zdvořilá prosba', 'Nepřímá otázka', 'Sloveso s předložkou: těšit se na', 'Slovní zásoba: podobná slovesa'],
+    mc: ['Vztažná věta: který, kterému', 'Podmiňovací způsob: kdyby', 'Trpný rod: bylo uděláno', 'Infinitiv se zu', 'Předložka a pád po ní', 'Spojka: když', '3. pád (dativ) po předložce', 'Sloveso s předložkou: čekat na'] },
+  'b1-2': {
+    cloze: ['Slovní zásoba: podobná slovesa', 'Spojka: účel (aby)', 'Stupňování: rád, radši', 'Vztažná věta: ve kterých', 'Slovní zásoba: podobná slovesa', 'Modální sloveso: mělo by se'],
+    mc: ['Sloveso s předložkou: ucházet se o', 'Spojka podle významu věty', 'Trpný rod v minulosti', 'Infinitiv: se zu, nebo bez?', 'Koncovka přídavného jména', 'Spojka: jako by', 'Nepřímá otázka: pořadí slov', 'Sloveso lassen: nechat si něco udělat'] },
+  'b2-1': {
+    cloze: ['Minulý čas (perfektum): tvar slovesa', 'Dvojitá spojka: nejen, ale i', 'Předložka: podle koho?', 'Spojka: podmínka', 'Modální sloveso: koncovka', 'Slovní zásoba: ukazuje se, že…'],
+    mc: ['Nepřímá řeč (Konjunktiv I)', 'Podmiňovací způsob v minulosti', 'Příčestí jako přídavné jméno', 'Dvojitá spojka: čím, tím', 'Trpný rod s modálním slovesem', 'Domněnka: asi už je doma', 'Předložka s 2. pádem: důvod', 'Náhrada trpného rodu: dá se'] },
+  'b2-2': {
+    cloze: ['Předložka: v reakci na inzerát', 'Předložka: kdy?', 'Ustálené spojení: neztratit přehled', 'Spojka ve vedlejší větě', 'Tvar slovesa po „würde“', 'Ustálené spojení: být k dispozici'],
+    mc: ['Nepřímá řeč (Konjunktiv I)', 'Předložka s 2. pádem podle významu', 'Náhrada trpného rodu: musí se podat', 'Dvojitá spojka: ani, ani', 'Spojka: ačkoli, nebo přesto?', 'Ustálené spojení: přijít na přetřes', 'Podmiňovací způsob v minulosti: měla přijmout', 'Slovní zásoba: ceny šly nahoru'] }
+};
 
 ;
 /* názvy témat slovíček (slova jsou v js/lf-words.js) */
