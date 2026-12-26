@@ -23,7 +23,7 @@ Spouští se sám při `npx wrangler deploy` (nastavení `build` ve `wrangler.js
 
 Skript zároveň rozdělí data pro prohlížeč: `js/lf-data.js` (vše kromě seznamů slov, načítá každá stránka) a `js/lf-words.js` (slova a varianty dialogů, stahuje se jen pro stránky, které je potřebují; seznam stránek bez slov je `WORDLESS` v `app.js` i v `build-pages.mjs`). Skriptům a stylům doplní do `?v=` otisk obsahu, takže verze se už nemusí zvedat ručně a prohlížeč si je může uložit natrvalo (`public/_headers`).
 
-Obrázky náhledu pro sdílení (`public/og/*.jpg`, 1200 × 630) vytváří `node scripts/build-og.mjs` (potřebuje Playwright, při nasazení se nespouští). Po přidání nových témat ho pusť a pak znovu `build-pages.mjs`. Staré odkazy s mřížkou (`#/slovicka/jidlo`) dál fungují, aplikace je převede na nové adresy.
+Obrázek náhledu pro sdílení (`public/og/langfanatic.jpg`, 1200 × 630) je společný pro celý web a vytváří ho `node scripts/build-og.mjs` (potřebuje Playwright, při nasazení se nespouští). Staré odkazy s mřížkou (`#/slovicka/jidlo`) dál fungují, aplikace je převede na nové adresy.
 
 ## Spuštění lokálně
 
