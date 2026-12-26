@@ -16,7 +16,7 @@ Jednoduchá, čistá a sebevědomá: jedna výrazná červená, hodně bílé, j
 | Mlha | `#F3F4F6` | pozadí stránky |
 | Šedá | `#6B7280` | vedlejší text |
 
-Funkční barvy členů: der `#2563EB`, die `#DB2777`, das `#059669`, množné č. `#7C3AED`.
+Funkční barvy členů: der `#2563EB`, die `#C4206A`, das `#04704F`, množné č. `#7C3AED`. Text musí mít proti pozadí kontrast aspoň 4,5 : 1, proto je červený text v CSS zvlášť (`--brand-t`) a na webu je červená o kousek tmavší než v logu.
 
 ## Typografie
 Inter – 800 nadpisy, 600 podnadpisy a tlačítka, 400 text.

@@ -23,7 +23,7 @@ const app = $('#app');
    které je potřebují. Stránky v WORDLESS se vykreslí hned, bez nich. */
 if (!window.LF.wordsSrc) window.LF.full = true;
 /* stejný seznam je ve scripts/build-pages.mjs (kvůli přednačtení slov) */
-const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky', 'foto-prekladac', 'odmeny']);
+const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky', 'impressum', 'foto-prekladac', 'odmeny']);
 let wordsP = null;
 function loadWords() {
   if (window.LF.full) return Promise.resolve();
@@ -350,10 +350,21 @@ function lockCard(title, text) {
 }
 function showGate() {
   if ($('#gate')) return;
-  const m = h(`<div id="gate" class="gate-bg" role="dialog" aria-modal="true">${lockCard('Pokračuj s bezplatným účtem', `Máš za sebou ${GUEST_LIMIT} cvičení, paráda. Aby ses mohl(a) učit dál, vytvoř si účet. Je zdarma a pokrok (XP, série dní, naučená slovíčka) se ti uloží na mobilu i na počítači.`)}</div>`);
+  const m = h(`<div id="gate" class="gate-bg" role="dialog" aria-modal="true" aria-label="Pokračuj s bezplatným účtem">${lockCard('Pokračuj s bezplatným účtem', `Máš za sebou ${GUEST_LIMIT} cvičení, paráda. Aby ses mohl(a) učit dál, vytvoř si účet. Je zdarma a pokrok (XP, série dní, naučená slovíčka) se ti uloží na mobilu i na počítači.`)}</div>`);
   $('.lock-card', m).insertAdjacentHTML('beforeend', '<button class="gate-x" aria-label="Zavřít">×</button>');
-  m.addEventListener('click', e => { if (e.target === m || e.target.closest('.gate-x') || e.target.closest('[data-next]')) m.remove(); });
+  const back = document.activeElement;
+  const close = () => { m.remove(); document.removeEventListener('keydown', key, true); if (back && back.isConnected) back.focus(); };
+  /* Klávesnice: Escape okno zavře a Tab zůstane uvnitř. */
+  const key = e => {
+    if (e.key === 'Escape') return close();
+    if (e.key !== 'Tab') return;
+    const f = $$('a[href], button', m), i = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  };
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('.gate-x') || e.target.closest('[data-next]')) close(); });
+  document.addEventListener('keydown', key, true);
   document.body.append(m);
+  $('a[href], button', m).focus();
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-next]')) rememberNext(); }, true);
 // Po vyčerpání limitu zablokuje odpovídání ve cvičeních a hrách (čtení, slovíčka a výslovnost zůstávají volné).
@@ -1019,11 +1030,12 @@ function flashcards(root, words) {
     const front = deFirst ? `<div class="word">${colorWord(w.de, w.pl)}</div>${w.pl ? `<div class="sub">mn. č.: ${esc(w.pl)}</div>` : ''}` : `<div class="word">${esc(w.cz)}</div>`;
     const back = deFirst ? `<div class="word">${esc(w.cz)}</div>${w.ex ? `<div class="sub">${esc(w.ex)}</div>` : ''}` : `<div class="word">${colorWord(w.de, w.pl)}</div>${w.ex ? `<div class="sub">${esc(w.ex)}</div>` : ''}`;
     root.innerHTML = `<div class="flash-wrap">
-      <p class="muted">Zbývá ${deck.length} · klikni na kartu pro otočení · <label><input type="checkbox" id="dir" ${deFirst ? '' : 'checked'}> začínat češtinou</label></p>
-      <div class="flash"><div class="flash-inner"><div class="flash-face">${front}</div><div class="flash-face back">${back}</div></div></div>
+      <p class="muted">Zbývá ${deck.length} · klikni na kartu nebo zmáčkni Enter pro otočení · <label><input type="checkbox" id="dir" ${deFirst ? '' : 'checked'}> začínat češtinou</label></p>
+      <div class="flash" role="button" tabindex="0"><div class="flash-inner"><div class="flash-face">${front}</div><div class="flash-face back" aria-hidden="true">${back}</div></div></div>
       <div class="btn-row">${speakBtn(w.de)}<button class="btn" id="again">${icon('refresh')} Ještě neumím</button><button class="btn primary" id="know">${icon('check')} Umím</button></div></div>`;
     const card = $('.flash', root);
-    card.onclick = () => { card.classList.toggle('flipped'); if (card.classList.contains('flipped') || deFirst) speak(w.de); };
+    card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } };
+    card.onclick = () => { const on = card.classList.toggle('flipped'); $$('.flash-face', card).forEach((f, k) => f.setAttribute('aria-hidden', (k === 1) !== on)); if (card.classList.contains('flipped') || deFirst) speak(w.de); };
     $('#again', root).onclick = () => { srsMark(w.de, false); touchDay(); save(); i++; draw(); };
     $('#know', root).onclick = () => { S.known[w.de] = 1; srsMark(w.de, true); S.xp += 2; touchDay(); save(); deck.splice(i, 1); draw(); };
     $('#dir', root).onchange = e => { deFirst = !e.target.checked; draw(); };
@@ -1558,9 +1570,10 @@ function bookForm(slot) {
       <label class="hp" aria-hidden="true">Web<input name="website" tabindex="-1" autocomplete="off"></label>
     </div>
     ${ME ? '' : `<p class="muted small">${icon('users')} Tip: <a href="/ucet">přihlas se</a> a rezervace uvidíš ve svém účtu.</p>`}
-    <p class="muted small">Jméno a e-mail použijeme jen k domluvě a potvrzení doučování. Rezervací přijímáš <a href="/podminky#doucovani">podmínky doučování</a>, víc o údajích najdeš v <a href="/ochrana-soukromi">zásadách ochrany osobních údajů</a>.</p>
+    <p class="small"><b>Rezervace je nezávazná a nic se teď neplatí.</b> První hodina je zdarma. Na placené hodině (10 € / 250 Kč) se vždy nejdřív domluvíme e-mailem.</p>
+    <p class="muted small">Jméno a e-mail použijeme jen k domluvě a potvrzení doučování. Pro doučování platí <a href="/podminky#doucovani">tyhle podmínky</a>, víc o údajích najdeš v <a href="/ochrana-soukromi">zásadách ochrany osobních údajů</a>.</p>
     <div class="btn-row"><button class="btn primary" type="submit">${icon('check')} Zarezervovat termín</button><button class="btn" type="button" id="cancel">Zrušit</button></div>
-    <div class="form-msg"></div></form>`;
+    <div class="form-msg" role="alert"></div></form>`;
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const f = $('form', box);
   $('#cancel').onclick = () => { box.innerHTML = ''; $$('.slot.sel').forEach(x => x.classList.remove('sel')); };
@@ -1589,7 +1602,7 @@ async function pageAdmin() {
     app.innerHTML = `<h1 class="h-ic">${icon('key')} Správa kalendáře</h1>
     <p class="muted">Přihlas se účtem lektora, nebo zadej heslo pro správu.</p>
     <form class="card admin-login"><label>Heslo pro správu<input type="password" name="pw" autocomplete="current-password" required></label>
-    <button class="btn primary">${icon('right')} Přihlásit</button><div class="form-msg"></div></form>`;
+    <button class="btn primary">${icon('right')} Přihlásit</button><div class="form-msg" role="alert"></div></form>`;
     $('form').onsubmit = async e => {
       e.preventDefault(); sessionStorage.setItem(ADMIN_KEY, e.target.pw.value);
       const m = mondayOf(new Date());
@@ -1712,8 +1725,9 @@ setInterval(ping, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) ping(); });
 function renderAccountBtn() {
   const b = $('.account-btn'); if (!b) return;
-  if (ME) b.innerHTML = `<span class="ab-av ${lookFrame()}">${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="Profilový obrázek" referrerpolicy="no-referrer">` : `<span class="av">${esc(ME.name[0] || '?').toUpperCase()}</span>`}</span><span class="ab-t"><b>${esc(ME.name.split(' ')[0])}</b><small>${S.level} · ${S.xp} XP</small></span>`;
+  if (ME) b.innerHTML = `<span class="ab-av ${lookFrame()}">${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="Profilový obrázek" referrerpolicy="no-referrer">` : `<span class="av" aria-hidden="true">${esc(ME.name[0] || '?').toUpperCase()}</span>`}</span><span class="ab-t"><b>${esc(ME.name.split(' ')[0])}</b> <small>${S.level} · ${S.xp} XP</small></span>`;
   else b.innerHTML = `${icon('users')}<span class="ab-t"><b>Přihlásit</b></span>`;
+  b.setAttribute('aria-label', ME ? `${ME.name.split(' ')[0]} ${S.level} · ${S.xp} XP, můj účet` : 'Přihlásit se');
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function initAuth() {
@@ -1783,7 +1797,7 @@ function pageAccount() {
         ${mode === 'reg' ? '<p class="muted small">Tvůj dosavadní pokrok z tohoto prohlížeče se k účtu přidá. Křestní jméno s iniciálou příjmení se zobrazí v žebříčku a jméno u tvých příspěvků v diskuzi.</p>' : ''}
         <p class="muted small">Vytvořením účtu (i přes Google) přijímáš <a href="/podminky">podmínky užívání</a>. Jak zacházíme s údaji, najdeš v <a href="/ochrana-soukromi">zásadách ochrany osobních údajů</a>. Účet si můžeš kdykoli smazat.</p>
         <button class="btn primary" type="submit" ${authOnline ? '' : 'disabled'}>${mode === 'reg' ? icon('check') + ' Vytvořit účet' : icon('right') + ' Přihlásit se'}</button>
-        <div class="form-msg"></div>
+        <div class="form-msg" role="alert"></div>
       </form>
     </div></section>`;
   const rt = $('.auth-retry'); if (rt) rt.onclick = e => { e.preventDefault(); retryAuth(); };
@@ -2101,7 +2115,7 @@ function fotosFor(kind, name) {
 function fotoGrid(kind, name, title) {
   const list = fotosFor(kind, name); if (!list.length) return '';
   return `<div class="gm-fotos" data-fk="${kind}" data-fn="${esc(name)}" data-ft="${esc(title)}"><b>${icon('image')} Fotky</b>
-    <div class="gm-fgrid">${list.map(([p, cap, who], i) => `<button class="gm-fthumb" data-foto="${i}" title="${esc(cap)} · foto: ${esc(who)}"><img src="${fotoSrc(p, 330)}" alt="${esc(cap)}" loading="lazy" decoding="async"></button>`).join('')}</div>
+    <div class="gm-fgrid">${list.map(([p, cap, who], i) => `<button class="gm-fthumb" data-foto="${i}" title="${esc(cap)} · foto: ${esc(who)}"><img src="${fotoSrc(p, 330)}" alt="${esc(title)}: ${esc(cap)}" loading="lazy" decoding="async"></button>`).join('')}</div>
     <div class="gm-fsrc muted">Klikni na fotku pro zvětšení. Zdroj: Wikimedia Commons, autoři a licence u každé fotky.</div></div>`;
 }
 function openFotoBox(kind, name, title, start) {
@@ -2114,7 +2128,7 @@ function openFotoBox(kind, name, title, start) {
   const show = () => {
     const [p, cap, who, lic] = list[i], lu = LIC_URL(lic);
     const img = box.querySelector('.fbox-img img');
-    img.src = fotoSrc(p, 960); img.srcset = `${fotoSrc(p, 960)} 960w, ${fotoSrc(p, 1280)} 1280w`; img.sizes = 'min(1100px, 94vw)'; img.alt = cap;
+    img.src = fotoSrc(p, 960); img.srcset = `${fotoSrc(p, 960)} 960w, ${fotoSrc(p, 1280)} 1280w`; img.sizes = 'min(1100px, 94vw)'; img.alt = `${title}: ${cap}`;
     box.querySelector('.fbox-cap').innerHTML = `<b>${esc(title)}</b> · ${esc(cap)} <span class="muted">(${i + 1}/${list.length})</span>`;
     box.querySelector('.fbox-credit').innerHTML = `Foto: <a href="${fotoPage(p)}" target="_blank" rel="noopener">${esc(who)}</a>, ${lu ? `<a href="${lu}" target="_blank" rel="noopener">${esc(lic)}</a>` : esc(lic)}, Wikimedia Commons`;
   };
@@ -2136,7 +2150,7 @@ const REG_KIND = { nemecko: 'Spolková země', rakousko: 'Spolková země', svyc
 const fmtPop = p => p >= 1000 ? `cca ${(p / 1000).toFixed(1).replace('.', ',')} milionu` : p >= 10 ? `cca ${Math.round(p)} tisíc` : p > 1 ? `cca ${p} tisíc` : 'malá obec, jen pár stovek lidí';
 function cityG(c, i, fs, right, label) {
   const big = c.type || c.tier < 2;
-  return `<g class="gm-city ${c.type} t${c.tier}" transform="translate(${c.x} ${c.y})" data-k="c" data-de="${esc(c.de)}" tabindex="0"><g class="gm-pop" style="--i:${i}">
+  return `<g class="gm-city ${c.type} t${c.tier}" transform="translate(${c.x} ${c.y})" data-k="c" data-de="${esc(c.de)}" tabindex="0" role="button" aria-label="${esc(c.de)}"><g class="gm-pop" style="--i:${i}">
       ${c.type === 'cap' || c.type === 'home' ? `<circle r="${fs * 0.9}" class="gm-pulse"/>` : ''}<circle r="${fs * 1.1}" class="gm-hit"/>
       <circle r="${c.type ? fs * 0.42 : big ? fs * 0.3 : fs * 0.22}" class="gm-dot"/>${c.type === 'cap' ? `<path d="M0 ${-fs * 0.95}l${fs * 0.25} ${fs * 0.5}h${fs * 0.55}l-${fs * 0.45} ${fs * 0.33}l${fs * 0.18} ${fs * 0.55}l-${fs * 0.53} -${fs * 0.33}l-${fs * 0.53} ${fs * 0.33}l${fs * 0.18} -${fs * 0.55}l-${fs * 0.45} -${fs * 0.33}h${fs * 0.55}z" class="gm-star" transform="translate(0 ${-fs * 0.55})"/>` : ''}
       ${label ? `<text x="${right ? -fs * 0.8 : fs * 0.8}" y="${fs * 0.35}" class="gm-ctext" ${right ? 'text-anchor="end"' : ''}>${esc(c.de)}</text>` : ''}</g></g>`;
@@ -2148,7 +2162,7 @@ function drawGeoMap(fig) {
   const inView = c => c.lx > 30 && c.lx < M.w - 30 && c.ly > 20 && c.ly < M.h - 20;
   const fs = Math.round(M.w / 50 * Math.min(2.1, Math.max(1, 720 / (fig.clientWidth || 720))));
   const nudge = c => M.cities.some(t => t.tier < 2 && Math.abs(t.y - c.ly) < fs * 1.2 && c.lx > t.x - fs * 6 && c.lx < t.x + fs * 9) ? c.ly + fs * 1.8 : c.ly;
-  const svg = `<svg viewBox="0 0 ${M.w} ${M.h}" class="gmap-svg" role="img">
+  const svg = `<svg viewBox="0 0 ${M.w} ${M.h}" class="gmap-svg" role="group" aria-label="Mapa: města a oblasti jdou vybrat i klávesami Tab a Enter">
     <defs>
       <radialGradient id="${uid}sea" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="var(--gm-sea1)"/><stop offset="1" stop-color="var(--gm-sea2)"/></radialGradient>
       <linearGradient id="${uid}fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B5E"/><stop offset=".55" stop-color="#E5383B"/><stop offset="1" stop-color="#B0203A"/></linearGradient>
@@ -2191,7 +2205,7 @@ function drawGeoMap(fig) {
     });
     const labelled = cities.filter(c => lab.has(c.de));
     const near = r => labelled.some(c => Math.abs(c.x - r.lx) < zfs * 3.5 && Math.abs(c.y - r.ly) < zfs * 1.1);
-    el.querySelector('.gm-regs').innerHTML = regs.map(r => `<path d="${r.d}" class="gm-r${view.region === r.de ? ' sel' : ''}" data-k="g" data-de="${esc(r.de)}"/>`).join('')
+    el.querySelector('.gm-regs').innerHTML = regs.map(r => `<path d="${r.d}" class="gm-r${view.region === r.de ? ' sel' : ''}" data-k="g" data-de="${esc(r.de)}" tabindex="0" role="button" aria-label="${esc(r.de)}"/>`).join('')
       + `<g class="gm-rlabels" style="font-size:${zfs * 0.72}px">${regs.filter(r => r.size > zfs * 4.2 && !near(r)).map(r => `<text x="${r.lx}" y="${r.ly}">${esc(r.cz)}</text>`).join('')}</g>`;
     const cg = el.querySelector('.gm-cities');
     cg.classList.toggle('quick', !first); first = false;
@@ -2285,7 +2299,7 @@ function drawGeoMap(fig) {
     if (k === 'g') return go({ country: view.country, region: t.dataset.de });
     delete card.dataset.lock; quick(t);
   });
-  el.addEventListener('keydown', e => { if (e.key === 'Enter') { const t = e.target.closest('[data-k="c"]'); if (t) go({ country: view.country, city: t.dataset.de }); } });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const t = e.target.closest('[data-k="c"], [data-k="g"]'); if (t) { e.preventDefault(); go({ country: view.country, [t.dataset.k === 'c' ? 'city' : 'region']: t.dataset.de }); } } });
   fig.addEventListener('click', e => {
     const ft = e.target.closest('[data-foto]');
     if (ft) { const g = ft.closest('.gm-fotos'); return openFotoBox(g.dataset.fk, g.dataset.fn, g.dataset.ft, +ft.dataset.foto); }
@@ -3278,7 +3292,7 @@ function route() {
     case 'diskuze': pageForum(); break;
     case 'foto-prekladac': a ? notFound() : pageFoto(); break;
     case 'nemecko': a === 'kviz' ? pageDeQuiz() : pageGermany(); break;
-    case 'ochrana-soukromi': case 'podminky': a ? notFound() : pageLegal(page); break;
+    case 'ochrana-soukromi': case 'podminky': case 'impressum': a ? notFound() : pageLegal(page); break;
     case 'zemepis': a === 'kviz' ? pageGeoQuiz() : a === 't' ? pageGeoTopic(b) : a ? pageGeoCountry(a) : pageGeoList(); break;
     default: notFound();
   }
@@ -3295,6 +3309,8 @@ function route() {
 const fromHash = () => { if (location.hash.startsWith('#/')) { history.replaceState(null, '', '/' + location.hash.slice(2).replace(/^\/+/, '')); return true; } };
 fromHash();
 window.addEventListener('popstate', route);
+/* „Přeskočit na obsah“ jen přesune klávesnici, stránka se nesmí překreslit (rozdělaný test by se ztratil). */
+$('.skip')?.addEventListener('click', e => { e.preventDefault(); app.focus(); app.scrollIntoView(); });
 window.addEventListener('hashchange', () => { if (fromHash()) route(); });
 document.addEventListener('click', e => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -3424,8 +3440,10 @@ async function homeForum() {
 /* ---------- Návštěvnost: anonymní počítadlo a mapa v adminu ---------- */
 function countVisit() {
   try {
-    if (/^(localhost|127\.)/.test(location.hostname) || sessionStorage.getItem('lf_hit')) return;
-    sessionStorage.setItem('lf_hit', '1');
+    if (/^(localhost|127\.)/.test(location.hostname)) return;
+    /* Počítá se jen příchod odjinud. V prohlížeči se kvůli tomu nic neukládá, takže není potřeba souhlas s cookies. */
+    const nav = performance.getEntriesByType('navigation')[0];
+    if ((nav && nav.type !== 'navigate') || document.referrer.startsWith(location.origin + '/')) return;
     fetch('/api/hit', { method: 'POST', keepalive: true }).catch(() => {});
   } catch {}
 }
