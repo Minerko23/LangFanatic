@@ -263,15 +263,11 @@ if (headStart < 0 || headEnd < 0 || !mainRe.test(template)) throw new Error('V p
 
 // Cílení: web je česky pro Česko, dál pro Slovensko a Česky mluvící v Německu.
 const AREA = [['CZ', 'Česko'], ['SK', 'Slovensko'], ['DE', 'Německo']].map(([identifier, name]) => ({ '@type': 'Country', identifier, name }));
-/* obrázek náhledu pro sdílení z public/og/ (vytváří scripts/build-og.mjs), jinak logo */
-const ogImage = parts => {
-  const rel = 'og/' + (parts.length ? parts.join('/') : 'uvod') + '.jpg';
-  if (!fs.existsSync(path.join(PUB, rel))) return `  <meta property="og:image" content="${LF_SEO.SITE}/brand/logo-square.png">`;
-  return `  <meta property="og:image" content="${LF_SEO.SITE}/${rel}">
+/* obrázek náhledu pro sdílení, stejný pro všechny stránky (vytváří scripts/build-og.mjs) */
+const OG_IMAGE = `  <meta property="og:image" content="${LF_SEO.SITE}/og/langfanatic.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">`;
-};
 const urls = [];
 for (const p of pages) {
   const m = LF_SEO.meta(p.parts);
@@ -296,7 +292,7 @@ for (const p of pages) {
   <meta property="og:description" content="${esc(m.description)}">
   <meta property="og:url" content="${m.url}">
   <meta property="og:locale" content="cs_CZ">
-${ogImage(p.parts)}
+${OG_IMAGE}
   <meta name="lf-updated" content="${UPDATED}">
 ${ld.map(x => `  <script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
   `;

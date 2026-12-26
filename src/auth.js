@@ -15,6 +15,8 @@
  *   GET  /api/leaderboard[?game=id]     žebříček podle XP nebo rekordů ve hře
  * Tajné proměnné na Cloudflare: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
  */
+import { clientIp, takeTry, giveBackTry } from './limits.js';
+
 export const AUTH_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (
      id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -42,6 +44,12 @@ const GAME_RULES = {
   'slovni-fotbal': { min: 1, max: 1000 },
   'pexeso': { min: 5, max: 3600, asc: true }
 };
+/* Body posílá prohlížeč, takže se jim nedá slepě věřit: do žebříčku přibude nejvýš tolik XP za den (500 správných odpovědí).
+   Uložený pokrok se nemění. Kdo nasbírá víc (třeba bez připojení), tomu se zbytek připíše další dny. */
+const XP_PER_DAY = 5000;
+const MAX_PROGRESS = 600000;
+const LOGIN_TRIES = 10, LOGIN_TRIES_IP = 60, LOGIN_WINDOW = 15 * 60; // na jeden účet a na celou síť (např. škola) za 15 minut
+const REGISTER_IP = 60; // nových účtů z jedné sítě za hodinu (celá třída se vejde)
 const COOKIE = 'lf_session';
 const SESSION_DAYS = 60;
 const enc = new TextEncoder();
@@ -83,7 +91,7 @@ export async function currentUser(req, env) {
   const token = getCookie(req, COOKIE);
   if (!token) return null;
   return await env.DB.prepare(
-    `SELECT u.id, u.email, u.name, u.avatar, u.progress, u.xp, u.google_sub, u.pass_hash IS NOT NULL AS has_password
+    `SELECT u.id, u.email, u.name, u.avatar, u.progress, u.xp, u.xp_day, u.xp_base, u.google_sub, u.pass_hash IS NOT NULL AS has_password
      FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?1 AND s.expires_at > ?2`
   ).bind(await sha256(token), new Date().toISOString()).first();
 }
@@ -93,6 +101,8 @@ const publicUser = u => ({ id: u.id, name: u.name, email: u.email, avatar: avata
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const cleanName = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+const adminList = env => String(env.ADMIN_EMAILS || '').toLowerCase().split(/[,;\s]+/).filter(Boolean);
+const today = () => new Date().toISOString().slice(0, 10);
 const cleanEmail = s => String(s || '').trim().toLowerCase().slice(0, 120);
 
 function xpOf(progressJson) {
@@ -108,7 +118,7 @@ export async function handleAuth(req, env, url) {
     const u = await currentUser(req, env);
     if (!u) return json({ user: null });
     let progress = null; try { progress = u.progress ? JSON.parse(u.progress) : null; } catch {}
-    return json({ user: { ...publicUser(u), admin: String(env.ADMIN_EMAILS || '').toLowerCase().split(/[,;\s]+/).includes(u.email) }, progress });
+    return json({ user: { ...publicUser(u), admin: adminList(env).includes(u.email) }, progress });
   }
 
   if (path === '/api/auth/register' && m === 'POST') {
@@ -119,10 +129,14 @@ export async function handleAuth(req, env, url) {
     if (password.length < 8) return err('Heslo musí mít aspoň 8 znaků.');
     const exists = await env.DB.prepare('SELECT id, pass_hash FROM users WHERE email = ?1').bind(email).first();
     if (exists) return err(exists.pass_hash ? 'Účet s tímto e-mailem už existuje. Přihlas se.' : 'Tento e-mail už je registrovaný přes Google. Přihlas se tlačítkem Google.', 409);
+    /* E-mail při registraci neověřujeme, proto si účet lektora nejde založit heslem, jen přes Google (ten e-mail ověřuje). */
+    if (adminList(env).includes(email)) return err('Pro tento e-mail použij přihlášení přes Google.', 403);
+    if (!await takeTry(env, ['register', clientIp(req)], REGISTER_IP, 3600)) return err('Z tvé sítě teď vzniklo moc nových účtů. Zkus to prosím za hodinu.', 429);
     const { hash, salt } = await hashPassword(password);
-    const progress = b.progress ? JSON.stringify(b.progress).slice(0, 600000) : null;
-    const r = await env.DB.prepare('INSERT INTO users (email, name, pass_hash, pass_salt, progress, xp) VALUES (?1, ?2, ?3, ?4, ?5, ?6)')
-      .bind(email, name, hash, salt, progress, progress ? xpOf(progress) : 0).run();
+    let progress = b.progress && typeof b.progress === 'object' ? JSON.stringify(b.progress) : null;
+    if (progress && progress.length > MAX_PROGRESS) progress = null; // uříznutý JSON by rozbil žebříčky her
+    const r = await env.DB.prepare('INSERT INTO users (email, name, pass_hash, pass_salt, progress, xp, xp_day, xp_base) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 0)')
+      .bind(email, name, hash, salt, progress, progress ? Math.min(XP_PER_DAY, xpOf(progress)) : 0, today()).run();
     const setCookie = await createSession(env, r.meta.last_row_id);
     return json({ ok: true }, 200, { 'set-cookie': setCookie });
   }
@@ -130,6 +144,8 @@ export async function handleAuth(req, env, url) {
   if (path === '/api/auth/login' && m === 'POST') {
     let b; try { b = await req.json(); } catch { return err('Neplatný požadavek.'); }
     const email = cleanEmail(b.email), password = String(b.password || '');
+    const ip = clientIp(req), one = ['login', ip, email], net = ['login', ip];
+    if (!await takeTry(env, one, LOGIN_TRIES, LOGIN_WINDOW) || !await takeTry(env, net, LOGIN_TRIES_IP, LOGIN_WINDOW)) return err('Moc pokusů o přihlášení. Zkus to prosím za 15 minut.', 429);
     const u = await env.DB.prepare('SELECT id, pass_hash, pass_salt FROM users WHERE email = ?1').bind(email).first();
     if (!u || !u.pass_hash) {
       await hashPassword(password); // stejná doba odpovědi
@@ -137,6 +153,7 @@ export async function handleAuth(req, env, url) {
     }
     const { hash } = await hashPassword(password, u.pass_salt);
     if (!sameHex(hash, u.pass_hash)) return err('Špatný e-mail nebo heslo.', 401);
+    await Promise.all([giveBackTry(env, one), giveBackTry(env, net)]);
     return json({ ok: true }, 200, { 'set-cookie': await createSession(env, u.id) });
   }
 
@@ -172,11 +189,16 @@ export async function handleAuth(req, env, url) {
     const ur = await fetch('https://openidconnect.googleapis.com/v1/userinfo', { headers: { authorization: 'Bearer ' + tok.access_token } });
     if (!ur.ok) return fail('google');
     const g = await ur.json();
-    if (!g.sub || !g.email || g.email_verified === false) return fail('google');
+    if (!g.sub || !g.email || String(g.email_verified) !== 'true') return fail('google');
     const email = cleanEmail(g.email), name = cleanName(g.name || email.split('@')[0]), avatar = String(g.picture || '').slice(0, 500) || null;
-    let u = await env.DB.prepare('SELECT id FROM users WHERE google_sub = ?1').bind(g.sub).first()
-      || await env.DB.prepare('SELECT id FROM users WHERE email = ?1').bind(email).first();
-    if (u) await env.DB.prepare('UPDATE users SET google_sub = ?1, avatar = COALESCE(avatar, ?2) WHERE id = ?3').bind(g.sub, avatar, u.id).run();
+    let u = await env.DB.prepare('SELECT id, pass_hash FROM users WHERE google_sub = ?1').bind(g.sub).first()
+      || await env.DB.prepare('SELECT id, pass_hash FROM users WHERE email = ?1').bind(email).first();
+    if (u) {
+      const link = [env.DB.prepare('UPDATE users SET google_sub = ?1, avatar = COALESCE(avatar, ?2), pass_hash = NULL, pass_salt = NULL WHERE id = ?3').bind(g.sub, avatar, u.id)];
+      /* Účet s heslem mohl na cizí e-mail založit kdokoli. Google teď potvrdil majitele, takže staré heslo i všechna stará přihlášení končí. */
+      if (u.pass_hash) link.push(env.DB.prepare('DELETE FROM sessions WHERE user_id = ?1').bind(u.id));
+      await env.DB.batch(link);
+    }
     else {
       const r = await env.DB.prepare('INSERT INTO users (email, name, google_sub, avatar) VALUES (?1, ?2, ?3, ?4)').bind(email, name, g.sub, avatar).run();
       u = { id: r.meta.last_row_id, isNew: true };
@@ -195,7 +217,7 @@ export async function handleAuth(req, env, url) {
     const game = new URL(req.url).searchParams.get('game');
     if (game) {
       const g = GAME_RULES[game]; if (!g) return err('Neznámá hra.');
-      const col = `json_extract(progress, '$.games."${game}"')`;
+      const col = `CASE WHEN json_valid(progress) THEN json_extract(progress, '$.games."${game}"') END`;
       const where = `progress IS NOT NULL AND ${col} IS NOT NULL AND ${col} BETWEEN ${g.min} AND ${g.max}`;
       const { results } = await env.DB.prepare(`SELECT id, name, ${col} AS s FROM users WHERE ${where} ORDER BY s ${g.asc ? 'ASC' : 'DESC'}, id LIMIT 10`).all();
       let mine = null;
@@ -246,13 +268,15 @@ export async function handleAuth(req, env, url) {
     if (!u) return err('Nejsi přihlášený.', 401);
     if (path === '/api/me/progress' && m === 'PUT') {
       const body = await req.text();
-      if (body.length > 600000) return err('Pokrok je příliš velký.', 413);
+      if (body.length > MAX_PROGRESS) return err('Pokrok je příliš velký.', 413);
       let p; try { p = JSON.parse(body).progress; } catch { return err('Neplatný požadavek.'); }
       if (!p || typeof p !== 'object') return err('Chybí pokrok.');
-      const s = JSON.stringify(p), xp = xpOf(s);
+      const s = JSON.stringify(p);
+      const day = today(), base = u.xp_day === day ? u.xp_base : u.xp;
+      const xp = Math.min(xpOf(s), base + XP_PER_DAY);
       /* přibylo XP = člověk se právě něco naučil → poznamenáme si jen čas (pro „kdo se zrovna učí“ v adminu) */
       await env.DB.prepare(`UPDATE users SET progress = ?1, xp = ?2, last_learn = CASE WHEN ?2 > xp THEN datetime('now') ELSE last_learn END,
-        last_seen = CASE WHEN ?2 > xp THEN datetime('now') ELSE last_seen END WHERE id = ?3`).bind(s, xp, u.id).run();
+        last_seen = CASE WHEN ?2 > xp THEN datetime('now') ELSE last_seen END, xp_day = ?4, xp_base = ?5 WHERE id = ?3`).bind(s, xp, u.id, day, base).run();
       return json({ ok: true });
     }
     if (path === '/api/me/ping' && m === 'POST') {
