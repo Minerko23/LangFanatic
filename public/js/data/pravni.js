@@ -1,17 +1,17 @@
-/* Právní stránky: Zásady ochrany osobních údajů (/ochrana-soukromi) a Podmínky (/podminky).
+/* Právní stránky: Zásady ochrany osobních údajů (/ochrana-soukromi) Podmínky (/podminky) a Kontakt (/impressum).
    Údaje provozovatele se mění jen v objektu OP níže, propíšou se do obou stránek i do patičky.
    POZOR: položky v hranatých závorkách [DOPLNIT …] musí provozovatel vyplnit před zveřejněním. */
 (() => {
   const LF = (window.LF = window.LF || {});
   const OP = LF.operator = {
     name: 'David Rauk',
-    address: '', // adresa pro doručování, pokud ji chceš uvést; jinak nech prázdné
+    address: 'An der Ziegenbuche 6, 31848 Bad Münder, Německo', // adresa, kam chodí pošta (povinná v Impressu)
     id: '', // IČO nebo německé Steuernummer/USt-IdNr., pokud je; jinak nech prázdné
     email: 'langfanatic@outlook.com'
   };
   const mail = OP.email.includes('@') ? `<a href="mailto:${OP.email}">${OP.email}</a>` : OP.email;
   const opBox = `<div class="card legal-op"><p><b>Provozovatel:</b> ${OP.name}${OP.address ? `<br><b>Adresa:</b> ${OP.address}` : ''}${OP.id ? `<br><b>IČO / daňové číslo:</b> ${OP.id}` : ''}<br><b>E-mail:</b> ${mail}</p></div>`;
-  const UPDATED = '23. 12. 2026';
+  const UPDATED = '26. 12. 2026';
 
   LF.legal = {
     'ochrana-soukromi': {
@@ -25,7 +25,7 @@
   <li>Učit se dá bez účtu. Pak tvůj pokrok zůstává jen v tvém prohlížeči a my o tobě nic nevíme.</li>
   <li>Nepoužíváme reklamní ani sledovací cookies, Google Analytics ani Facebook Pixel. Proto po tobě nechceme souhlas s cookies.</li>
   <li>Údaje nikomu neprodáváme. Pomáhají nám jen služby nutné pro chod webu (Cloudflare, u přihlášení Google).</li>
-  <li>Účet i všechny údaje si můžeš kdykoli stáhnout nebo smazat v <a href="/ucet">Můj účet</a>.</li>
+  <li>Údaje z účtu si můžeš kdykoli stáhnout nebo je i s účtem smazat v <a href="/ucet">Můj účet</a>.</li>
 </ul>
 
 <h2>Co ukládáme a proč</h2>
@@ -40,10 +40,10 @@
 
 <h3>3. Rezervace doučování</h3>
 <p>Při rezervaci ukládáme jméno, e-mail, úroveň, poznámku a termín. Pošleme ti potvrzení e-mailem a lektorovi upozornění.</p>
-<p><b>Proč:</b> abychom se mohli domluvit a doučování uskutečnit (plnění smlouvy). <b>Jak dlouho:</b> nejdéle 3 roky od termínu kvůli případným reklamacím. Pokud jde o placenou hodinu, uchováváme doklady o platbě tak dlouho, jak ukládají daňové předpisy.</p>
+<p><b>Proč:</b> abychom se mohli domluvit a doučování uskutečnit (plnění smlouvy). <b>Jak dlouho:</b> nejdéle 3 roky od termínu kvůli případným reklamacím, potom se jméno, e-mail i poznámka smažou samy. Platí to i po smazání účtu, o dřívější smazání mi můžeš napsat. Pokud jde o placenou hodinu, uchováváme doklady o platbě tak dlouho, jak ukládají daňové předpisy.</p>
 
 <h3>4. Statistika návštěvnosti</h3>
-<p>Počítáme jen, kolik návštěv bylo v daný den z které země a města. Město odhadne náš poskytovatel Cloudflare z IP adresy, my IP adresu neukládáme a jednotlivé návštěvníky nerozlišujeme. Aby se jedna návštěva nepočítala vícekrát, uloží si prohlížeč do zavření okna značku <code>lf_hit</code>.</p>
+<p>Počítáme jen, kolik návštěv bylo v daný den z které země a města. Město odhadne náš poskytovatel Cloudflare z IP adresy, my IP adresu neukládáme a jednotlivé návštěvníky nerozlišujeme. Započítá se jen příchod na web odjinud, do prohlížeče se kvůli tomu nic neukládá.</p>
 <p><b>Proč:</b> abychom věděli, jestli web někdo používá a odkud (oprávněný zájem). <b>Jak dlouho:</b> jde o anonymní součty.</p>
 
 <h3>5. Technické záznamy</h3>
@@ -64,8 +64,8 @@
 <ul>
   <li><code>lf_session</code> (cookie, 60 dní): drží tě přihlášeného. Vzniká jen po přihlášení.</li>
   <li><code>lf_oauth</code> (cookie, 10 minut): ochrana při přihlášení přes Google.</li>
-  <li>Místní úložiště prohlížeče (localStorage): tvůj pokrok, nastavení úrovně a světlého nebo tmavého režimu. Zůstává jen ve tvém zařízení, dokud se nepřihlásíš, a smažeš ho v <a href="/pokrok">Můj pokrok</a> nebo v nastavení prohlížeče.</li>
-  <li><code>lf_hit</code> (sessionStorage, do zavření okna): viz statistika návštěvnosti výše.</li>
+  <li>Místní úložiště prohlížeče (localStorage): tvůj pokrok, nastavení úrovně, světlého nebo tmavého režimu a směru překladu fotek a počet cvičení bez účtu. Zůstává jen ve tvém zařízení, dokud se nepřihlásíš, a smažeš ho v <a href="/pokrok">Můj pokrok</a> nebo v nastavení prohlížeče.</li>
+  <li>Úložiště do zavření okna (sessionStorage): stránka, na kterou se máš vrátit po přihlášení.</li>
 </ul>
 <p>Písma i obrázky načítáme z vlastního serveru, takže tvůj prohlížeč při běžném prohlížení nekontaktuje Google ani jiné cizí služby. Fotky měst na mapách v zeměpisu pocházejí z Wikimedia Commons, ale stahuje je náš server, tvůj prohlížeč se s Wikimedií nespojuje. Odkaz na autora a licenci u fotky vede na Wikimedia Commons až po kliknutí. Odkazy na Instagram vedou ven, Instagram se načte až po kliknutí.</p>
 
@@ -81,6 +81,16 @@
 <h2>Tvoje práva</h2>
 <p>Máš právo na přístup ke svým údajům a jejich přenos (tlačítko <b>Stáhnout moje údaje</b> v <a href="/ucet">Můj účet</a>), na opravu, na výmaz (tlačítko <b>Smazat účet</b>), na omezení zpracování a právo vznést námitku proti zpracování na základě oprávněného zájmu. Stačí napsat na ${mail}, odpovím nejpozději do měsíce.</p>
 <p>Pokud si myslíš, že s údaji nakládáme špatně, můžeš si stěžovat u <a href="https://uoou.gov.cz" rel="noopener">Úřadu pro ochranu osobních údajů</a> nebo u dozorového úřadu v zemi, kde žiješ.</p>
+<p class="muted small">Poslední změna: ${UPDATED}</p>`
+    },
+
+    impressum: {
+      title: 'Kontakt a provozovatel (Impressum)',
+      lead: 'Kdo za webem LangFanatic stojí a jak se se mnou spojíš.',
+      html: `<p class="muted small">Angaben gemäß § 5 DDG</p>
+${opBox}
+<p>Na e-mail odpovídám česky, německy i anglicky. Doučování na webu nabízím sám, ceny a pravidla najdeš v <a href="/podminky#doucovani">podmínkách</a>.</p>
+<p>Jak zacházím s osobními údaji, popisují <a href="/ochrana-soukromi">zásady ochrany osobních údajů</a>. Nevhodný příspěvek v diskuzi nahlas tlačítkem <b>Nahlásit</b>, nebo mi napiš.</p>
 <p class="muted small">Poslední změna: ${UPDATED}</p>`
     },
 
@@ -111,10 +121,10 @@
 <ul>
   <li>Doučování vede ${OP.name}. Lekce trvá 60 minut. Jestli proběhne online, nebo jinak, si domluvíme e-mailem.</li>
   <li><b>První hodina je zdarma.</b> Každá další stojí <b>250 Kč nebo 10 €</b>. Ceny jsou konečné, provozovatel není plátce DPH.</li>
-  <li>Rezervace v kalendáři je nezávazná. Placenou hodinu si potvrdíme e-mailem, kde se domluvíme i na způsobu platby: převodem po hodině.</li>
+  <li>Rezervace v kalendáři je nezávazná a nevzniká jí povinnost platit. Smlouva o placené hodině vzniká, až když si ji potvrdíme e-mailem, kde se domluvíme i na způsobu platby: převodem po hodině.</li>
   <li><b>Zrušení:</b> termín můžeš zrušit nebo přesunout odpovědí na potvrzovací e-mail. Zrušení i méně než 24 hodin předem je bez poplatku.</li>
-  <li><b>Odstoupení od smlouvy:</b> placenou hodinu objednanou na dálku můžeš zrušit bez udání důvodu do 14 dnů od jejího potvrzení. Pokud chceš, aby hodina proběhla už v této lhůtě, výslovně o to žádáš, a jakmile proběhne celá, právo odstoupit u ní zaniká. Odstoupit můžeš e-mailem na ${mail}, peníze za neodučenou hodinu vrátím do 14 dnů.</li>
-  <li><b>Reklamace a stížnosti:</b> napiš na ${mail}, vyřídím je do 30 dnů. Pokud se nedohodneme, můžeš se jako spotřebitel obrátit na <a href="https://adr.coi.cz" rel="noopener">Českou obchodní inspekci</a> (mimosoudní řešení sporů).</li>
+  <li><b>Odstoupení od smlouvy:</b> placenou hodinu objednanou na dálku můžeš zrušit bez udání důvodu do 14 dnů od jejího potvrzení. Pokud chceš, aby hodina proběhla už v této lhůtě, výslovně o to žádáš, a jakmile proběhne celá, právo odstoupit u ní zaniká. Odstoupit můžeš e-mailem na ${mail}, peníze za neodučenou hodinu vrátím do 14 dnů. Můžeš použít tenhle text, ale nemusíš: <i>„Oznamuji, že odstupuji od smlouvy o doučování němčiny. Termín hodiny: … Datum objednání: … Jméno: … Datum: …“</i> Přijetí ti hned potvrdím e-mailem.</li>
+  <li><b>Reklamace a stížnosti:</b> napiš na ${mail}, vyřídím je do 30 dnů. Pokud se nedohodneme, můžeš se jako spotřebitel obrátit na <a href="https://portal.gov.cz/sluzby-vs/S6120" rel="noopener">Českou obchodní inspekci</a> (mimosoudní řešení sporů).</li>
   <li>Nezletilým doučování domlouvám vždy i s rodičem, placenou hodinu potvrzuje rodič.</li>
 </ul>
 <p class="muted small">Poslední změna: ${UPDATED}</p>`

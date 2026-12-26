@@ -112,14 +112,14 @@ async function sendBookingMails(env, b) {
   jobs.push(send({
     to: { email: b.email, name: b.name }, ...(admins.length ? { replyTo: admins[0] } : {}),
     subject: `Rezervace doučování potvrzena: ${when}`,
-    text: `Ahoj ${b.name},\n\ntvoje doučování němčiny je zarezervované.\n\nKdy: ${when}\nÚroveň: ${b.level}\n\nPokud termín potřebuješ zrušit nebo změnit, stačí odpovědět na tento e-mail.\n\nTěším se!\nLangFanatic\nhttps://langfanatic.eu`,
+    text: `Ahoj ${b.name},\n\ntvoje doučování němčiny je zarezervované.\n\nKdy: ${when}\nÚroveň: ${b.level}\n\nPrvní hodina je zdarma, každá další stojí 250 Kč / 10 € a předem se na ní domluvíme e-mailem.\nPokud termín potřebuješ zrušit nebo změnit, stačí odpovědět na tento e-mail, je to bez poplatku.\nPodmínky doučování: https://langfanatic.eu/podminky\n\nTěším se!\nLangFanatic\nhttps://langfanatic.eu`,
     html: mailLayout({
       preheader: `Tvoje doučování němčiny: ${when}`,
       title: 'Termín je tvůj!',
       intro: `Ahoj ${escH(b.name)}, tvoje doučování němčiny je zarezervované. Těším se na tebe!`,
       rows: [['Kdy', escH(when)], ['Délka', `${Number(b.duration) || 60} minut`], ['Úroveň', escH(b.level)]],
       button: { href: `${SITE}/kalendar`, label: 'Otevřít kalendář' },
-      outro: 'Potřebuješ termín zrušit nebo změnit? Stačí odpovědět na tento e&#8209;mail.'
+      outro: `První hodina je zdarma, každá další stojí 250&nbsp;Kč / 10&nbsp;€ a předem se na ní domluvíme e&#8209;mailem. Potřebuješ termín zrušit nebo změnit? Stačí odpovědět na tento e&#8209;mail, je to bez poplatku. <a href="${SITE}/podminky" style="color:${C.grey};text-decoration:underline">Podmínky doučování</a>`
     })
   }));
   return (await Promise.all(jobs)).filter(Boolean); // seznam chyb (prázdný = vše odešlo)
@@ -155,6 +155,12 @@ const notifyEmails = env => String(env.NOTIFY_EMAILS || NOTIFY_DEFAULT).toLowerC
 const adminEmails = env => String(env.ADMIN_EMAILS || '').toLowerCase().split(/[,;\s]+/).filter(Boolean);
 export const isAdminUser = (u, env) => !!u && adminEmails(env).includes(String(u.email).toLowerCase());
 const ADMIN_TRIES = 10;
+/* Co zásady ochrany údajů slibují smazat: osobní údaje u rezervací starších než 3 roky a prošlá přihlášení. */
+const purgeOld = env => env.DB.batch([
+  env.DB.prepare(`UPDATE slots SET name = NULL, email = NULL, level = NULL, note = NULL, user_id = NULL
+    WHERE start < date('now', '-3 years') AND email IS NOT NULL`),
+  env.DB.prepare('DELETE FROM sessions WHERE expires_at <= ?1').bind(new Date().toISOString())
+]);
 /* true = správce, false = ne, null = moc špatných pokusů o heslo */
 async function isAdmin(req, env) {
   const h = req.headers.get('authorization') || '';
@@ -201,7 +207,7 @@ async function handleApi(req, env, url, ctx) {
       const country = String(cf.country || '??').slice(0, 2), city = String(cf.city || '').slice(0, 80);
       const lat = Number(cf.latitude) || null, lon = Number(cf.longitude) || null;
       const q = env.DB.prepare(`INSERT INTO visits (day, country, city, lat, lon, n) VALUES (?1, ?2, ?3, ?4, ?5, 1)
-        ON CONFLICT (day, country, city) DO UPDATE SET n = n + 1`).bind(day, country, city, lat, lon).run().then(() => purgeTries(env));
+        ON CONFLICT (day, country, city) DO UPDATE SET n = n + 1`).bind(day, country, city, lat, lon).run().then(() => purgeTries(env)).then(() => purgeOld(env));
       if (ctx && ctx.waitUntil) ctx.waitUntil(q.catch(e => console.error(e))); else await q;
     }
     return new Response(null, { status: 204 });

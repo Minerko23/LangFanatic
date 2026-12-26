@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
 const GEN_DIRS = ['nemecko', 'gramatika', 'slovicka', 'situace', 'zemepis', 'testy', 'nemcina'];
-const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html', 'nemcina.html', 'ochrana-soukromi.html', 'podminky.html', 'nemecko.html', 'foto-prekladac.html'];
+const GEN_FILES = ['gramatika.html', 'slovicka.html', 'situace.html', 'zemepis.html', 'slovesa.html', 'cviceni.html', 'hry.html', 'test-urovne.html', 'o-projektu.html', 'kalendar.html', 'testy.html', 'materialy.html', 'nemcina.html', 'ochrana-soukromi.html', 'podminky.html', 'impressum.html', 'nemecko.html', 'foto-prekladac.html'];
 
 /* ---------- načtení dat stejně jako v prohlížeči ---------- */
 const template = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8').replace(/<link rel="preload" as="script" href="\/js\/lf-words[^>]*>\n\s*/g, '');
@@ -47,7 +47,7 @@ const words = JSON.stringify({
 const wordsJs = `/* Vygenerováno skriptem scripts/build-pages.mjs ze souborů js/data/vocab-*.js a situace-var-*.js – neupravovat ručně. */\nLF._fill(${words});\n`;
 fs.writeFileSync(path.join(PUB, 'js', 'lf-words.js'), wordsJs);
 const WORDS_SRC = `/js/lf-words.js?v=${hash(wordsJs)}`;
-const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky', 'foto-prekladac', 'odmeny']);
+const WORDLESS = new Set(['gramatika', 'zemepis', 'nemecko', 'nemcina', 'slovesa', 'testy', 'diskuze', 'kalendar', 'ucet', 'o-projektu', 'znacka', 'ochrana-soukromi', 'podminky', 'impressum', 'foto-prekladac', 'odmeny']);
 const meta = `/* názvy témat slovíček (slova jsou v js/lf-words.js) */
 LF.vocab.push(...${JSON.stringify(ctx.LF.vocab.map(({ words, ...t }) => ({ ...t, n: words.length, words: [] })))});
 LF.wordsSrc = '${WORDS_SRC}';
