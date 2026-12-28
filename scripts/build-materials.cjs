@@ -8,7 +8,7 @@ const only = process.argv[2] || '';
 
 /* ---------- data ---------- */
 const template = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
-const scripts = [...template.matchAll(/<script src="\/(js\/data\/[^"?]+)/g)].map(m => m[1]).filter(s => !/geo-maps/.test(s));
+const scripts = JSON.parse(fs.readFileSync(path.join(__dirname, 'js-files.json'), 'utf8')).filter(s => s.startsWith('js/data/') && !/geo-maps/.test(s));
 const ctx = { console }; ctx.window = ctx; vm.createContext(ctx);
 for (const s of scripts) vm.runInContext(fs.readFileSync(path.join(PUB, s), 'utf8'), ctx, { filename: s });
 const { LF } = ctx;
@@ -34,18 +34,32 @@ const avatar = i => { const [bg, sh, sk, hr, g] = AV[i % AV.length];
     ? `<path d="M11 20c0-8 4-12 9-12s9 4 9 12v9h-3v-10c-4 0-8-2-10-5-1 2-2 4-2 5v10h-3z" fill="${hr}"/>`
     : `<path d="M12 17c0-6 4-9 8-9s8 3 8 9c-2-2-5-3-8-3s-6 1-8 3z" fill="${hr}"/>`}<circle cx="17" cy="18.5" r="1" fill="#222"/><circle cx="23" cy="18.5" r="1" fill="#222"/><path d="M17 22q3 2.2 6 0" stroke="#222" fill="none" stroke-width="1" stroke-linecap="round"/></svg>`; };
 /* lines: [{who: číslo postavy, name, de, cz}] */
-const comic = (title, intro, lines, task) => `<div class="sec"><h2><span class="n">💬</span> ${esc(title)}</h2>${intro ? `<p class="instr">${esc(intro)}</p>` : ''}
-  <div class="comic">${lines.map((l, k) => `<div class="bub ${l.who % 2 ? 'r' : ''}">${avatar(l.who)}<div class="say">${l.name ? `<span class="who">${esc(l.name)}</span>` : ''}${esc(l.de)}${l.cz ? `<small>${esc(l.cz)}</small>` : ''}</div></div>`).join('')}</div>
+const comic = (title, intro, lines, task) => `<div class="sec comicsec"><h2><span class="n">💬</span> ${esc(title)}</h2>${intro ? `<p class="instr">${esc(intro)}</p>` : ''}
+  <div class="comic">${lines.map((l, k) => `<div class="bub ${(l.right != null ? l.right : l.who % 2) ? 'r' : ''}">${avatar(l.who)}<div class="say">${l.name ? `<span class="who">${esc(l.name)}</span>` : ''}${esc(l.de)}${l.cz ? `<small>${esc(l.cz)}</small>` : ''}</div></div>`).join('')}</div>
   ${task ? `<div class="task">✏️ ${task}</div>` : ''}</div>`;
 const whoIdx = (name, k) => { const f = /(ka|á|ice|yně|ně|ová|in)$/i.test((name || '').split(/[ (]/)[0]); const m = !f && !/^ty$/i.test(name || ''); return f ? (k ? 3 : 0) : m ? (k ? 2 : 1) : k % 2 ? 1 : 0; };
+/* Každá role dostane vlastní postavičku. „Ty“ mluví vpravo, ostatní vlevo
+   (když v rozhovoru „Ty“ není, střídají se strany podle pořadí rolí). */
+const castOf = roles => {
+  const keys = Object.keys(roles || {}), used = new Set(), cast = {};
+  const hasTy = keys.some(k => /^ty$/i.test(roles[k] || ''));
+  keys.forEach((k, i) => {
+    const pref = [whoIdx(roles[k], 0), whoIdx(roles[k], 1), 0, 1, 2, 3];
+    const who = pref.find(x => !used.has(x)) ?? pref[0]; used.add(who);
+    cast[k] = { who, right: hasTy ? /^ty$/i.test(roles[k] || '') : i % 2 === 1 };
+  });
+  return cast;
+};
 const situComic = (st, max = 8) => {
-  const keys = Object.keys(st.roles || {});
-  return comic(`Modelová situace: ${st.title}`, st.summary || '', st.dialog.slice(0, max).map(d => ({ who: whoIdx(st.roles[d.who], keys.indexOf(d.who)), name: st.roles[d.who], de: d.de, cz: d.cz })),
+  const cast = castOf(st.roles);
+  return comic(`Modelová situace: ${st.title}`, st.summary || '', st.dialog.slice(0, max).map(d => ({ ...(cast[d.who] || { who: 0, right: false }), name: st.roles[d.who], de: d.de, cz: d.cz })),
     'Přečtěte si rozhovor ve dvojici nahlas, pak si vyměňte role. Nakonec ho zkuste zahrát bez textu.');
 };
 const exLines = html => [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1].replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim())
   .map(t => t.split(/\s[–—-]\s/)).filter(x => x.length >= 2 && x[0].length > 3 && x[0].length < 90 && /[a-zäöüß]/.test(x[0]) && !/[čřšžěůý]/i.test(x[0])).map(x => ({ de: x[0].trim(), cz: x.slice(1).join(' – ').trim() }));
-const heroFor = (t, words) => { const e = [...new Set(words.map(w => emoOf(w.de)).filter(Boolean))]; return e.length >= 4 ? e.slice(0, 6).join('') : EMO.TOPIC[t.id] || e.join('') || '📘'; };
+const SEG = new Intl.Segmenter('cs', { granularity: 'grapheme' });
+const graphemes = s => [...SEG.segment(s || '')].map(x => x.segment);
+const heroFor = (t, words, max = 6) => { const e = [...new Set(words.map(w => emoOf(w.de)).filter(Boolean))]; return graphemes(e.length >= 4 ? e.join('') : EMO.TOPIC[t.id] || e.join('') || '📘').slice(0, max).join(''); };
 
 
 const FONTS = fs.readdirSync(path.join(__dirname, 'fonts')).filter(f => f.endsWith('.woff2')).map(f => {
@@ -64,7 +78,7 @@ body{font:10.5pt/1.5 IPDF,Arial,sans-serif;color:#15171C;margin:0;-webkit-print-
 h1{font-size:20pt;letter-spacing:-.02em;margin:0 0 4px}
 h1 .lv{display:inline-block;vertical-align:middle;font-size:10pt;background:#E5383B;color:#fff;border-radius:5px;padding:1px 7px;margin-left:6px}
 .sub{color:#6B7280;margin:0 0 14px}
-h2{font-size:12.5pt;margin:18px 0 8px;break-after:avoid;display:flex;align-items:center;gap:8px}
+h1{break-after:avoid}h2{font-size:12.5pt;margin:18px 0 8px;break-after:avoid;display:flex;align-items:center;gap:8px}
 h2 .n{display:inline-flex;width:22px;height:22px;border-radius:6px;background:#E5383B;color:#fff;align-items:center;justify-content:center;font-size:10pt}
 h3{font-size:11pt;margin:14px 0 6px;break-after:avoid}
 .instr{color:#4B5563;margin:-4px 0 8px;font-size:9.5pt}
@@ -74,7 +88,7 @@ th,td{border:1px solid #DDE0E5;padding:4px 7px;text-align:left;vertical-align:to
 .words div{break-inside:avoid;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #D1D5DB;padding:1.5px 0}
 .words b{font-weight:600}.words i{font-style:normal;color:#4B5563;text-align:right}
 .der{color:#2563EB}.die{color:#DB2777}.das{color:#059669}
-ol.ex{margin:0;padding-left:28px}.part,.vt,.keysec,.lesson table,.text,.ads,.box{break-inside:avoid}ol.ex li{margin:0 0 7px;break-inside:avoid}ol.ex.two{columns:2;column-gap:26px}ol.ex.two li{margin-bottom:9px}
+ol.ex{margin:0;padding-left:28px}.part,.keysec,.lesson table,.text,.ads,.box{break-inside:avoid}ol.ex li{margin:0 0 7px;break-inside:avoid}ol.ex.two{columns:2;column-gap:26px}ol.ex.two li{margin-bottom:9px}
 .line{display:inline-block;min-width:150px;border-bottom:1px solid #9CA3AF;height:1.1em;vertical-align:bottom}
 .gap{display:inline-block;min-width:60px;border-bottom:1px solid #9CA3AF;height:1em;vertical-align:baseline}
 .opts{color:#374151}.opts span{margin-right:16px}
@@ -99,7 +113,7 @@ ol.ex{margin:0;padding-left:28px}.part,.vt,.keysec,.lesson table,.text,.ads,.box
 .cover p{font-size:13pt;color:#4B5563;max-width:130mm}
 .toc{columns:2;column-gap:20px;font-size:9.5pt}.toc div{break-inside:avoid;padding:2px 0;border-bottom:1px dotted #D1D5DB}
 .chapter{break-before:page}
-.sec{break-inside:avoid}
+.sec{break-inside:avoid}.sec.comicsec{break-inside:auto}.bub,.words div,.instr{break-inside:avoid}.comicsec h2,.comicsec .instr{break-after:avoid}
 .hero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#FDECEC,#FFF7F7);border-radius:12px;padding:10px 16px;margin:0 0 12px}
 .hero .e{font-size:28pt;letter-spacing:6px;line-height:1}
 .hero p{margin:0;color:#6B7280;font-size:9pt;max-width:70mm;text-align:right}
@@ -127,7 +141,7 @@ function vocabSheet(t, opts = {}) {
   const r = rng('v' + t.id), words = t.words.filter(w => w.de && w.cz);
   const key = [];
   const wl = `<div class="words">${words.map(w => { const g = gender(w.de), em = emoOf(w.de); return `<div><b>${em ? `<span class="emo">${em}</span>` : ''}${g ? `<span class="${g}">${g}</span> ${esc(bare(w.de))}` : esc(w.de)}${w.pl && w.pl !== '-' && w.pl !== '–' ? ` <small style="color:#9CA3AF">(${esc(w.pl)})</small>` : ''}</b><i>${esc(w.cz)}</i></div>`; }).join('')}</div>`;
-  if (opts.listOnly) return `<div class="vt"><h2><span class="emo" style="font-size:14pt">${heroFor(t, words).slice(0, 6)}</span> ${esc(t.title)}</h2>${wl}</div>`;
+  if (opts.listOnly) return `<div class="vt"><h2><span class="emo" style="font-size:14pt">${heroFor(t, words, 4)}</span> ${esc(t.title)}</h2>${wl}</div>`;
   let n = 0, html = `<div class="blk" data-merge><h1>${esc(t.title)} <span class="lv">${t.level}</span></h1><p class="sub">Pracovní list ke slovíčkům · ${words.length} slov · klíč najdeš na poslední straně</p>
   <div class="hero"><div class="e">${heroFor(t, words)}</div><p>Nejdřív si slovíčka přečti nahlas, pak zakryj češtinu a zkus si je vybavit.</p></div>
   <h2><span class="n">${++n}</span> Slovíčka</h2>${wl}</div><div class="blk" style="break-before:page">`;
