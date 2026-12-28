@@ -1,6 +1,16 @@
 {
-  "popis": "Hlasy Supertonic 3: 0-4 ženské, 5-9 mužské. roles: rod postavy (f/m), případně 'situace/postava'. me: rod hlasu 'Ty' tam, kde ho určuje text (situace/pořadí varianty, 0 = základní dialog). tests: hlasy poslechů.",
-  "voices": { "f": [0, 1, 2, 3, 4], "m": [5, 6, 7, 8, 9] },
+  "popis": "Hlasy Supertonic 3: 0-4 ženské, 5-9 mužské. mix: další hlasy smíchané z nich (from = podíly, pitch = o kolik výš): 10-14 ženské, 15-17 dětské. roles: rod postavy (f/m) nebo přímo číslo hlasu, případně 'situace/postava'. me: rod hlasu 'Ty' tam, kde ho určuje text (situace/pořadí varianty, 0 = základní dialog). tests: hlasy poslechů.",
+  "mix": {
+    "10": { "from": { "1": 0.5, "3": 0.5 }, "pitch": 0.94 },
+    "11": { "from": { "0": 0.5, "3": 0.5 } },
+    "12": { "from": { "1": 0.5, "4": 0.5 } },
+    "13": { "from": { "2": 0.5, "4": 0.5 } },
+    "14": { "from": { "2": 0.7, "5": 0.3 }, "pitch": 0.97 },
+    "15": { "from": { "1": 0.5, "3": 0.5 }, "pitch": 1.22 },
+    "16": { "from": { "0": 0.5, "3": 0.5 }, "pitch": 1.2 },
+    "17": { "from": { "0": 0.5, "1": 0.5 }, "pitch": 1.27 }
+  },
+  "voices": { "f": [0, 1, 2, 3, 4, 10, 11, 12, 13, 14], "m": [5, 6, 7, 8, 9] },
   "speed": { "A1": 0.9, "A2": 0.95, "B1": 1, "B2": 1.05 },
   "roles": {
     "Prodavač": "m", "Prodavačka": "f", "Recepční": "f", "Host": "m", "Vedoucí": "m", "plat/Vedoucí": "f", "Pojišťovna": "m",
@@ -11,16 +21,18 @@
     "Pracovnice pošty": "f", "Kadeřnice": "f", "Pokladna": "f", "Lukas": "m", "Recepce": "f", "Paní Huber": "f", "Bankéřka": "f",
     "Kolemjdoucí": "m", "Pokladní": "f", "Bankovní poradkyně": "f", "Zájemce": "m", "Jazyková škola": "f", "Řidič": "m", "Pizzerie": "m",
     "Lena": "f", "Kamarádka": "f", "Banka": "f", "Paní na zastávce": "f", "Lektorka": "f", "Turista": "m", "Paní se psem": "f",
-    "Sestra": "f", "Cestující": "m", "Lékárnice": "f", "Personalista": "m", "Makléřka": "f", "Předchozí nájemník": "m", "Max": "m",
+    "Sestra": "f", "Cestující": "m", "Lékárnice": "f", "Personalista": "m", "Makléřka": "f", "Předchozí nájemník": "m", "Max": 16,
     "Paní Weber": "f", "Kollege Tom": "m", "Ana": "f", "Jan": "m", "Revizor": "m", "Květinářka": "f", "Včelař": "m", "Kadeřnictví": "f",
     "Muž v kině": "m", "Kontrola": "m", "Přepážka zavazadel": "f", "Informace": "f", "Asistence": "m", "Jiný cvičenec": "m",
-    "Žena ve frontě": "f", "Cizí muž": "m", "Šéf": "m", "Babička": "f", "Kamarádka Mia": "f", "Kamarád": "m", "Ochranka": "m",
-    "Pan Huber": "m", "Lisa": "f", "Bankéř": "m"
+    "Žena ve frontě": "f", "Cizí muž": "m", "Šéf": "m", "Babička": 14, "Kamarádka Mia": "f", "Kamarád": "m", "Ochranka": "m",
+    "Pan Huber": "m", "Lisa": 15, "Bankéř": "m"
   },
   "me": {
-    "telefon/0": "f", "pohovor/4": "f", "seznameni/1": "f", "seznameni/3": "f", "seznameni/9": "f", "seznameni/10": "f",
+    "telefon/0": "f", "pohovor/4": "f", "seznameni/1": 17, "seznameni/3": "f", "seznameni/9": "f", "seznameni/10": "f",
     "sousede/7": "f", "kamarad-telefon/0": "f", "kamarad-telefon/6": "f", "kamarad-telefon/9": "f", "nemocny-kamarad/4": "f",
     "pozvani-na-obed/9": "f", "prohlidka-mesta/7": "f", "urad/9": "f", "rodicovska/2": "f", "vypoved-prace/10": "f",
+    "zmrzlina/2": 16, "zmrzlina/4": 16, "zmrzlina/7": 15, "imbiss/10": 16, "nemocny-kamarad/3": 16, "nemocny-kamarad/5": 17,
+    "nemocny-kamarad/8": 17, "nemocny-kamarad/10": 15,
     "telefon/6": "m", "telefon/8": "m", "seznameni/0": "m", "seznameni/2": "m", "seznameni/5": "m", "supermarket/0": "m",
     "posta/0": "m", "rezervace-stolu/0": "m", "kamarad-telefon/1": "m", "hotel-prijezd/0": "m", "nemocny-kamarad/0": "m",
     "nemocny-kamarad/1": "m", "lekar-specialista/0": "m", "banka/9": "m", "autobus/6": "m", "ztrata/4": "m",

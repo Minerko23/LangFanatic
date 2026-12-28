@@ -27,19 +27,19 @@ const missing = new Set();
 ctx.LF.situations.forEach((t, si) => {
   [{ title: 'Základní dialog', roles: t.roles, dialog: t.dialog }, ...(t.variants || [])].forEach((v, vi) => {
     const keys = Object.keys(v.roles), me = keys.find(k => v.roles[k] === 'Ty'), id = `${t.id}/${vi}`;
-    const sexOf = r => { const s = cast.roles[`${t.id}/${r}`] || cast.roles[r]; if (!s) missing.add(r); return s; };
+    const sexOf = r => { const s = cast.roles[`${t.id}/${r}`] ?? cast.roles[r]; if (s == null) missing.add(r); return s; };
     const voices = {};
     // Nejdřív ostatní postavy (stejná postava má v celé situaci stejný hlas), „Ty“ až nakonec, aby zněl jinak.
     for (const k of keys.filter(k => v.roles[k] !== 'Ty')) {
       const role = v.roles[k].replace(/ \(.*\)$/, '');
       const taken = Object.values(voices);
-      const pool = cast.voices[sexOf(role)]; let voice = pick(pool, t.id + role);
-      if (taken.includes(voice)) voice = pick(pool.filter(x => !taken.includes(x)), t.id + role);
+      const sex = sexOf(role), pool = typeof sex === 'number' ? [sex] : cast.voices[sex]; let voice = pick(pool, t.id + role);
+      if (taken.includes(voice) && pool.length > 1) voice = pick(pool.filter(x => !taken.includes(x)), t.id + role);
       voices[k] = voice;
     }
     if (me) {
-      const sex = cast.me[id] || ((si + vi) % 2 ? 'm' : 'f');
-      voices[me] = pick(cast.voices[sex].filter(x => !Object.values(voices).includes(x)), id);
+      const sex = cast.me[id] ?? ((si + vi) % 2 ? 'm' : 'f');
+      voices[me] = typeof sex === 'number' ? sex : pick(cast.voices[sex].filter(x => !Object.values(voices).includes(x)), id);
     }
     for (const l of v.dialog) add(sndKey(t.id, v.title, l.who, l.de), l.de, voices[l.who], t.level);
   });
