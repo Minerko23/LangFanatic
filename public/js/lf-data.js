@@ -5079,6 +5079,7 @@ window.LF_TIPS = [
   Q('Dopil(a) jsi plastovou lahev se značkou zálohy. Co s ní?', 'Vrátím ji do automatu v obchodě', ['Do žlutého pytle', 'Do papíru', 'Do skla'], 'Na plastovou lahev je záloha (Pfand) 25 centů. Automat ti vydá lísteček, který uplatníš u pokladny.');
   Q('Kolega tě v poledne na chodbě pozdraví „Mahlzeit!“. Co odpovíš?', 'Mahlzeit!', ['Danke, ich habe keinen Hunger.', 'Guten Appetit, ich esse nicht.', 'Nic, to nebylo na mě'], 'Mahlzeit je polední pozdrav mezi kolegy. Odpovídá se stejně.');
   Q('Kolega má narozeniny zítra. Kdy mu popřeješ?', 'Až zítra, dopředu se nepřeje', ['Dnes, ať na to nezapomenu', 'Kdykoli tento týden', 'Vůbec, to se v práci nedělá'], 'Přát předem nosí podle pověry smůlu. Popřej mu až v den narozenin.');
+  D.quiz[D.quiz.length - 1].video = true; // otázka z aktuálního videa, v kvízu je vždy první
   Q('Máš narozeniny a jdeš do práce. Kdo přinese dort?', 'Já sám (sama)', ['Šéf', 'Kolegové se složí', 'Nikdo, dorty se do práce nenosí'], 'V Německu oslavenec pohostí kolegy: přinese dort, koláč nebo snídani.');
   Q('Přestěhoval(a) ses do Německa. Do kdy se musíš přihlásit na úřadě?', 'Do 14 dnů', ['Do 3 měsíců', 'Do 1 roku', 'Nemusím, jsem z EU'], 'Přihlášení k pobytu (Anmeldung) je povinné do dvou týdnů i pro občany EU.');
   Q('Je 23:00 a chceš pověsit poličku. Co uděláš?', 'Počkám na zítřek', ['Vrtám, jsem doma', 'Vrtám, ale rychle', 'Zeptám se souseda, jestli mu to nevadí'], 'Od 22 do 6 hodin platí noční klid. Vrtání v noci nebo v neděli je spolehlivý způsob, jak si znepřátelit sousedy.');
