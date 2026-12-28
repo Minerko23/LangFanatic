@@ -205,7 +205,7 @@ function pagePronounce() {
 
 /* ---------- obsah pro vyhledávače i lidi: časté otázky, popisy, datum aktualizace ---------- */
 const LF_FAQ = window.LF_FAQ || {}, LF_INFO = window.LF_INFO || {};
-const h2ify = (html, title) => { const x = html.replace(/<(\/?)h3>/g, '<$1h2>'); return /^\s*<h2/.test(x) ? x : `<h2>${esc(title)}: jak to funguje</h2>\n` + x; };
+const h2ify = (html, title) => { const x = LF.genderTables(html).replace(/<(\/?)h3>/g, '<$1h2>'); return /^\s*<h2/.test(x) ? x : `<h2>${esc(title)}: jak to funguje</h2>\n` + x; };
 const faqHtml = id => (LF_FAQ[id] || []).length ? `<section class="faq"><h2>Časté otázky</h2>${LF_FAQ[id].map(([q, a]) => `<div class="faq-i"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('')}</section>` : '';
 const infoHtml = k => LF_INFO[k] ? `<div class="seo-info">${LF_INFO[k]}</div>` : '';
 function updatedHtml() { const m = document.querySelector('meta[name="lf-updated"]'), d = m && m.content.split('-'); return d && d.length === 3 ? `<p class="muted small updated">Naposledy aktualizováno ${+d[2]}. ${+d[1]}. ${d[0]}</p>` : ''; }
@@ -703,7 +703,7 @@ function pageHome() {
       <p class="h-kicker">Němčina online zdarma · od A1 do B2</p>
       <h1>Všechno, co k němčině potřebuješ, na jednom místě</h1>
       <p class="h-sub">Tak, jak bych to chtěl mít <em>já</em>.</p>
-      <p class="h-lead">Ahoj, jsem David. Skoro tři roky žiju a pracuju v Německu a když jsem se tam chystal, nikde jsem nenašel gramatiku vysvětlenou normálně, česky a bez zbytečných řečí. Tak jsem si ji začal psát sám. Dneska je tu všechno od A1 po B2 a je to zdarma.</p>
+      <p class="h-lead">Ahoj, jsem David. Skoro tři roky žiju a pracuju v Německu<span class="only-d"> a když jsem se tam chystal, nikde jsem nenašel gramatiku vysvětlenou normálně, česky a bez zbytečných řečí. Tak jsem si ji začal psát sám</span>. Dneska je tu všechno od A1 po B2 a je to zdarma.</p>
       <div class="btn-row">${S.placed || S.answered
         ? `<a class="btn primary" href="/${rec[0] ? (rec[0].kind === 'g' ? 'gramatika' : 'slovicka') + '/' + rec[0].t.id : 'gramatika'}">Pokračovat v učení ${icon('right')}</a><a class="btn" href="/ucet">Můj pokrok</a>`
         : `<a class="btn primary" href="/test-urovne">Zjistit svoji úroveň ${icon('right')}</a><a class="btn" href="/gramatika">Rovnou na gramatiku</a>`}</div>
@@ -800,9 +800,9 @@ function tipBand() {
   if (!TIPS.length) return '';
   if (tipI == null) tipI = (dayNum() * 13) % TIPS.length;
   return `<section class="home-sec tip-band">
-    <img class="tip-mascot" src="/img/maskot.png" alt="Fanda, maskot LangFanatic" width="251" height="298" loading="lazy">
+    ${davidSvg('tip-mascot', true)}
     <div class="tip-bubble">
-      <div class="tip-head"><span>Fandův tip</span><button class="tip-next" type="button">Další tip ${icon('refresh')}</button></div>
+      <div class="tip-head"><span>Davidův tip</span><button class="tip-next" type="button">Další tip ${icon('refresh')}</button></div>
       <div class="tip-body" aria-live="polite">${tipInner(tipI)}</div>
     </div>
   </section>`;
@@ -823,7 +823,10 @@ const ILL_SPOT = {
   download: `<ellipse cx="32" cy="36" rx="27" ry="24" class="rs"/><path class="k o" d="M17 7h21l12 12v33a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4z"/><path class="o" d="M38 7v12h12M21 23h10M21 29h16"/><rect x="5" y="33" width="27" height="13" rx="3.5" class="r"/><text x="18.5" y="42.6" class="t tw" font-size="9">PDF</text><circle cx="48" cy="49" r="10" class="okf"/><path class="o sw" d="M48 43.5v10M43.8 49.5l4.2 4.2 4.2-4.2"/>`,
   table: `<ellipse cx="32" cy="36" rx="27" ry="24" class="zs"/><rect x="7" y="14" width="50" height="38" rx="5" class="k"/><rect x="24" y="34" width="16" height="9" class="ys2"/><path class="r" d="M7 19a5 5 0 0 1 5-5h40a5 5 0 0 1 5 5v6H7z"/><rect x="7" y="14" width="50" height="38" rx="5" class="o"/><path class="o" d="M7 25h50M7 34h50M7 43h50M24 25v27M40 25v27"/>`
 };
+Object.assign(ILL_SPOT, window.LF_ILL);
 const spot = k => ILL_SPOT[k] ? `<svg class="ill" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${ILL_SPOT[k]}</svg>` : icon(k);
+/* obrázek na kartě tématu; když kresba není, zůstane malá ikona */
+const tileIc = k => `<div class="icon${ILL_SPOT[k] ? ' ill-ic' : ''}">${spot(k)}</div>`;
 /* David, autor webu, jako kreslená postavička (brýle, krátké vousy, tmavá bunda s bílými pruhy) */
 const DAVID_HEAD = `<g transform="translate(60 0) scale(.84 1) translate(-60 0)">
 <path class="dv-jk" d="M14 120c2-22 16-34 46-34s44 12 46 34z"/>
@@ -842,6 +845,19 @@ const DAVID_HEAD = `<g transform="translate(60 0) scale(.84 1) translate(-60 0)"
 <circle class="dv-ey" cx="49.5" cy="52.5" r="2"/><circle class="dv-ey" cx="70.5" cy="52.5" r="2"/></g>`;
 const DAVID_WAVE = `<path class="dv-arm" d="M27 104L11 82l5-26"/><path class="dv-st2" d="M19 93l-8-11"/><ellipse class="dv-sk" cx="16" cy="47" rx="7.5" ry="9.5"/><path class="dv-sk" d="M10 42l-3-9M14 39l-1-10M18 39l1-10M22 42l3-8"/>`;
 const davidSvg = (cls, wave) => `<svg class="ill dv ${cls}" viewBox="${wave ? '0 14 120 106' : '28 14 64 64'}" aria-hidden="true" focusable="false">${DAVID_HEAD}${wave ? DAVID_WAVE : ''}</svg>`;
+/* hlavička sekce: nadpis, úvodní text a David s věcmi, které k sekci patří */
+const SCENES = {
+  gramatika: ['rs', ['book', 118, 48, 74], ['pen', 12, 4, 46]],
+  slovicka: ['ds', ['tag', 124, 6, 58], ['cards', 122, 62, 64]],
+  situace: ['ys', ['message', 122, 4, 66], ['coffee', 126, 66, 58]],
+  cviceni: ['ys', ['target', 118, 40, 80], ['flame', 14, 6, 42]],
+  hry: ['zs', ['dice', 122, 50, 74], ['ball', 12, 6, 44], ['shuffle', 140, 2, 48]],
+  testy: ['ds', ['clipboard', 122, 36, 82], ['clock', 12, 6, 44]]
+};
+/* v obrázku jsou věci bez vlastního kulatého pozadí, to má celá scéna jedno */
+const sceneArt = k => { const [bg, ...items] = SCENES[k]; return `<svg class="ill scene" viewBox="0 0 206 132" aria-hidden="true" focusable="false"><path class="${bg}" d="M20 40C38 6 92 0 134 10s70 38 62 74-44 46-98 46S0 86 20 40z"/><svg class="dv" x="32" y="24" width="104" height="106" viewBox="12 14 96 98" preserveAspectRatio="xMidYMax meet">${DAVID_HEAD}</svg>${items.map(([n, x, y, w]) => `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 64 64">${ILL_SPOT[n].replace(/^<ellipse[^>]*>/, '')}</svg>`).join('')}</svg>`; };
+/* pozor: vrací otevřený <div class="page-head">, volající ho po úvodním textu zavře */
+const pageHead = (k, title) => `<div class="page-head"><h1>${title}</h1>${sceneArt(k)}`;
 /* dekorace kolem Slovíčka dne */
 function heroArt() {
   const s = (cls, vb, body) => `<svg class="ill ha ${cls}" viewBox="${vb}" aria-hidden="true" focusable="false">${body}</svg>`;
@@ -920,15 +936,16 @@ function recommend() {
   if (!out.length) return [...g.slice(0, 2).map(t => ({ kind: 'g', t })), ...v.slice(0, 2).map(t => ({ kind: 'v', t }))];
   return out;
 }
-const tileBar = (pct, label) => `<div class="tile-bar" title="${label}"><span style="width:${Math.min(100, pct)}%"></span></div><small class="tile-st">${label}</small>`;
+/* ukazatel se objeví, až když člověk téma začne */
+const tileBar = (pct, label) => !label ? '' : `<div class="tile-bar" title="${label}"><span style="width:${Math.min(100, pct)}%"></span></div><small class="tile-st">${label}</small>`;
 function tile({ kind, t }) {
-  if (kind === 'g') { const sc = S.grammar[t.id]; return `<a class="tile lv-${t.level}" href="/gramatika/${t.id}">${pill(sc)}<h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p>${tileBar(sc || 0, sc == null ? 'Zatím nezkoušeno' : sc >= 70 ? 'Splněno' : 'Cvičení: ' + sc + ' %')}</a>`; }
+  if (kind === 'g') { const sc = S.grammar[t.id]; return `<a class="tile lv-${t.level}" href="/gramatika/${t.id}">${pill(sc)}<h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p>${tileBar(sc || 0, sc == null ? '' : sc >= 70 ? 'Splněno' : 'Cvičení: ' + sc + ' %')}</a>`; }
   const known = t.words.filter(w => S.known[w.de]).length;
-  return `<a class="tile lv-${t.level}" href="/slovicka/${t.id}">${pill(S.vocab[t.id])}<div class="icon">${icon(t.icon)}</div><h3>${esc(t.title)}</h3><p>${t.words.length} slovíček · umíš ${known}</p>${tileBar(Math.round(known / Math.max(1, t.words.length) * 100), known ? `Umíš ${Math.round(known / Math.max(1, t.words.length) * 100)} %` : 'Zatím nezačato')}</a>`;
+  return `<a class="tile lv-${t.level}" href="/slovicka/${t.id}">${pill(S.vocab[t.id])}${tileIc(t.icon)}<h3>${esc(t.title)}</h3><p>${t.words.length} slovíček${known ? ` · umíš ${known}` : ''}</p>${tileBar(Math.round(known / Math.max(1, t.words.length) * 100), known ? `Umíš ${Math.round(known / Math.max(1, t.words.length) * 100)} %` : '')}</a>`;
 }
 
 function pageGrammarList() {
-  app.innerHTML = `<h1>Gramatika</h1><p class="muted">Každé téma má výklad s tabulkami a příklady a pod ním interaktivní cvičení. Téma je splněné, když dosáhneš alespoň 70 %.</p>`;
+  app.innerHTML = `${pageHead('gramatika', 'Gramatika')}<p class="muted">Každé téma má výklad s tabulkami a příklady a pod ním interaktivní cvičení. Téma je splněné, když dosáhneš alespoň 70 %.</p></div>`;
   app.append(levelTabs(S.level, l => { S.level = l; save(); renderLevelSwitch(); pageGrammarList(); }));
   app.append(h(`<div class="grid">${GRAMMAR.filter(t => t.level === S.level).map(t => tile({ kind: 'g', t })).join('')}</div>`));
 }
@@ -945,10 +962,21 @@ function pageGrammar(id) {
     <div class="btn-row">${idx > 0 ? `<a class="btn" href="/gramatika/${list[idx - 1].id}">← ${esc(list[idx - 1].title)}</a>` : ''}${next ? `<a class="btn" href="/gramatika/${next.id}">${esc(next.title)} →</a>` : ''}</div>
   </div>`;
   addSpeakers($('.explain'));
+  tableHints($('.explain'));
   runQuiz($('#quiz'), t.exercises.slice(), {
     noTask: true, // téma je v nadpisu stránky
     onFinish: pct => { S.grammar[t.id] = Math.max(S.grammar[t.id] || 0, pct); if (S.plan && S.plan.d === dayNum() && S.plan.g === t.id) planMark('g'); save(); },
     nextHref: /plan=1/.test(location.search) ? '/plan' : next ? '/gramatika/' + next.id : null, nextLabel: /plan=1/.test(location.search) ? 'Zpět na plán' : 'Další téma'
+  });
+}
+/* široké tabulky: dokud vpravo něco zbývá, je u okraje stín a nápověda */
+function tableHints(root) {
+  $$('table', root).forEach(t => {
+    const w = h('<div class="tbl"><div class="tbl-s"></div><span class="tbl-h" aria-hidden="true">posuň do strany</span></div>'), s = w.firstChild;
+    t.replaceWith(w); s.append(t);
+    const upd = () => { const over = s.scrollWidth - s.clientWidth > 4; w.classList.toggle('wide', over); w.classList.toggle('more', over && s.scrollLeft + s.clientWidth < s.scrollWidth - 4); if (over) s.tabIndex = 0; else s.removeAttribute('tabindex'); };
+    s.addEventListener('scroll', upd, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(upd).observe(s); else upd();
   });
 }
 function addSpeakers(root) {
@@ -960,7 +988,7 @@ function addSpeakers(root) {
 }
 
 function pageVocabList() {
-  app.innerHTML = `<h1>Slovíčka</h1><p class="muted">Podstatná jména mají člen v barvě: <span class="m">der</span> (mužský rod), <span class="f">die</span> (ženský), <span class="n">das</span> (střední). Kliknutím na ${icon('volume')} uslyšíš výslovnost.</p>
+  app.innerHTML = `${pageHead('slovicka', 'Slovíčka')}<p class="muted">Podstatná jména mají člen v barvě: <span class="m">der</span> (mužský rod), <span class="f">die</span> (ženský), <span class="n">das</span> (střední). Kliknutím na ${icon('volume')} uslyšíš výslovnost.</p></div>
   <label class="search-wrap">${icon('search')}<input class="search" type="search" placeholder="Hledat slovíčko česky nebo německy…" aria-label="Hledat"></label><div id="sres"></div>
   <div class="btn-row"><a class="btn" href="/foto-prekladac">${icon('camera')} Vyfoť a přelož</a><a class="btn" href="/slovicka/moje">${icon('bookmark')} Moje slovíčka${myWords().length ? ` (${myWords().length})` : ''}</a></div>`;
   const tabs = levelTabs(S.level, l => { S.level = l; save(); renderLevelSwitch(); pageVocabList(); });
@@ -1198,22 +1226,22 @@ function pageTrainers(which) {
   if (which === 'moje-chyby') return pageMistakes();
   if (which === 'vyslovnost') return pagePronounce();
   if (which) return trainer(which);
-  app.innerHTML = `<h1>Procvičování</h1><p class="muted">Rychlé opakování napříč tématy. Úroveň <b>${S.level}</b> zahrnuje i všechna nižší témata.</p>
+  app.innerHTML = `${pageHead('cviceni', 'Procvičování')}<p class="muted">Rychlé opakování napříč tématy. Úroveň <b>${S.level}</b> zahrnuje i všechna nižší témata.</p></div>
   <div class="grid">
-    <a class="tile" href="/cviceni/opakovani"><div class="icon">${icon('refresh')}</div><h3>Opakování slovíček</h3><p>${srsDue().length ? `Dnes čeká <b>${srsDue().length}</b> slovíček.` : 'Slovíčka se vrací přesně ve chvíli, kdy je začneš zapomínat.'}</p></a>
-    <a class="tile tile-plan" href="/plan"><div class="icon">${icon('calendar')}</div><h3>Dnešní plán</h3><p>${planDone()}/3 hotovo · asi 10 minut denně. Slovíčka, chyby a nové téma.</p></a>
-    <a class="tile" href="/cviceni/vyslovnost"><div class="icon">${icon('mic')}</div><h3>Výslovnost s mikrofonem</h3><p>Řekni větu německy a web ti ukáže, čemu rozuměl.</p></a>
-    <a class="tile" href="/cviceni/moje-chyby"><div class="icon">${icon('target')}</div><h3>Moje chyby</h3><p>${mistList().length ? `Čeká tu <b>${mistList().length}</b> ${mistWord(mistList().length)}, ve kterých ses spletl/a.` : 'Úlohy z gramatiky, ve kterých se spleteš, se uloží sem.'}</p></a>
-    <a class="tile" href="/testy"><div class="icon">${icon('quiz')}</div><h3>Didaktické testy</h3><p>Poslech, čtení a gramatika jako u maturity, s časomírou a vyhodnocením.</p></a>
-    <a class="tile" href="/materialy"><div class="icon">${icon('download')}</div><h3>Ke stažení</h3><p>Pracovní listy a učebnice v PDF s klíčem.</p></a>
-    <a class="tile" href="/cviceni/test"><div class="icon">${icon('clipboard')}</div><h3>Souhrnný test ${S.level}</h3><p>20 náhodných úloh z gramatiky úrovně ${S.level}.</p></a>
-    <a class="tile" href="/cviceni/clen"><div class="icon">${icon('tag')}</div><h3>der / die / das</h3><p>Trénuj členy podstatných jmen ze všech slovíček do ${S.level}.</p></a>
-    <a class="tile" href="/cviceni/casovani"><div class="icon">${icon('pen')}</div><h3>Časování v přítomném čase</h3><p>Napiš správný tvar slovesa podle osoby.</p></a>
-    <a class="tile" href="/cviceni/preterita"><div class="icon">${icon('clock')}</div><h3>Préteritum a perfektum</h3><p>Nepravidelná slovesa: fuhr – ist gefahren.</p></a>
-    <a class="tile" href="/cviceni/slovicka"><div class="icon">${icon('shuffle')}</div><h3>Mix slovíček</h3><p>15 náhodných slovíček ze všech témat do ${S.level}.</p></a>
-    <a class="tile" href="/cviceni/chyby"><div class="icon">${icon('dice')}</div><h3>Náhodná gramatika</h3><p>Mix úloh ze všech úrovní A1–${S.level}.</p></a>
-    <a class="tile" href="/hry"><div class="icon">${icon('dice')}</div><h3>Hry</h3><p>Pexeso, přesmyčky, členová smršť a pravda/lež.</p></a>
-    <a class="tile" href="/slovesa"><div class="icon">${icon('table')}</div><h3>Tabulka sloves</h3><p>Přehled sloves: přítomný čas, préteritum, perfektum.</p></a>
+    <a class="tile" href="/cviceni/opakovani">${tileIc('refresh')}<h3>Opakování slovíček</h3><p>${srsDue().length ? `Dnes čeká <b>${srsDue().length}</b> slovíček.` : 'Slovíčka se vrací přesně ve chvíli, kdy je začneš zapomínat.'}</p></a>
+    <a class="tile tile-plan" href="/plan">${tileIc('calendar')}<h3>Dnešní plán</h3><p>${planDone()}/3 hotovo · asi 10 minut denně. Slovíčka, chyby a nové téma.</p></a>
+    <a class="tile" href="/cviceni/vyslovnost">${tileIc('mic')}<h3>Výslovnost s mikrofonem</h3><p>Řekni větu německy a web ti ukáže, čemu rozuměl.</p></a>
+    <a class="tile" href="/cviceni/moje-chyby">${tileIc('target')}<h3>Moje chyby</h3><p>${mistList().length ? `Čeká tu <b>${mistList().length}</b> ${mistWord(mistList().length)}, ve kterých ses spletl/a.` : 'Úlohy z gramatiky, ve kterých se spleteš, se uloží sem.'}</p></a>
+    <a class="tile" href="/testy">${tileIc('quiz')}<h3>Didaktické testy</h3><p>Poslech, čtení a gramatika jako u maturity, s časomírou a vyhodnocením.</p></a>
+    <a class="tile" href="/materialy">${tileIc('download')}<h3>Ke stažení</h3><p>Pracovní listy a učebnice v PDF s klíčem.</p></a>
+    <a class="tile" href="/cviceni/test">${tileIc('clipboard')}<h3>Souhrnný test ${S.level}</h3><p>20 náhodných úloh z gramatiky úrovně ${S.level}.</p></a>
+    <a class="tile" href="/cviceni/clen">${tileIc('tag')}<h3>der / die / das</h3><p>Trénuj členy podstatných jmen ze všech slovíček do ${S.level}.</p></a>
+    <a class="tile" href="/cviceni/casovani">${tileIc('pen')}<h3>Časování v přítomném čase</h3><p>Napiš správný tvar slovesa podle osoby.</p></a>
+    <a class="tile" href="/cviceni/preterita">${tileIc('clock')}<h3>Préteritum a perfektum</h3><p>Nepravidelná slovesa: fuhr – ist gefahren.</p></a>
+    <a class="tile" href="/cviceni/slovicka">${tileIc('shuffle')}<h3>Mix slovíček</h3><p>15 náhodných slovíček ze všech témat do ${S.level}.</p></a>
+    <a class="tile" href="/cviceni/chyby">${tileIc('dice')}<h3>Náhodná gramatika</h3><p>Mix úloh ze všech úrovní A1–${S.level}.</p></a>
+    <a class="tile" href="/hry">${tileIc('dice')}<h3>Hry</h3><p>Pexeso, přesmyčky, členová smršť a pravda/lež.</p></a>
+    <a class="tile" href="/slovesa">${tileIc('table')}<h3>Tabulka sloves</h3><p>Přehled sloves: přítomný čas, préteritum, perfektum.</p></a>
   </div>${infoHtml('cviceni')}`;
 }
 function trainer(which) {
@@ -1285,11 +1313,13 @@ function pageVerbs() {
 }
 
 /* ---------- situace ze života ---------- */
+/* výstižnější kresba tam, kde je ikona jen přibližná */
+const SITU_ILL = { autobus: 'bus', pekarna: 'bread', zmrzlina: 'icecream', drogerie: 'shampoo' };
 function pageSituationsList() {
-  app.innerHTML = `<h1>Situace ze života</h1><p class="muted">Jak to skutečně proběhne v kavárně, v bance, u lékaře nebo na úřadě. Každá situace má dialog s výslovností a překladem, užitečné fráze a krátké cvičení.</p>`;
+  app.innerHTML = `${pageHead('situace', 'Situace ze života')}<p class="muted">Jak to skutečně proběhne v kavárně, v bance, u lékaře nebo na úřadě. Každá situace má dialog s výslovností a překladem, užitečné fráze a krátké cvičení.</p></div>`;
   app.append(levelTabs(S.level, l => { S.level = l; save(); renderLevelSwitch(); pageSituationsList(); }));
   const list = SITU.filter(t => t.level === S.level);
-  app.append(h(`<div class="grid">${list.map(t => `<a class="tile" href="/situace/${t.id}">${pill(S.situ[t.id])}<div class="icon">${icon(t.icon)}</div><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`).join('')}</div>`));
+  app.append(h(`<div class="grid">${list.map(t => `<a class="tile" href="/situace/${t.id}">${pill(S.situ[t.id])}${tileIc(SITU_ILL[t.id] || t.icon)}<h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`).join('')}</div>`));
 }
 function pageSituation(id) {
   const t = SITU.find(x => x.id === id); if (!t) return notFound();
@@ -2324,10 +2354,10 @@ function pageGeoList() {
     ${geoMap('overview', 'Mapa německy mluvících zemí')}</section>
   <h2>Německy mluvící země</h2>
   <div class="grid geo-countries">${G.countries.map(c => `<a class="tile" href="/zemepis/${c.id}">${flag(c.flag, 'big')}<h3>${esc(c.cz)}</h3><p>${esc(c.de)} · ${esc(c.capital)}</p></a>`).join('')}
-    <a class="tile geo-quiz-tile" href="/zemepis/kviz"><div class="icon">${icon('quiz')}</div><h3>Zeměpisný kvíz</h3><p>10 otázek ze všeho, co tu je${S.geoBest != null ? ` · nejlépe ${S.geoBest}/10` : ''}</p></a>
-    <a class="tile geo-quiz-tile" href="/hry/poznas-mesto"><div class="icon">${icon('landmark')}</div><h3>Poznáš město?</h3><p>Hra s fotkami měst${S.games && S.games['poznas-mesto'] != null ? ` · rekord ${S.games['poznas-mesto']} bodů` : ': poznáš, odkud jsou?'}</p></a></div>
+    <a class="tile geo-quiz-tile" href="/zemepis/kviz">${tileIc('quiz')}<h3>Zeměpisný kvíz</h3><p>10 otázek ze všeho, co tu je${S.geoBest != null ? ` · nejlépe ${S.geoBest}/10` : ''}</p></a>
+    <a class="tile geo-quiz-tile" href="/hry/poznas-mesto">${tileIc('landmark')}<h3>Poznáš město?</h3><p>Hra s fotkami měst${S.games && S.games['poznas-mesto'] != null ? ` · rekord ${S.games['poznas-mesto']} bodů` : ': poznáš, odkud jsou?'}</p></a></div>
   <h2>Témata</h2>
-  <div class="grid">${GEO_TOPICS.map(t => `<a class="tile" href="/zemepis/t/${t.id}"><div class="icon">${icon(t.icon)}</div><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`).join('')}</div>`;
+  <div class="grid">${GEO_TOPICS.map(t => `<a class="tile" href="/zemepis/t/${t.id}">${tileIc(t.icon)}<h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p></a>`).join('')}</div>`;
   initGeoMaps();
 }
 
@@ -2416,7 +2446,7 @@ function pageGermany() {
   <a class="de-quiz-cta" href="/nemecko/kviz"><span class="sx-ic">${icon('trophy')}</span><span class="sx-t"><b>Přežil(a) bys v Německu?</b><span>Otestuj se v 10 otázkách${S.deBest != null ? ` · tvůj nejlepší výsledek ${S.deBest}/10` : ''}</span></span>${icon('right')}</a>
   <nav class="de-cats">${D.cats.map(c => `<a href="#de-${c.id}">${esc(c.title)}</a>`).join('')}</nav>
   ${D.cats.map(c => `<section class="de-sec" id="de-${c.id}"><h2 class="h-ic">${icon(c.icon)} ${esc(c.title)}</h2>
-    <div class="grid de-grid">${D.facts.filter(f => f.cat === c.id).map(f => `<article class="tile de-fact"><div class="icon">${icon(f.icon)}</div><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p>
+    <div class="grid de-grid">${D.facts.filter(f => f.cat === c.id).map(f => `<article class="tile de-fact">${tileIc(f.icon === 'refresh' ? 'bottle' : f.icon)}<h3>${esc(f.title)}</h3><p>${esc(f.text)}</p>
       <div class="de-word">${speakBtn(f.de)}<span><b>${colorWord(f.de)}</b> = ${esc(f.cz)}</span></div></article>`).join('')}</div></section>`).join('')}
   <section class="card de-end"><h2>Chceš se tam i domluvit?</h2><p>Začni s němčinou zdarma a česky. Rozřazovací test ti za pár minut řekne, kde začít, a v sekci Situace najdeš hotové rozhovory z obchodu, z úřadu nebo od lékaře.</p>
     <div class="btn-row"><a class="btn primary" href="/test-urovne">Zjistit svoji úroveň ${icon('right')}</a><a class="btn" href="/situace">Situace ze života</a><a class="btn" href="/nemcina/nemcina-pro-praci-v-nemecku">Němčina pro práci v Německu</a></div></section>`;
@@ -2599,7 +2629,7 @@ function bindLevelChooser(root, after) {
 const GAMES = [
   { id: 'clenova-smrst', icon: 'flame', title: 'Členová smršť', desc: '60 sekund, co nejvíc slov se správným der, die, das. Série dávají bonus.', best: v => `${v} bodů` },
   { id: 'pexeso', icon: 'cards', title: 'Pexeso', desc: 'Najdi dvojice: německé slovo a jeho český význam.', best: v => `${v} s` },
-  { id: 'slovni-fotbal', icon: 'flame', title: 'Slovní fotbal', desc: 'Přihrávej si s počítačem slova: každé musí začínat na poslední písmeno toho předchozího.', best: v => `${v} bodů` },
+  { id: 'slovni-fotbal', icon: 'flame', ill: 'ball', title: 'Slovní fotbal', desc: 'Přihrávej si s počítačem slova: každé musí začínat na poslední písmeno toho předchozího.', best: v => `${v} bodů` },
   { id: 'presmycky', icon: 'shuffle', title: 'Přesmyčky', desc: 'Poskládej německé slovo z přeházených písmen.', best: v => `${v} bodů` },
   { id: 'pravda-lez', icon: 'check', title: 'Pravda, nebo lež?', desc: 'Sedí překlad? Rozhodni co nejrychleji, máš 45 sekund.', best: v => `${v} bodů` },
   { id: 'poznas-mesto', icon: 'landmark', title: 'Poznáš město?', desc: 'Fotka z města v Německu, Rakousku nebo Švýcarsku. Poznáš, odkud je?', best: v => `${v} bodů`, note: 'Na fotkách jsou nejznámější památky. Po odpovědi uvidíš německý název města a zajímavost.' }
@@ -2627,8 +2657,8 @@ function pageGames(id) {
     ({ 'clenova-smrst': gameArticles, pexeso: gameMemory, presmycky: gameAnagram, 'slovni-fotbal': gameWordChain, 'pravda-lez': gameTrueFalse, 'poznas-mesto': gameCity })[id](root);
     return;
   }
-  app.innerHTML = `<h1>Hry</h1><p class="muted">Němčina hrou: krátké hry na pár minut, u kterých se slovíčka a členy naučíš skoro mimochodem. Vybírají ze slovíček tvé úrovně (${S.level}).</p>
-  <div class="grid">${GAMES.map(g => `<a class="tile" href="/hry/${g.id}"><div class="icon">${icon(g.icon)}</div><h3>${g.title}</h3><p>${g.desc}</p>${S.games && S.games[g.id] != null ? `<span class="score-pill">${icon('trophy')} ${g.best(S.games[g.id])}</span>` : ''}</a>`).join('')}</div>
+  app.innerHTML = `${pageHead('hry', 'Hry')}<p class="muted">Němčina hrou: krátké hry na pár minut, u kterých se slovíčka a členy naučíš skoro mimochodem. Vybírají ze slovíček tvé úrovně (${S.level}).</p></div>
+  <div class="grid">${GAMES.map(g => `<a class="tile" href="/hry/${g.id}">${tileIc(g.ill || g.icon)}<h3>${g.title}</h3><p>${g.desc}</p>${S.games && S.games[g.id] != null ? `<span class="score-pill">${icon('trophy')} ${g.best(S.games[g.id])}</span>` : ''}</a>`).join('')}</div>
   <section class="hof" id="sin-slavy"><h2 class="h-ic">${icon('trophy')} Síň slávy</h2>
   <p class="muted">Nejlepší hráči z celého webu. Zapisují se sem rekordy všech přihlášených a registrovaných hráčů. Za XP jsou i <a href="/odmeny">hodnosti a odměny</a>.</p>
   <div class="tabs" id="hof-tabs"><button data-g="">${icon('star')} Celkem XP</button>${GAMES.map(g => `<button data-g="${g.id}">${g.title}</button>`).join('')}</div>
@@ -2932,12 +2962,12 @@ async function speakLong(text, onEnd) {
 }
 function pageTestList() {
   S.tests = S.tests || {};
-  app.innerHTML = `<h1 class="h-ic">${icon('clipboard')} Didaktické testy</h1>
-  <p class="muted test-lead">Testy jako u maturity nebo zkoušky Goethe-Zertifikat: poslech, čtení s porozuměním, doplňování a gramatika. Každý test má časový limit a na konci uvidíš body, správné odpovědi i vysvětlení. Hranice úspěchu je ${PASS_PCT} %, stejně jako u maturity.</p>
+  app.innerHTML = `${pageHead('testy', 'Didaktické testy')}
+  <p class="muted test-lead">Testy jako u maturity nebo zkoušky Goethe-Zertifikat: poslech, čtení s porozuměním, doplňování a gramatika. Každý test má časový limit a na konci uvidíš body, správné odpovědi i vysvětlení. Hranice úspěchu je ${PASS_PCT} %, stejně jako u maturity.</p></div>
   <div class="btn-row"><a class="btn" href="/materialy">${icon('download')} Pracovní listy a učebnice ke stažení</a></div>
   ${LEVELS.map(l => `<h2>${l} · ${LEVEL_INFO[l].name}</h2><div class="grid">${TESTS.filter(t => t.level === l).map(t => {
     const best = S.tests[t.id];
-    return `<a class="tile test-tile" href="/testy/${t.id}"><div class="icon">${icon('clipboard')}</div><h3>${esc(t.title)}</h3>
+    return `<a class="tile test-tile" href="/testy/${t.id}">${tileIc('clipboard')}<h3>${esc(t.title)}</h3>
       <p>${t.parts.length} částí · ${testCount(t)} úloh · ${t.minutes} min</p>
       ${best != null ? `<span class="test-best ${best >= PASS_PCT ? 'ok' : 'bad'}">Nejlepší výsledek ${best} %</span>` : '<span class="test-best">Ještě nevyzkoušeno</span>'}</a>`;
   }).join('')}</div>`).join('')}`;

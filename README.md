@@ -49,4 +49,5 @@ Framework preset: *None*, build command prázdný, **build output directory: `pu
 - Nadpisy úloh (o čem otázka je): `public/js/data/ulohy.js`. Nové téma gramatiky tam potřebuje řádek a výjimky se řídí pořadím úloh.
 - Slovíčka: `public/js/data/vocab-*.js` – řádek `německy | množné č. | česky | příklad`
 - Slovesa: `public/js/data/verbs.js`
+- Kresby na kartách a barvy rodů v tabulkách: `public/js/data/ilustrace.js` (klíč = název ikony; bez kresby se ukáže malá ikona)
 - Nahrávky (dialogy a fráze v situacích, poslechy v testech): po změně nebo přidání textu namluv nové věty podle `scripts/hlasy/nahraj.py`. Obsazení hlasů je ve `scripts/hlasy/obsazeni.json`. Věta bez nahrávky se přečte hlasem prohlížeče.

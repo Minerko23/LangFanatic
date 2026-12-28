@@ -52,5 +52,6 @@
  "js/data/nemecko.js",
  "js/data/pravni.js",
  "js/data/odmeny.js",
+ "js/data/ilustrace.js",
  "js/seo.js"
 ]

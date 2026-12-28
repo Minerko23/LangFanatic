@@ -192,7 +192,7 @@
   document.addEventListener('pointerup', endDrag);
   document.addEventListener('pointercancel', endDrag);
 
-  /* 5) Fanda poskočí, když klikneš na další tip */
+  /* 5) postavička poskočí, když klikneš na další tip */
   document.addEventListener('click', e => {
     if (!e.target.closest || !e.target.closest('.tip-next') || reduce.matches) return;
     once(document.querySelector('.tip-mascot'), 'lf-hop');

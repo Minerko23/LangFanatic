@@ -71,7 +71,7 @@ let UPDATED = new Date().toISOString().slice(0, 10);
 try { const d = execSync('git log -1 --format=%cs -- public', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(d)) UPDATED = d; } catch {}
 const updatedCz = (([y, mo, d]) => `${+d}. ${+mo}. ${y}`)(UPDATED.split('-'));
 const updatedP = `<p class="muted small updated">Naposledy aktualizováno ${updatedCz}</p>`;
-const h2ify = (html, title) => { const x = fixLinks(html).replace(/<(\/?)h3>/g, '<$1h2>'); return /^\s*<h2/.test(x) ? x : `<h2>${esc(title)}: jak to funguje</h2>\n` + x; };
+const h2ify = (html, title) => { const x = LF.genderTables(fixLinks(html)).replace(/<(\/?)h3>/g, '<$1h2>'); return /^\s*<h2/.test(x) ? x : `<h2>${esc(title)}: jak to funguje</h2>\n` + x; };
 const faqHtml = id => (FAQ[id] || []).length ? `<section class="faq"><h2>Časté otázky</h2>${FAQ[id].map(([q, a]) => `<div class="faq-i"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('')}</section>` : '';
 const SITU = LF.situations;
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
@@ -109,7 +109,7 @@ add([], `<section class="h-hero"><div class="h-hero-text">
   <p class="h-kicker">Němčina online zdarma · od A1 do B2</p>
   <h1>Všechno, co k němčině potřebuješ, na jednom místě</h1>
   <p class="h-sub">Tak, jak bych to chtěl mít <em>já</em>.</p>
-  <p class="h-lead">Ahoj, jsem David. Skoro tři roky žiju a pracuju v Německu a když jsem se tam chystal, nikde jsem nenašel gramatiku vysvětlenou normálně, česky a bez zbytečných řečí. Tak jsem si ji začal psát sám. Dneska je tu všechno od A1 po B2 a je to zdarma.</p>
+  <p class="h-lead">Ahoj, jsem David. Skoro tři roky žiju a pracuju v Německu<span class="only-d"> a když jsem se tam chystal, nikde jsem nenašel gramatiku vysvětlenou normálně, česky a bez zbytečných řečí. Tak jsem si ji začal psát sám</span>. Dneska je tu všechno od A1 po B2 a je to zdarma.</p>
   <p>Gramatika, ${LF.vocab.reduce((n, t) => n + t.words.length, 0)} slovíček a ${SITU.length} situací ze života. Krátký výklad, hned procvičení a výslovnost u všeho.</p>
   <div class="btn-row"><a class="btn primary" href="/test-urovne">Zjistit svoji úroveň</a><a class="btn" href="/gramatika">Rovnou na gramatiku</a></div></div>
   <aside class="wod-card" aria-hidden="true" style="visibility:hidden"></aside></section>
